@@ -1,0 +1,36 @@
+{
+    "symmetrization_applied": false,
+    "weight_semantics": "EM_section_connectivity_amount",
+    "reference_neuron_file_sha256": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+    "missing_target_cells": [
+    ],
+    "available_sheet_names": [
+        "hermaphrodite chemical",
+        "herm gap jn symmetric",
+        "herm gap jn asymmetric",
+        "male chemical",
+        "male gap jn symmetric",
+        "male gap jn asymmetric",
+        "TITLE AND LEGEND"
+    ],
+    "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "reference_repository": "https://github.com/shlizee/modWorm",
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-019-1352-7/MediaObjects/41586_2019_1352_MOESM9_ESM.xlsx",
+    "matrix_orientation": "pre_rows_post_cols",
+    "source_filename": "41586_2019_1352_MOESM9_ESM.xlsx",
+    "blank_value_policy": "blank_numeric_cell_to_zero",
+    "schema_version": "1.0",
+    "sex": "hermaphrodite",
+    "adjustments_applied": false,
+    "normalization_applied": false,
+    "sheet_names": {
+        "gap": "herm gap jn symmetric",
+        "chemical": "hermaphrodite chemical"
+    },
+    "species": "Caenorhabditis elegans",
+    "reference_neuron_file": "modWorm/neurons.json",
+    "dataset": "Cook2019_SI5",
+    "life_stage": "adult",
+    "cell_order": "modWorm source index",
+    "source_sha256": "86d3f24c77752b1f7df4b26cdf9583461fe7e8fc76f86d2d81b3879cdaa0e389"
+}

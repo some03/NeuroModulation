@@ -1,0 +1,231 @@
+{
+    "gap": {
+        "nonzero_diagonal": [
+            {
+                "cell_id": "RIPL",
+                "value": 4
+            },
+            {
+                "cell_id": "RID",
+                "value": 5
+            },
+            {
+                "cell_id": "ASKR",
+                "value": 2
+            },
+            {
+                "cell_id": "RIBL",
+                "value": 3
+            },
+            {
+                "cell_id": "RIBR",
+                "value": 5
+            },
+            {
+                "cell_id": "AIAR",
+                "value": 2
+            },
+            {
+                "cell_id": "VD02",
+                "value": 3
+            },
+            {
+                "cell_id": "VC02",
+                "value": 1
+            },
+            {
+                "cell_id": "VC05",
+                "value": 4
+            },
+            {
+                "cell_id": "PVM",
+                "value": 1
+            },
+            {
+                "cell_id": "PVPL",
+                "value": 1
+            },
+            {
+                "cell_id": "DVB",
+                "value": 2
+            }
+        ],
+        "nonzero_elements": 2115,
+        "max_asymmetry": 2,
+        "nonzero_diagonal_count": 12
+    },
+    "warnings": [
+        "gap matrix is asymmetric; original values retained"
+    ],
+    "status": "success",
+    "checks": {
+        "sheet_names": true,
+        "unique_names_and_contiguous_indices": true,
+        "source_hash": true,
+        "values_valid": true,
+        "csv_round_trip": true,
+        "matrix_dimensions": [
+            279,
+            279
+        ],
+        "target_labels_unique_and_present": true,
+        "neuron_count": 279
+    },
+    "errors": [
+    ],
+    "chemical": {
+        "nonzero_diagonal": [
+            {
+                "cell_id": "IL2DL",
+                "value": 2
+            },
+            {
+                "cell_id": "IL1VL",
+                "value": 5
+            },
+            {
+                "cell_id": "OLLL",
+                "value": 4
+            },
+            {
+                "cell_id": "RIPL",
+                "value": 3
+            },
+            {
+                "cell_id": "OLLR",
+                "value": 4
+            },
+            {
+                "cell_id": "URBL",
+                "value": 1
+            },
+            {
+                "cell_id": "IL1DR",
+                "value": 1
+            },
+            {
+                "cell_id": "RMED",
+                "value": 1
+            },
+            {
+                "cell_id": "RMER",
+                "value": 5
+            },
+            {
+                "cell_id": "URXL",
+                "value": 3
+            },
+            {
+                "cell_id": "RMDVR",
+                "value": 2
+            },
+            {
+                "cell_id": "CEPDR",
+                "value": 6
+            },
+            {
+                "cell_id": "SAAVR",
+                "value": 1
+            },
+            {
+                "cell_id": "AFDL",
+                "value": 1
+            },
+            {
+                "cell_id": "RIAR",
+                "value": 3
+            },
+            {
+                "cell_id": "ADFR",
+                "value": 1
+            },
+            {
+                "cell_id": "ADLR",
+                "value": 3
+            },
+            {
+                "cell_id": "AIBL",
+                "value": 2
+            },
+            {
+                "cell_id": "ASHR",
+                "value": 2
+            },
+            {
+                "cell_id": "RIML",
+                "value": 11
+            },
+            {
+                "cell_id": "AINR",
+                "value": 1
+            },
+            {
+                "cell_id": "AIAR",
+                "value": 1
+            },
+            {
+                "cell_id": "AIMR",
+                "value": 1
+            },
+            {
+                "cell_id": "RIS",
+                "value": 3
+            },
+            {
+                "cell_id": "ADEL",
+                "value": 2
+            },
+            {
+                "cell_id": "ADAL",
+                "value": 6
+            },
+            {
+                "cell_id": "AVG",
+                "value": 2
+            },
+            {
+                "cell_id": "AS01",
+                "value": 3
+            },
+            {
+                "cell_id": "ALML",
+                "value": 1
+            },
+            {
+                "cell_id": "AS05",
+                "value": 3
+            },
+            {
+                "cell_id": "VC05",
+                "value": 6
+            },
+            {
+                "cell_id": "HSNL",
+                "value": 1
+            },
+            {
+                "cell_id": "PVM",
+                "value": 6
+            },
+            {
+                "cell_id": "VD13",
+                "value": 2
+            },
+            {
+                "cell_id": "PVCL",
+                "value": 1
+            },
+            {
+                "cell_id": "PVR",
+                "value": 1
+            },
+            {
+                "cell_id": "PVNR",
+                "value": 1
+            }
+        ],
+        "nonzero_elements": 3557,
+        "max_asymmetry": 75,
+        "nonzero_diagonal_count": 37
+    }
+}
