@@ -199,7 +199,8 @@ def run_network_julia_ensemble(NN_nv_ens, NN_mb_ens, input_mat_ens, extv_mat_ens
     return ppc_solution_dict_ens
 
 def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = False, maxiters_mb = 1e6, verbose_period = False, 
-                      rtol_nv = 5e-6, atol_nv = 1e-3, rtol_mb = 2.5e-6, atol_mb = 1e-3):
+                      rtol_nv = 5e-6, atol_nv = 1e-3, rtol_mb = 2.5e-6, atol_mb = 1e-3,
+                      sensory_field = None):
 
     NN_nv.forward_Network()
     NN_nv.compute_Vth()
@@ -218,6 +219,16 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
     vars_NN_nv["input_mat"] = input_mat
     vars_NN_nv["input_FDB"] = np.zeros(NN_nv.network_Size)
     vars_NN_nv["id"] = 0
+
+    if sensory_field is not None:
+        if not sensory_field.get("enabled", False):
+            raise ValueError("sensory_field must be omitted or enabled")
+        vars_NN_nv["env_sensory_enabled"] = True
+        vars_NN_nv["env_sensory_current"] = np.zeros(NN_nv.network_Size)
+        vars_NN_nv["env_sensory_indices"] = np.asarray(sensory_field["indices"], dtype=int) + 1
+        for key in ("gain_pA", "tau_s", "alpha", "normal_x", "normal_y",
+                    "boundary_native", "width_native"):
+            vars_NN_nv[f"env_{key}"] = float(sensory_field[key])
 
     if type(extv_mat) != bool:
 
@@ -357,7 +368,10 @@ Main.eval("""
                 s_solution = s_solution,
                 vthmat = vthmat,
                 muscle_force = muscle_force,
-                b_solution = b_solution)    
+                b_solution = b_solution,
+                environment_q = zeros(NN_nv.nsteps),
+                environment_adaptation = zeros(NN_nv.nsteps),
+                environment_ash_current = zeros(NN_nv.nsteps, 2))
 
     end
 
@@ -415,7 +429,26 @@ Main.eval("""
 
         while k < integration_prep.nsteps
 
-            integration_prep.vthmat[k, :] = compute_Vth(NN_nv, integration_prep.input_mat[k, :])
+            i_ext_step = integration_prep.input_mat[k, :]
+            if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled
+                # Sample the live, unsmoothed PPC body state at this coupling step.
+                body = integration_prep.b_solution[k, :]
+                body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+                qz = (NN_nv.env_normal_x * body_x[1] + NN_nv.env_normal_y * body_y[1] - NN_nv.env_boundary_native) / NN_nv.env_width_native
+                q = 1.0 / (1.0 + exp(-clamp(qz, -60.0, 60.0)))
+                b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1] + NN_nv.timescale * (integration_prep.environment_q[k-1] - integration_prep.environment_adaptation[k-1]) / NN_nv.env_tau_s
+                current = NN_nv.env_gain_pA * max(q - NN_nv.env_alpha * b, 0.0)
+                fill!(NN_nv.env_sensory_current, 0.0)
+                for (j, cell_index) in enumerate(NN_nv.env_sensory_indices)
+                    NN_nv.env_sensory_current[cell_index] = current
+                    integration_prep.environment_ash_current[k, j] = current
+                end
+                integration_prep.environment_q[k] = q
+                integration_prep.environment_adaptation[k] = b
+                i_ext_step = i_ext_step + NN_nv.env_sensory_current
+            end
+
+            integration_prep.vthmat[k, :] = compute_Vth(NN_nv, i_ext_step)
 
             muscle_force_k = forward_Muscles(NN_mb, integration_prep.v_solution[k, :], integration_prep.vthmat[k, :])
             integration_prep.muscle_force[k, :] = muscle_force_k
@@ -448,6 +481,9 @@ Main.eval("""
                      ("s_solution", integration_prep.s_solution)
                      ("v_threshold", integration_prep.vthmat)
                      ("muscle_force", integration_prep.muscle_force)
+                     ("environment_q", integration_prep.environment_q)
+                     ("environment_adaptation", integration_prep.environment_adaptation)
+                     ("environment_ash_current", integration_prep.environment_ash_current)
                      ("x0", x0)
                      ("y0", y0)
                      ("phi", phi)

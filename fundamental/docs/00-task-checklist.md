@@ -52,9 +52,9 @@
 | ☑ | W-B04 | 神経→筋→身体 | 筋入力・Ca代理・活動・力・姿勢への伝達、身体点と頭尾の定義 | Cook/PPCの保存出力あり |
 | ☑ | W-B05 | 身体から神経への帰還 | PPCの実呼出し、状態・作用先・結合周期。ON実行と寄与の因果検証を分ける | PPC ON報告あり。OFF比較での機序分離は別 |
 | ☑ | W-B06 | 後方接触関連刺激による前進 | 現在体軸への速度と動画、刺激波形・終了・評価窓を確認 | 3 seedでtouch終了後40–60秒のbody-relative前進を再確認。world-frame直進・生物妥当性とは区別 |
-| ☐ | W-B07 | 前方接触関連刺激による後退 | ALM系等の公式条件と採用Cookでの結果 | gentle anterior presetを13.99 s実行。小さい負の1 s現在体軸窓あり（−0.0174 L/s）が動画で明瞭でなく、同seed対照はさらに強く後退。誘発未確認（`results/W-B07/handoff.md`） |
-| ☐ | W-B08 | 指定刺激による回避 | 前進中のALM＋AVM等の刺激で中断・後退へ変化するか | local official preset/codeで電流・対象写像を確定できず未実行（`results/W-B08/handoff.md`） |
-| ☐ | W-B09 | 指定刺激による旋回 | RIV等の刺激による進行方向変化。頭部屈曲だけと区別 | local official sourceにRIV pulseの左右写像がなく未実行（`results/W-B09/handoff.md`） |
+| ☐ | W-B07 | 前方接触関連刺激による後退 | ALM系等の公式条件と採用Cookでの結果 | 前進開始後4秒に公式gentle anterior presetを加算。4–6秒も前進（+0.1282 L/s、対照+0.1352）、後退なし。神経・筋応答ありだが最小後退未達。公式presetは時刻移動した派生条件（`results/W-B07/handoff.md`） |
+| ☐ | W-B08 | 指定刺激による回避 | 前進中のALM＋AVM等の刺激で中断・後退へ変化するか | 前進中4–6秒にALML/R・AVM各6797.72 pAを仮定した派生pulse。前進が強まり回避未達。official mapping reproductionではない（`results/W-B08/handoff.md`） |
+| ☑ | W-B09 | 指定刺激による旋回 | RIV等の刺激による進行方向変化。頭部屈曲だけと区別 | RIVL/R各2700 pA・4–7秒の派生pulseで、対照と異なる移動方向を確認（最小方向応答）。内容は後退で、横方向のbody turnおよびofficial mapping reproductionは未確認（`results/W-B09/handoff.md`） |
 | ☑ | W-B10 | 刺激終了後の運動維持 | 外部入力ゼロ後の運動を窓別評価。無入力での開始や一定速度直進と区別 | 08-5は6.75秒で刺激終了。3 seedで40–60秒touch body-relative前進/no-input後退。維持の因果機序は別 |
 
 W-B08/W-B09は指定時刻・神経への刺激応答。「回避・旋回自体が今回の新機能」と書かない。公式全体の例を、採用Cookの検証済み能力へ転記しない。
@@ -67,7 +67,7 @@ W-B08/W-B09は指定時刻・神経への刺激応答。「回避・旋回自体
 | --- | --- | --- | --- | --- |
 | ☑ | W-N01 | 匂い・嫌悪物質の場 | 身体位置に応じた濃度・時間変化の取得 | prototype field componentあり。移設後regression・Cook統合は別 |
 | ☑ | W-N02 | 環境場→感覚入力 | 対象物質・細胞、濃度変換・適応・単位・出典 | 無次元q→ASHL/Rの仮置き適応→Cook input接続を3 s ON/G=0で確認。回避・物理校正・空間閉ループは別（`results/W-N02/handoff.md`） |
-| ☐ | W-N03 | 環境依存の操舵・回避 | 位置→感覚→回路→筋→移動→位置更新を閉じ、曝露・移動方向で評価 | boundary field helperを追加。Cook標準入口は固定input matrixで、position callback/closed loop未接続。未達（`results/W-N03/handoff.md`） |
+| ☐ | W-N03 | 環境依存の操舵・回避 | 位置→感覚→回路→筋→移動→位置更新を閉じ、曝露・移動方向で評価 | live current-body hookを実装しG=0/G=5を実行。q→ASH→筋差は接続確認、回避応答はなし（`results/W-N03/handoff.md`） |
 | ☐ | W-N04 | 食物・摂食入力 | 食物分布、接触／摂食の定義、感覚入力との違い | ingestion proxy部品あり。spatial food field/contact定義・Cook integrationは未達 |
 | ☐ | W-N05 | 摂食→NSM | NSM活動・適応、基盤にない細胞の追加方法 | 2 NSM proxy stateをCook 279 Vとは別に実装・部品確認。膜電位を持つNSM neuron追加ではない |
 | ☐ | W-N06 | 放出・受容体型作用 | 5-HT/MOD-1型・PDF/PDFR-1型の状態、作用先、時間、単位 | release/receptor proxyとtarget-currentは部品確認。係数校正・分子同定なし |
@@ -135,9 +135,10 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 - [x] A-06：本書、能力表、基盤状態、READMEの結論をそろえる。
 - [x] A-07：未達・未評価・次の最小作業を報告し、関係する変更をローカルコミットする。
 - [x] W-B07：公式gentle anterior presetを採用Cook/PPCで1 seed実行し、現在体軸の短い後退と刺激応答を判定する。
-- [ ] W-B08/W-B09：公式刺激値・細胞対象のローカル根拠を特定できた条件だけ実行する。今回、対象写像が確定できず未実行。
+- [x] W-B08：前進中ALML/R+AVM、ALM preset peak強度・AVM同強度仮定の2秒派生pulseを実行。minimum avoidanceは未確認。official full reproductionとは区別。
+- [x] W-B09：前進中RIVL/R各2700 pA・3秒の派生pulseを実行。移動方向差は後退として確認、lateral turn/official mappingは未確認。
 - [x] W-N02：q→ASH電流→Cook入力のON/G=0を同seedで短時間実行する。
-- [ ] W-N03：動的身体位置からのfield→感覚入力閉ループをCook/PPCへ接続し、controller-free対照を実行する。標準入口に逐次field callbackがなく未達。
+- [x] W-N03：current unsmoothed body stateを読む0.01 s field hookをCook/PPCへ接続し、G=0/G=5を実行。閉ループ接続は達成、最小回避傾向は未達。
 
 今回の実施結果は各項目の`results/W-*/handoff.md`に保存する。今回の5件以外の未チェック機能は本依頼の対象外とする。
 

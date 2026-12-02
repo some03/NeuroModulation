@@ -1,0 +1,127 @@
+{
+  "status": "completed",
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "profile_class": "official_components_composed_profile",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "no_input",
+  "input_preset": null,
+  "protocol": "none",
+  "protocol_window": null,
+  "environment_field": {
+    "enabled": true,
+    "indices": [
+      76,
+      80
+    ],
+    "gain_pA": 0.0,
+    "tau_s": 2.0,
+    "alpha": 0.5,
+    "normal_x": -1.0,
+    "normal_y": 0.0,
+    "boundary_native": 0.5,
+    "width_native": 2.0
+  },
+  "input_preset_sha256": null,
+  "input_original_duration_s": null,
+  "duration_s": 0.1,
+  "zero_padded_after_preset": false,
+  "dt_s": 0.01,
+  "seed": 8202027,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_body": 2.5e-06,
+  "atol_body": 0.001,
+  "official_notebook_settings": {
+    "Cook_adjustments": true,
+    "chemical_and_gap_nS_per_weight": 0.1,
+    "official_polarity_map": true,
+    "recomputed_Vth": true,
+    "all_neurons_active": true,
+    "proprioceptive_feedback": true,
+    "fluid_viscosity": 0.001,
+    "initial_body": "official sine-wave constructor; zero offset; zero degrees"
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "body_length_native": 20.4,
+  "body_segment_count": 24,
+  "body_segment_lengths_native": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "shapes": {
+    "voltage": [
+      11,
+      279
+    ],
+    "muscle_input": [
+      11,
+      96
+    ],
+    "calcium_proxy": [
+      11,
+      48
+    ],
+    "activity": [
+      11,
+      48
+    ],
+    "force": [
+      11,
+      48
+    ],
+    "curvature": [
+      11,
+      23
+    ],
+    "body_xy": [
+      11,
+      192
+    ]
+  },
+  "muscle_force_replay_max_abs_error": 1.9838353182421997e-10,
+  "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
+  "windows_after_5s": [],
+  "voltage_range_mV": [
+    -17.030293717483914,
+    0.0002183727068153512
+  ],
+  "muscle_force_range_native": [
+    0.0,
+    5999.99901923249
+  ],
+  "curvature_range_native_inverse_length": [
+    -4.668878948586264,
+    3.1333710904301806
+  ],
+  "cwd_restored": true,
+  "wall_s": 10.06393051147461,
+  "timeseries_sha256": "05594c1542e9d31288c792861a762836b30dd15f9eb71ffd27651f1a46bd9e92"
+}

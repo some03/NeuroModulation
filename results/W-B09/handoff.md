@@ -1,7 +1,11 @@
-# W-B09 handoff — RIV turn
+# W-B09 handoff — derived RIV pulse
 
-**Not run; not achieved.** The source tree contains the Cook/PPC RIV cells, but no official RIV pulse preset or local notebook showing whether the 2.7 nA example applies to one or both cells and how the repeated pulse is represented. No invented bilateral or single-cell mapping was run.
+## Condition and implementation
 
-The task permits one pulse from the source example after the actual target mapping is confirmed. That mapping is still missing. Next step: retrieve the official example/input definition, then run one RIV pulse and a same-seed no-pulse comparison. No head-bend or turn claim is made.
+Ran the official gentle posterior-touch preset as the common forward-start input (seed 8202027, 13.99 s). Control: `results/W-B07/forward_start_control_13p99_seed8202027/`. The derived pulse was 2700 pA separately to RIVL and RIVR from 4–7 s, once for 3 s. It is samplewise additive with the start input (overlap 4–6.75 s) and is explicitly not an official input mapping reproduction.
 
-Official reference checked: [modWorm project page](https://shlizee.github.io/modWorm/) and [Kim et al. preprint](https://www.biorxiv.org/content/10.1101/724328v3.full). They describe the ALM+AVM avoidance and RIV turn conditions, but the local fixed checkout has no executable timed input preset with exact current/side mapping.
+## Result
+
+A moving direction change occurred, but it was a reversal, not a lateral body turn. During the pulse (4–7 s), current-axis velocity fell to +0.0198 L/s from +0.1286 L/s in control. After it, 7–10 s, velocity was −0.0719 L/s, while center motion remained 0.0737 L/s along a world bearing of +0.32°; control moved +0.1251 L/s at −145.10°. The RIV arm's mean head-tail axis stayed near +175.9°, with no matching large body-axis rotation. Thus the user-defined minimum of a moving trajectory with direction differing from control is present as a reversal; a lateral locomotion turn is **not confirmed**.
+
+Neural and muscle differences are in `neural_muscle_summary.csv`. Full evidence: `rivlr_2700pA_3s_seed8202027/` (manifest and NPZ), same-duration control, `motion_windows.csv`, `paired_response.gif`. The NPZ stores the actual merged external-current input and representative neural/muscle states.

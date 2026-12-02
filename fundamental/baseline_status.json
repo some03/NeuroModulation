@@ -80,7 +80,7 @@
     "straight world-frame locomotion, turn classification, or causal mechanism of post-touch motion",
     "biological validation",
     "official Cook adjustment calibration units",
-    "odor-dependent steering, food-state persistence, neuromodulator intervention, or learning",
+    "odor-dependent avoidance behavior, food-state persistence, neuromodulator intervention, or learning",
     "strict-tolerance 60s numerical convergence",
     "strict-tolerance 60s run or short precision comparison in 08-5; both not run"
   ],
@@ -88,19 +88,22 @@
   "report": "results/locomotion08_5/handoff.md; current-axis reanalysis in results/locomotion08_5/current_axis_reanalysis.csv",
   "task_runs": {
     "W-B07": {
-      "status": "partial_not_achieved",
-      "run": "results/W-B07/anterior_official_1seed",
-      "seed": 8202026,
-      "duration_s": 13.99,
-      "result": "official anterior preset delivered; small negative rolling 1 s current-axis velocity (-0.0174 L/s) at 1.58-2.58s; paired no-input is more negative (-0.4688 L/s), displacement is not visually clear, induction not verified"
+      "status": "not_achieved_backward; forward_suppression_observed",
+      "control": "results/W-B07/forward_start_control_seed8202027",
+      "stimulus": "results/W-B07/forward_start_anterior_shift_seed8202027",
+      "seed": 8202027,
+      "duration_s": 17.99,
+      "result": "shifted anterior preset at t=4 over posterior-touch start; 4-6s current-axis speed +0.1282 vs +0.1352 L/s control; no backward interval while anterior input active"
     },
     "W-B08": {
-      "status": "not_run",
-      "reason": "exact official timed ALM+AVM target/current mapping absent in local checkout"
+      "status": "not_achieved_avoidance",
+      "condition": "derived ALML/R/AVM 6797.7196 pA each, t=4-6s; seed 8202027; 13.99s",
+      "result": "speed +0.1515 vs +0.1376 L/s control during pulse; forward speed increased post pulse; strong neural/muscle response, no avoidance"
     },
     "W-B09": {
-      "status": "not_run",
-      "reason": "exact official RIV target-side mapping absent in local checkout"
+      "status": "minimum_direction_change_by_reversal; lateral_turn_unconfirmed",
+      "condition": "derived RIVL/R 2700 pA each, t=4-7s; seed 8202027; 13.99s",
+      "result": "post-pulse 7-10s movement bearing +0.32deg and current-axis velocity -0.0719 L/s vs control +0.1284 L/s; backward reversal, near-unchanged body axis"
     },
     "W-N02": {
       "status": "minimum_component_connection_achieved",
@@ -111,8 +114,14 @@
       "result": "ASH voltage differs from G=0 for same q trace; sensory current is zero at G=0"
     },
     "W-N03": {
-      "status": "not_achieved",
-      "reason": "smooth field helper added; standard Julia PPC entry has no per-step current-body-position sensory callback; closed-loop run not done"
+      "status": "closed_loop_connected; avoidance_not_observed",
+      "runs": [
+        "results/W-N03/field_g0_seed8202027",
+        "results/W-N03/field_ash_g5_seed8202027"
+      ],
+      "seed": 8202027,
+      "duration_s": 13.99,
+      "result": "q sampled from live PPC body state each 0.01s; G0 exactly reproduces no-hook path; ON alters ASH/muscle but remains forward, no avoidance"
     }
   }
 }

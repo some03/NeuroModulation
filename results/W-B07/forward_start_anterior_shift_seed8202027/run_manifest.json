@@ -1,0 +1,161 @@
+{
+  "status": "completed",
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "profile_class": "official_components_composed_profile",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "gentle_posterior_touch",
+  "input_preset": "modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "protocol": "anterior_preset_shift",
+  "protocol_window": {
+    "kind": "time_shifted_official_gentle_anterior_preset",
+    "start_s": 4.0,
+    "stop_s": 17.990000000000002,
+    "targets": [
+      "AVM",
+      "ALML",
+      "ALMR"
+    ],
+    "max_current_pA_by_cell": {
+      "AVM": 2998.9939496086004,
+      "ALML": 6797.719619112828,
+      "ALMR": 6797.719619112828
+    },
+    "combination": "samplewise additive with the common posterior-touch start input",
+    "preset_sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+    "official_condition_reproduction": false,
+    "active_until_s": 15.53,
+    "overlap_with_posterior_start_input_s": [
+      4.0,
+      6.75
+    ],
+    "additive_note": "Official gentle anterior matrix added elementwise to the gentle posterior start matrix. Both have nonzero input during 4.00-6.75 s; actual anterior-preset activity ends at 15.53 s."
+  },
+  "environment_field": null,
+  "input_preset_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+  "input_original_duration_s": 13.99,
+  "duration_s": 17.99,
+  "zero_padded_after_preset": true,
+  "dt_s": 0.01,
+  "seed": 8202027,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_body": 2.5e-06,
+  "atol_body": 0.001,
+  "official_notebook_settings": {
+    "Cook_adjustments": true,
+    "chemical_and_gap_nS_per_weight": 0.1,
+    "official_polarity_map": true,
+    "recomputed_Vth": true,
+    "all_neurons_active": true,
+    "proprioceptive_feedback": true,
+    "fluid_viscosity": 0.001,
+    "initial_body": "official sine-wave constructor; zero offset; zero degrees"
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "body_length_native": 20.4,
+  "body_segment_count": 24,
+  "body_segment_lengths_native": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "shapes": {
+    "voltage": [
+      1800,
+      279
+    ],
+    "muscle_input": [
+      1800,
+      96
+    ],
+    "calcium_proxy": [
+      1800,
+      48
+    ],
+    "activity": [
+      1800,
+      48
+    ],
+    "force": [
+      1800,
+      48
+    ],
+    "curvature": [
+      1800,
+      23
+    ],
+    "body_xy": [
+      1800,
+      192
+    ]
+  },
+  "muscle_force_replay_max_abs_error": 1.5006662579253316e-09,
+  "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
+  "windows_after_5s": [
+    {
+      "window_s": [
+        5,
+        10.0
+      ],
+      "path_length_over_L": 1.6073124555115113,
+      "net_displacement_over_L": 0.8319164232300533,
+      "forward_axis_mean_velocity_over_L_s": 0.08856126567472598,
+      "com_path_length_native": 16.854704952222775,
+      "com_net_displacement_native": 15.519554259493633
+    },
+    {
+      "window_s": [
+        10,
+        17.990000000000002
+      ],
+      "path_length_over_L": 2.8563675839994023,
+      "net_displacement_over_L": 1.4647210674949906,
+      "forward_axis_mean_velocity_over_L_s": -0.16137647782831357,
+      "com_path_length_native": 34.26727798487203,
+      "com_net_displacement_native": 28.996101255829565
+    }
+  ],
+  "voltage_range_mV": [
+    -464.51946463995955,
+    16379.911348350486
+  ],
+  "muscle_force_range_native": [
+    0.0,
+    5999.9999997294435
+  ],
+  "curvature_range_native_inverse_length": [
+    -9.141694184085743,
+    9.335275621255853
+  ],
+  "cwd_restored": true,
+  "wall_s": 382.54868173599243,
+  "timeseries_sha256": "5bbbfc278315656d85ce897a50b89096a3b12bb75edb4dc06b4968586815289a",
+  "paired_control": "results/W-B07/forward_start_control_seed8202027"
+}

@@ -18,3 +18,12 @@
 - Existing same-seed no-input control: `../locomotion08_5/no_input_seed8202026/`
 
 Direction is calculated from each frame's tail-to-head vector; velocity is the arithmetic mean of 192 resampled body points, not a mass-weighted COM. The run is a locally composed official-components profile, not a verbatim notebook reproduction or biological validation.
+
+
+## Forward-start paired follow-up
+
+Ran seed 8202027 with the same official gentle posterior-touch start input in both arms. The 13.99 s no-anterior arm had a positive current-axis velocity from 2–13.99 s. The anterior arm added the complete official gentle anterior preset elementwise at t=4 s; its ALML/R peaks were 6797.72 pA each and AVM peak 2998.99 pA. Both inputs overlap from 4.00–6.75 s; the anterior preset's last nonzero sample is at 15.53 s. These are the original preset waveforms, time-shifted, not a verbatim official experimental timing.
+
+At 4–6 s, mean current-axis speed was +0.1282 L/s with anterior input and +0.1352 L/s in control. The 5–7 s part is more suppressed, but remains forward; no 1 s backward interval was found during the active anterior preset (4–15.53 s). Neural and muscle changes were large and saved, but W-B07's backward-motion minimum remains **not achieved**. The later control-only reversal from the first run remains a control behavior and is not attributed to anterior touch.
+
+Paired evidence: `forward_start_control_seed8202027/`, `forward_start_anterior_shift_seed8202027/`, `motion_windows.csv`, `neural_muscle_summary.csv`, and `paired_response.gif`. The 13.99 s control is also kept separately at `forward_start_control_13p99_seed8202027/` for exact-duration comparisons in W-B08/W-B09/W-N03.

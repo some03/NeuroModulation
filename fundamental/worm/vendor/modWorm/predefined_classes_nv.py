@@ -486,7 +486,6 @@ class CelegansWorm_NervousSystem_Julia:
                 i_Electrical = fwd_i_Electrical(p, v)
                 i_Chemical = fwd_i_Chemical(p, v, s)
                 i_Ext = p.interp_i_Ext(t)
-
                 ds = fwd_activity_Chemical(p, v, s, compute_Vth(p, i_Ext))
                 dv = (-(i_Linear + i_Electrical + i_Chemical) + i_Ext)./p.neuron_C
 
@@ -640,6 +639,11 @@ class CelegansWorm_NervousSystem_PPC_Julia:
                 i_Electrical = fwd_i_Electrical(p, v)
                 i_Chemical = fwd_i_Chemical(p, v, s)
                 i_Ext = p.interp_i_Ext(t)
+                if hasproperty(p, :env_sensory_enabled) && p.env_sensory_enabled
+                    # Same zero-order-held sensory current is included in both
+                    # the neural RHS and its input-dependent threshold.
+                    i_Ext = i_Ext + p.env_sensory_current
+                end
 
                 ds = fwd_activity_Chemical(p, v, s, compute_Vth(p, i_Ext))
                 dv = (-(i_Linear + i_Electrical + i_Chemical) + i_Ext)./p.neuron_C

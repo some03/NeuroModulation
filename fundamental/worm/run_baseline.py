@@ -64,8 +64,15 @@ def main() -> None:
     ap.add_argument("--duration-s", type=float, default=None,
                     help="Integration duration; the published preset is zero-padded if extended.")
     ap.add_argument("--seed", type=int, default=8202026)
-    ap.add_argument("--protocol", choices=("none", "ash_sensory"), default="none")
+    ap.add_argument("--protocol", choices=("none", "ash_sensory", "anterior_preset_shift",
+                                           "timed_touch_avoidance", "riv_turn"), default="none")
+    ap.add_argument("--protocol-start-s", type=float, default=4.0)
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
+    ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default="none")
+    ap.add_argument("--field-width-native", type=float, default=2.0)
+    ap.add_argument("--field-boundary-native", type=float, default=0.0)
+    ap.add_argument("--field-normal-x", type=float, default=-1.0)
+    ap.add_argument("--field-normal-y", type=float, default=0.0)
     ap.add_argument("--rtol-nv", type=float, default=5e-6)
     ap.add_argument("--atol-nv", type=float, default=1e-3)
     ap.add_argument("--rtol-body", type=float, default=2.5e-6)
@@ -105,7 +112,7 @@ def main() -> None:
     sensory_q = np.zeros(nsteps, dtype=float)
     sensory_adaptation = np.zeros(nsteps, dtype=float)
     sensory_current = np.zeros(nsteps, dtype=float)
-    if args.protocol != "none":
+    if args.protocol in ("ash_sensory",):
         names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
         targets, start_s, stop_s = ("ASHL", "ASHR"), 1.0, 3.0
         sensory_q[round(start_s / dt):min(nsteps, round(stop_s / dt))] = 1.0
@@ -117,6 +124,48 @@ def main() -> None:
                            "sensory_gain_pA": args.sensory_gain_pA, "tau_s": 2.0,
                            "alpha": 0.5, "q_range": [0.0, 1.0],
                            "origin": "Project-derived sensory adapter; uncalibrated experiment profile"}
+    elif args.protocol in ("anterior_preset_shift", "timed_touch_avoidance", "riv_turn"):
+        names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+        start_i = round(args.protocol_start_s / dt)
+        if args.protocol == "anterior_preset_shift":
+            ant_path = VENDOR_ROOT / PRESET_BY_INPUT["gentle_anterior_touch"]
+            ant = np.load(ant_path)
+            if start_i + len(ant) > nsteps:
+                raise ValueError("duration must include the complete shifted anterior-touch preset")
+            stim[start_i:start_i + len(ant)] += ant
+            active = np.flatnonzero(np.max(np.abs(ant), axis=0) > 1e-9)
+            protocol_window = {"kind": "time_shifted_official_gentle_anterior_preset",
+                               "start_s": args.protocol_start_s,
+                               "stop_s": args.protocol_start_s + (len(ant) - 1) * dt,
+                               "targets": [next(n["name"] for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"] if n["index"] == int(i)) for i in active],
+                               "max_current_pA_by_cell": {next(n["name"] for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"] if n["index"] == int(i)): float(np.max(np.abs(ant[:, i]))) for i in active},
+                               "combination": "samplewise additive with the common posterior-touch start input",
+                               "preset_sha256": sha256(ant_path), "official_condition_reproduction": False}
+        elif args.protocol == "timed_touch_avoidance":
+            # Explicit derived condition requested by the user: scale from the
+            # ALM columns of the retained anterior preset; AVM receives that scale.
+            alm_amp = float(max(np.max(np.abs(np.load(VENDOR_ROOT / PRESET_BY_INPUT["gentle_anterior_touch"])[:, names[c]])) for c in ("ALML", "ALMR")))
+            targets, width_s, amp = ("ALML", "ALMR", "AVM"), 2.0, alm_amp
+            stop_i = min(nsteps, start_i + round(width_s / dt))
+            for target in targets:
+                stim[start_i:stop_i, names[target]] += amp
+            protocol_window = {"kind": "derived_flat_pulse", "targets": targets,
+                               "start_s": args.protocol_start_s, "stop_s": stop_i * dt,
+                               "current_pA_each": amp, "unit": "pA per cell",
+                               "assumption": "AVM receives the anterior-preset ALM peak scale; not an official input mapping",
+                               "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.00 s",
+                               "official_condition_reproduction": False}
+        else:
+            targets, width_s, amp = ("RIVL", "RIVR"), 3.0, 2700.0
+            stop_i = min(nsteps, start_i + round(width_s / dt))
+            for target in targets:
+                stim[start_i:stop_i, names[target]] += amp
+            protocol_window = {"kind": "derived_flat_pulse", "targets": targets,
+                               "start_s": args.protocol_start_s, "stop_s": stop_i * dt,
+                               "current_pA_each": amp, "unit": "pA per cell",
+                               "assumption": "2700 pA delivered separately to RIVL and RIVR as user-specified derived condition",
+                               "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.75 s",
+                               "official_condition_reproduction": False}
 
     # The upstream function requests a sheet title absent from the source workbook.
     import pandas as pd  # noqa: PLC0415
@@ -166,9 +215,23 @@ def main() -> None:
         raise FileExistsError(out)
     out.mkdir(parents=True)
     started = time.time()
+    sensory_field = None
+    if args.field_mode == "smooth_boundary":
+        names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+        nx, ny = args.field_normal_x, args.field_normal_y
+        norm = float(np.hypot(nx, ny))
+        if abs(norm - 1.0) > 1e-9 or args.field_width_native <= 0:
+            raise ValueError("field normal must be unit length and width positive")
+        sensory_field = {"enabled": True, "indices": [names["ASHL"], names["ASHR"]],
+                         "gain_pA": args.sensory_gain_pA, "tau_s": 2.0, "alpha": 0.5,
+                         "normal_x": nx, "normal_y": ny,
+                         "boundary_native": args.field_boundary_native,
+                         "width_native": args.field_width_native,
+                         "coordinate_units": "Cook/PPC native body coordinates",
+                         "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)"}
     sol = ppc.run_network_julia(
         nn, mb, stim, rtol_nv=args.rtol_nv, atol_nv=args.atol_nv,
-        rtol_mb=args.rtol_body, atol_mb=args.atol_body)
+        rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field)
     voltage = np.asarray(sol["v_solution"])
     gate = np.asarray(sol["s_solution"])
     threshold = np.asarray(sol["v_threshold"])
@@ -219,6 +282,10 @@ def main() -> None:
     if duration > 10:
         windows.append(motion(10, duration))
     out_npz = out / "timeseries.npz"
+    dynamic_sensory = args.field_mode == "smooth_boundary"
+    sensory_q_saved = np.asarray(sol["environment_q"]) if dynamic_sensory else sensory_q
+    sensory_adaptation_saved = np.asarray(sol["environment_adaptation"]) if dynamic_sensory else sensory_adaptation
+    sensory_current_saved = np.asarray(sol["environment_ash_current"]) if dynamic_sensory else sensory_current
     np.savez_compressed(
         out_npz, time_s=np.arange(nsteps) * dt, voltage_mV=voltage,
         synaptic_gate=gate, threshold_mV=threshold, input_current_pA=stim,
@@ -226,14 +293,15 @@ def main() -> None:
         muscle_activity_native=activity, muscle_force_native=force,
         phi_rad=phi, curvature_native_inverse_length=curvature,
         x_body_native=x, y_body_native=y, center_of_mass_native=com,
-        head_forward_axis_unit=forward, sensory_q=sensory_q,
-        sensory_adaptation=sensory_adaptation, sensory_current_pA=sensory_current)
+        head_forward_axis_unit=forward, sensory_q=sensory_q_saved,
+        sensory_adaptation=sensory_adaptation_saved, sensory_current_pA=sensory_current_saved)
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
         "profile_class": "official_components_composed_profile",
         "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
         "condition": args.input, "input_preset": str(preset_rel) if args.input != "no_input" else None, "protocol": args.protocol,
         "protocol_window": protocol_window,
+        "environment_field": sensory_field,
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
