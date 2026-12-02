@@ -200,5 +200,27 @@
     "playback_duration_approx_s": 10.4,
     "source": "saved x_body_native/y_body_native centerlines from existing paired 60s runs",
     "coordinate_postprocessing": "upstream time-axis Gaussian smoothing is present; display only, not independent behavior validation"
-  }
+  },
+  "additional_animations": [
+    {
+      "path": "paired_motion_seed8202026_40-60s.gif",
+      "sha256": "b74b39c487eff32c5f6025a97f0bdd3dbff37feb64282f08a1bfe879495eeb50",
+      "bytes": 2194248,
+      "format": "animated GIF",
+      "seed": 8202026,
+      "conditions": [
+        "no_input",
+        "gentle_posterior_touch"
+      ],
+      "simulated_interval_s": [
+        40.0,
+        60.0
+      ],
+      "frames": 287,
+      "playback_duration_s": 17.22,
+      "touch_pulse_active_during_clip": false,
+      "source": "saved x_body_native/y_body_native centerlines from existing paired 60s runs",
+      "coordinate_postprocessing": "upstream time-axis Gaussian smoothing; visualization only"
+    }
+  ]
 }

@@ -12,6 +12,7 @@ def main() -> None:
     parser.add_argument("--no-input", type=Path, required=True)
     parser.add_argument("--touch", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("results/locomotion08_5/paired_motion_seed8202026.gif"))
+    parser.add_argument("--start-s", type=float, default=0.0)
     parser.add_argument("--end-s", type=float, default=12.0)
     parser.add_argument("--fps", type=int, default=15)
     args = parser.parse_args()
@@ -24,13 +25,14 @@ def main() -> None:
     time = no_input["time_s"]
     if not np.array_equal(time, touch["time_s"]):
         raise ValueError("paired runs must have identical saved time grids")
-    if args.end_s <= 0 or args.end_s > time[-1]:
-        raise ValueError(f"end-s must be within (0, {time[-1]}]")
+    if args.start_s < 0 or args.end_s <= args.start_s or args.end_s > time[-1]:
+        raise ValueError(f"require 0 <= start-s < end-s <= {time[-1]}")
 
+    first = int(np.searchsorted(time, args.start_s, side="left"))
     last = int(np.searchsorted(time, args.end_s, side="right"))
     # The saved coupling/output interval is 0.01 s, hence 100 saved samples/s.
     stride = max(1, int(round(100.0 / args.fps)))
-    frame_ids = np.unique(np.r_[np.arange(0, last, stride), last - 1]).astype(int)
+    frame_ids = np.unique(np.r_[np.arange(first, last, stride), last - 1]).astype(int)
     x = [no_input["x_body_native"][frame_ids], touch["x_body_native"][frame_ids]]
     y = [no_input["y_body_native"][frame_ids], touch["y_body_native"][frame_ids]]
 
@@ -71,9 +73,9 @@ def main() -> None:
     title = fig.suptitle("Cook/PPC paired response • seed 8202026 • standard tolerance",
                          fontsize=15, fontweight="semibold", y=.98)
     footer = fig.text(.5, .025,
-                      "12 simulated seconds • touch pulse ends at 6.75 s • saved centerline; visualization only",
+                      f"{args.start_s:g}–{args.end_s:g} simulated seconds • touch pulse ends at 6.75 s • saved centerline; visualization only",
                       ha="center", fontsize=9, color="#64748b")
-    clock = fig.text(.5, .90, "t = 0.00 s", ha="center", fontsize=11, color="#334155")
+    clock = fig.text(.5, .90, f"t = {time[frame_ids[0]]:05.2f} s", ha="center", fontsize=11, color="#334155")
     fig.subplots_adjust(left=.025, right=.975, top=.84, bottom=.12, wspace=.04)
 
     def update(frame: int):

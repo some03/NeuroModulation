@@ -67,3 +67,6 @@ python fundamental/worm/render_paired_motion.py \
   --no-input <no-input-timeseries.npz> --touch <touch-timeseries.npz> \
   --out results/locomotion08_5/paired_motion_seed8202026.gif --end-s 12 --fps 15
 ```
+
+
+40–60秒の比較GIF [`paired_motion_seed8202026_40-60s.gif`](paired_motion_seed8202026_40-60s.gif) も作成した（287フレーム、再生約17秒）。この区間ではtouchパルスは終了済みであり、刺激後の身体姿勢とno-input対照の比較である。再生成時は`render_paired_motion.py`に`--start-s 40 --end-s 60`を渡す。
