@@ -174,7 +174,19 @@
     "verification": "verification.json",
     "summary_plot": "stimulus_control_summary.png",
     "profile_audit": "profile_audit.md",
-    "handoff": "handoff.md"
+    "handoff": "handoff.md",
+    "current_axis_reanalysis": {
+      "path": "current_axis_reanalysis.csv",
+      "sha256": "313b83b2cfffcd51e9e1fb88323922d030e4687cf0eed2316d81f667114b8e4c",
+      "script": "fundamental/worm/analyze_current_axis.py",
+      "script_sha256": "b99709fa100324e3c392f153461bdd66ab03c266ecb2e1178541a8bc72c73cbb",
+      "method": "interval-midpoint unit vector from smoothed body tail endpoint to head endpoint; project 192-point arithmetic-mean position velocity and divide by L=20.4",
+      "window_s": [
+        40.0,
+        60.0
+      ],
+      "note": "paired_metrics.csv uses the fixed unfiltered initial constructor axis; keep it distinct from the instantaneous body-axis result"
+    }
   },
   "pre_edit_backup_manifest": {
     "path": "pre_edit_backup_manifest.json",
@@ -222,5 +234,6 @@
       "source": "saved x_body_native/y_body_native centerlines from existing paired 60s runs",
       "coordinate_postprocessing": "upstream time-axis Gaussian smoothing; visualization only"
     }
-  ]
+  ],
+  "body_length_native": 20.4
 }

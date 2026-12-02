@@ -14,7 +14,7 @@
   "strict_tolerance_60s": "not_required_and_not_run",
   "short_precision_run": "not_run",
   "biological_validation": "not_evaluated",
-  "robust_sustained_forward_locomotion": "not_confirmed",
+  "robust_sustained_forward_locomotion": "body-axis-forward movement after the touch pulse was observed in all three seeds; straight world-frame progress, turning classification, causal persistence mechanism, and biological validity are not established",
   "stimulus_effect": "observed in neural and muscle metrics; signed body-point velocity effect varies by seed/window",
   "large_early_neural_voltage_diagnostic": {
     "status": "reproduced_in_all_three_touch_runs; no extra run required",
@@ -303,5 +303,57 @@
   "coordinate_caveat": "x/y arrays are produced by upstream gaussian_smoothing along the time axis (degree=5); endpoint coordinates therefore depend on each condition's future trajectory. Raw body state x0,y0,phi is identical by constructor/seed; do not use each run's saved t=0 head_forward_axis as separate sign axes.",
   "source_analysis_verifications": "per-seed initial-state checks and run status are embedded in this aggregate verification file",
   "paired_metrics_csv": "results/locomotion08_5/paired_metrics.csv",
-  "summary_plot": "results/locomotion08_5/stimulus_control_summary.png"
+  "summary_plot": "results/locomotion08_5/stimulus_control_summary.png",
+  "body_point_velocity_summary_axis": "fixed initial unfiltered constructor axis; these 40\u201360 s projections are not current forward/back direction",
+  "current_body_axis_velocity_reanalysis": {
+    "path": "results/locomotion08_5/current_axis_reanalysis.csv",
+    "sha256": "313b83b2cfffcd51e9e1fb88323922d030e4687cf0eed2316d81f667114b8e4c",
+    "script": "fundamental/worm/analyze_current_axis.py",
+    "script_sha256": "b99709fa100324e3c392f153461bdd66ab03c266ecb2e1178541a8bc72c73cbb",
+    "window_s": [
+      40.0,
+      60.0
+    ],
+    "body_length_native": 20.4,
+    "axis_definition": "per-sample unit vector from body tail endpoint to head endpoint; normalize the mean of interval endpoint axes, project each interval mean-body-point displacement, and divide by L",
+    "position_proxy": "arithmetic mean of 192 resampled body points, not mass-weighted COM",
+    "results": {
+      "no_input": {
+        "per_seed_current_body_axis_L_s": {
+          "8202026": -0.4137072966326443,
+          "8202027": -0.41435197026975856,
+          "8202028": -0.4153268147138796
+        },
+        "mean_current_body_axis_L_s": -0.4144620272054275,
+        "range_current_body_axis_L_s": [
+          -0.4153268147138796,
+          -0.4137072966326443
+        ],
+        "mean_fixed_initial_axis_L_s": -0.030567095018156836,
+        "range_fixed_initial_axis_L_s": [
+          -0.04517489610251933,
+          -0.015428630024901318
+        ]
+      },
+      "touch": {
+        "per_seed_current_body_axis_L_s": {
+          "8202026": 0.33086997501107984,
+          "8202027": 0.33499307871031675,
+          "8202028": 0.33857567540824884
+        },
+        "mean_current_body_axis_L_s": 0.3348129097098818,
+        "range_current_body_axis_L_s": [
+          0.33086997501107984,
+          0.33857567540824884
+        ],
+        "mean_fixed_initial_axis_L_s": -0.08197881516458007,
+        "range_fixed_initial_axis_L_s": [
+          -0.08650662001696856,
+          -0.07718957438687447
+        ]
+      }
+    },
+    "finding": "touch body-relative forward velocity is positive and no-input body-relative velocity is negative in every seed after external touch current ended at 6.75 s",
+    "limitations": "body coordinates and endpoint axes use upstream Gaussian smoothing along time; local body-axis motion does not establish straight world-frame locomotion, a distinct turn behavior, causal maintenance, or biological validity"
+  }
 }

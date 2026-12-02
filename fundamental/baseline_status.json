@@ -1,7 +1,7 @@
 {
   "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
   "species": "Caenorhabditis elegans, adult hermaphrodite connectome; 279-neuron modWorm runtime",
-  "status": "candidate_runtime_locally_verified; standard_tolerance_stimulus_response_assessed; robust locomotion not accepted",
+  "status": "candidate_runtime_locally_verified; post-touch body-axis-forward motion observed in paired standard-tolerance runs; straight world-frame behavior and biological validity unresolved",
   "source": {
     "repository": "https://github.com/shlizee/modWorm",
     "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
@@ -53,18 +53,37 @@
       "same_dynamic_initial_state": true,
       "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614"
     },
-    "touch_pulse_response_in_neural_and_muscle_outputs": "observed; signed body-point velocity difference is descriptive and not forward locomotion"
+    "touch_pulse_response_in_neural_and_muscle_outputs": "observed; signed body-point velocity difference is descriptive and not forward locomotion",
+    "post_touch_current_body_axis_forward_velocity_40_60s": {
+      "seeds": [
+        8202026,
+        8202027,
+        8202028
+      ],
+      "touch_mean_body_point_velocity_L_s": [
+        0.33086997501107984,
+        0.33499307871031675,
+        0.33857567540824884
+      ],
+      "no_input_mean_body_point_velocity_L_s": [
+        -0.4137072966326443,
+        -0.41435197026975856,
+        -0.4153268147138796
+      ],
+      "measurement": "instantaneous tail-to-head axis; 192-point arithmetic mean position; L=20.4",
+      "after_touch_input_ended_s": 6.75,
+      "limitations": "smoothed exported body coordinates; body-relative direction does not establish straight world-frame displacement or causal maintenance"
+    }
   },
   "not_established": [
     "verbatim published-example reproduction",
-    "robust autonomous forward locomotion after the official touch pulse ends",
+    "straight world-frame locomotion, turn classification, or causal mechanism of post-touch motion",
     "biological validation",
     "official Cook adjustment calibration units",
     "odor-dependent steering, food-state persistence, neuromodulator intervention, or learning",
     "strict-tolerance 60s numerical convergence",
-    "robust sustained forward locomotion in standard-tolerance paired stimulus controls (08-5)",
     "strict-tolerance 60s run or short precision comparison in 08-5; both not run"
   ],
   "latest_outputs": "results/locomotion08_5/ (paired standard-tolerance touch/no-input controls; see handoff.md)",
-  "report": "results/locomotion08_5/handoff.md"
+  "report": "results/locomotion08_5/handoff.md; current-axis reanalysis in results/locomotion08_5/current_axis_reanalysis.csv"
 }
