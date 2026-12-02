@@ -181,5 +181,24 @@
     "sha256": "2b02244c7dd001cbbfe5ff2b8c4d427e754cda44541d4a7a2ed655d90875bdd8"
   },
   "source_input_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
-  "raw_timeseries_committed": false
+  "raw_timeseries_committed": false,
+  "animation": {
+    "path": "paired_motion_seed8202026.gif",
+    "sha256": "a482c52e6cb0cd138105aadd1cebc402355c6a6482622399c623ee32ee453154",
+    "bytes": 1355245,
+    "format": "animated GIF",
+    "seed": 8202026,
+    "conditions": [
+      "no_input",
+      "gentle_posterior_touch"
+    ],
+    "simulated_interval_s": [
+      0.0,
+      12.0
+    ],
+    "frames": 173,
+    "playback_duration_approx_s": 10.4,
+    "source": "saved x_body_native/y_body_native centerlines from existing paired 60s runs",
+    "coordinate_postprocessing": "upstream time-axis Gaussian smoothing is present; display only, not independent behavior validation"
+  }
 }

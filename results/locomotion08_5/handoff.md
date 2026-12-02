@@ -54,3 +54,16 @@ python fundamental/worm/aggregate_stimulus_controls.py
 ```
 
 各新規60秒runの壁時計時間は約323–648秒。関係する変更のみ`feature/fundamental`へローカルコミットし、pushはしない。
+
+
+## 短い動作表示
+
+[`paired_motion_seed8202026.gif`](paired_motion_seed8202026.gif) はseed 8202026の既存no-input/touch出力から作った約10秒の並列アニメーション（シミュレーション時刻0–12秒、173フレーム）。両パネルで同じ縮尺を使い、黄色点を頭部として表示する。touchは6.75秒で終了する。表示は保存済み身体座標（上流時間Gaussian smoothing済み）に基づくため、公式の動画例に似た姿勢表示ではあるが、追加の運動検証ではない。画面構成の参考：[modWorm locomotion scenarios](https://shlizee.github.io/modWorm/#locomotion-scenarios)。
+
+再生成コマンド（feature branchのrepo rootから。入力NPZはmanifest記載の実行環境パス）：
+
+```bash
+python fundamental/worm/render_paired_motion.py \
+  --no-input <no-input-timeseries.npz> --touch <touch-timeseries.npz> \
+  --out results/locomotion08_5/paired_motion_seed8202026.gif --end-s 12 --fps 15
+```
