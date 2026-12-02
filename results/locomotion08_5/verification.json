@@ -1,0 +1,307 @@
+{
+  "task": "08-5 standard-tolerance paired touch/no-input comparison",
+  "n_seed_pairs": 3,
+  "seeds": [
+    8202026,
+    8202027,
+    8202028
+  ],
+  "initial_state_match_all_pairs": true,
+  "same_source_solver_tolerances_grid_and_body_all_pairs": true,
+  "completed_standard_60s_arms": 6,
+  "new_standard_60s_runs": 5,
+  "reused_standard_60s_runs": 1,
+  "strict_tolerance_60s": "not_required_and_not_run",
+  "short_precision_run": "not_run",
+  "biological_validation": "not_evaluated",
+  "robust_sustained_forward_locomotion": "not_confirmed",
+  "stimulus_effect": "observed in neural and muscle metrics; signed body-point velocity effect varies by seed/window",
+  "large_early_neural_voltage_diagnostic": {
+    "status": "reproduced_in_all_three_touch_runs; no extra run required",
+    "peak_time_s": 0.03,
+    "neuron_index_zero_based": 278,
+    "neuron_name": "PLML",
+    "voltage_mV_range_across_seeds": [
+      5759.529837940841,
+      5761.1407476751
+    ],
+    "input_current_pA": 2999.236428917195,
+    "interpretation": "large native-profile numerical values coincident with the prescribed touch input; not labeled biological or numerical failure solely from magnitude"
+  },
+  "touch_pulse": {
+    "input_preset": "input_mat_gentle_post_touch.npy",
+    "active_from_s": 0.0,
+    "active_through_s": 6.75,
+    "active_cell_count": 2,
+    "cell_time_nonzero_entries": 1352,
+    "continued_after_pulse": false
+  },
+  "standard_settings": {
+    "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "duration_s": 60.0,
+    "dt_s": 0.01,
+    "seed": 8202026,
+    "rtol_nv": 5e-06,
+    "atol_nv": 0.001,
+    "rtol_body": 2.5e-06,
+    "atol_body": 0.001,
+    "body_length_native": 20.4,
+    "body_segment_lengths_equal": true,
+    "profile_class": "official_components_composed_profile"
+  },
+  "seed_verification": {
+    "8202026": {
+      "initial_state_match": true,
+      "initial_state_checks": {
+        "voltage_mV": 0.0,
+        "synaptic_gate": 0.0,
+        "phi_rad": 0.0,
+        "touch_raw_body_position_source": "saved upstream x0/y0 state",
+        "touch_raw_body_x0_native": 0.0,
+        "touch_raw_body_y0_native": 0.0,
+        "touch_body_phi_vs_official_constructor_max_abs": 1.1102230246251565e-16,
+        "no_input_body_phi_vs_touch_max_abs": 0.0,
+        "initial_body_position_from_constructor": {
+          "x0_native": 0.0,
+          "y0_native": 0.0
+        },
+        "derived_smoothed_body_xy_t0_difference_max_abs": 0.38503179369535295
+      },
+      "run_status": {
+        "touch_60s": "completed_existing_result_reused",
+        "no_input_60s": "completed_new_standard_tolerance_run",
+        "new_60s_runs": 1,
+        "reused_60s_runs": 1,
+        "strict_tolerance_60s": "not_required_and_not_run_for_08_5",
+        "shorter_precision_check": "not_run",
+        "biological_validation": "not_evaluated",
+        "robust_sustained_forward_locomotion": "not_confirmed",
+        "neural_and_muscle_stimulus_effect": "observed_under_this_profile"
+      }
+    },
+    "8202027": {
+      "initial_state_match": true,
+      "initial_state_checks": {
+        "voltage_mV": 0.0,
+        "synaptic_gate": 0.0,
+        "phi_rad": 0.0,
+        "touch_raw_body_position_source": "deterministic official constructor; raw x0/y0 not exported",
+        "touch_raw_body_x0_native": 0.0,
+        "touch_raw_body_y0_native": 0.0,
+        "touch_body_phi_vs_official_constructor_max_abs": 1.1102230246251565e-16,
+        "no_input_body_phi_vs_touch_max_abs": 0.0,
+        "initial_body_position_from_constructor": {
+          "x0_native": 0.0,
+          "y0_native": 0.0
+        },
+        "derived_smoothed_body_xy_t0_difference_max_abs": 0.3845105010011586
+      },
+      "run_status": {
+        "touch_60s": "completed_new_standard_tolerance_run",
+        "no_input_60s": "completed_new_standard_tolerance_run",
+        "new_60s_runs": 2,
+        "reused_60s_runs": 0,
+        "strict_tolerance_60s": "not_required_and_not_run_for_08_5",
+        "shorter_precision_check": "not_run",
+        "biological_validation": "not_evaluated",
+        "robust_sustained_forward_locomotion": "not_confirmed",
+        "neural_and_muscle_stimulus_effect": "observed_under_this_profile"
+      }
+    },
+    "8202028": {
+      "initial_state_match": true,
+      "initial_state_checks": {
+        "voltage_mV": 0.0,
+        "synaptic_gate": 0.0,
+        "phi_rad": 0.0,
+        "touch_raw_body_position_source": "deterministic official constructor; raw x0/y0 not exported",
+        "touch_raw_body_x0_native": 0.0,
+        "touch_raw_body_y0_native": 0.0,
+        "touch_body_phi_vs_official_constructor_max_abs": 1.1102230246251565e-16,
+        "no_input_body_phi_vs_touch_max_abs": 0.0,
+        "initial_body_position_from_constructor": {
+          "x0_native": 0.0,
+          "y0_native": 0.0
+        },
+        "derived_smoothed_body_xy_t0_difference_max_abs": 0.38544075762206187
+      },
+      "run_status": {
+        "touch_60s": "completed_new_standard_tolerance_run",
+        "no_input_60s": "completed_new_standard_tolerance_run",
+        "new_60s_runs": 2,
+        "reused_60s_runs": 0,
+        "strict_tolerance_60s": "not_required_and_not_run_for_08_5",
+        "shorter_precision_check": "not_run",
+        "biological_validation": "not_evaluated",
+        "robust_sustained_forward_locomotion": "not_confirmed",
+        "neural_and_muscle_stimulus_effect": "observed_under_this_profile"
+      }
+    }
+  },
+  "body_point_velocity_summary": {
+    "5-10s": {
+      "no_input": {
+        "mean_L_s": 0.16041656212568076,
+        "min_L_s": 0.15441212314469838,
+        "max_L_s": 0.16539397987146762,
+        "per_seed_L_s": {
+          "8202026": 0.16539397987146762,
+          "8202027": 0.16144358336087625,
+          "8202028": 0.15441212314469838
+        }
+      },
+      "touch": {
+        "mean_L_s": 0.12021062968035572,
+        "min_L_s": 0.1198342534483833,
+        "max_L_s": 0.12066536403318609,
+        "per_seed_L_s": {
+          "8202026": 0.12066536403318609,
+          "8202027": 0.1198342534483833,
+          "8202028": 0.12013227155949775
+        }
+      },
+      "touch_minus_no_input": {
+        "mean_L_s": -0.040205932445325034,
+        "min_L_s": -0.04472861583828153,
+        "max_L_s": -0.034279851585200624,
+        "per_seed_L_s": {
+          "8202026": -0.04472861583828153,
+          "8202027": -0.04160932991249294,
+          "8202028": -0.034279851585200624
+        }
+      }
+    },
+    "10-15s": {
+      "no_input": {
+        "mean_L_s": -0.20612943422458538,
+        "min_L_s": -0.21206204661072628,
+        "max_L_s": -0.20107550221011827,
+        "per_seed_L_s": {
+          "8202026": -0.21206204661072628,
+          "8202027": -0.20107550221011827,
+          "8202028": -0.2052507538529116
+        }
+      },
+      "touch": {
+        "mean_L_s": 0.050037440306903595,
+        "min_L_s": 0.04774400362253113,
+        "max_L_s": 0.054617096899114016,
+        "per_seed_L_s": {
+          "8202026": 0.04774400362253113,
+          "8202027": 0.054617096899114016,
+          "8202028": 0.04775122039906563
+        }
+      },
+      "touch_minus_no_input": {
+        "mean_L_s": 0.256166874531489,
+        "min_L_s": 0.25300197425197724,
+        "max_L_s": 0.2598060502332574,
+        "per_seed_L_s": {
+          "8202026": 0.2598060502332574,
+          "8202027": 0.2556925991092323,
+          "8202028": 0.25300197425197724
+        }
+      }
+    },
+    "40-50s": {
+      "no_input": {
+        "mean_L_s": -0.09370433875959432,
+        "min_L_s": -0.10467243282691949,
+        "max_L_s": -0.07884850979604806,
+        "per_seed_L_s": {
+          "8202026": -0.07884850979604806,
+          "8202027": -0.09759207365581538,
+          "8202028": -0.10467243282691949
+        }
+      },
+      "touch": {
+        "mean_L_s": -0.1297721265658703,
+        "min_L_s": -0.14257765678027662,
+        "max_L_s": -0.11450237955830038,
+        "per_seed_L_s": {
+          "8202026": -0.11450237955830038,
+          "8202027": -0.13223634335903395,
+          "8202028": -0.14257765678027662
+        }
+      },
+      "touch_minus_no_input": {
+        "mean_L_s": -0.03606778780627601,
+        "min_L_s": -0.03790522395335713,
+        "max_L_s": -0.03464426970321857,
+        "per_seed_L_s": {
+          "8202026": -0.03565386976225232,
+          "8202027": -0.03464426970321857,
+          "8202028": -0.03790522395335713
+        }
+      }
+    },
+    "50-60s": {
+      "no_input": {
+        "mean_L_s": 0.032570148723280644,
+        "min_L_s": 0.014322640621880822,
+        "max_L_s": 0.047991249746245426,
+        "per_seed_L_s": {
+          "8202026": 0.047991249746245426,
+          "8202027": 0.03539655580171567,
+          "8202028": 0.014322640621880822
+        }
+      },
+      "touch": {
+        "mean_L_s": -0.034185503763289826,
+        "min_L_s": -0.03987676921544858,
+        "max_L_s": -0.030435583253660494,
+        "per_seed_L_s": {
+          "8202026": -0.03987676921544858,
+          "8202027": -0.0322441588207604,
+          "8202028": -0.030435583253660494
+        }
+      },
+      "touch_minus_no_input": {
+        "mean_L_s": -0.06675565248657046,
+        "min_L_s": -0.08786801896169401,
+        "max_L_s": -0.04475822387554132,
+        "per_seed_L_s": {
+          "8202026": -0.08786801896169401,
+          "8202027": -0.06764071462247606,
+          "8202028": -0.04475822387554132
+        }
+      }
+    },
+    "40-60s": {
+      "no_input": {
+        "mean_L_s": -0.030567095018156836,
+        "min_L_s": -0.04517489610251933,
+        "max_L_s": -0.015428630024901318,
+        "per_seed_L_s": {
+          "8202026": -0.015428630024901318,
+          "8202027": -0.03109775892704985,
+          "8202028": -0.04517489610251933
+        }
+      },
+      "touch": {
+        "mean_L_s": -0.08197881516458007,
+        "min_L_s": -0.08650662001696856,
+        "max_L_s": -0.07718957438687447,
+        "per_seed_L_s": {
+          "8202026": -0.07718957438687447,
+          "8202027": -0.08224025108989716,
+          "8202028": -0.08650662001696856
+        }
+      },
+      "touch_minus_no_input": {
+        "mean_L_s": -0.05141172014642323,
+        "min_L_s": -0.06176094436197316,
+        "max_L_s": -0.041331723914449225,
+        "per_seed_L_s": {
+          "8202026": -0.06176094436197316,
+          "8202027": -0.05114249216284731,
+          "8202028": -0.041331723914449225
+        }
+      }
+    }
+  },
+  "coordinate_caveat": "x/y arrays are produced by upstream gaussian_smoothing along the time axis (degree=5); endpoint coordinates therefore depend on each condition's future trajectory. Raw body state x0,y0,phi is identical by constructor/seed; do not use each run's saved t=0 head_forward_axis as separate sign axes.",
+  "source_analysis_verifications": "per-seed initial-state checks and run status are embedded in this aggregate verification file",
+  "paired_metrics_csv": "results/locomotion08_5/paired_metrics.csv",
+  "summary_plot": "results/locomotion08_5/stimulus_control_summary.png"
+}

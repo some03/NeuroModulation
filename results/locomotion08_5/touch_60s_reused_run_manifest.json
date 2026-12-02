@@ -1,0 +1,235 @@
+{
+  "status": "completed",
+  "profile_id": "official_modWorm_Cook_1.4_custom_start_PPC",
+  "classification": "official_components_composed_profile (not a verbatim notebook reproduction; unique gap-sheet adapter and seeded runs)",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "notebook": "ipynb_tutorials/1. Getting started/1.4 Custom start (Full model).ipynb",
+  "condition": "official_gentle_posterior_touch_zero_padded_to_60s",
+  "input_file": "modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "input_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+  "input_shape": [
+    6001,
+    279
+  ],
+  "original_preset_shape": [
+    1400,
+    279
+  ],
+  "zero_padding_after_original_input": true,
+  "input_nonzero_samples": 1352,
+  "input_nonzero_cell_count": 2,
+  "duration_s": 60.0,
+  "dt_s": 0.01,
+  "initialization_seed": 8202026,
+  "integrator": "official coupled Julia CVODE_BDF neural + official Tsit5 body; exact reference checkout compatibility changes retained",
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_mb": 2.5e-06,
+  "atol_mb": 0.001,
+  "official_profile_settings": {
+    "cell_count": 279,
+    "chemical_conductance_nS_per_adjusted_weight": 0.1,
+    "gap_conductance_nS_per_adjusted_weight": 0.1,
+    "all_neurons_active": true,
+    "polarity": "official CE.ei_map",
+    "threshold": "official linear threshold recomputed after Cook update",
+    "feedback": "proprioceptive feedback enabled in PPC solver",
+    "fluid_viscosity_Ns_m2": 0.001,
+    "initial_body_condition": "official body constructor sine-wave initial shape, zero offsets, 0 degrees orientation",
+    "body_length_native": 20.4,
+    "body_segment_count": 24,
+    "body_segment_lengths_native": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "initial_cell_voltage_mV_range": [
+      -0.00022322914072645542,
+      0.0002566323315509177
+    ]
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "source_sha256": {
+    "fundamental/data/41586_2019_1352_MOESM9_ESM.xlsx": "86d3f24c77752b1f7df4b26cdf9583461fe7e8fc76f86d2d81b3879cdaa0e389",
+    "fundamental/data/NeuronConnect.xls": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+    "fundamental/data/NeuronFixedPoints.xls": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+    "fundamental/output/locomotion08_1/reference/modWorm/modWorm/data/conn_gap_adjust_Cook.npy": "3d7bbd3fdcc73db5b929bafec373fbbef449275f3b18e48b383571871d255274",
+    "fundamental/output/locomotion08_1/reference/modWorm/modWorm/data/conn_syn_adjust_Cook.npy": "65aaf1523445264e6724ae419af2c9b519db2fb81dbc9f7b78206412d4d1f316"
+  },
+  "matrix_sha256": {
+    "chemical_post_rows_pre_cols": "1c47aba92aa026d24b91e4270746687815fc7d43643a8f24c4d0f09ee37fdd95",
+    "gap_post_rows_pre_cols": "c89505b15742ec8921bbb2b9b5f6ac3cb8192fa5504af8f611ad2e2f9f906295",
+    "polarity": "d82b9d87e3fc18b2e1480e2dd85d140a2cbb32cdfdc0d34db8e311eaa6fba174"
+  },
+  "shapes": {
+    "voltage_mV": [
+      6001,
+      279
+    ],
+    "muscle_input_native": [
+      6001,
+      96
+    ],
+    "calcium_proxy_native": [
+      6001,
+      48
+    ],
+    "muscle_activity_native": [
+      6001,
+      48
+    ],
+    "muscle_force_native": [
+      6001,
+      48
+    ],
+    "curvature": [
+      6001,
+      23
+    ],
+    "body_coordinates": [
+      6001,
+      192
+    ]
+  },
+  "muscle_force_replay_max_abs_difference": 5999.74939733486,
+  "windows_after_first_5s": [
+    {
+      "motion": {
+        "window_s": [
+          5.0,
+          10.0
+        ],
+        "duration_s": 5.0,
+        "head_path_length_native": 60.63769636870957,
+        "head_path_length_over_L": 2.9724360965053713,
+        "head_net_displacement_native": 13.428622771746,
+        "head_net_displacement_over_L": 0.6582658221444118,
+        "head_forward_axis_displacement_native": 10.448177196502632,
+        "head_forward_axis_mean_velocity_native_s": 2.0896354393005265,
+        "head_forward_axis_mean_velocity_over_L_s": 0.10243310976963364,
+        "com_path_length_native": 17.35580623875315,
+        "com_net_displacement_native": 12.60305430431304
+      },
+      "curvature": {
+        "head": {
+          "curvature_p2p_native_inverse_length": 1.0340470928881653,
+          "curvature_mean_p2p_across_segments": 1.0340470928881653,
+          "dominant_frequency_hz": 0.7984031936127745,
+          "frequency_resolution_hz": 0.1996007984031936,
+          "evaluation_samples": 501
+        },
+        "mid_body": {
+          "curvature_p2p_native_inverse_length": 0.6559174798085965,
+          "curvature_mean_p2p_across_segments": 0.6559174798085965,
+          "dominant_frequency_hz": 0.7984031936127745,
+          "frequency_resolution_hz": 0.1996007984031936,
+          "evaluation_samples": 501
+        },
+        "posterior": {
+          "curvature_p2p_native_inverse_length": 3.5100930467634286,
+          "curvature_mean_p2p_across_segments": 3.5100930467634286,
+          "dominant_frequency_hz": 8.982035928143713,
+          "frequency_resolution_hz": 0.1996007984031936,
+          "evaluation_samples": 501
+        }
+      }
+    },
+    {
+      "motion": {
+        "window_s": [
+          10.0,
+          60.0
+        ],
+        "duration_s": 50.0,
+        "head_path_length_native": 514.7244501273569,
+        "head_path_length_over_L": 25.2315906925175,
+        "head_net_displacement_native": 79.52947112573706,
+        "head_net_displacement_over_L": 3.8985034865557386,
+        "head_forward_axis_displacement_native": -38.21239718203334,
+        "head_forward_axis_mean_velocity_native_s": -0.7642479436406668,
+        "head_forward_axis_mean_velocity_over_L_s": -0.037463134492189555,
+        "com_path_length_native": 206.2512872339966,
+        "com_net_displacement_native": 72.46196138953809
+      },
+      "curvature": {
+        "head": {
+          "curvature_p2p_native_inverse_length": 1.0723885776938997,
+          "curvature_mean_p2p_across_segments": 1.0723885776938997,
+          "dominant_frequency_hz": 1.6396720655868828,
+          "frequency_resolution_hz": 0.019996000799840034,
+          "evaluation_samples": 5001
+        },
+        "mid_body": {
+          "curvature_p2p_native_inverse_length": 0.7051174299378418,
+          "curvature_mean_p2p_across_segments": 0.7051174299378418,
+          "dominant_frequency_hz": 0.8198360327934414,
+          "frequency_resolution_hz": 0.019996000799840034,
+          "evaluation_samples": 5001
+        },
+        "posterior": {
+          "curvature_p2p_native_inverse_length": 3.644519109546843,
+          "curvature_mean_p2p_across_segments": 3.644519109546843,
+          "dominant_frequency_hz": 2.4595080983803244,
+          "frequency_resolution_hz": 0.019996000799840034,
+          "evaluation_samples": 5001
+        }
+      }
+    }
+  ],
+  "whole_run": {
+    "head_path_length_native": 628.3595045171769,
+    "head_net_displacement_native": 85.34342278511079,
+    "body_position_range_native": {
+      "x": [
+        -13.532103132088716,
+        59.407143470796775
+      ],
+      "y": [
+        -93.82273065966021,
+        3.5418176387639084
+      ]
+    },
+    "voltage_range_mV": [
+      -34.999999999999915,
+      5761.1407476751
+    ],
+    "muscle_force_range_native": [
+      0.0,
+      5999.9999997294435
+    ],
+    "curvature_range_native_inverse_length": [
+      -9.854246398452572,
+      6.951594807539268
+    ]
+  },
+  "wall_s": 570.1918308734894,
+  "time_grid_includes_endpoints": true,
+  "process_cwd_restored": true,
+  "state": "integration_success_only; movement/periodicity assessed separately"
+}

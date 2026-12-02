@@ -1,0 +1,53 @@
+{
+  "created_for": "08-5 pre-edit preservation",
+  "created_at": "2026-12-02",
+  "backup_root": "/tmp/NeuroModulation-08-5-pre-edit-backup",
+  "main_worktree_status_snapshot": "/tmp/NeuroModulation-08-5-pre-edit-backup/main_worktree_status_before.txt",
+  "files": [
+    {
+      "path": "fundamental/docs/tasks/08-5-worm-standard-tolerance-stimulus-controls.md",
+      "source_worktree": "/work/a-uchida/research/NeuroModulation/fundamental/docs/tasks/08-5-worm-standard-tolerance-stimulus-controls.md",
+      "backup_path": "/tmp/NeuroModulation-08-5-pre-edit-backup/fundamental/docs/tasks/08-5-worm-standard-tolerance-stimulus-controls.md",
+      "sha256_before_edit": "25c53967519914b87d99033131046d6556510aca0608dc1482413b69a12524db",
+      "sha256_backup": "25c53967519914b87d99033131046d6556510aca0608dc1482413b69a12524db",
+      "byte_identical": true,
+      "bytes": 16034
+    },
+    {
+      "path": "fundamental/README.md",
+      "source_worktree": "/tmp/NeuroModulation-08-5/fundamental/README.md",
+      "backup_path": "/tmp/NeuroModulation-08-5-pre-edit-backup/fundamental/README.md",
+      "sha256_before_edit": "a9bd829cc4af1cfa8e0a955c97672bf96999b7365a1a4f414aa537f2b8f7a849",
+      "sha256_backup": "a9bd829cc4af1cfa8e0a955c97672bf96999b7365a1a4f414aa537f2b8f7a849",
+      "byte_identical": true,
+      "bytes": 1942
+    },
+    {
+      "path": "fundamental/baseline_status.json",
+      "source_worktree": "/tmp/NeuroModulation-08-5/fundamental/baseline_status.json",
+      "backup_path": "/tmp/NeuroModulation-08-5-pre-edit-backup/fundamental/baseline_status.json",
+      "sha256_before_edit": "f4cfcb8d9b259054319124b2d8ca688e72f6f12d9f520a39594d6b133ce86507",
+      "sha256_backup": "f4cfcb8d9b259054319124b2d8ca688e72f6f12d9f520a39594d6b133ce86507",
+      "byte_identical": true,
+      "bytes": 2601
+    },
+    {
+      "path": "fundamental/docs/baseline-capabilities.md",
+      "source_worktree": "/tmp/NeuroModulation-08-5/fundamental/docs/baseline-capabilities.md",
+      "backup_path": "/tmp/NeuroModulation-08-5-pre-edit-backup/fundamental/docs/baseline-capabilities.md",
+      "sha256_before_edit": "d16bf4beeb30e853922b16aa3224cda68643b47e011026c73f767f8256fa66ad",
+      "sha256_backup": "d16bf4beeb30e853922b16aa3224cda68643b47e011026c73f767f8256fa66ad",
+      "byte_identical": true,
+      "bytes": 4337
+    },
+    {
+      "path": "fundamental/docs/00-task-checklist.md",
+      "source_worktree": "/tmp/NeuroModulation-08-5/fundamental/docs/00-task-checklist.md",
+      "backup_path": "/tmp/NeuroModulation-08-5-pre-edit-backup/fundamental/docs/00-task-checklist.md",
+      "sha256_before_edit": "366e0fb4be3ce9773d9c6068cc8fb544c0dc9507fd43d83abab6db1f7f978bb1",
+      "sha256_backup": "366e0fb4be3ce9773d9c6068cc8fb544c0dc9507fd43d83abab6db1f7f978bb1",
+      "byte_identical": true,
+      "bytes": 4606
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
   "species": "Caenorhabditis elegans, adult hermaphrodite connectome; 279-neuron modWorm runtime",
-  "status": "candidate_runtime_locally_verified; robust locomotion not accepted",
+  "status": "candidate_runtime_locally_verified; standard_tolerance_stimulus_response_assessed; robust locomotion not accepted",
   "source": {
     "repository": "https://github.com/shlizee/modWorm",
     "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
@@ -40,7 +40,20 @@
     "official_gentle_posterior_touch": true,
     "root_cwd_independent_short_run": true,
     "external_cwd_independent_short_run": true,
-    "strict_60s_solver_comparison": "failed_cvode_error_test_at_minimum_step; standard_tolerance_60s_completed"
+    "strict_60s_solver_comparison": "failed_cvode_error_test_at_minimum_step; standard_tolerance_60s_completed",
+    "same_seed_touch_no_input_standard_tolerance_pairs": {
+      "seeds": [
+        8202026,
+        8202027,
+        8202028
+      ],
+      "completed_60s_arms": 6,
+      "new_runs": 5,
+      "reused_runs": 1,
+      "same_dynamic_initial_state": true,
+      "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614"
+    },
+    "touch_pulse_response_in_neural_and_muscle_outputs": "observed; signed body-point velocity difference is descriptive and not forward locomotion"
   },
   "not_established": [
     "verbatim published-example reproduction",
@@ -48,8 +61,10 @@
     "biological validation",
     "official Cook adjustment calibration units",
     "odor-dependent steering, food-state persistence, neuromodulator intervention, or learning",
-    "strict-tolerance 60s numerical convergence"
+    "strict-tolerance 60s numerical convergence",
+    "robust sustained forward locomotion in standard-tolerance paired stimulus controls (08-5)",
+    "strict-tolerance 60s run or short precision comparison in 08-5; both not run"
   ],
-  "latest_outputs": "results/locomotion08_4/official_cook_baseline/",
-  "report": "results/locomotion08_4/handoff.md"
+  "latest_outputs": "results/locomotion08_5/ (paired standard-tolerance touch/no-input controls; see handoff.md)",
+  "report": "results/locomotion08_5/handoff.md"
 }
