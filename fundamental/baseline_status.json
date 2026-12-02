@@ -85,5 +85,34 @@
     "strict-tolerance 60s run or short precision comparison in 08-5; both not run"
   ],
   "latest_outputs": "results/locomotion08_5/ (paired standard-tolerance touch/no-input controls; see handoff.md)",
-  "report": "results/locomotion08_5/handoff.md; current-axis reanalysis in results/locomotion08_5/current_axis_reanalysis.csv"
+  "report": "results/locomotion08_5/handoff.md; current-axis reanalysis in results/locomotion08_5/current_axis_reanalysis.csv",
+  "task_runs": {
+    "W-B07": {
+      "status": "partial_not_achieved",
+      "run": "results/W-B07/anterior_official_1seed",
+      "seed": 8202026,
+      "duration_s": 13.99,
+      "result": "official anterior preset delivered; small negative rolling 1 s current-axis velocity (-0.0174 L/s) at 1.58-2.58s; paired no-input is more negative (-0.4688 L/s), displacement is not visually clear, induction not verified"
+    },
+    "W-B08": {
+      "status": "not_run",
+      "reason": "exact official timed ALM+AVM target/current mapping absent in local checkout"
+    },
+    "W-B09": {
+      "status": "not_run",
+      "reason": "exact official RIV target-side mapping absent in local checkout"
+    },
+    "W-N02": {
+      "status": "minimum_component_connection_achieved",
+      "runs": [
+        "results/W-N02/ash_adapted_on_3s",
+        "results/W-N02/ash_adapted_gain0_3s"
+      ],
+      "result": "ASH voltage differs from G=0 for same q trace; sensory current is zero at G=0"
+    },
+    "W-N03": {
+      "status": "not_achieved",
+      "reason": "smooth field helper added; standard Julia PPC entry has no per-step current-body-position sensory callback; closed-loop run not done"
+    }
+  }
 }

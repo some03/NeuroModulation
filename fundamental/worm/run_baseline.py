@@ -12,10 +12,18 @@ from pathlib import Path
 import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+from fundamental.projects.odor_sensory import adapt_relative_stimulus
+
 WORM_ROOT = Path(__file__).resolve().parent
 VENDOR_ROOT = WORM_ROOT / "vendor"
 DATA_ROOT = PROJECT_ROOT / "fundamental" / "data"
-PRESET_REL = Path("modWorm/presets_input/input_mat_gentle_post_touch.npy")
+PRESET_BY_INPUT = {
+    "gentle_posterior_touch": Path("modWorm/presets_input/input_mat_gentle_post_touch.npy"),
+    "gentle_anterior_touch": Path("modWorm/presets_input/input_mat_gentle_ant_touch.npy"),
+    "harsh_anterior_touch": Path("modWorm/presets_input/input_mat_harsh_ant_touch.npy"),
+    "harsh_posterior_touch": Path("modWorm/presets_input/input_mat_harsh_post_touch.npy"),
+}
 
 
 def sha256(path: Path) -> str:
@@ -51,11 +59,13 @@ def load_official():
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", choices=("no_input", "gentle_posterior_touch"),
+    ap.add_argument("--input", choices=("no_input", *PRESET_BY_INPUT),
                     default="gentle_posterior_touch")
     ap.add_argument("--duration-s", type=float, default=None,
                     help="Integration duration; the published preset is zero-padded if extended.")
     ap.add_argument("--seed", type=int, default=8202026)
+    ap.add_argument("--protocol", choices=("none", "ash_sensory"), default="none")
+    ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
     ap.add_argument("--rtol-nv", type=float, default=5e-6)
     ap.add_argument("--atol-nv", type=float, default=1e-3)
     ap.add_argument("--rtol-body", type=float, default=2.5e-6)
@@ -72,7 +82,8 @@ def main() -> None:
     workbook = DATA_ROOT / "41586_2019_1352_MOESM9_ESM.xlsx"
     neuron_connect = DATA_ROOT / "NeuronConnect.xls"
     muscle_points = DATA_ROOT / "NeuronFixedPoints.xls"
-    preset_path = VENDOR_ROOT / PRESET_REL
+    preset_rel = PRESET_BY_INPUT.get(args.input, PRESET_BY_INPUT["gentle_posterior_touch"])
+    preset_path = VENDOR_ROOT / preset_rel
     preset = np.load(preset_path)
     if preset.ndim != 2 or preset.shape[1] != 279:
         raise ValueError(f"unexpected official input shape: {preset.shape}")
@@ -83,13 +94,29 @@ def main() -> None:
     duration = original_duration if args.duration_s is None else args.duration_s
     if abs(duration / dt - round(duration / dt)) > 1e-8:
         raise ValueError("duration must be a multiple of the model timestep")
-    if args.input == "gentle_posterior_touch" and duration < original_duration:
-        raise ValueError("posterior-touch runs must preserve the full official preset")
+    if args.input != "no_input" and duration < original_duration:
+        raise ValueError("official touch runs must preserve the full official preset")
     nsteps = round(duration / dt) + 1
     stim = np.zeros((nsteps, 279), dtype=float)
     stim[:min(len(preset), nsteps)] = preset[:min(len(preset), nsteps)]
     if args.input == "no_input":
         stim.fill(0)
+    protocol_window = None
+    sensory_q = np.zeros(nsteps, dtype=float)
+    sensory_adaptation = np.zeros(nsteps, dtype=float)
+    sensory_current = np.zeros(nsteps, dtype=float)
+    if args.protocol != "none":
+        names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+        targets, start_s, stop_s = ("ASHL", "ASHR"), 1.0, 3.0
+        sensory_q[round(start_s / dt):min(nsteps, round(stop_s / dt))] = 1.0
+        sensory_adaptation, sensory_current = adapt_relative_stimulus(
+            sensory_q, dt, gain_pA=args.sensory_gain_pA)
+        for target in targets:
+            stim[:, names[target]] += sensory_current
+        protocol_window = {"targets": targets, "start_s": start_s, "stop_s": stop_s,
+                           "sensory_gain_pA": args.sensory_gain_pA, "tau_s": 2.0,
+                           "alpha": 0.5, "q_range": [0.0, 1.0],
+                           "origin": "Project-derived sensory adapter; uncalibrated experiment profile"}
 
     # The upstream function requests a sheet title absent from the source workbook.
     import pandas as pd  # noqa: PLC0415
@@ -199,13 +226,16 @@ def main() -> None:
         muscle_activity_native=activity, muscle_force_native=force,
         phi_rad=phi, curvature_native_inverse_length=curvature,
         x_body_native=x, y_body_native=y, center_of_mass_native=com,
-        head_forward_axis_unit=forward)
+        head_forward_axis_unit=forward, sensory_q=sensory_q,
+        sensory_adaptation=sensory_adaptation, sensory_current_pA=sensory_current)
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
         "profile_class": "official_components_composed_profile",
         "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
-        "condition": args.input, "input_preset": str(PRESET_REL),
-        "input_preset_sha256": sha256(preset_path), "input_original_duration_s": original_duration,
+        "condition": args.input, "input_preset": str(preset_rel) if args.input != "no_input" else None, "protocol": args.protocol,
+        "protocol_window": protocol_window,
+        "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
+        "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
         "dt_s": dt, "seed": args.seed, "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
         "rtol_nv": args.rtol_nv, "atol_nv": args.atol_nv,
