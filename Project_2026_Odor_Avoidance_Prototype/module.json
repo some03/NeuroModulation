@@ -1,0 +1,17 @@
+{
+  "module_id": "project_2026_odor_avoidance_prototype",
+  "formal_paper_attribution": null,
+  "origin": "C/D: project-authored field transform, ASH proxy, state controller and external neural currents",
+  "species": "Caenorhabditis elegans-inspired 279-neuron project prototype",
+  "baseline_dependency": "Project_2026_Legacy_Cook279_Dynamics/scripts/run_worm_closed_loop.jl",
+  "inputs": ["body head position", "configured odor field", "selected neural activities"],
+  "outputs": ["odor sensory proxy", "controller currents to configured cells", "event log"],
+  "states": ["WAIT", "REV_DRIVE", "TURN_PREP", "TURN_DRIVE", "REFRACTORY"],
+  "assumptions": ["field width", "ASH gain", "state durations", "direction probability", "controller current gains"],
+  "verification": {
+    "historical_component_check": "documented in fundamental/output/odor07/; not re-run after relocation",
+    "relocation_regression": "not_run",
+    "integration_with_official_Cook_baseline": "not_run",
+    "behavioral_validation": "not_performed"
+  }
+}

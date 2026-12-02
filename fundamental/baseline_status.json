@@ -1,0 +1,55 @@
+{
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "species": "Caenorhabditis elegans, adult hermaphrodite connectome; 279-neuron modWorm runtime",
+  "status": "candidate_runtime_locally_verified; robust locomotion not accepted",
+  "source": {
+    "repository": "https://github.com/shlizee/modWorm",
+    "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "version": "1.0.42",
+    "paper": "Kim et al., modWorm preprint, arXiv:2504.18073v2",
+    "vendor_path": "fundamental/worm/vendor",
+    "compatibility_patch": "OrdinaryDiffEqLowOrderRK.DP5 qualification and import required in the retained checkout; no model equations changed"
+  },
+  "connectome": {
+    "source": "Cook et al. 2019 SI5, MOESM9",
+    "sha256": "86d3f24c77752b1f7df4b26cdf9583461fe7e8fc76f86d2d81b3879cdaa0e389",
+    "official_adjustment_arrays_applied": true,
+    "adjustment_attribution_in_source_comment": "Haspel et al. (2012)",
+    "adjustment_units": "not stated in source code; not independently calibrated",
+    "gap_sheet_adapter": "hermaphrodite gap jn symmetric -> herm gap jn symmetric; unique matching symmetric adult-hermaphrodite sheet"
+  },
+  "solver": {
+    "neural": "official OrdinaryDiffEq CVODE_BDF",
+    "body": "official Tsit5 / DP5 implementation with retained compatibility qualification",
+    "coupling_step_s": 0.01,
+    "notebook_tolerances": {
+      "neural_rtol": 5e-06,
+      "neural_atol": 0.001,
+      "body_rtol": 2.5e-06,
+      "body_atol": 0.001
+    },
+    "explicit_julia_environment": "fundamental/worm/vendor/julia"
+  },
+  "locally_verified": {
+    "official_cook_reader_and_adapter": true,
+    "neural_solver": true,
+    "muscle_map_and_calcium_activity_force_pipeline": true,
+    "muscle_force_replay_max_abs_error_excluding_unused_final_row": 1.7e-10,
+    "body_solver_and_coordinates": true,
+    "no_input_control": true,
+    "official_gentle_posterior_touch": true,
+    "root_cwd_independent_short_run": true,
+    "external_cwd_independent_short_run": true,
+    "strict_60s_solver_comparison": "failed_cvode_error_test_at_minimum_step; standard_tolerance_60s_completed"
+  },
+  "not_established": [
+    "verbatim published-example reproduction",
+    "robust autonomous forward locomotion after the official touch pulse ends",
+    "biological validation",
+    "official Cook adjustment calibration units",
+    "odor-dependent steering, food-state persistence, neuromodulator intervention, or learning",
+    "strict-tolerance 60s numerical convergence"
+  ],
+  "latest_outputs": "results/locomotion08_4/official_cook_baseline/",
+  "report": "results/locomotion08_4/handoff.md"
+}

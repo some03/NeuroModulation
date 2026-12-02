@@ -1,0 +1,169 @@
+{
+  "source": "results/locomotion08_4/official_cook_baseline/60s_default/official_gentle_posterior_touch_zero_padded_to_60s/official_cook_timeseries.npz",
+  "axis_definition": "initial head-to-tail direction reversed (forward)",
+  "dt_s": 0.01,
+  "windows": {
+    "5-10": {
+      "n": 501,
+      "duration_s": 5.0,
+      "head_axis_mean_velocity_native_s": 2.089635439300526,
+      "head_axis_mean_velocity_L_s": 0.10243310976963364,
+      "head_path_native": 60.63769636870957,
+      "curvature_p2p_head_mid_posterior": [
+        1.23208316313317,
+        0.9709271806623387,
+        16.43200193689277
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        1.596806387225549,
+        7.385229540918163,
+        7.385229540918163
+      ],
+      "fft_resolution_hz": 0.2
+    },
+    "10-13.99": {
+      "n": 400,
+      "duration_s": 3.99,
+      "head_axis_mean_velocity_native_s": 0.5770341959210901,
+      "head_axis_mean_velocity_L_s": 0.02828598999613187,
+      "head_path_native": 46.1331188302323,
+      "curvature_p2p_head_mid_posterior": [
+        1.202994777557592,
+        1.0243276891809896,
+        10.026466013330321
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        2.5,
+        4.0,
+        9.0
+      ],
+      "fft_resolution_hz": 0.2506265664160401
+    },
+    "10-20": {
+      "n": 1001,
+      "duration_s": 10.0,
+      "head_axis_mean_velocity_native_s": 0.15537832516014105,
+      "head_axis_mean_velocity_L_s": 0.007616584566673581,
+      "head_path_native": 106.19440754174782,
+      "curvature_p2p_head_mid_posterior": [
+        1.7417051687195926,
+        1.1572149690164684,
+        10.026466013330321
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        1.5984015984015985,
+        4.095904095904096,
+        8.991008991008991
+      ],
+      "fft_resolution_hz": 0.1
+    },
+    "20-30": {
+      "n": 1001,
+      "duration_s": 10.0,
+      "head_axis_mean_velocity_native_s": 0.06557172690584767,
+      "head_axis_mean_velocity_L_s": 0.003214300338521945,
+      "head_path_native": 88.31093766893653,
+      "curvature_p2p_head_mid_posterior": [
+        1.5976346143749909,
+        1.2532581419888826,
+        8.394547518573498
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        1.5984015984015985,
+        5.694305694305695,
+        9.79020979020979
+      ],
+      "fft_resolution_hz": 0.1
+    },
+    "30-40": {
+      "n": 1001,
+      "duration_s": 10.0,
+      "head_axis_mean_velocity_native_s": -0.36720786085870977,
+      "head_axis_mean_velocity_L_s": -0.018000385336211264,
+      "head_path_native": 86.14477157608113,
+      "curvature_p2p_head_mid_posterior": [
+        1.6682379446736997,
+        1.2245393944105476,
+        8.951112025774275
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        0.7992007992007992,
+        5.694305694305695,
+        8.991008991008991
+      ],
+      "fft_resolution_hz": 0.1
+    },
+    "40-50": {
+      "n": 1001,
+      "duration_s": 10.0,
+      "head_axis_mean_velocity_native_s": -3.3030222986261655,
+      "head_axis_mean_velocity_L_s": -0.16191285777579242,
+      "head_path_native": 100.47441957801958,
+      "curvature_p2p_head_mid_posterior": [
+        1.8965799349393295,
+        1.3372396370809894,
+        7.480294715512947
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        0.7992007992007992,
+        5.694305694305695,
+        13.886113886113886
+      ],
+      "fft_resolution_hz": 0.1
+    },
+    "50-60": {
+      "n": 1001,
+      "duration_s": 10.0,
+      "head_axis_mean_velocity_native_s": -0.3719596107844481,
+      "head_axis_mean_velocity_L_s": -0.018233314254139616,
+      "head_path_native": 133.5999137625719,
+      "curvature_p2p_head_mid_posterior": [
+        1.9432417796706924,
+        1.3478330734407034,
+        6.0519972647545295
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        0.7992007992007992,
+        0.7992007992007992,
+        49.350649350649356
+      ],
+      "fft_resolution_hz": 0.1
+    },
+    "40-60": {
+      "n": 2001,
+      "duration_s": 20.0,
+      "head_axis_mean_velocity_native_s": -1.8374909547053069,
+      "head_axis_mean_velocity_L_s": -0.09007308601496603,
+      "head_path_native": 234.07433334059147,
+      "curvature_p2p_head_mid_posterior": [
+        1.9432417796706924,
+        1.391662475432006,
+        7.480294715512947
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        1.649175412293853,
+        2.448775612193903,
+        48.47576211894053
+      ],
+      "fft_resolution_hz": 0.05
+    },
+    "10-60": {
+      "n": 5001,
+      "duration_s": 50.0,
+      "head_axis_mean_velocity_native_s": -0.7642479436406667,
+      "head_axis_mean_velocity_L_s": -0.03746313449218955,
+      "head_path_native": 514.7244501273569,
+      "curvature_p2p_head_mid_posterior": [
+        1.9922964309989024,
+        1.4347950329068784,
+        10.026466013330321
+      ],
+      "curvature_dominant_hz_head_mid_posterior": [
+        1.6396720655868828,
+        5.71885622875425,
+        9.018196360727856
+      ],
+      "fft_resolution_hz": 0.02
+    }
+  }
+}

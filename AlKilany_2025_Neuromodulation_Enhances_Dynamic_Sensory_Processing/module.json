@@ -1,0 +1,39 @@
+{
+  "module_id": "alkilany_goodman_2025_dynamic_sensory_snn",
+  "paper": {
+    "title": "Neuromodulation enhances dynamic sensory processing in spiking neural network models",
+    "authors": ["AbdalQader AlKilany", "Dan F. M. Goodman"],
+    "year": 2025,
+    "doi": "10.1101/2025.07.25.666748",
+    "url": "https://doi.org/10.1101/2025.07.25.666748",
+    "status": "bioRxiv preprint"
+  },
+  "source_repository": "https://github.com/abdalalkilani/NeuromodulationSNN",
+  "source_commit": "not captured in the supplied project copy",
+  "species": "generic machine-learning spiking network; not a human auditory circuit",
+  "origin": "A: source repository copy; local relocation and package-discovery metadata edit",
+  "implementation_scope": [
+    "recurrent SNN baseline and ANN/spiking neuromodulator variants",
+    "training and paper-style configuration entry points"
+  ],
+  "not_implemented_here": [
+    "AIM auditory circuit",
+    "cochlear or auditory-periphery model",
+    "human choice, reaction-time or post-distractor recovery model",
+    "LC-NE or acetylcholine biological state model"
+  ],
+  "interface": {
+    "package": "neuromod_snn",
+    "module_path": "src/neuromod_snn",
+    "entry": "python -m neuromod_snn.cli"
+  },
+  "verification": {
+    "inventory": "completed",
+    "import_or_unit_check": "passed using the preserved original project environment",
+    "external_cwd_cli_help": "passed from /tmp",
+    "additive_modulator_gain_zero": "passed; apply_additive(scale=0) is an exact identity on a tensor fixture",
+    "reproduction_of_paper_results": "not_run",
+    "integration_with_human_baseline": "not_run",
+    "biological_validation": "not_performed"
+  }
+}

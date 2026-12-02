@@ -1,0 +1,1 @@
+{"model_id":"worm_membrane_leak_v0","duration_s":3.0,"dt_s":0.001,"record_dt_s":0.01,"defaults":{"capacitance_nF":0.0015,"leak_conductance_nS":0.01,"leak_reversal_mV":-35.0,"initial_voltage_mV":-35.0},"stimuli":[{"cell_ids":["PLML","PLMR"],"start_s":1.0,"end_s":1.5,"amplitude_pA":0.1}]}

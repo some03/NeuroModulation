@@ -1,14 +1,13 @@
 # NeuroModulation
 
-## NeuromodulationSNN
+## Human and neuromodulation prototypes
 
-`NeuromodulationSNN/` contains a fixed copy of the reference implementation published by AlKilany et al.
+`AlKilany_2025_Neuromodulation_Enhances_Dynamic_Sensory_Processing/` contains the separate source package for the AlKilany & Goodman preprint.
 
 - Original repository: `https://github.com/abdalalkilani/NeuromodulationSNN`
 
-The code is included for reference and reproducibility purposes.  
-Modifications for this research are managed within this repository.
+It is a generic neuromodulated SNN package, not an AIM or human auditory baseline. Its provenance and local verification state are in its `module.json`.
 
-Please refer to the original repository and publication for details of the original implementation.
+`Project_2026_Yaminabe_Recurrent_LIF_Prototype/` contains the independent synthetic LIF prototype. It has no established paper attribution and is kept separate.
 
-The original license and copyright notices are retained.
+The historical `NeuromodulationSNN/.venv/` remains in its original location; it was not moved or removed.

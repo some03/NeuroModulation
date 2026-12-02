@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-02",
+  "branch": "feature/fundamental",
+  "start_branch": "main",
+  "backup_archive": "/work/a-uchida/research/.migration-backup-08-4/source_candidates_before_cleanup.tar.gz",
+  "backup_sha256": "c1717d31db6b26c110bdb6a687ca8870405d498b40c6b7d3d07dc249a94a48b5",
+  "backup_file_count": 113,
+  "backup_member_count": 128,
+  "backup_scope": [
+    "fundamental/scripts",
+    "fundamental/test",
+    "fundamental/configs",
+    "yaminabe-snn",
+    "NeuromodulationSNN",
+    "SNN"
+  ],
+  "excluded": [
+    "all .venv directories",
+    "data directories",
+    "output(s) directories",
+    ".git directories"
+  ],
+  "representative_restore_check": {
+    "path": "fundamental/scripts/worm_membrane_core.jl",
+    "byte_identical": true
+  },
+  "inventory_csv": "cleanup_inventory.csv",
+  "inventory_rows": 91,
+  "restore_steps": [
+    "Verify archive SHA-256 against this manifest.",
+    "List archive with tar -tzf.",
+    "Extract only required path from archive into a temporary directory.",
+    "Compare extracted bytes with recorded inventory SHA-256 before restoring."
+  ],
+  "venv": {
+    "path": ".venv",
+    "present": true,
+    "action": "retained in place; excluded from archive and staging"
+  },
+  "status_snapshot": "git_status_start.txt",
+  "additional_archives": [
+    {
+      "path": "/work/a-uchida/research/.migration-backup-08-4/modworm_reference_vendor.tar.gz",
+      "sha256": "408b36b0e8e6fe2cd12632067c44441f1d119b2b3644c28d39201e836d6e43e4",
+      "purpose": "preserve pre-task vendored modWorm reference files removed from fundamental/output/locomotion08_1/reference",
+      "verified": true
+    }
+  ],
+  "status": "migration_completed; all 91 inventoried rows mapped; original outputs/data/git metadata/.venv preserved",
+  "notes": [
+    "Human auditory code was not present as an AIM baseline; LC-NA existing staged tree was left untouched.",
+    "Old reference vendor subtree is separately archived.",
+    "The pre-existing modified fundamental/README.md worktree version was overwritten and not present in the initial source-candidate archive; baseline HEAD README retained separately, but unstaged edits cannot be recovered from available backup."
+  ]
+}

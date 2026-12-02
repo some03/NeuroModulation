@@ -1,0 +1,158 @@
+{
+  "chemical": {
+    "stage1_current_raw": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 3557,
+      "nonzero_off_diagonal_directed_elements": 3520,
+      "nonzero_self_connections": 37,
+      "sum_directed_elements": 20232.0,
+      "asymmetric_pair_count": 2805,
+      "max_abs_asymmetry": 75.0,
+      "sum_abs_asymmetry_upper_triangle": 16524.0
+    },
+    "stage2_official_pre_adjustment": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 3557,
+      "nonzero_off_diagonal_directed_elements": 3520,
+      "nonzero_self_connections": 37,
+      "sum_directed_elements": 20232.0,
+      "asymmetric_pair_count": 2805,
+      "max_abs_asymmetry": 75.0,
+      "sum_abs_asymmetry_upper_triangle": 16524.0
+    },
+    "stage3_official_adjusted": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 3238,
+      "nonzero_off_diagonal_directed_elements": 3238,
+      "nonzero_self_connections": 0,
+      "sum_directed_elements": 8772.0,
+      "asymmetric_pair_count": 2424,
+      "max_abs_asymmetry": 31.0,
+      "sum_abs_asymmetry_upper_triangle": 6768.0
+    },
+    "official_delta": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 2384,
+      "nonzero_off_diagonal_directed_elements": 2347,
+      "nonzero_self_connections": 37,
+      "sum_directed_elements": -11460.0,
+      "asymmetric_pair_count": 1991,
+      "max_abs_asymmetry": 75.0,
+      "sum_abs_asymmetry_upper_triangle": 10140.0
+    },
+    "difference_counts": {
+      "stage1_vs_stage2_directed_elements": 0,
+      "stage2_vs_stage3_directed_elements": 2384,
+      "stage1_vs_stage3_directed_elements": 2384
+    }
+  },
+  "gap": {
+    "stage1_current_raw": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 2115,
+      "nonzero_off_diagonal_directed_elements": 2103,
+      "nonzero_self_connections": 12,
+      "sum_directed_elements": 9458.0,
+      "asymmetric_pair_count": 2,
+      "max_abs_asymmetry": 2.0,
+      "sum_abs_asymmetry_upper_triangle": 3.0
+    },
+    "stage2_official_pre_adjustment": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 2115,
+      "nonzero_off_diagonal_directed_elements": 2103,
+      "nonzero_self_connections": 12,
+      "sum_directed_elements": 9458.0,
+      "asymmetric_pair_count": 2,
+      "max_abs_asymmetry": 2.0,
+      "sum_abs_asymmetry_upper_triangle": 3.0
+    },
+    "stage3_official_adjusted": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 1914,
+      "nonzero_off_diagonal_directed_elements": 1914,
+      "nonzero_self_connections": 0,
+      "sum_directed_elements": 3475.0,
+      "asymmetric_pair_count": 2,
+      "max_abs_asymmetry": 2.0,
+      "sum_abs_asymmetry_upper_triangle": 3.0
+    },
+    "official_delta": {
+      "shape": [
+        279,
+        279
+      ],
+      "nonzero_directed_elements": 1422,
+      "nonzero_off_diagonal_directed_elements": 1410,
+      "nonzero_self_connections": 12,
+      "sum_directed_elements": -5983.0,
+      "asymmetric_pair_count": 0,
+      "max_abs_asymmetry": 0.0,
+      "sum_abs_asymmetry_upper_triangle": 0.0
+    },
+    "difference_counts": {
+      "stage1_vs_stage2_directed_elements": 0,
+      "stage2_vs_stage3_directed_elements": 1422,
+      "stage1_vs_stage3_directed_elements": 1422
+    }
+  },
+  "gap_undirected_edge_counts": {
+    "stage1_current_raw": 1052,
+    "stage2_official_pre_adjustment": 1052,
+    "stage3_official_adjusted": 958
+  },
+  "source": {
+    "workbook": "fundamental/data/41586_2019_1352_MOESM9_ESM.xlsx",
+    "workbook_sha256": "86d3f24c77752b1f7df4b26cdf9583461fe7e8fc76f86d2d81b3879cdaa0e389",
+    "chemical_sheet": "hermaphrodite chemical",
+    "official_requested_gap_sheet": "hermaphrodite gap jn symmetric",
+    "available_mapped_gap_sheet": "herm gap jn symmetric",
+    "sheet_adapter": [
+      {
+        "requested": "hermaphrodite gap jn symmetric",
+        "resolved": "herm gap jn symmetric",
+        "reason": "fixed-commit function asks for a non-existent title; exact hermaphrodite symmetric gap sheet is unique"
+      }
+    ],
+    "official_reader_source_sha256": "6b6f0ed2035c0724a3da7508a47bc1121ecbe2c74094700b53d123869585ecaf",
+    "adjustment_arrays": {
+      "chemical": {
+        "path": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/data/conn_syn_adjust_Cook.npy",
+        "sha256": "65aaf1523445264e6724ae419af2c9b519db2fb81dbc9f7b78206412d4d1f316",
+        "commented_attribution": "Haspel et al. (2012)",
+        "units": "unknown_not_documented"
+      },
+      "gap": {
+        "path": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/data/conn_gap_adjust_Cook.npy",
+        "sha256": "3d7bbd3fdcc73db5b929bafec373fbbef449275f3b18e48b383571871d255274",
+        "commented_attribution": "Haspel et al. (2012)",
+        "units": "unknown_not_documented"
+      }
+    },
+    "fixed_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "reference_working_tree_preexisting_modifications_preserved": true,
+    "cwd_restored_after_official_reader": true,
+    "matrix_orientation": "pre rows, post columns"
+  }
+}
