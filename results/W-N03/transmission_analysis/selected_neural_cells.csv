@@ -1,0 +1,12 @@
+source,target,Cook_chemical_weight,selected,selection_reason
+ASHL,AIZL,3.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ASHL,ADAL,2.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ASHL,AVHR,2.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ASHR,AIAR,28.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ASHR,ADAR,5.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ASHR,AVHL,1.0,True,direct ASH chemical target and among the six largest observed G5-vs-G0 voltage RMS differences
+ADAL,RIML,9.0,True,Cook chemical edge from a selected direct ASH interneuron; among measured motor cells ranked by full-run voltage RMS difference
+AIZL,RIML,35.0,True,Cook chemical edge from a selected direct ASH interneuron; among measured motor cells ranked by full-run voltage RMS difference
+AVHL,SMBDR,4.0,True,Cook chemical edge from a selected direct ASH interneuron; among measured motor cells ranked by full-run voltage RMS difference
+AVHL,SMBVR,4.0,True,Cook chemical edge from a selected direct ASH interneuron; among measured motor cells ranked by full-run voltage RMS difference
+AVHL,VD01,1.0,True,Cook chemical edge from a selected direct ASH interneuron; among measured motor cells ranked by full-run voltage RMS difference

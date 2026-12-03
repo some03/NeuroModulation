@@ -65,7 +65,8 @@ def main() -> None:
                     help="Integration duration; the published preset is zero-padded if extended.")
     ap.add_argument("--seed", type=int, default=8202026)
     ap.add_argument("--protocol", choices=("none", "ash_sensory", "anterior_preset_shift",
-                                           "timed_touch_avoidance", "riv_turn"), default="none")
+                                           "timed_touch_avoidance", "timed_touch_avoidance_waveform",
+                                           "riv_turn"), default="none")
     ap.add_argument("--protocol-start-s", type=float, default=4.0)
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
     ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default="none")
@@ -124,9 +125,14 @@ def main() -> None:
                            "sensory_gain_pA": args.sensory_gain_pA, "tau_s": 2.0,
                            "alpha": 0.5, "q_range": [0.0, 1.0],
                            "origin": "Project-derived sensory adapter; uncalibrated experiment profile"}
-    elif args.protocol in ("anterior_preset_shift", "timed_touch_avoidance", "riv_turn"):
+    elif args.protocol in ("anterior_preset_shift", "timed_touch_avoidance",
+                           "timed_touch_avoidance_waveform", "riv_turn"):
         names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
         start_i = round(args.protocol_start_s / dt)
+        base_active_mask = np.any(stim != 0, axis=1).copy()
+        base_active_samples = np.flatnonzero(base_active_mask)
+        base_last_nonzero_s = float(base_active_samples[-1] * dt) if len(base_active_samples) else None
+        gap_after_base_s = (args.protocol_start_s - base_last_nonzero_s - dt) if base_last_nonzero_s is not None else None
         if args.protocol == "anterior_preset_shift":
             ant_path = VENDOR_ROOT / PRESET_BY_INPUT["gentle_anterior_touch"]
             ant = np.load(ant_path)
@@ -134,27 +140,70 @@ def main() -> None:
                 raise ValueError("duration must include the complete shifted anterior-touch preset")
             stim[start_i:start_i + len(ant)] += ant
             active = np.flatnonzero(np.max(np.abs(ant), axis=0) > 1e-9)
+            active_samples = np.flatnonzero(np.any(np.abs(ant) > 1e-9, axis=1))
+            exact_active_samples = np.flatnonzero(np.any(ant != 0, axis=1))
+            added_active_mask = np.zeros(nsteps, dtype=bool)
+            added_active_mask[start_i:start_i + len(ant)] = np.any(ant != 0, axis=1)
+            overlap_samples = int(np.count_nonzero(base_active_mask & added_active_mask))
             protocol_window = {"kind": "time_shifted_official_gentle_anterior_preset",
                                "start_s": args.protocol_start_s,
-                               "stop_s": args.protocol_start_s + (len(ant) - 1) * dt,
+                               "stop_s": args.protocol_start_s + int(exact_active_samples[-1]) * dt,
+                               "shifted_array_end_s": args.protocol_start_s + (len(ant) - 1) * dt,
+                               "last_nonzero_s": args.protocol_start_s + int(exact_active_samples[-1]) * dt,
+                               "last_material_nonzero_s_abs_gt_1e-9_pA": args.protocol_start_s + int(active_samples[-1]) * dt,
+                               "base_last_nonzero_s": base_last_nonzero_s,
+                               "input_overlap_samples": overlap_samples,
+                               "gap_after_base_s": gap_after_base_s,
                                "targets": [next(n["name"] for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"] if n["index"] == int(i)) for i in active],
                                "max_current_pA_by_cell": {next(n["name"] for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"] if n["index"] == int(i)): float(np.max(np.abs(ant[:, i]))) for i in active},
-                               "combination": "samplewise additive with the common posterior-touch start input",
+                               "combination": f"samplewise additive with posterior-touch start input; {overlap_samples} overlapping samples; {gap_after_base_s:.2f} s zero-sample gap after last base sample; values below 1e-9 pA retained",
                                "preset_sha256": sha256(ant_path), "official_condition_reproduction": False}
-        elif args.protocol == "timed_touch_avoidance":
+        elif args.protocol in ("timed_touch_avoidance", "timed_touch_avoidance_waveform"):
             # Explicit derived condition requested by the user: scale from the
             # ALM columns of the retained anterior preset; AVM receives that scale.
             alm_amp = float(max(np.max(np.abs(np.load(VENDOR_ROOT / PRESET_BY_INPUT["gentle_anterior_touch"])[:, names[c]])) for c in ("ALML", "ALMR")))
-            targets, width_s, amp = ("ALML", "ALMR", "AVM"), 2.0, alm_amp
-            stop_i = min(nsteps, start_i + round(width_s / dt))
-            for target in targets:
-                stim[start_i:stop_i, names[target]] += amp
-            protocol_window = {"kind": "derived_flat_pulse", "targets": targets,
-                               "start_s": args.protocol_start_s, "stop_s": stop_i * dt,
-                               "current_pA_each": amp, "unit": "pA per cell",
-                               "assumption": "AVM receives the anterior-preset ALM peak scale; not an official input mapping",
-                               "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.00 s",
-                               "official_condition_reproduction": False}
+            targets = ("ALML", "ALMR", "AVM")
+            if args.protocol == "timed_touch_avoidance_waveform":
+                ant_path = VENDOR_ROOT / PRESET_BY_INPUT["gentle_anterior_touch"]
+                ant = np.load(ant_path)
+                source = ant[:, names["ALML"]]
+                if start_i + len(source) > nsteps:
+                    raise ValueError("duration must include the complete shifted ALM waveform")
+                # Preserve the measured ALM waveform and apply the prior derived
+                # target assumption: ALML/R plus AVM receive that same waveform.
+                for target in targets:
+                    stim[start_i:start_i + len(source), names[target]] += source
+                active = np.flatnonzero(np.abs(source) > 1e-9)
+                exact_active = np.flatnonzero(source != 0)
+                added_active_mask = np.zeros(nsteps, dtype=bool)
+                added_active_mask[start_i:start_i + len(source)] = source != 0
+                overlap_samples = int(np.count_nonzero(base_active_mask & added_active_mask))
+                protocol_window = {"kind": "derived_shifted_official_ALM_waveform",
+                                   "targets": targets, "source_cell": "ALML",
+                                   "start_s": args.protocol_start_s,
+                                   "stop_s": args.protocol_start_s + int(exact_active[-1]) * dt,
+                                   "shifted_array_end_s": args.protocol_start_s + (len(source) - 1) * dt,
+                                   "last_nonzero_s": args.protocol_start_s + int(exact_active[-1]) * dt,
+                                   "last_material_nonzero_s_abs_gt_1e-9_pA": args.protocol_start_s + int(active[-1]) * dt,
+                                   "base_last_nonzero_s": base_last_nonzero_s,
+                                   "input_overlap_samples": overlap_samples,
+                                   "max_current_pA_by_cell": {name: float(np.max(np.abs(source))) for name in targets},
+                                   "unit": "pA per cell",
+                                   "assumption": "AVM and ALMR are assigned the original ALML preset waveform; ALM-to-AVM mapping remains a derived assumption",
+                                   "combination": f"samplewise additive with posterior-touch start input; {overlap_samples} overlapping samples; {gap_after_base_s:.2f} s gap after last nonzero base input; values below 1e-9 pA retained in exact stored waveform",
+                                   "source_preset_sha256": sha256(ant_path),
+                                   "official_condition_reproduction": False}
+            else:
+                width_s = 2.0
+                stop_i = min(nsteps, start_i + round(width_s / dt))
+                for target in targets:
+                    stim[start_i:stop_i, names[target]] += alm_amp
+                protocol_window = {"kind": "derived_flat_pulse", "targets": targets,
+                                   "start_s": args.protocol_start_s, "stop_s": stop_i * dt,
+                                   "current_pA_each": alm_amp, "unit": "pA per cell",
+                                   "assumption": "AVM receives the anterior-preset ALM peak scale; not an official input mapping",
+                                   "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.00 s",
+                                   "official_condition_reproduction": False}
         else:
             targets, width_s, amp = ("RIVL", "RIVR"), 3.0, 2700.0
             stop_i = min(nsteps, start_i + round(width_s / dt))
@@ -197,6 +246,9 @@ def main() -> None:
     np.random.seed(args.seed)
     nn = classes_nv.CelegansWorm_NervousSystem_PPC_Julia(conn_gap_base, conn_syn_base)
     mb = classes_mb.CelegansWorm_MuscleBody_PPC_Julia(muscle_map)
+    initial_state_hash = hashlib.sha256()
+    initial_state_hash.update(np.asarray(nn.initcond, dtype="<f8").tobytes())
+    initial_state_hash.update(np.asarray(mb.initcond, dtype="<f8").tobytes())
     if abs(float(nn.timescale) - dt) > 1e-12:
         raise RuntimeError(f"unexpected PPC timestep {nn.timescale}; expected {dt}")
     nn.network_Electrical = n_inter.init_network_Electrical(
@@ -301,6 +353,8 @@ def main() -> None:
         "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
         "condition": args.input, "input_preset": str(preset_rel) if args.input != "no_input" else None, "protocol": args.protocol,
         "protocol_window": protocol_window,
+        "effective_input_sha256": hashlib.sha256(np.asarray(stim, dtype="<f8").tobytes()).hexdigest(),
+        "initial_state_sha256": initial_state_hash.hexdigest(),
         "environment_field": sensory_field,
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,

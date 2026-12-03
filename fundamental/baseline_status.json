@@ -88,22 +88,21 @@
   "report": "results/locomotion08_5/handoff.md; current-axis reanalysis in results/locomotion08_5/current_axis_reanalysis.csv",
   "task_runs": {
     "W-B07": {
-      "status": "not_achieved_backward; forward_suppression_observed",
-      "control": "results/W-B07/forward_start_control_seed8202027",
-      "stimulus": "results/W-B07/forward_start_anterior_shift_seed8202027",
+      "status": "minimum_backward_observed_in_nonoverlap_pair",
+      "runs": "results/W-B07B08/input_nonoverlap_20261203/",
       "seed": 8202027,
-      "duration_s": 17.99,
-      "result": "shifted anterior preset at t=4 over posterior-touch start; 4-6s current-axis speed +0.1282 vs +0.1352 L/s control; no backward interval while anterior input active"
+      "duration_s": 22.0,
+      "result": "A/B/C identical initial-state hash; posterior start input exact last nonzero 6.75s (|I|>1e-9 pA through 5.39s); B adds original gentle anterior waveform at 8s with zero overlap and 1.24s exact-zero gap. 8-9s current-axis speed -0.077 vs A +0.151 L/s; brief backward response observed; timing-shifted condition, not official timing reproduction"
     },
     "W-B08": {
-      "status": "not_achieved_avoidance",
-      "condition": "derived ALML/R/AVM 6797.7196 pA each, t=4-6s; seed 8202027; 13.99s",
-      "result": "speed +0.1515 vs +0.1376 L/s control during pulse; forward speed increased post pulse; strong neural/muscle response, no avoidance"
+      "status": "minimum_backward_observed_under_derived_waveform",
+      "condition": "C applies original ALML preset waveform to ALML/R/AVM at t=8s; seed 8202027; 22s; >1e-9 pA through 17.38s and exact residual tails through 19.53s",
+      "result": "8-9s current-axis speed -0.093 vs A +0.151 L/s. ALM-to-AVM waveform mapping is a derived assumption, not official input reproduction. No amplitude search."
     },
     "W-B09": {
-      "status": "minimum_direction_change_by_reversal; lateral_turn_unconfirmed",
+      "status": "riv_stimulus_backward_response_observed; lateral_turn_unconfirmed",
       "condition": "derived RIVL/R 2700 pA each, t=4-7s; seed 8202027; 13.99s",
-      "result": "post-pulse 7-10s movement bearing +0.32deg and current-axis velocity -0.0719 L/s vs control +0.1284 L/s; backward reversal, near-unchanged body axis"
+      "result": "RIV stimulation produced a backward response; lateral turn remains unconfirmed. Not rerun in 2026-12-03 follow-up."
     },
     "W-N02": {
       "status": "minimum_component_connection_achieved",
@@ -114,14 +113,15 @@
       "result": "ASH voltage differs from G=0 for same q trace; sensory current is zero at G=0"
     },
     "W-N03": {
-      "status": "closed_loop_connected; avoidance_not_observed",
+      "status": "closed_loop_connected; transmission_analyzed; avoidance_not_observed",
       "runs": [
         "results/W-N03/field_g0_seed8202027",
         "results/W-N03/field_ash_g5_seed8202027"
       ],
       "seed": 8202027,
       "duration_s": 13.99,
-      "result": "q sampled from live PPC body state each 0.01s; G0 exactly reproduces no-hook path; ON alters ASH/muscle but remains forward, no avoidance"
+      "analysis": "results/W-N03/transmission_analysis/",
+      "result": "No rerun. q/current differences reach ASH, Cook-connected direct interneurons, motor neurons and small dorsal/ventral muscle differences. 5-8s body-axis speed difference +0.0009 L/s; q>=0.5 exposure remains 1.0 in both; no avoidance"
     }
   }
 }

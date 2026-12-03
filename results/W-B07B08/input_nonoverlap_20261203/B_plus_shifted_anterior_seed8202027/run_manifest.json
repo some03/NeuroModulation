@@ -1,0 +1,162 @@
+{
+  "status": "completed",
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "profile_class": "official_components_composed_profile",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "gentle_posterior_touch",
+  "input_preset": "modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "protocol": "anterior_preset_shift",
+  "protocol_window": {
+    "kind": "time_shifted_official_gentle_anterior_preset",
+    "start_s": 8.0,
+    "stop_s": 19.53,
+    "targets": [
+      "AVM",
+      "ALML",
+      "ALMR"
+    ],
+    "max_current_pA_by_cell": {
+      "AVM": 2998.9939496086004,
+      "ALML": 6797.719619112828,
+      "ALMR": 6797.719619112828
+    },
+    "combination": "samplewise additive with posterior-touch start input; 0 overlapping samples; 1.24 s zero-sample gap after last base sample; values below 1e-9 pA retained",
+    "preset_sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+    "official_condition_reproduction": false,
+    "base_last_nonzero_s": 6.75,
+    "input_overlap_samples": 0,
+    "gap_after_base_s": 1.24,
+    "last_nonzero_s": 19.53,
+    "last_material_nonzero_s_abs_gt_1e-9_pA": 17.38,
+    "shifted_array_end_s": 21.99
+  },
+  "effective_input_sha256": "3921914afcfa61983f5dabd1c3f75d2db099ff115e73a530e81456b8ac056a43",
+  "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+  "environment_field": null,
+  "input_preset_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+  "input_original_duration_s": 13.99,
+  "duration_s": 22.0,
+  "zero_padded_after_preset": true,
+  "dt_s": 0.01,
+  "seed": 8202027,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_body": 2.5e-06,
+  "atol_body": 0.001,
+  "official_notebook_settings": {
+    "Cook_adjustments": true,
+    "chemical_and_gap_nS_per_weight": 0.1,
+    "official_polarity_map": true,
+    "recomputed_Vth": true,
+    "all_neurons_active": true,
+    "proprioceptive_feedback": true,
+    "fluid_viscosity": 0.001,
+    "initial_body": "official sine-wave constructor; zero offset; zero degrees"
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "body_length_native": 20.4,
+  "body_segment_count": 24,
+  "body_segment_lengths_native": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "shapes": {
+    "voltage": [
+      2201,
+      279
+    ],
+    "muscle_input": [
+      2201,
+      96
+    ],
+    "calcium_proxy": [
+      2201,
+      48
+    ],
+    "activity": [
+      2201,
+      48
+    ],
+    "force": [
+      2201,
+      48
+    ],
+    "curvature": [
+      2201,
+      23
+    ],
+    "body_xy": [
+      2201,
+      192
+    ]
+  },
+  "muscle_force_replay_max_abs_error": 2.1009327610954642e-10,
+  "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
+  "windows_after_5s": [
+    {
+      "window_s": [
+        5,
+        10.0
+      ],
+      "path_length_over_L": 2.537000047871685,
+      "net_displacement_over_L": 0.35124677733913034,
+      "forward_axis_mean_velocity_over_L_s": 0.0638771391083992,
+      "com_path_length_native": 15.604464122109132,
+      "com_net_displacement_native": 7.911997524336553
+    },
+    {
+      "window_s": [
+        10,
+        22.0
+      ],
+      "path_length_over_L": 4.7509708795800005,
+      "net_displacement_over_L": 0.8464333881804963,
+      "forward_axis_mean_velocity_over_L_s": 0.06709096396538336,
+      "com_path_length_native": 27.635277011172022,
+      "com_net_displacement_native": 17.41140705106334
+    }
+  ],
+  "voltage_range_mV": [
+    -464.0603618621861,
+    16379.9129054933
+  ],
+  "muscle_force_range_native": [
+    0.0,
+    5999.9999997294435
+  ],
+  "curvature_range_native_inverse_length": [
+    -9.871417509191195,
+    8.59989032317066
+  ],
+  "cwd_restored": true,
+  "wall_s": 405.3531024456024,
+  "timeseries_sha256": "93d1e8380593dce0a4298c31ac75c41bfee4053bfec9e5f6cb93cbf53cab90bf"
+}
