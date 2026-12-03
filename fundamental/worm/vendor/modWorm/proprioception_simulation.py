@@ -253,6 +253,7 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         vars_NN_nv["tanimoto_awb_tau_s"] = float(temporal_odor["tau_s"])
         vars_NN_nv["tanimoto_awb_gain_pA"] = float(temporal_odor["gain_pA"])
         vars_NN_nv["tanimoto_q_span"] = float(temporal_odor["q_span"])
+        vars_NN_nv["tanimoto_awb_external_current"] = np.zeros(NN_nv.network_Size)
         component_path = json.dumps(str(temporal_odor["component_path"]))
         Main.eval(f'if !isdefined(Main, :TanimotoTemporalOdor); Base.include(Main, {component_path}); end')
 
@@ -497,6 +498,9 @@ Main.eval("""
         while k < integration_prep.nsteps
 
             i_ext_step = copy(integration_prep.input_mat[k, :])
+            if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
+                fill!(NN_nv.tanimoto_awb_external_current, 0.0)
+            end
             if hasproperty(NN_nv, :florman_enabled) && NN_nv.florman_enabled
                 rim_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_rim_indices]), 0.0, 1.0)
                 ava_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_ava_indices]), 0.0, 1.0)
@@ -582,6 +586,7 @@ Main.eval("""
                         integration_prep.tanimoto_awb_integrator_state[k, j] = awb_state
                         integration_prep.tanimoto_awb_current_pA[k, j] = awb_current
                         i_ext_step[NN_nv.tanimoto_awb_indices[j]] += awb_current
+                        NN_nv.tanimoto_awb_external_current[NN_nv.tanimoto_awb_indices[j]] = awb_current
                     end
                 end
                 integration_prep.environment_ash_current[k, 1] = current_l

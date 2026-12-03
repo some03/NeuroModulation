@@ -11,10 +11,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/08-8_temporal_odor_20261203"
 A_DIR = ROOT / "results/08-7_integrated_avoidance_20261203/runs/A"
-E_DIR = OUT / "runs/E"
+E_DIR = OUT / "runs/E_awb_current_connected"
 DT = 0.01
 EVAL = (8.0, 22.0)
-CELLS = ["AWBL", "AWBR", "AIBL", "AIBR", "AVAL", "AVAR", "AVBL", "AVBR",
+CELLS = ["ASHL", "ASHR", "AWBL", "AWBR", "AIBL", "AIBR", "RIAL", "RIAR", "RIVL", "RIVR", "AVAL", "AVAR", "AVBL", "AVBR",
          "SAADL", "SAADR", "SAAVL", "SAAVR", "SMDDL", "SMDDR", "SMDVL", "SMDVR",
          "VB01", "VD01"]
 LEDGER = {n["name"]: int(n["index"]) for n in json.loads(
@@ -166,8 +166,9 @@ def write_gif(za, ze):
         txt = ax.text(.02,.98,"",transform=ax.transAxes,va="top")
         artists.append((body,trail,head,txt))
     title=fig.suptitle("08-8 matched Cook/PPC field encounter — 0.00 s")
+    fps = 2
     def update(frame):
-        sec=frame/10; idx=min(round(sec/DT),len(za["time_s"])-1)
+        sec=frame/fps; idx=min(round(sec/DT),len(za["time_s"])-1)
         for z, aa in zip((za,ze),artists):
             body,trail,head,txt=aa
             body.set_data(z["x_body_native"][idx],z["y_body_native"][idx])
@@ -176,8 +177,10 @@ def write_gif(za, ze):
             txt.set_text(f"t={sec:.1f}s, q={z['sensory_q'][idx]:.3f}")
         title.set_text(f"08-8 matched Cook/PPC field encounter — {sec:.2f} s")
         return [title,*(a for group in artists for a in group)]
-    anim=FuncAnimation(fig,update,frames=round((len(za["time_s"])-1)*10*DT)+1,interval=100,blit=False)
-    anim.save(OUT/"comparison.gif",writer=PillowWriter(fps=10),dpi=70)
+    # Two frames/s preserves the 22 s simulation duration with manageable
+    # rendering cost; every frame samples the live trajectory at its timestamp.
+    anim=FuncAnimation(fig,update,frames=round((len(za["time_s"])-1)*DT*fps)+1,interval=1000/fps,blit=False)
+    anim.save(OUT/"comparison.gif",writer=PillowWriter(fps=fps),dpi=70)
     plt.close(fig)
 
 
@@ -185,16 +188,44 @@ def summarize():
     OUT.mkdir(parents=True,exist_ok=True)
     ma,me,za,ze=load()
     metrics={"A_08-7_baseline_reused":calc_metrics(za,False),"E_temporal_AWB":calc_metrics(ze,True)}
-    a2_dir=OUT/"runs/A_seed8202028_matched_OFF"
-    e2_dir=OUT/"runs/E_seed8202028"
-    mA2=json.loads((a2_dir/"run_manifest.json").read_text())
-    mE2=json.loads((e2_dir/"run_manifest.json").read_text())
-    zA2=np.load(a2_dir/"timeseries.npz")
-    zE2=np.load(e2_dir/"timeseries.npz")
-    if (mA2["seed"]!=mE2["seed"] or mA2["initial_state_sha256"]!=mE2["initial_state_sha256"]
-            or mA2["effective_input_sha256"]!=mE2["effective_input_sha256"]):
-        raise RuntimeError("seed-8202028 confirmation pair does not match")
-    confirmation={"A_seed8202028":calc_metrics(zA2,False),"E_seed8202028_AWB":calc_metrics(zE2,True)}
+    eval_mask=(np.asarray(ze["time_s"])>=8.0)&(np.asarray(ze["time_s"])<=22.0)
+    qE=np.asarray(ze["sensory_q"]); bE=np.asarray(ze["sensory_adaptation"])
+    iE=np.asarray(ze["sensory_current_pA"])
+    q_rate=np.diff(qE)/DT
+    q_current_expected=5.0*np.maximum(qE[:,None]-0.5*bE[:,None],0.0)
+    q_diagnostics={"q_range_0_to_22": [float(qE.min()),float(qE.max())],
+        "q_range_8_to_22": [float(qE[eval_mask].min()),float(qE[eval_mask].max())],
+        "q_at_8_and_22": [float(np.interp(8,ze["time_s"],qE)),float(qE[-1])],
+        "q_total_variation_0_to_22": float(np.abs(np.diff(qE)).sum()),
+        "q_total_variation_8_to_22": float(np.abs(np.diff(qE)[(np.asarray(ze["time_s"][:-1])>=8)&(np.asarray(ze["time_s"][:-1])<22)]).sum()),
+        "q_derivative_min_max_per_s": [float(q_rate.min()),float(q_rate.max())],
+        "negative_positive_q_change_samples_0_to_22": [int(np.sum(q_rate<-1e-8)),int(np.sum(q_rate>1e-8))],
+        "negative_positive_q_change_samples_8_to_22": [int(np.sum(q_rate[(np.asarray(ze["time_s"][:-1])>=8)&(np.asarray(ze["time_s"][:-1])<22)]<-1e-8)),int(np.sum(q_rate[(np.asarray(ze["time_s"][:-1])>=8)&(np.asarray(ze["time_s"][:-1])<22)]>1e-8))],
+        "head_x_start_end_native": [float(ze["sensory_head_position_native"][0,0]),float(ze["sensory_head_position_native"][-1,0])],
+        "ASH_current_range_mean_pA_8_to_22": [float(iE[eval_mask].min()),float(iE[eval_mask].max()),float(iE[eval_mask].mean())],
+        "ASH_current_formula_max_abs_residual_pA": float(np.max(np.abs(iE-q_current_expected)))}
+    route_cells=["ASHL","ASHR","AWBL","AWBR","AIBL","AIBR","RIAL","RIAR","RIVL","RIVR"]
+    route_diagnostics={}
+    for cell in route_cells:
+        idx=LEDGER[cell]
+        rows={}
+        for label,z in (("A",za),("E",ze)):
+            m=(np.asarray(z["time_s"])>=8)&(np.asarray(z["time_s"])<=22)
+            v=np.asarray(z["voltage_mV"])[m,idx]; th=np.asarray(z["threshold_mV"])[m,idx]; g=np.asarray(z["synaptic_gate"])[m,idx]
+            rows[label]={"V_mean_mV":float(v.mean()),"Vth_mean_mV":float(th.mean()),"VminusVth_mean_mV":float((v-th).mean()),"gate_mean":float(g.mean()),"gate_range":float(np.ptp(g))}
+        zA=np.asarray(za["synaptic_gate"])[(np.asarray(za["time_s"])>=8)&(np.asarray(za["time_s"])<=22),idx]
+        zEcell=np.asarray(ze["synaptic_gate"])[eval_mask,idx]
+        rows["E_minus_A_gate_rms"]=float(np.sqrt(np.mean((zEcell-zA)**2)))
+        rows["E_minus_A_gate_max_abs"]=float(np.max(np.abs(zEcell-zA)))
+        route_diagnostics[cell]=rows
+    direct_dir=ROOT/"results/W-B09/rivlr_2700pA_3s_seed8202027"
+    direct_z=np.load(direct_dir/"timeseries.npz")
+    direct_t=np.asarray(direct_z["time_s"]); direct_mask=(direct_t>=4)&(direct_t<=7)
+    direct_riv={}
+    for cell in ("RIVL","RIVR"):
+        idx=LEDGER[cell]; v=np.asarray(direct_z["voltage_mV"])[direct_mask,idx]; th=np.asarray(direct_z["threshold_mV"])[direct_mask,idx]; g=np.asarray(direct_z["synaptic_gate"])[direct_mask,idx]
+        ext=np.asarray(direct_z["input_current_pA"])[direct_mask,idx]
+        direct_riv[cell]={"direct_current_mean_max_pA":[float(ext.mean()),float(ext.max())],"V_range_mV":float(np.ptp(v)),"VminusVth_range_mV":float(np.ptp(v-th)),"gate_mean":float(g.mean()),"gate_range":float(np.ptp(g))}
     zB=np.load(ROOT/"results/08-7_integrated_avoidance_20261203/runs/B/timeseries.npz")
     zC=np.load(ROOT/"results/08-7_integrated_avoidance_20261203/runs/C/timeseries.npz")
     qdiff=np.asarray(zB["sensory_q"])-np.asarray(za["sensory_q"])
@@ -227,27 +258,27 @@ def summarize():
     write_gif(za,ze)
     manifest={
         "task":"08-8 source-informed temporal odor mechanism integration",
-        "status":"completed_comparison_with_one_seed_confirmation",
+        "status":"corrected_awb_rhs_reanalysis_single_seed",
         "source":"Tanimoto et al. 2017, eLife 6:e21629, doi:10.7554/eLife.21629",
         "conditions":{
             "A_08-7_baseline_reused":{"source_run":"results/08-7_integrated_avoidance_20261203/runs/A/","reused_without_rerun":True,"M1":False,"M3":False,"sensory_frontend":True},
-            "E_temporal_AWB":{"run_manifest":"results/08-8_temporal_odor_20261203/runs/E/run_manifest.json","M1":False,"M3":False,"sensory_frontend":True,"temporal_AWB":True}
+            "E_temporal_AWB":{"run_manifest":"results/08-8_temporal_odor_20261203/runs/E_awb_current_connected/run_manifest.json","M1":False,"M3":False,"sensory_frontend":True,"temporal_AWB":True,"AWB_current_reaches_membrane_RHS":True}
         },
-        "confirmation_seed_8202028":{"A_run":"runs/A_seed8202028_matched_OFF/","E_run":"runs/E_seed8202028/","same_seed_initial_state_and_input":True,"metrics_8_to_22_s":confirmation},
         "matching":{"seed_equal":ma["seed"]==me["seed"],"seed":me["seed"],"initial_state_hash_equal":ma["initial_state_sha256"]==me["initial_state_sha256"],"input_hash_equal":ma["effective_input_sha256"]==me["effective_input_sha256"],"same_duration_s":me["duration_s"],"same_field":True,"same_solver_tolerances":True,"threshold_policy":"sensory currents included in Vth for both; unchanged from 08-7 A"},
         "module":{"id":"tanimoto_2017_temporal_odor_avoidance_awb_integrator","enabled_condition":"E","targets":["AWBL","AWBR"],"tau_s":25.0,"gain_pA_per_cell":5.0,"q_span":1.0,"equation":"dX/dt=max(-dq/dt,0)-X/tau; I_AWB=gain*clamp(X,0,1)","behavior_controller":"none; no direct turn/reversal command or gradient-direction steering","source_facts":["AWB activity increased during odor decrease and was fit by a leaky integral of negative dC/dt","AWB activation suppressed turns; AWB silencing affected exit from high-turning state","ASH responded to odor increase; ASH silencing reduced the increased turn rate"],"assumptions":["W-N03 q is a relative concentration proxy for aversive 2-nonanone","source AWB calcium state mapped to bounded normalized model state","pA gain 5.0 and q_span 1.0 are engineering assumptions, not measured or source-derived current values","bilateral q input to AWB","Cook native AWB synaptic paths mediate downstream effects"],"invalid_conditions":["field is not an aversive odor","compound-specific AWB response is assumed without evidence","calibrated q-to-current mapping is required"]},
         "field":{"normal":[-1.0,0.0],"boundary_native":10.24,"width_native":2.0,"gain_pA":5.0,"placement":"same as 08-7 A; starts near q=0.5 in evaluation window"},
         "metrics_8_to_22_s":metrics,
+        "odor_field_change_diagnostic":q_diagnostics,
+        "sensory_to_RIV_path_diagnostic_8_to_22_s":route_diagnostics,
+        "direct_WB09_RIV_pulse_reference_4_to_7_s":direct_riv,
+        "connectome_path_evidence_from_NeuronConnect_xls":{"chemical_paths":["ASHL→RIAL→RIVL/RIVR (4 contacts, then 2/3)","ASHR→AIBR→RIAL→RIVL/RIVR (2, 1, then 2/3)","ASHR→RIAR→RIVL (2 then 1)","AWBL→RIAL→RIVL/RIVR (2 then 2/3)","AWBR→RIAR→RIAL→RIVL/RIVR (1, 4, then 2/3)"],"source_dataset":"fundamental/data/NeuronConnect.xls; raw chemical synapse counts","edge_currents":"not recorded in the 08-8 timeseries, so per-edge attenuation/sign cancellation cannot be separated"},
         "08_7_pathway_diagnostics_reused":source_diagnostics,
         "deliverables":["report.md","manifest.json","data.csv","comparison.gif"],
-        "interpretation":"two matched seed observations of a derived mechanism test, not a full reproduction of the 2-nonanone study or a biological validation",
-        "execution_notes":{"initial_seed_8202028_off_attempts":"runner field-width propagation defect; corrected without changing experimental condition","runs_A_seed8202028_retry2_and_E_seed8202028":"initially both had AWB adapter enabled and therefore were not a valid OFF/ON pair; retained as provenance but excluded from OFF metrics","valid_confirmation_pair":"A_seed8202028_matched_OFF versus E_seed8202028"}
+        "interpretation":"corrected single-seed derived mechanism observation; not a full reproduction of the 2-nonanone study or biological validation",
+        "execution_notes":{"prior_runs_E_and_E_seed8202028":"superseded: AWB current was recorded and used in local Vth calculation but was not passed into the PPC membrane RHS","corrective_change":"added a per-step AWB external-current buffer consumed by PPC neural RHS and threshold calculation","valid_corrected_run":"runs/E_awb_current_connected/; only one valid matched seed comparison is claimed"}
     }
     (OUT/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n")
     A,E=metrics.values()
-    A2,E2=confirmation.values()
-    conf_exposure_delta=E2["cumulative_q_exposure"]-A2["cumulative_q_exposure"]
-    conf_qfrac_delta=E2["q_ge_0p5_fraction"]-A2["q_ge_0p5_fraction"]
     report=f'''# 08-8：時間依存性嗅覚候補の追加比較
 
 ## 08-7出力の診断
@@ -277,7 +308,19 @@ Tanimoto et al. 2017は、2-nonanone上昇時にASH活動と旋回率が増え�
 
 共通seed 8202027、同一初期状態・開始入力・場・solver・Vth方針。Aは08-7の保存済み出力を再利用し、Eだけ22秒実行した。入力が6.75秒で終了するため8–22秒を主評価にした。A/Eの実測方向は各結合stepで現在体軸へ投影した。
 
-両seedとも保存出力の電位最大値は約5760 mV、筋力は6000 native上限に達する。solverは完走したが、これらの尺度異常があるため行動差はこのCook構成内の観測に限り、生理学的な運動応答とは解釈しない。
+条件A/Eとも電位最大値は約5760 mV、筋力は6000 native上限に達する。solverは完走したが、これらの尺度異常があるため行動差はこのCook構成内の観測に限り、生理学的な運動応答とは解釈しない。
+
+## 濃度変化は入力されているか／RIVまでの伝達
+
+場は静的な空間プロファイル `q=logistic((-head_x-10.24)/2)` で、各PPC結合stepのライブ頭部位置から再評価される。Eのqは0–22秒で{q_diagnostics['q_range_0_to_22'][0]:.5f}–{q_diagnostics['q_range_0_to_22'][1]:.3f}、8–22秒で{q_diagnostics['q_range_8_to_22'][0]:.3f}–{q_diagnostics['q_range_8_to_22'][1]:.3f}。8秒値から22秒値は{q_diagnostics['q_at_8_and_22'][0]:.3f}→{q_diagnostics['q_at_8_and_22'][1]:.3f}で、評価窓内のtotal variationは{q_diagnostics['q_total_variation_8_to_22']:.2f} q。8–22秒にもq減少/増加が各{q_diagnostics['negative_positive_q_change_samples_8_to_22'][0]}/{q_diagnostics['negative_positive_q_change_samples_8_to_22'][1]} sampleあり、濃度差が一定値のまま止まってはいない。
+
+W-N02式 `I_ASH=5 max(q-0.5b,0)` から再計算した値と保存ASH感覚電流の最大残差は{q_diagnostics['ASH_current_formula_max_abs_residual_pA']:.2e} pA。8–22秒のASH感覚電流は{q_diagnostics['ASH_current_range_mean_pA_8_to_22'][0]:.3f}–{q_diagnostics['ASH_current_range_mean_pA_8_to_22'][1]:.3f} pA、平均{q_diagnostics['ASH_current_range_mean_pA_8_to_22'][2]:.3f} pA。field→感覚入力の更新自体は成立している。
+
+接続がないわけではない。NeurConnect表には `ASHL→RIAL→RIVL/RIVR`、`ASHR→AIBR→RIAL→RIVL/RIVR`、`ASHR→RIAR→RIVL` とAWB→RIA→RIV経路がある（表のcontact数。08-8の辺電流は未保存）。ただしPPCでは、感覚電流を閾値計算にも含める設定で、`compute_Vth = LU⁻¹(bb−i_ext)` を毎step再計算する。ASHは正しく膜RHSに接続済みで、VとVthが共に変わり、ASHLの平均V−Vthは対照/Eで{route_diagnostics['ASHL']['A']['VminusVth_mean_mV']:.5f}/{route_diagnostics['ASHL']['E']['VminusVth_mean_mV']:.5f} mV、ASHLゲート差RMSは{route_diagnostics['ASHL']['E_minus_A_gate_rms']:.2e}。AWB枝には過去の実装漏れがあり、補正runでは5 pA近い電流が膜RHSへ入る。AWBLのV/Vth/V−Vthは{route_diagnostics['AWBL']['E']['V_mean_mV']:.2f}/{route_diagnostics['AWBL']['E']['Vth_mean_mV']:.2f}/{route_diagnostics['AWBL']['E']['VminusVth_mean_mV']:.4f} mVまで同程度に上がるが、ゲート差RMSは{route_diagnostics['AWBL']['E_minus_A_gate_rms']:.2e}に留まる。つまりAWB膜電位には届いたが、閾値もほぼ追従してゲートに出る差は小さい。
+
+その先でも差は小さくなる。AWBLゲート差RMSは2.77e-5に対し、RIALは{route_diagnostics['RIAL']['E_minus_A_gate_rms']:.2e}、RIVL/Rは{route_diagnostics['RIVL']['E_minus_A_gate_rms']:.2e}/{route_diagnostics['RIVR']['E_minus_A_gate_rms']:.2e}で、RIA/RIVではAWBLの約{route_diagnostics['AWBL']['E_minus_A_gate_rms']/route_diagnostics['RIVL']['E_minus_A_gate_rms']:.0f}分の1。RIALの平均V−VthはA/Eで{route_diagnostics['RIAL']['A']['VminusVth_mean_mV']:.5f}/{route_diagnostics['RIAL']['E']['VminusVth_mean_mV']:.5f} mV、RIVLは{route_diagnostics['RIVL']['A']['VminusVth_mean_mV']:.5f}/{route_diagnostics['RIVL']['E']['VminusVth_mean_mV']:.5f} mV。Eの直接RIV外部入力は8–22秒で0 pA。したがって観測上は、ASH/AWBのV−Vth化で小さくなったうえに、RIA/RIVのゲート段でも差がさらに縮小している。個々のシナプス電流は未記録なので、RIA/RIVへ向かうどの辺で重み・符号相殺・減衰したかは特定できない。
+
+対照的に旧W-B09ではRIV自身へ直接各2700 pAを与え、4–7秒のRIVL/R電流平均は{direct_riv['RIVL']['direct_current_mean_max_pA'][0]:.1f} pA、同窓の電位幅は{direct_riv['RIVL']['V_range_mV']:.1f} mV、ゲート幅は{direct_riv['RIVL']['gate_range']:.3f}だった。RIVL/R刺激により後退したのは、感覚入力からの伝達と違って2.7 nAを標的へ直入したためである。この大きな電位・筋飽和を伴う条件は、生理学的強度の裏付けにはならない。
 
 ## 判定
 
@@ -285,20 +328,19 @@ EではAWB stateが評価窓平均{E['AWB_state_mean']:.3f}（最大{E['AWB_stat
 
 EはAより累積q曝露が{E['cumulative_q_exposure']-A['cumulative_q_exposure']:+.3f} q·s、q≥0.5滞在率が{E['q_ge_0p5_fraction']-A['q_ge_0p5_fraction']:+.3f}、平均筋活動が{E['muscle_activity_mean_48ch']-A['muscle_activity_mean_48ch']:+.4f} native変化した。曝露は増え、低q移動・忌避への寄与は見られなかった。これはN3と2-nonanoneの対応、pA写像とVth方針を含むこの導出条件の結果で、AWB機構そのものが忌避に無効とは結論しない。
 
-## 追加seedの対応確認
+## 実装修正と適用範囲
 
-seed 8202028、22秒、同一初期状態・開始入力・場・閾値方針でA対照とAWB条件を追加実行した。累積q曝露差 E−A は{conf_exposure_delta:+.3f} q·s、q≥0.5滞在割合差は{conf_qfrac_delta:+.3f}。この一組でも効果の向きは{('曝露増加' if conf_exposure_delta>0 else '曝露減少')}だった。2 seedの観測範囲では忌避は未達で、写像の生理学的妥当性や一般性は示さない。
-
-8→22秒の体軸角変化はseed 8202027でA/Eが{A['signed_body_axis_rotation_deg']:.1f}/{E['signed_body_axis_rotation_deg']:.1f}度、seed 8202028で{A2['signed_body_axis_rotation_deg']:.1f}/{E2['signed_body_axis_rotation_deg']:.1f}度。両群で大きな向きの変化がある一方、対照にも同程度に見られ、AWBで誘発された旋回とは判定できない。短い後退も対照にある。したがって本比較で低q方向への選択または曝露抑制は確認していない。
+旧`runs/E/`と`runs/E_seed8202028/`はAWB電流がPPCの膜RHSに渡っていなかったため、接続効果の根拠から外した。修正後はseed 8202027のA/E一組のみが有効。8→22秒の体軸角変化はA/Eで{A['signed_body_axis_rotation_deg']:.1f}/{E['signed_body_axis_rotation_deg']:.1f}度で、対照にも大きな変化がある。q曝露が減る方向は確認できず、忌避は未達である。修正後の追加seed確認はまだ行っていない。
 
 ## 成果物
 
 - `report.md`: 本報告
 - `manifest.json`: 出典、条件、仮定、尺度、seedと一致確認
 - `data.csv`: 全時刻のfield/current, AWB state, AWB/AIB/介在・運動神経V/Vth/gate, 筋、現在体軸速度
-- `comparison.gif`: A/E同一座標縮尺、10 fps動画
-- `runs/E/`: Cook/PPC timeseriesとrun manifest
-- `runs/A_seed8202028_matched_OFF/`, `runs/E_seed8202028/`: 2 seed目の正しい対応比較。初回の誤設定runと起動失敗は別ログ/runとして保持。
+- `comparison.gif`: A/E同一座標縮尺、22秒を2 fpsで表示した動画（物理時間は維持）
+- `runs/E_awb_current_connected/`: AWB電流を膜RHSへ通す修正後の有効run
+- `runs/E/`, `runs/E_seed8202028/`: 旧実装の記録。AWB膜RHSへ未接続のため今回の診断から除外
+- 追加seedは修正後runでは未実施
 - Aの元データ: `../08-7_integrated_avoidance_20261203/runs/A/`（複製なし）
 '''
     (OUT/"report.md").write_text(report)
