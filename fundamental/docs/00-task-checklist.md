@@ -54,7 +54,7 @@
 | ☑ | W-B06 | 後方接触関連刺激による前進 | 現在体軸への速度と動画、刺激波形・終了・評価窓を確認 | 3 seedでtouch終了後40–60秒のbody-relative前進を再確認。world-frame直進・生物妥当性とは区別 |
 | ☑ | W-B07 | 前方接触関連刺激による後退 | ALM系等の公式条件と採用Cookでの結果 | 重複しない前進開始後8秒にgentle anterior presetの元波形を加算。8–9秒の現在体軸速度は−0.077 L/s、A対照+0.151。Aは同窓で後退せず、最小後退を確認。公式presetの時刻移動条件（`results/W-B07/handoff.md`） |
 | ☑ | W-B08 | 指定刺激による回避 | 前進中のALM＋AVM等の刺激で中断・後退へ変化するか | 開始入力後8秒からALML波形をALML/R・AVMへ与える派生条件。8–9秒−0.093 L/s、A対照+0.151で短い後退を確認。AVM写像仮定であり公式mapping reproductionではない（`results/W-B08/handoff.md`） |
-| ☑ | W-B09 | 指定刺激による旋回 | RIV等の刺激による進行方向変化。頭部屈曲だけと区別 | RIVL/R各2700 pA・4–7秒の派生pulseで後退応答あり。旋回は未確認。今回再実行なし。official mapping reproductionではない（`results/W-B09/handoff.md`） |
+| △ | W-B09 | 指定刺激による旋回 | 身体曲率の伝播と左右で異なる重心bearingを伴う旋回 | 左右同時RIV pulseは後退。追加のRIVL-only/RIVR-only 8–11秒比較でも両方後退し、重心bearingは+21/+24度でほぼ同方向。横旋回・左右選択は未確認。派生写像で公式条件の完全再現ではない（`results/W-B09/turn_test_20261203/`） |
 | ☑ | W-B10 | 刺激終了後の運動維持 | 外部入力ゼロ後の運動を窓別評価。無入力での開始や一定速度直進と区別 | 08-5は6.75秒で刺激終了。3 seedで40–60秒touch body-relative前進/no-input後退。維持の因果機序は別 |
 
 W-B08/W-B09は指定時刻・神経への刺激応答。「回避・旋回自体が今回の新機能」と書かない。公式全体の例を、採用Cookの検証済み能力へ転記しない。
@@ -136,7 +136,7 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 - [x] A-07：未達・未評価・次の最小作業を報告し、関係する変更をローカルコミットする。
 - [x] W-B07：公式gentle anterior presetを採用Cook/PPCで実行。2026-12-03には非重複前進開始A/B/Cを同一初期状態で比較し、時刻移動条件の短い後退を確認。公式タイミング再現とは区別。
 - [x] W-B08：2026-12-03に開始入力終了後のALML元波形をALML/R+AVMへ与える派生条件を実行し、短い後退を確認。AVM写像仮定がありofficial full reproductionとは区別。以前の重複2秒平坦pulse結果は履歴として保持。
-- [x] W-B09：前進中RIVL/R各2700 pA・3秒の派生pulseを実行。移動方向差は後退として確認、lateral turn/official mappingは未確認。
+- [x] W-B09：左右同時RIV刺激の後退を維持し、開始入力後のRIVL-only/RIVR-only派生比較を追加。両片側条件で後退しbearingは同方向、横旋回は未確認。official mappingではない。
 - [x] W-N02：q→ASH電流→Cook入力のON/G=0を同seedで短時間実行する。
 - [x] W-N03：current unsmoothed body stateを読む0.01 s field hookをCook/PPCへ接続し、G=0/G=5を実行。閉ループ接続は達成、最小回避傾向は未達。
 

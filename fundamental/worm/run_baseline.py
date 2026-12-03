@@ -96,6 +96,8 @@ def main() -> None:
                                            "timed_touch_avoidance", "timed_touch_avoidance_waveform",
                                            "riv_turn"), default="none")
     ap.add_argument("--protocol-start-s", type=float, default=4.0)
+    ap.add_argument("--riv-side", choices=("bilateral", "left", "right"), default="bilateral",
+                    help="derived RIV pulse laterality; applies only to protocol=riv_turn")
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
     ap.add_argument("--sensory-adapter", choices=("native", "odor_module"), default="native")
     ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default="include")
@@ -270,7 +272,9 @@ def main() -> None:
                                    "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.00 s",
                                    "official_condition_reproduction": False}
         else:
-            targets, width_s, amp = ("RIVL", "RIVR"), 3.0, 2700.0
+            targets = {"bilateral": ("RIVL", "RIVR"), "left": ("RIVL",),
+                       "right": ("RIVR",)}[args.riv_side]
+            width_s, amp = 3.0, 2700.0
             stop_i = min(nsteps, start_i + round(width_s / dt))
             for target in targets:
                 stim[start_i:stop_i, names[target]] += amp
@@ -278,7 +282,8 @@ def main() -> None:
                                "start_s": args.protocol_start_s, "stop_s": stop_i * dt,
                                "current_pA_each": amp, "unit": "pA per cell",
                                "assumption": "2700 pA delivered separately to RIVL and RIVR as user-specified derived condition",
-                               "combination": "samplewise additive with posterior-touch start input; overlap 4.00-6.75 s",
+                               "riv_side_hypothesis": args.riv_side,
+                               "combination": "samplewise additive with posterior-touch start input; overlap is recorded from actual input array",
                                "official_condition_reproduction": False}
 
     # The upstream function requests a sheet title absent from the source workbook.
