@@ -105,6 +105,8 @@ def main() -> None:
                     help="enable source-informed SAA-imbalance to SMD-current hypothesis adapter")
     ap.add_argument("--florman-escape-adapter", action="store_true",
                     help="enable derived RIM tyramine/FLP-18 AVB and muscle proxies from Florman et al. 2022")
+    ap.add_argument("--tanimoto-temporal-odor-adapter", action="store_true",
+                    help="enable derived AWB leaky integration of live odor decreases; no direct behavior command")
     ap.add_argument("--sensory-replay-npz", default=None,
                     help="offline diagnostic replay of saved sensory_current_pA (N×2) and optional q/adaptation arrays")
     ap.add_argument("--allow-truncated-preset", action="store_true",
@@ -352,6 +354,17 @@ def main() -> None:
             "avb_indices": [neuron_names["AVBL"], neuron_names["AVBR"]],
             "tyramine_tau_s": 0.5, "flp18_tau_s": 2.0,
             "avb_current_gain_pA": 5.0, "muscle_force_gain": 0.2}
+    if args.tanimoto_temporal_odor_adapter:
+        if args.field_mode != "smooth_boundary" or args.sensory_adapter != "odor_module":
+            raise ValueError("the temporal odor adapter requires the live smooth-boundary odor sensory frontend")
+        nn.tanimoto_temporal_odor_adapter = {
+            "enabled": True,
+            "awb_indices": [neuron_names["AWBL"], neuron_names["AWBR"]],
+            "tau_s": 25.0,
+            "gain_pA": 5.0,
+            "q_span": 1.0,
+            "component_path": str((PROJECT_ROOT / "module/worm/Tanimoto_2017_Temporal_Odor_Avoidance/src/temporal_odor_response.jl").resolve()),
+        }
     n_inter.init_vth_Linear(nn)
     mb.fluid_Viscosity = 0.001
 
@@ -388,6 +401,17 @@ def main() -> None:
             sensory_field["adapter_module_path"] = str(
                 (PROJECT_ROOT / "module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl").resolve())
             sensory_field["adapter_equation"] = "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+        if args.tanimoto_temporal_odor_adapter:
+            sensory_field["temporal_odor_module"] = {
+                "module_id": "tanimoto_2017_temporal_odor_avoidance_awb_integrator",
+                "enabled": True,
+                "targets": ["AWBL", "AWBR"],
+                "tau_s": 25.0,
+                "gain_pA_per_cell": 5.0,
+                "q_span": 1.0,
+                "input": "leaky integration of negative q derivative sampled from current live head position",
+                "mapping_scope": "derived assumption; source reports 2-nonanone AWB calcium dynamics, not W-N03 current mapping",
+            }
     sol = ppc.run_network_julia(
         nn, mb, stim, rtol_nv=args.rtol_nv, atol_nv=args.atol_nv,
         rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field)
@@ -482,6 +506,9 @@ def main() -> None:
         m1_original_edge_current_pA=np.asarray(sol["m1_original_edge_current_pA"]),
         m1_replaced_edge_current_pA=np.asarray(sol["m1_replaced_edge_current_pA"]),
         m3_saa_smd_current_pA=m3_current_saved,
+        tanimoto_awb_integrator_state=np.asarray(sol["tanimoto_awb_integrator_state"]),
+        tanimoto_awb_current_pA=np.asarray(sol["tanimoto_awb_current_pA"]),
+        tanimoto_q_derivative_per_s=np.asarray(sol["tanimoto_q_derivative_per_s"]),
         florman_tyramine_state=np.asarray(sol["florman_tyramine"]),
         florman_flp18_state=np.asarray(sol["florman_flp18"]),
         florman_avb_current_pA=np.asarray(sol["florman_avb_current_pA"]))
@@ -498,13 +525,15 @@ def main() -> None:
         "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
         "official_condition_modified": bool(
             (dynamic_sensory and args.sensory_threshold_mode == "exclude") or
+            args.tanimoto_temporal_odor_adapter or
             (sensory_replay is not None) or
             (args.input != "no_input" and duration < original_duration)),
         "condition_derivation": {
             "preset_prefix_only": bool(args.input != "no_input" and duration < original_duration),
             "sensory_current_excluded_from_Vth": bool(dynamic_sensory and args.sensory_threshold_mode == "exclude"),
+            "derived_temporal_odor_module": bool(args.tanimoto_temporal_odor_adapter),
             "saved_sensory_current_offline_replay": sensory_replay is not None,
-            "official_full_condition_reproduction": False if (sensory_replay is not None or (args.input != "no_input" and duration < original_duration)) else None,
+            "official_full_condition_reproduction": False if (sensory_replay is not None or args.tanimoto_temporal_odor_adapter or (args.input != "no_input" and duration < original_duration)) else None,
         },
         "runner_source_sha256": launched_source_hashes["runner"],
         "julia_runtime": julia_runtime,
@@ -512,6 +541,19 @@ def main() -> None:
         "network_interactions_source_sha256": launched_source_hashes["network_interactions"],
         "predefined_classes_nv_source_sha256": launched_source_hashes["predefined_classes_nv"],
         "odor_sensory_component_sha256": sha256(PROJECT_ROOT / "module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl") if dynamic_sensory and args.sensory_adapter == "odor_module" else None,
+        "tanimoto_temporal_odor_adapter": {
+            "enabled": bool(args.tanimoto_temporal_odor_adapter),
+            "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Tanimoto_2017_Temporal_Odor_Avoidance/src/temporal_odor_response.jl"),
+            "source": "Tanimoto et al. 2017, eLife 6:e21629, doi:10.7554/eLife.21629",
+            "targets": ["AWBL", "AWBR"] if args.tanimoto_temporal_odor_adapter else [],
+            "target_indices_zero_based": [neuron_names["AWBL"], neuron_names["AWBR"]] if args.tanimoto_temporal_odor_adapter else [],
+            "tau_s": 25.0 if args.tanimoto_temporal_odor_adapter else None,
+            "gain_pA_per_cell": 5.0 if args.tanimoto_temporal_odor_adapter else None,
+            "q_span": 1.0 if args.tanimoto_temporal_odor_adapter else None,
+            "action": "bounded leaky integral of negative live q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command",
+            "assumptions": ["relative q substitutes for source 2-nonanone concentration", "state maps calcium response to normalized 0..1 proxy", "gain maps proxy to pA and is uncalibrated", "bilateral input symmetry"] if args.tanimoto_temporal_odor_adapter else [],
+            "invalid_when": ["q is not an aversive-odor proxy", "source odor identity is assumed without evidence", "a calibrated receptor/current conversion is required"],
+        },
         "protocol_window": protocol_window,
         "m1_glr_adapter": {"enabled": bool(args.m1_glr_adapter),
             "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py"),

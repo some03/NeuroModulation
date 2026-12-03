@@ -1,0 +1,41 @@
+{
+  "module_id": "tanimoto_2017_temporal_odor_avoidance_awb_integrator",
+  "version": "0.1.0",
+  "category": "source_informed_sensory_history_hypothesis",
+  "species": "Caenorhabditis elegans",
+  "source": "Tanimoto et al. (2017), eLife 6:e21629, doi:10.7554/eLife.21629",
+  "source_scope": "2-nonanone avoidance: AWB responses integrate negative odor dC/dt with leak; AWB activation suppresses turns and supports pirouette-to-run transitions. ASH responds to odor increases and ASH silencing reduces the turn-rate increase.",
+  "inputs": {
+    "q": "live head-position relative field intensity from W-N01/W-N02 in [0,1]",
+    "dt": "Cook/PPC coupling interval in seconds"
+  },
+  "states": {
+    "awb_integrator": "leaky integral of decreases in q; bounded normalized proxy in [0,1]"
+  },
+  "outputs": {
+    "I_AWB": "same signed external current to AWBL/AWBR, pA per cell",
+    "state_trace": "normalized internal proxy and q derivative for diagnostics"
+  },
+  "targets": ["AWBL", "AWBR", "then existing Cook-adjusted chemical/electrical network targets"],
+  "units_and_scales": "tau=25 s is within the source's AWB calcium leaky-integrator fitted range (17.7–37.3 s). q is dimensionless and not measured 2-nonanone concentration. gain=5 pA/cell and q normalization=1 are explicit implementation assumptions, borrowed only as a scale from the existing sensory adapter, not source-fitted current values.",
+  "time_space": "updated at each live 10 ms PPC coupling step from q(t-1)-q(t); no smoothed coordinates or future path",
+  "connection": "positive accumulated odor decreases -> depolarizing external current proxy to AWBL/R -> their existing Cook connectome paths -> neural/muscle/body dynamics; no direct turn/reversal command and no gradient-direction steering",
+  "assumptions": [
+    "W-N03 relative q can stand in for the 2-nonanone concentration signal in the source study",
+    "AWB Ca response state can be represented by a bounded normalized state in this Cook/PPC model",
+    "depolarizing current to AWBL/R is an adequate proxy for AWB activation",
+    "pA gain is not calibrated and the module should be disabled for non-aversive or unidentified fields",
+    "bilateral symmetry of the q-to-AWB input"
+  ],
+  "invalid_when": [
+    "the field q does not represent a decreasing aversive odor signal",
+    "a calibrated AWB transduction/current mapping is required",
+    "the source experiment's 2-nonanone and W-N03 material identity are assumed to be identical without evidence"
+  ],
+  "verification": {
+    "component": "implemented in src/temporal_odor_response.jl",
+    "cook_integration": "see results/08-8_temporal_odor_20261203/manifest.json",
+    "behavior": "assessed against reused 08-7 A baseline; not assumed to succeed",
+    "biological_validation": "not claimed"
+  }
+}

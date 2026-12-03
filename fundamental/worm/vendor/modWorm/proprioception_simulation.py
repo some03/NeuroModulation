@@ -246,6 +246,15 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         for key in ("gain_pA", "tau_s", "alpha", "normal_x", "normal_y",
                     "boundary_native", "width_native"):
             vars_NN_nv[f"env_{key}"] = float(sensory_field[key])
+    temporal_odor = getattr(NN_nv, "tanimoto_temporal_odor_adapter", None)
+    if temporal_odor is not None:
+        vars_NN_nv["tanimoto_temporal_odor_enabled"] = bool(temporal_odor["enabled"])
+        vars_NN_nv["tanimoto_awb_indices"] = np.asarray(temporal_odor["awb_indices"], dtype=int) + 1
+        vars_NN_nv["tanimoto_awb_tau_s"] = float(temporal_odor["tau_s"])
+        vars_NN_nv["tanimoto_awb_gain_pA"] = float(temporal_odor["gain_pA"])
+        vars_NN_nv["tanimoto_q_span"] = float(temporal_odor["q_span"])
+        component_path = json.dumps(str(temporal_odor["component_path"]))
+        Main.eval(f'if !isdefined(Main, :TanimotoTemporalOdor); Base.include(Main, {component_path}); end')
 
     m1_adapter = getattr(NN_nv, "m1_adapter", None)
     if m1_adapter is not None:
@@ -420,6 +429,9 @@ Main.eval("""
                 environment_adaptation = zeros(NN_nv.nsteps),
                 environment_ash_current = zeros(NN_nv.nsteps, 2),
                 environment_head_position_native = fill(NaN, NN_nv.nsteps, 2),
+                tanimoto_awb_integrator_state = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.tanimoto_awb_indices)) : zeros(NN_nv.nsteps, 0),
+                tanimoto_awb_current_pA = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.tanimoto_awb_indices)) : zeros(NN_nv.nsteps, 0),
+                tanimoto_q_derivative_per_s = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps) : zeros(NN_nv.nsteps),
                 m1_glr1 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 m1_glr5 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 m1_original_edge_current_pA = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
@@ -555,6 +567,23 @@ Main.eval("""
                 fill!(NN_nv.env_sensory_current, 0.0)
                 NN_nv.env_sensory_current[NN_nv.env_sensory_indices[1]] = current_l
                 NN_nv.env_sensory_current[NN_nv.env_sensory_indices[2]] = current_r
+                if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
+                    # Source-informed AWB sensory-history hypothesis: integrate
+                    # negative d(q)/dt with leak, then inject only at AWBL/R.
+                    # The q-to-current mapping is explicit and uncalibrated.
+                    previous_q = k == 1 ? q : integration_prep.environment_q[k-1]
+                    previous_state = k == 1 ? 0.0 : integration_prep.tanimoto_awb_integrator_state[k-1, 1]
+                    awb_state = TanimotoTemporalOdor.leaky_decrease_step(previous_state,
+                        previous_q, q, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
+                        q_span=NN_nv.tanimoto_q_span)
+                    awb_current = TanimotoTemporalOdor.awb_current(awb_state, NN_nv.tanimoto_awb_gain_pA)
+                    integration_prep.tanimoto_q_derivative_per_s[k] = (q - previous_q) / NN_nv.timescale
+                    for j in eachindex(NN_nv.tanimoto_awb_indices)
+                        integration_prep.tanimoto_awb_integrator_state[k, j] = awb_state
+                        integration_prep.tanimoto_awb_current_pA[k, j] = awb_current
+                        i_ext_step[NN_nv.tanimoto_awb_indices[j]] += awb_current
+                    end
+                end
                 integration_prep.environment_ash_current[k, 1] = current_l
                 integration_prep.environment_ash_current[k, 2] = current_r
                 integration_prep.environment_q[k] = q
@@ -620,6 +649,20 @@ Main.eval("""
                     (integration_prep.environment_q[end-1] - integration_prep.environment_adaptation[end-1]) / NN_nv.env_tau_s
                 current_final = NN_nv.env_gain_pA * max(q_final - NN_nv.env_alpha*b_final, 0.0)
             end
+            if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
+                previous_q = integration_prep.environment_q[end-1]
+                previous_state = integration_prep.tanimoto_awb_integrator_state[end-1, 1]
+                awb_state_final = TanimotoTemporalOdor.leaky_decrease_step(previous_state,
+                    previous_q, q_final, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
+                    q_span=NN_nv.tanimoto_q_span)
+                awb_current_final = TanimotoTemporalOdor.awb_current(awb_state_final,
+                    NN_nv.tanimoto_awb_gain_pA)
+                integration_prep.tanimoto_q_derivative_per_s[end] = (q_final - previous_q) / NN_nv.timescale
+                for j in eachindex(NN_nv.tanimoto_awb_indices)
+                    integration_prep.tanimoto_awb_integrator_state[end, j] = awb_state_final
+                    integration_prep.tanimoto_awb_current_pA[end, j] = awb_current_final
+                end
+            end
             integration_prep.environment_q[end] = q_final
             integration_prep.environment_adaptation[end] = b_final
             integration_prep.environment_ash_current[end, :] .= current_final
@@ -636,6 +679,9 @@ Main.eval("""
                      ("environment_adaptation", integration_prep.environment_adaptation)
                      ("environment_ash_current", integration_prep.environment_ash_current)
                      ("environment_head_position_native", integration_prep.environment_head_position_native)
+                     ("tanimoto_awb_integrator_state", integration_prep.tanimoto_awb_integrator_state)
+                     ("tanimoto_awb_current_pA", integration_prep.tanimoto_awb_current_pA)
+                     ("tanimoto_q_derivative_per_s", integration_prep.tanimoto_q_derivative_per_s)
                      ("m1_glr1", integration_prep.m1_glr1)
                      ("m1_glr5", integration_prep.m1_glr5)
                      ("m1_original_edge_current_pA", integration_prep.m1_original_edge_current_pA)
