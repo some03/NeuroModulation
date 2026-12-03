@@ -1,0 +1,31 @@
+{
+  "module_id": "modworm_official_neural_stimuli",
+  "version": "0.1.0",
+  "category": "published_stimulus_protocols",
+  "species": "Caenorhabditis elegans",
+  "source": "Kim et al. (2025), arXiv:2504.18073, Sections 3.3, 3.6, 3.7, Figures 3, 5, 6",
+  "source_url": "https://arxiv.org/abs/2504.18073",
+  "purpose": "Resolve published named-cell neural-current recipes through the local modWorm cell registry and pass them to the Cook/PPC runner.",
+  "inputs": {
+    "profile": "named direct-stimulation protocol",
+    "cell_registry": "vendored modWorm neurons.json",
+    "gentle_anterior_preset": "official anterior-touch input array when a 2 s ALM+AVM window is needed"
+  },
+  "outputs": {
+    "events": "cell-named current events in pA over simulation seconds",
+    "manifest": "source statements, exact/derived parts, timing, waveform assumptions, and resolved zero-based cell indices"
+  },
+  "units_and_scales": "Paper nA values are converted to pA by multiplying by 1000. The original touch presets retain their source array values and units (pA in the Cook runner).",
+  "connection": "Optional direct external current summed into the standard Cook input array before the unchanged PPC neural-muscle-body solver.",
+  "profiles": {
+    "figure3_forward_backward": "Published bilateral PLM/AVB forward segment (0-10 s), blank transition (10-15 s), then ALM/AVA/AVD/AVE backward segment (15-25 s).",
+    "turn_ask_awc_aib": "Reported 0.3/0.6/0.5 nA amplitudes; bilateral targets and 0-10 s duration are derived because the exact side/timing input array is not specified in the text.",
+    "avoidance_alm_avm": "Published 6 s onset and 2 s duration; prior forward recipe establishes movement. Uses the first 2 s ALML waveform from the official gentle-anterior preset on ALML/R and AVM; AVM waveform mapping is an explicit derived assumption.",
+    "riv_turn": "Published 2.7 nA RIV pulses, 3 s long every 6 s during forward locomotion. Uses bilateral RIV pulses at 6-9, 12-15, and 18-21 s after a 0-10 s PLM/AVB start; start phase and locomotor initiation recipe are derived compatibility assumptions."
+  },
+  "limitations": [
+    "Official source papers do not publish all underlying trial arrays or full initial-state settings.",
+    "A derived event profile is not labeled as a complete official-condition reproduction.",
+    "Profiles use direct neural stimulation only; no behavior controller is added."
+  ]
+}

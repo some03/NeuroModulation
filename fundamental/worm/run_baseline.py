@@ -96,6 +96,8 @@ def main() -> None:
                                            "timed_touch_avoidance", "timed_touch_avoidance_waveform",
                                            "riv_turn"), default="none")
     ap.add_argument("--protocol-start-s", type=float, default=4.0)
+    ap.add_argument("--direct-stimulus-profile", default=None,
+                    help="apply a named, source-annotated direct neural stimulus profile")
     ap.add_argument("--riv-side", choices=("bilateral", "left", "right"), default="bilateral",
                     help="derived RIV pulse laterality; applies only to protocol=riv_turn")
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
@@ -103,6 +105,8 @@ def main() -> None:
     ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default="include")
     ap.add_argument("--m1-glr-adapter", action="store_true",
                     help="replace present ASH->AIB chemical edges with a derived GLR-1/GLR-5 kinetic proxy")
+    ap.add_argument("--mellem-ash-ava-adapter", action="store_true",
+                    help="replace existing ASH->AVA Cook edge with a source-informed GLR-1/2 receptor-state proxy")
     ap.add_argument("--m3-saa-smd-adapter", action="store_true",
                     help="enable source-informed SAA-imbalance to SMD-current hypothesis adapter")
     ap.add_argument("--florman-escape-adapter", action="store_true",
@@ -115,6 +119,8 @@ def main() -> None:
                     help="offline diagnostic replay of saved sensory_current_pA (N×2) and optional q/adaptation arrays")
     ap.add_argument("--sensory-current-scale", type=float, default=1.0,
                     help="diagnostic multiplier for a replayed ASH sensory-current waveform")
+    ap.add_argument("--allow-live-sensory-scale-diagnostic", action="store_true",
+                    help="permit a clearly marked, non-biological scale probe in closed-loop field mode")
     ap.add_argument("--tanimoto-awb-current-scale", type=float, default=1.0,
                     help="diagnostic multiplier for the Tanimoto AWB current waveform")
     ap.add_argument("--record-sensory-pathway-currents", action="store_true",
@@ -136,12 +142,16 @@ def main() -> None:
         raise ValueError("sensory current scale must be finite and nonnegative")
     if not np.isfinite(args.tanimoto_awb_current_scale) or args.tanimoto_awb_current_scale < 0:
         raise ValueError("AWB current scale must be finite and nonnegative")
-    if args.sensory_current_scale != 1.0 and not args.sensory_replay_npz:
-        raise ValueError("sensory current scaling is a replay diagnostic; provide --sensory-replay-npz")
+    if args.sensory_current_scale != 1.0 and not args.sensory_replay_npz and not args.allow_live_sensory_scale_diagnostic:
+        raise ValueError("sensory current scaling requires saved-wave replay or the explicit live diagnostic flag")
+    if args.allow_live_sensory_scale_diagnostic and (args.sensory_current_scale == 1.0 or args.field_mode != "smooth_boundary"):
+        raise ValueError("the live scale diagnostic requires a non-unit scale and smooth-boundary field")
     if args.tanimoto_awb_current_scale != 1.0 and not args.tanimoto_temporal_odor_adapter:
         raise ValueError("AWB current scaling requires --tanimoto-temporal-odor-adapter")
     if args.cheng_awb_intensity_adapter and args.tanimoto_temporal_odor_adapter:
         raise ValueError("use one AWB transduction/history adapter per run to prevent double counting")
+    if args.m1_glr_adapter and args.mellem_ash_ava_adapter:
+        raise ValueError("M1 and Mellem adapters share a replacement engine; run them as separate conditions")
 
     launched_source_hashes = {
         "runner": sha256(Path(__file__).resolve()),
@@ -179,6 +189,36 @@ def main() -> None:
     stim[:min(len(preset), nsteps)] = preset[:min(len(preset), nsteps)]
     if args.input == "no_input":
         stim.fill(0)
+    direct_stimulus_manifest = None
+    if args.direct_stimulus_profile:
+        from module.worm.ModWorm_Official_Neural_Stimuli.src.official_stimuli import (
+            build_profile,
+        )
+        registry = json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]
+        neuron_indices = {n["name"]: int(n["index"]) for n in registry}
+        profile = build_profile(args.direct_stimulus_profile, dt=dt, duration_s=duration,
+                                neuron_indices=neuron_indices,
+                                preset_loader=lambda key: np.load(VENDOR_ROOT / PRESET_BY_INPUT[key]))
+        for event in profile["events"]:
+            targets = event["targets"]
+            start_i, stop_i = round(event["start_s"] / dt), round(event["stop_s"] / dt)
+            if start_i < 0 or stop_i > nsteps or stop_i <= start_i:
+                raise ValueError(f"direct stimulus event outside run: {event}")
+            if "source_preset" in event:
+                source = np.asarray(event["source_preset"], dtype=float)
+                if source.shape != (stop_i - start_i,):
+                    raise ValueError(f"direct stimulus waveform length mismatch for {event['profile_event']}")
+                for name in targets:
+                    stim[start_i:stop_i, neuron_indices[name]] += source
+            else:
+                for name, value_pA in event["currents_pA"].items():
+                    if name not in targets:
+                        raise ValueError(f"current target is not declared: {name}")
+                    stim[start_i:stop_i, neuron_indices[name]] += float(value_pA)
+        direct_stimulus_manifest = profile["manifest"]
+        direct_stimulus_manifest["resolved_target_indices_zero_based"] = {
+            name: neuron_indices[name] for name in sorted({name for e in profile["events"] for name in e["targets"]})
+        }
     protocol_window = None
     sensory_q = np.zeros(nsteps, dtype=float)
     sensory_adaptation = np.zeros(nsteps, dtype=float)
@@ -304,6 +344,11 @@ def main() -> None:
                                "combination": "samplewise additive with posterior-touch start input; overlap is recorded from actual input array",
                                "official_condition_reproduction": False}
 
+    if direct_stimulus_manifest is not None:
+        direct_stimulus_manifest["final_external_input_sha256"] = hashlib.sha256(
+            np.asarray(stim, dtype="<f8").tobytes()).hexdigest()
+        direct_stimulus_manifest["base_input_source"] = args.input
+
     # The upstream function requests a sheet title absent from the source workbook.
     import pandas as pd  # noqa: PLC0415
     sheets = pd.ExcelFile(workbook).sheet_names
@@ -361,6 +406,24 @@ def main() -> None:
                          "glr1_tau_s": 0.15, "glr5_tau_s": 1.5,
                          "glr1_weight": 0.7, "glr5_weight": 0.3}
     neuron_names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+    if args.mellem_ash_ava_adapter:
+        from module.worm.Mellem_2002_ASH_AVA_Glutamatergic.src.ash_ava_adapter import (
+            cook_adapter_spec,
+        )
+        edges = []
+        for source in ("ASHL", "ASHR"):
+            for target in ("AVAL", "AVAR"):
+                si, ti = neuron_names[source], neuron_names[target]
+                if nn.network_Chemical[0, ti, si] != 0:
+                    edges.append((source, target, si, ti))
+        if not edges:
+            raise RuntimeError("Mellem adapter enabled but no Cook ASH->AVA edge exists")
+        # Reuse the existing single-edge receptor replacement engine.  Only the
+        # fast GLR-1/2-like state is active; the source gives receptor dependence
+        # but not a kinetic parameterization, so tau is explicitly assumed.
+        nn.m1_adapter = cook_adapter_spec(
+            [edge[2] for edge in edges], [edge[3] for edge in edges])
+        nn.mellem_adapter = {"enabled": True, "edges": [[e[0], e[1]] for e in edges]}
     if args.m3_saa_smd_adapter:
         cell_groups = {
             "saa_dorsal_indices": ("SAADL", "SAADR"),
@@ -458,6 +521,7 @@ def main() -> None:
                 ["ASHL", "RIAL"], ["ASHR", "AIBR"], ["ASHR", "RIAR"],
                 ["AWBL", "RIAL"], ["AWBR", "RIAR"], ["AIBR", "RIAL"],
                 ["RIAL", "RIVL"], ["RIAL", "RIVR"], ["RIAR", "RIVL"],
+                ["ASHL", "AVAL"], ["ASHL", "AVAR"], ["ASHR", "AVAL"], ["ASHR", "AVAR"],
             ]
             sensory_field["pathway_edge_indices"] = [[names[src], names[dst]]
                                                        for src, dst in sensory_field["pathway_chemical_edges"]]
@@ -580,6 +644,8 @@ def main() -> None:
         "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
         "official_condition_modified": bool(
             (dynamic_sensory and args.sensory_threshold_mode == "exclude") or
+            args.sensory_current_scale != 1.0 or
+            bool(direct_stimulus_manifest) or
             args.tanimoto_temporal_odor_adapter or
             args.cheng_awb_intensity_adapter or
             (sensory_replay is not None) or
@@ -588,12 +654,14 @@ def main() -> None:
             "preset_prefix_only": bool(args.input != "no_input" and duration < original_duration),
             "sensory_current_excluded_from_Vth": bool(dynamic_sensory and args.sensory_threshold_mode == "exclude"),
             "sensory_current_scale_diagnostic_only": args.sensory_current_scale,
+            "live_sensory_scale_diagnostic": bool(args.allow_live_sensory_scale_diagnostic),
             "tanimoto_awb_current_scale_diagnostic_only": args.tanimoto_awb_current_scale if args.tanimoto_temporal_odor_adapter else None,
             "pathway_current_recording": bool(args.record_sensory_pathway_currents),
             "derived_temporal_odor_module": bool(args.tanimoto_temporal_odor_adapter),
             "derived_cheng_awb_intensity_module": bool(args.cheng_awb_intensity_adapter),
             "saved_sensory_current_offline_replay": sensory_replay is not None,
-            "official_full_condition_reproduction": False if (sensory_replay is not None or args.tanimoto_temporal_odor_adapter or args.cheng_awb_intensity_adapter or (args.input != "no_input" and duration < original_duration)) else None,
+            "direct_stimulus_profile": args.direct_stimulus_profile,
+            "official_full_condition_reproduction": False if (args.sensory_current_scale != 1.0 or direct_stimulus_manifest or sensory_replay is not None or args.tanimoto_temporal_odor_adapter or args.cheng_awb_intensity_adapter or (args.input != "no_input" and duration < original_duration)) else None,
         },
         "runner_source_sha256": launched_source_hashes["runner"],
         "julia_runtime": julia_runtime,
@@ -632,6 +700,15 @@ def main() -> None:
             "invalid_when": ["q is not a monotonic concentration proxy", "W-N03 material is assumed identical to IAA without evidence", "calibrated concentration-to-pA mapping is required"],
         },
         "protocol_window": protocol_window,
+        "direct_stimulus_profile": direct_stimulus_manifest,
+        "mellem_ash_ava_adapter": {
+            "enabled": bool(args.mellem_ash_ava_adapter),
+            "source": "Mellem et al. 2002 / Piggott et al. 2011, ASH-AVA glutamatergic transmission and GLR-1/GLR-2-dependent AVA currents",
+            "targets": [[e[0], e[1]] for e in edges] if args.mellem_ash_ava_adapter else [],
+            "action": "replace each existing ASH->AVA Cook edge once with a first-order fast receptor-open state that follows the ASH gate linearly; retained Cook conductance; 0 mV reversal",
+            "assumptions": ["ASH gate is a glutamate-release proxy", "linear receptor occupancy and 0.15 s receptor-state tau are not specified by the cited experiments", "GLR-1/2 receptor state is represented by one normalized proxy", "not calibrated to W-N03 material"],
+            "source_scope": "nose touch / optogenetic ASH activation, not the current W-N03 material",
+        },
         "m1_glr_adapter": {"enabled": bool(args.m1_glr_adapter),
             "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py"),
             "source_targets": [[edge[0], edge[1]] for edge in m1_edges],

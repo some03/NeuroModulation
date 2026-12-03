@@ -1,0 +1,20 @@
+{
+  "module_id": "cuda_body_axis_kinematics",
+  "version": "0.1.0",
+  "category": "gpu_analysis_backend",
+  "purpose": "CUDA implementation of the same live body-axis projected COM velocity used in the Cook/PPC analysis, plus COM coordinates from raw unsmoothed body positions.",
+  "inputs": {
+    "x_body_native": "time x segment unsmoothed body coordinates",
+    "y_body_native": "time x segment unsmoothed body coordinates",
+    "body_length_native": "sum of official body segment lengths",
+    "dt_s": "saved coupling interval"
+  },
+  "outputs": {
+    "velocity_body_lengths_per_s": "COM finite-difference velocity projected onto the average instantaneous head-to-tail axis for each adjacent time pair",
+    "center_of_mass_native": "per-time average of raw body segment positions"
+  },
+  "units": "native Cook/PPC body length and simulation seconds; no biological calibration implied",
+  "implementation": "CUDA C++ kernel compiled with the node nvcc and called via ctypes; no new Python or Julia package dependency",
+  "verification": "Executed on the allocated NVIDIA H100 NVL; output compared against the equivalent NumPy calculation with maximum absolute error recorded in the result report.",
+  "scope_limit": "GPU accelerates post-run kinematic metrics only. The modWorm CVODE_BDF neural solver and Tsit5 body solver remain CPU-only."
+}

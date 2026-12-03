@@ -285,6 +285,7 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         vars_NN_nv["m1_glr5_tau_s"] = float(m1_adapter.get("glr5_tau_s", 1.5))
         vars_NN_nv["m1_glr1_weight"] = float(m1_adapter.get("glr1_weight", 0.7))
         vars_NN_nv["m1_glr5_weight"] = float(m1_adapter.get("glr5_weight", 0.3))
+        vars_NN_nv["m1_glr1_mode"] = str(m1_adapter.get("glr1_mode", "thresholded"))
 
     m3_adapter = getattr(NN_nv, "m3_adapter", None)
     if m3_adapter is not None:
@@ -548,7 +549,7 @@ Main.eval("""
                 for j in eachindex(NN_nv.m1_source_indices)
                     src, dst = NN_nv.m1_source_indices[j], NN_nv.m1_target_indices[j]
                     drive = clamp(integration_prep.s_solution[k, src], 0.0, 1.0)
-                    glr1_target = drive / (0.25 + drive)
+                    glr1_target = NN_nv.m1_glr1_mode == "linear_gate" ? drive : drive / (0.25 + drive)
                     glr5_target = drive^2 / (0.65^2 + drive^2)
                     integration_prep.m1_glr1[k+1, j] = integration_prep.m1_glr1[k, j] + NN_nv.timescale / NN_nv.m1_glr1_tau_s * (glr1_target - integration_prep.m1_glr1[k, j])
                     integration_prep.m1_glr5[k+1, j] = integration_prep.m1_glr5[k, j] + NN_nv.timescale / NN_nv.m1_glr5_tau_s * (glr5_target - integration_prep.m1_glr5[k, j])

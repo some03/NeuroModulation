@@ -1,0 +1,38 @@
+{
+  "module_id": "mellem_2002_ash_ava_glutamatergic",
+  "version": "0.1.0",
+  "category": "additional_synaptic_transmission_hypothesis",
+  "species": "Caenorhabditis elegans",
+  "source": "Mellem et al. (2002), Neuron 36:933-944, doi:10.1016/S0896-6273(02)01091-1; Piggott et al. (2011), Nature Methods 8:865-871, doi:10.1038/nmeth.1673",
+  "source_scope": "ASH activation recruits glutamatergic transmission to AVA; GLR-1/GLR-2-dependent glutamate currents are detected in AVA. Experiments use nose touch/optogenetic ASH activation, not W-N03 chemical identity.",
+  "inputs": {
+    "presynaptic_cells": ["ASHL", "ASHR"],
+    "presynaptic_release_proxy": "existing Cook ASH gate",
+    "postsynaptic_cells": ["AVAL", "AVAR"]
+  },
+  "state": "First-order normalized fast ionotropic-receptor open proxy follows the existing ASH gate linearly, tau=0.15 s (implementation assumption; kinetics are not source-calibrated).",
+  "outputs": {
+    "action": "replace each nonzero existing ASH->AVA Cook chemical edge once with retained Cook conductance and receptor-state current",
+    "reversal_potential": "0 mV proxy, consistent with reported AVA glutamatergic current reversal near 0 mV"
+  },
+  "connection": "Optional Cook/PPC adapter; OFF leaves the original Cook edge untouched. Does not directly stimulate AVA, RIV, motor neurons, muscle, or body.",
+  "assumptions": [
+    "ASH gate is a glutamate-release proxy.",
+    "A single linear GLR-1/GLR-2-like state represents receptor kinetics without adding an amplitude gain.",
+    "0.15 s is borrowed as a fast illustrative timescale, not measured for ASH->AVA.",
+    "Retained Cook edge conductance is an implementation choice and may not equal a physiological receptor conductance.",
+    "Nose-touch/optogenetic ASH findings are applied to the uncalibrated W-N03 sensory current only as a hypothesis."
+  ],
+  "invalid_when": [
+    "The local Cook ASH->AVA edge is absent.",
+    "The W-N03 substance does not activate ASH in the source-relevant manner.",
+    "A calibrated glutamate-release and receptor-current waveform is required."
+  ],
+  "verification": {
+    "implementation": "implemented using the existing single-edge replacement machinery",
+    "comparison": "matched seed 8202027, 22 s, standard-tolerance live W-N03 field; frontend/Mellem OFF, Mellem ON, and a separate 500x ASH-current scale diagnostic",
+    "observed": "At 1x, cumulative q exposure increased from 7.983 q s OFF to 9.244 q s ON; this adapter did not demonstrate avoidance. At 500x diagnostic scale, exposure was 0.3517 q s, which is not physiological calibration or mechanism validation.",
+    "behavior": "backward fraction and current body-axis velocity are reported separately from turning and exposure; avoidance remains unverified",
+    "biological_validation": "not_claimed"
+  }
+}
