@@ -1,0 +1,17 @@
+{
+  "module_id": "kramer_2026_olfactory_turn_sequence_observer",
+  "version": "0.1.0",
+  "category": "additional_B_observation_component",
+  "species": "Caenorhabditis elegans",
+  "source": "Kramer et al. (2026), Nature Neuroscience 29:1408–1424, doi:10.1038/s41593-026-02257-5",
+  "source_scope": "During olfactory navigation the authors report activity sequences across SMB/SAA, RMD/SAA, and RMD/SMD/RIV, with sensory/turn-angle-related activity and tyramine coordination.",
+  "inputs": {"q": "relative concentration proxy", "neural_activity": "normalized SMB, SAA, RMD, SMD, RIV activity traces"},
+  "states": {"q_history": "previous q sample", "last_phase": "read-only observed phase", "sequence_index": "count of ordered phase transitions"},
+  "outputs": {"dq_proxy": "per-second q difference", "sequence_phase": "observational category; does not drive motor cells", "ordered_transition": "boolean observed phase-order transition"},
+  "targets": ["analysis record only; no Cook/PPC target"],
+  "units_and_scales": "q and activity normalized; dq proxy in s^-1. thresholds and history constant are diagnostic assumptions.",
+  "time_space": "sampled time series; no spatial gradient supplied to the neural/control path",
+  "connection": "read-only observer; no forced reversal/turn/steering current",
+  "assumptions": ["normalization of activity", "event thresholds", "mapping sequence phases from published ordering"],
+  "verification": {"implementation": "implemented", "component": "run on synthetic ordered trace", "cook_integration": "not_run; current Cook outputs do not contain the complete required steering population in matched fluorescence units", "behavior": "not_evaluated", "biological_validation": "not_claimed"}
+}

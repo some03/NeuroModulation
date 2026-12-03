@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "seed": 8202027,
+  "baseline": "modWorm Cook/PPC 10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "w_n03": "existing G=0/G=5 outputs reused; no W-N03 rerun",
+  "v1_no_touch_attempt": "blocked before solver start: Julia executable not found in execution PATH",
+  "v2": "existing W-N03 transmission_diagnostic_20261203/stage_comparison.csv reused; B07 direct-touch comparison remains separate path",
+  "v3": {
+    "dt_s": 0.05,
+    "profile": "constant 0.3 -> ramp 0.3..0.9 -> ramp 0.9..0.3 -> constant 0.3",
+    "gain_pA": 5.0,
+    "tau_s": 2.0,
+    "alpha": 0.5,
+    "status": "standalone frontend probe; not closed-loop behavior"
+  },
+  "m1": "synthetic normalized release low=0.25/high=0.9, 2 s pulse; component only",
+  "m2": "same RIM pulse under deprivation proxy 0 vs 1; component only; all scales assumed",
+  "m3": "synthetic SMB/SAA/RMD/SMD/RIV order passed through read-only observer",
+  "outputs": [
+    "deliverables/report.md",
+    "deliverables/data.csv",
+    "deliverables/result.gif"
+  ],
+  "not_claimed": [
+    "official example reproduction",
+    "Cook/PPC integration of M1-M3",
+    "odor avoidance success",
+    "biological validation"
+  ]
+}

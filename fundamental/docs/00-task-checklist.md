@@ -140,6 +140,20 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 - [x] W-N02：q→ASH電流→Cook入力のON/G=0を同seedで短時間実行する。
 - [x] W-N03：current unsmoothed body stateを読む0.01 s field hookをCook/PPCへ接続し、G=0/G=5を実行。閉ループ接続は達成、最小回避傾向は未達。
 
+### 08-6補足：診断・候補モジュール（2026-12-03）
+
+| 判定 | 作業 | 最小応答の確認 | 公式条件の再現・統合 |
+|---|---|---|---|
+| △ | V1 刺激と初期過渡の分離 | 既存同seed no-touchとの冒頭後退を記述。身体・筋の初期状態が不一致で因果判定には使えず | 同じ全初期状態からのno-touch/touch実行はJulia不在でsolver起動できず、未確認 |
+| ☑ | V2 W-N03伝達診断 | 既存G=0/G=5のq、ASH/AIB、command interneurons、運動神経、筋、体軸速度を同じ時刻基準で記録。差が先に縮む段階をASHのVth/gate変換と特定 | 既存Cook出力解析。edge別電流は未記録。追加候補をCookへ統合した再現ではない |
+| ☑ | V3 濃度レベル・変化・履歴 | q一定/増加/低下を分けて感覚adapterの履歴状態と電流を実行。現行状態は低域フィルタ履歴で、符号付きdq/dtは入力されない | 独立部品確認。位置更新・環境閉ループ・回避の再現ではない |
+| ☑ | M1 GLR-1/GLR-5→AIB | Zou 2018のキニーネ文脈に対応する高速/低速proxyと細胞内Ca proxyを低/高入力で実行 | 無次元の仮定部品のみ。キニーネ公式条件・Cook接続・W-N03効果は未確認 |
+| ☑ | M2 RIM/tyramine/TYRA-2→ASH | 同じRIM入力でfood-deprivation proxy 0/1を比較し、release/occupancy/gain出力を確認 | 由来文脈はfood odor＋高浸透圧。現行式は仮定、論文モデル再現・Cook接続なし |
+| ☑ | M3 嗅覚旋回系列observer | SMB/SAA/RMD/SMD/RIVの合成活動順をread-only観測し、段階ラベルを出力 | 合成系列のみ。神経電流・操舵指令なし。生体系列/Cook統合は未確認 |
+| ☑ | 08-6最小完了 | 伝達が縮む箇所、場履歴の限界、追加候補の作用先・根拠・仮定を記録 | 生物学的妥当性・公式例完全再現・W-N03忌避は未達のまま区別 |
+
+詳細は[`08-6 result handoff`](../../results/08-6_diagnostics_20261203/deliverables/report.md)、統合データとGIFも同ディレクトリ。実行時設定は`results/08-6_diagnostics_20261203/manifest.json`。handoffはレポート・データ・GIFの3ファイルとし、内部manifestは親ディレクトリに保持。
+
 今回の実施結果は各項目の`results/W-*/handoff.md`に保存する。今回の5件以外の未チェック機能は本依頼の対象外とする。
 
 2026-12-03追試では、前進開始preset配列の厳密な最終非ゼロが6.75 s（|I|>1e−9 pAは5.39 sまで）と確認された。A/B/Cを同一seed・同一初期状態hash・22 sで実行し、追加刺激を8 sに置いた。Aに対する追加入力との重複は0 sampleで、厳密なゼロ区間は1.24 s。Bは元のgentle anterior波形、CはALML元波形をALML/R・AVMへ与えた派生条件（AVM写像は仮定）で、両方とも8–9 sに短い現在体軸後退を確認。W-N03は再実行せず既存出力の伝達段階を解析し、回避行動は未確認のまま維持する。証拠は`results/W-B07B08/input_nonoverlap_20261203/`と`results/W-N03/transmission_analysis/`。

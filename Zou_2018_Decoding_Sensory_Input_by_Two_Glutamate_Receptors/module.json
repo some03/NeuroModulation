@@ -1,0 +1,17 @@
+{
+  "module_id": "zou_2018_glr1_glr5_aib_quinine",
+  "version": "0.1.0",
+  "category": "additional_A_hypothesis_component",
+  "species": "Caenorhabditis elegans",
+  "source": "Zou et al. (2018), Nature Communications 9:4311, doi:10.1038/s41467-018-06819-5",
+  "source_scope": "GLR-1 in AIB contributes to quinine/ASH-input reversal initiation; GLR-5 contributes to sustained AIB calcium signaling and reversal duration in high-quinine conditions.",
+  "inputs": {"glutamate_drive": "normalized 0..1 ASH-to-AIB release proxy; not calibrated concentration"},
+  "states": {"glr1": "fast receptor occupancy, unitless", "glr5": "slow receptor occupancy, unitless", "store_ca": "intracellular calcium proxy, unitless"},
+  "outputs": {"glr1_drive": "unitless fast AIB excitatory proxy", "glr5_ca": "unitless sustained AIB calcium proxy"},
+  "targets": ["AIB (proxy state, not Cook membrane voltage)"],
+  "units_and_scales": "All component outputs and gains are dimensionless assumptions. No pA or Cook conductance is inferred.",
+  "time_space": "discrete component update; local AIB proxy; illustrative time constants are assumptions",
+  "connection": "standalone, not connected to Cook/PPC; receptor-specific synaptic current is not separately represented in current Cook runner",
+  "assumptions": ["normalized glutamate drive", "occupancy half-scale", "fast/slow time constants", "store decay and gain"],
+  "verification": {"implementation": "implemented", "component": "run once with low/high pulse", "cook_integration": "not_run", "behavior": "not_evaluated", "biological_validation": "not_claimed"}
+}
