@@ -109,8 +109,16 @@ def main() -> None:
                     help="enable derived RIM tyramine/FLP-18 AVB and muscle proxies from Florman et al. 2022")
     ap.add_argument("--tanimoto-temporal-odor-adapter", action="store_true",
                     help="enable derived AWB leaky integration of live odor decreases; no direct behavior command")
+    ap.add_argument("--cheng-awb-intensity-adapter", action="store_true",
+                    help="enable a source-informed, assumption-bearing intensity/opposite-polarity AWB current mapping")
     ap.add_argument("--sensory-replay-npz", default=None,
                     help="offline diagnostic replay of saved sensory_current_pA (N×2) and optional q/adaptation arrays")
+    ap.add_argument("--sensory-current-scale", type=float, default=1.0,
+                    help="diagnostic multiplier for a replayed ASH sensory-current waveform")
+    ap.add_argument("--tanimoto-awb-current-scale", type=float, default=1.0,
+                    help="diagnostic multiplier for the Tanimoto AWB current waveform")
+    ap.add_argument("--record-sensory-pathway-currents", action="store_true",
+                    help="save selected Cook chemical-edge and net chemical/electrical currents")
     ap.add_argument("--allow-truncated-preset", action="store_true",
                     help="explicitly run a short prefix of an official input preset as a derived condition")
     ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default="none")
@@ -124,6 +132,16 @@ def main() -> None:
     ap.add_argument("--atol-body", type=float, default=1e-3)
     ap.add_argument("--out", default="results/locomotion08_4/official_cook_baseline/cli_run")
     args = ap.parse_args()
+    if not np.isfinite(args.sensory_current_scale) or args.sensory_current_scale < 0:
+        raise ValueError("sensory current scale must be finite and nonnegative")
+    if not np.isfinite(args.tanimoto_awb_current_scale) or args.tanimoto_awb_current_scale < 0:
+        raise ValueError("AWB current scale must be finite and nonnegative")
+    if args.sensory_current_scale != 1.0 and not args.sensory_replay_npz:
+        raise ValueError("sensory current scaling is a replay diagnostic; provide --sensory-replay-npz")
+    if args.tanimoto_awb_current_scale != 1.0 and not args.tanimoto_temporal_odor_adapter:
+        raise ValueError("AWB current scaling requires --tanimoto-temporal-odor-adapter")
+    if args.cheng_awb_intensity_adapter and args.tanimoto_temporal_odor_adapter:
+        raise ValueError("use one AWB transduction/history adapter per run to prevent double counting")
 
     launched_source_hashes = {
         "runner": sha256(Path(__file__).resolve()),
@@ -368,7 +386,17 @@ def main() -> None:
             "tau_s": 25.0,
             "gain_pA": 5.0,
             "q_span": 1.0,
+            "current_scale": args.tanimoto_awb_current_scale,
             "component_path": str((PROJECT_ROOT / "module/worm/Tanimoto_2017_Temporal_Odor_Avoidance/src/temporal_odor_response.jl").resolve()),
+        }
+    if args.cheng_awb_intensity_adapter:
+        nn.cheng_awb_intensity_adapter = {
+            "enabled": True,
+            "awb_indices": [neuron_names["AWBL"], neuron_names["AWBR"]],
+            "gain_pA": 5.0,
+            "q_midpoint": 0.5,
+            "slope_per_q": 12.0,
+            "component_path": str((PROJECT_ROOT / "module/worm/Cheng_2021_AWB_Intensity_Transduction/src/awb_intensity_response.jl").resolve()),
         }
     n_inter.init_vth_Linear(nn)
     mb.fluid_Viscosity = 0.001
@@ -389,6 +417,7 @@ def main() -> None:
             raise ValueError("field normal must be unit length and width positive")
         sensory_field = {"enabled": True, "indices": [names["ASHL"], names["ASHR"]],
                          "gain_pA": args.sensory_gain_pA, "tau_s": 2.0, "alpha": 0.5,
+                         "current_scale": args.sensory_current_scale,
                          "include_sensory_in_threshold": args.sensory_threshold_mode == "include",
                          "normal_x": nx, "normal_y": ny,
                          "boundary_native": args.field_boundary_native,
@@ -413,10 +442,25 @@ def main() -> None:
                 "targets": ["AWBL", "AWBR"],
                 "tau_s": 25.0,
                 "gain_pA_per_cell": 5.0,
+                "diagnostic_current_scale": args.tanimoto_awb_current_scale,
                 "q_span": 1.0,
-                "input": "leaky integration of negative q derivative sampled from current live head position",
+                "input": ("leaky integration of negative q derivative from a fixed saved q trace (offline replay diagnostic)"
+                          if sensory_replay is not None else "leaky integration of negative q derivative sampled from current live head position"),
                 "mapping_scope": "derived assumption; source reports 2-nonanone AWB calcium dynamics, not W-N03 current mapping",
             }
+        if args.record_sensory_pathway_currents:
+            sensory_field["record_pathway_currents"] = True
+            sensory_field["pathway_cells"] = ["ASHL", "ASHR", "AWBL", "AWBR", "AIBL", "AIBR",
+                                               "RIAL", "RIAR", "RIVL", "RIVR", "AVAL", "AVAR",
+                                               "AVBL", "AVBR", "VB01", "VD01"]
+            sensory_field["pathway_cell_indices"] = [names[n] for n in sensory_field["pathway_cells"]]
+            sensory_field["pathway_chemical_edges"] = [
+                ["ASHL", "RIAL"], ["ASHR", "AIBR"], ["ASHR", "RIAR"],
+                ["AWBL", "RIAL"], ["AWBR", "RIAR"], ["AIBR", "RIAL"],
+                ["RIAL", "RIVL"], ["RIAL", "RIVR"], ["RIAR", "RIVL"],
+            ]
+            sensory_field["pathway_edge_indices"] = [[names[src], names[dst]]
+                                                       for src, dst in sensory_field["pathway_chemical_edges"]]
     sol = ppc.run_network_julia(
         nn, mb, stim, rtol_nv=args.rtol_nv, atol_nv=args.atol_nv,
         rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field)
@@ -506,6 +550,9 @@ def main() -> None:
         current_body_axis_unit=current_axis, sensory_q=sensory_q_saved,
         sensory_adaptation=sensory_adaptation_saved, sensory_current_pA=sensory_current_saved,
         sensory_head_position_native=sensory_head_position_saved,
+        sensory_path_cell_chemical_current_pA=np.asarray(sol["sensory_path_cell_chemical_current_pA"]),
+        sensory_path_cell_gap_current_pA=np.asarray(sol["sensory_path_cell_gap_current_pA"]),
+        sensory_path_edge_current_pA=np.asarray(sol["sensory_path_edge_current_pA"]),
         m1_glr1_receptor_state=np.asarray(sol["m1_glr1"]),
         m1_glr5_receptor_state=np.asarray(sol["m1_glr5"]),
         m1_original_edge_current_pA=np.asarray(sol["m1_original_edge_current_pA"]),
@@ -514,6 +561,9 @@ def main() -> None:
         tanimoto_awb_integrator_state=np.asarray(sol["tanimoto_awb_integrator_state"]),
         tanimoto_awb_current_pA=np.asarray(sol["tanimoto_awb_current_pA"]),
         tanimoto_q_derivative_per_s=np.asarray(sol["tanimoto_q_derivative_per_s"]),
+        cheng_awb_low_branch=np.asarray(sol["cheng_awb_low_branch"]),
+        cheng_awb_high_branch=np.asarray(sol["cheng_awb_high_branch"]),
+        cheng_awb_current_pA=np.asarray(sol["cheng_awb_current_pA"]),
         florman_tyramine_state=np.asarray(sol["florman_tyramine"]),
         florman_flp18_state=np.asarray(sol["florman_flp18"]),
         florman_avb_current_pA=np.asarray(sol["florman_avb_current_pA"]))
@@ -531,14 +581,19 @@ def main() -> None:
         "official_condition_modified": bool(
             (dynamic_sensory and args.sensory_threshold_mode == "exclude") or
             args.tanimoto_temporal_odor_adapter or
+            args.cheng_awb_intensity_adapter or
             (sensory_replay is not None) or
             (args.input != "no_input" and duration < original_duration)),
         "condition_derivation": {
             "preset_prefix_only": bool(args.input != "no_input" and duration < original_duration),
             "sensory_current_excluded_from_Vth": bool(dynamic_sensory and args.sensory_threshold_mode == "exclude"),
+            "sensory_current_scale_diagnostic_only": args.sensory_current_scale,
+            "tanimoto_awb_current_scale_diagnostic_only": args.tanimoto_awb_current_scale if args.tanimoto_temporal_odor_adapter else None,
+            "pathway_current_recording": bool(args.record_sensory_pathway_currents),
             "derived_temporal_odor_module": bool(args.tanimoto_temporal_odor_adapter),
+            "derived_cheng_awb_intensity_module": bool(args.cheng_awb_intensity_adapter),
             "saved_sensory_current_offline_replay": sensory_replay is not None,
-            "official_full_condition_reproduction": False if (sensory_replay is not None or args.tanimoto_temporal_odor_adapter or (args.input != "no_input" and duration < original_duration)) else None,
+            "official_full_condition_reproduction": False if (sensory_replay is not None or args.tanimoto_temporal_odor_adapter or args.cheng_awb_intensity_adapter or (args.input != "no_input" and duration < original_duration)) else None,
         },
         "runner_source_sha256": launched_source_hashes["runner"],
         "julia_runtime": julia_runtime,
@@ -554,10 +609,27 @@ def main() -> None:
             "target_indices_zero_based": [neuron_names["AWBL"], neuron_names["AWBR"]] if args.tanimoto_temporal_odor_adapter else [],
             "tau_s": 25.0 if args.tanimoto_temporal_odor_adapter else None,
             "gain_pA_per_cell": 5.0 if args.tanimoto_temporal_odor_adapter else None,
+            "diagnostic_current_scale": args.tanimoto_awb_current_scale if args.tanimoto_temporal_odor_adapter else None,
             "q_span": 1.0 if args.tanimoto_temporal_odor_adapter else None,
-            "action": "bounded leaky integral of negative live q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command",
+            "action": ("bounded leaky integral of negative replayed q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command"
+                       if sensory_replay is not None else "bounded leaky integral of negative live q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command"),
             "assumptions": ["relative q substitutes for source 2-nonanone concentration", "state maps calcium response to normalized 0..1 proxy", "gain maps proxy to pA and is uncalibrated", "bilateral input symmetry"] if args.tanimoto_temporal_odor_adapter else [],
             "invalid_when": ["q is not an aversive-odor proxy", "source odor identity is assumed without evidence", "a calibrated receptor/current conversion is required"],
+        },
+        "cheng_awb_intensity_adapter": {
+            "enabled": bool(args.cheng_awb_intensity_adapter),
+            "source": "Cheng et al. 2021, Frontiers in Molecular Neuroscience 14:748214, doi:10.3389/fnmol.2021.748214",
+            "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Cheng_2021_AWB_Intensity_Transduction/src/awb_intensity_response.jl"),
+            "targets": ["AWBL", "AWBR"] if args.cheng_awb_intensity_adapter else [],
+            "target_indices_zero_based": [neuron_names["AWBL"], neuron_names["AWBR"]] if args.cheng_awb_intensity_adapter else [],
+            "input": "live unsmoothed head q from the W-N01/W-N02 field front end",
+            "outputs": "opposing low-q inward and high-q outward current proxies summed into Cook external current at AWBL/AWBR",
+            "gain_pA_per_cell": 5.0 if args.cheng_awb_intensity_adapter else None,
+            "q_midpoint": 0.5 if args.cheng_awb_intensity_adapter else None,
+            "slope_per_q": 12.0 if args.cheng_awb_intensity_adapter else None,
+            "action": "per-step AWB external current; downstream Cook connectome and body determine movement; no directional controller",
+            "assumptions": ["W-N03 relative q substitutes for source IAA concentration", "q=0.5 approximates crossover between tested low/high IAA concentrations", "sigmoid slope 12 per q and ±5 pA/cell are implementation assumptions", "bilateral AWBL/AWBR symmetric mapping", "source IAA results do not establish the same mapping for W-N03 material" ] if args.cheng_awb_intensity_adapter else [],
+            "invalid_when": ["q is not a monotonic concentration proxy", "W-N03 material is assumed identical to IAA without evidence", "calibrated concentration-to-pA mapping is required"],
         },
         "protocol_window": protocol_window,
         "m1_glr_adapter": {"enabled": bool(args.m1_glr_adapter),
@@ -589,11 +661,23 @@ def main() -> None:
         "sensory_replay": ({"source": sensory_replay["source"],
             "source_sha256": sha256(Path(sensory_replay["source"])),
             "current_trace_sha256": hashlib.sha256(np.asarray(sensory_replay["current"], dtype="<f8").tobytes()).hexdigest(),
+            "diagnostic_current_scale": args.sensory_current_scale,
+            "current_targets": ["ASHL", "ASHR"],
             "online_body_sampling": False} if sensory_replay else None),
+        "sensory_pathway_current_diagnostic": ({
+            "cells": sensory_field["pathway_cells"],
+            "cell_indices_zero_based": sensory_field["pathway_cell_indices"],
+            "chemical_edge_source_target": sensory_field["pathway_chemical_edges"],
+            "chemical_edge_indices_zero_based_source_target": sensory_field["pathway_edge_indices"],
+            "chem_current_sign": "positive is effective inward/depolarizing current in Cook dv equation",
+            "gap_current_sign": "positive is effective inward/depolarizing current in Cook dv equation",
+            "edge_current_sign": "positive is effective inward/depolarizing current at the receiving cell",
+            "last_sample_recorded": "nsteps-1 neural coupling evaluations; final saved state has no following neural step",
+        } if args.record_sensory_pathway_currents else None),
         "effective_input_sha256": hashlib.sha256(np.asarray(stim, dtype="<f8").tobytes()).hexdigest(),
         "initial_state_sha256": initial_state_hash.hexdigest(),
         "environment_field": environment_field_manifest,
-        "environment_sampling_position": ("head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step" if dynamic_sensory else None),
+        "environment_sampling_position": (("fixed saved q/current replay; no online body-to-field feedback" if sensory_replay is not None else "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step") if dynamic_sensory else None),
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,

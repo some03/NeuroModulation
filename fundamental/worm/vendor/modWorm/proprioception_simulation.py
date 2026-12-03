@@ -229,6 +229,11 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         vars_NN_nv["env_sensory_indices"] = np.asarray(sensory_field["indices"], dtype=int) + 1
         vars_NN_nv["env_threshold_includes_sensory"] = bool(
             sensory_field.get("include_sensory_in_threshold", True))
+        vars_NN_nv["env_sensory_current_scale"] = float(sensory_field.get("current_scale", 1.0))
+        vars_NN_nv["env_pathway_cell_indices"] = np.asarray(
+            sensory_field.get("pathway_cell_indices", []), dtype=int) + 1
+        vars_NN_nv["env_pathway_edge_indices"] = np.asarray(
+            sensory_field.get("pathway_edge_indices", []), dtype=int).reshape((-1, 2)) + 1
         vars_NN_nv["env_sensory_replay"] = "replay_current_pA" in sensory_field
         if vars_NN_nv["env_sensory_replay"]:
             for key in ("replay_current_pA", "replay_q", "replay_adaptation"):
@@ -253,9 +258,21 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         vars_NN_nv["tanimoto_awb_tau_s"] = float(temporal_odor["tau_s"])
         vars_NN_nv["tanimoto_awb_gain_pA"] = float(temporal_odor["gain_pA"])
         vars_NN_nv["tanimoto_q_span"] = float(temporal_odor["q_span"])
+        vars_NN_nv["tanimoto_awb_current_scale"] = float(temporal_odor.get("current_scale", 1.0))
         vars_NN_nv["tanimoto_awb_external_current"] = np.zeros(NN_nv.network_Size)
         component_path = json.dumps(str(temporal_odor["component_path"]))
         Main.eval(f'if !isdefined(Main, :TanimotoTemporalOdor); Base.include(Main, {component_path}); end')
+
+    cheng_awb = getattr(NN_nv, "cheng_awb_intensity_adapter", None)
+    if cheng_awb is not None:
+        vars_NN_nv["cheng_awb_intensity_enabled"] = bool(cheng_awb["enabled"])
+        vars_NN_nv["cheng_awb_indices"] = np.asarray(cheng_awb["awb_indices"], dtype=int) + 1
+        vars_NN_nv["cheng_awb_gain_pA"] = float(cheng_awb["gain_pA"])
+        vars_NN_nv["cheng_awb_q_midpoint"] = float(cheng_awb["q_midpoint"])
+        vars_NN_nv["cheng_awb_slope_per_q"] = float(cheng_awb["slope_per_q"])
+        vars_NN_nv["cheng_awb_external_current"] = np.zeros(NN_nv.network_Size)
+        component_path = json.dumps(str(cheng_awb["component_path"]))
+        Main.eval(f'if !isdefined(Main, :ChengAWBIntensity); Base.include(Main, {component_path}); end')
 
     m1_adapter = getattr(NN_nv, "m1_adapter", None)
     if m1_adapter is not None:
@@ -430,9 +447,15 @@ Main.eval("""
                 environment_adaptation = zeros(NN_nv.nsteps),
                 environment_ash_current = zeros(NN_nv.nsteps, 2),
                 environment_head_position_native = fill(NaN, NN_nv.nsteps, 2),
+                sensory_path_cell_chemical_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
+                sensory_path_cell_gap_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
+                sensory_path_edge_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_edge_indices) ? size(NN_nv.env_pathway_edge_indices, 1) : 0),
                 tanimoto_awb_integrator_state = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.tanimoto_awb_indices)) : zeros(NN_nv.nsteps, 0),
                 tanimoto_awb_current_pA = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.tanimoto_awb_indices)) : zeros(NN_nv.nsteps, 0),
                 tanimoto_q_derivative_per_s = hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) ? zeros(NN_nv.nsteps) : zeros(NN_nv.nsteps),
+                cheng_awb_low_branch = zeros(NN_nv.nsteps, hasproperty(NN_nv, :cheng_awb_indices) ? length(NN_nv.cheng_awb_indices) : 0),
+                cheng_awb_high_branch = zeros(NN_nv.nsteps, hasproperty(NN_nv, :cheng_awb_indices) ? length(NN_nv.cheng_awb_indices) : 0),
+                cheng_awb_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :cheng_awb_indices) ? length(NN_nv.cheng_awb_indices) : 0),
                 m1_glr1 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 m1_glr5 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 m1_original_edge_current_pA = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
@@ -568,6 +591,8 @@ Main.eval("""
                     end
                     current_l, current_r = current, current
                 end
+                current_l *= NN_nv.env_sensory_current_scale
+                current_r *= NN_nv.env_sensory_current_scale
                 fill!(NN_nv.env_sensory_current, 0.0)
                 NN_nv.env_sensory_current[NN_nv.env_sensory_indices[1]] = current_l
                 NN_nv.env_sensory_current[NN_nv.env_sensory_indices[2]] = current_r
@@ -580,13 +605,27 @@ Main.eval("""
                     awb_state = TanimotoTemporalOdor.leaky_decrease_step(previous_state,
                         previous_q, q, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
                         q_span=NN_nv.tanimoto_q_span)
-                    awb_current = TanimotoTemporalOdor.awb_current(awb_state, NN_nv.tanimoto_awb_gain_pA)
+                    awb_current = TanimotoTemporalOdor.awb_current(awb_state, NN_nv.tanimoto_awb_gain_pA) * NN_nv.tanimoto_awb_current_scale
                     integration_prep.tanimoto_q_derivative_per_s[k] = (q - previous_q) / NN_nv.timescale
                     for j in eachindex(NN_nv.tanimoto_awb_indices)
                         integration_prep.tanimoto_awb_integrator_state[k, j] = awb_state
                         integration_prep.tanimoto_awb_current_pA[k, j] = awb_current
                         i_ext_step[NN_nv.tanimoto_awb_indices[j]] += awb_current
                         NN_nv.tanimoto_awb_external_current[NN_nv.tanimoto_awb_indices[j]] = awb_current
+                    end
+                end
+                if hasproperty(NN_nv, :cheng_awb_intensity_enabled) && NN_nv.cheng_awb_intensity_enabled
+                    # Cheng et al. reported opposite AWB currents at low vs
+                    # high IAA. Mapping W-N03 q and pA gain are hypotheses.
+                    low_branch, high_branch, awb_current = ChengAWBIntensity.current(q,
+                        NN_nv.cheng_awb_gain_pA, NN_nv.cheng_awb_q_midpoint,
+                        NN_nv.cheng_awb_slope_per_q)
+                    for j in eachindex(NN_nv.cheng_awb_indices)
+                        integration_prep.cheng_awb_low_branch[k, j] = low_branch
+                        integration_prep.cheng_awb_high_branch[k, j] = high_branch
+                        integration_prep.cheng_awb_current_pA[k, j] = awb_current
+                        i_ext_step[NN_nv.cheng_awb_indices[j]] += awb_current
+                        NN_nv.cheng_awb_external_current[NN_nv.cheng_awb_indices[j]] = awb_current
                     end
                 end
                 integration_prep.environment_ash_current[k, 1] = current_l
@@ -611,6 +650,21 @@ Main.eval("""
 
             NN_nv.input_FDB[:] .= proprioceptive_FDB(NN_nv, NN_mb, integration_prep.v_solution, integration_prep.s_solution, integration_prep.vthmat, 
                                                  integration_prep.muscle_force, integration_prep.b_solution, k)
+
+            if hasproperty(NN_nv, :env_pathway_cell_indices) && !isempty(NN_nv.env_pathway_cell_indices)
+                v_step = integration_prep.v_solution[k, :]
+                s_step = integration_prep.s_solution[k, :]
+                chem_in = -fwd_i_Chemical(NN_nv, v_step, s_step)
+                gap_in = -fwd_i_Electrical(NN_nv, v_step)
+                integration_prep.sensory_path_cell_chemical_current_pA[k, :] .= chem_in[NN_nv.env_pathway_cell_indices]
+                integration_prep.sensory_path_cell_gap_current_pA[k, :] .= gap_in[NN_nv.env_pathway_cell_indices]
+                for edge_i in axes(NN_nv.env_pathway_edge_indices, 1)
+                    src, dst = NN_nv.env_pathway_edge_indices[edge_i, 1], NN_nv.env_pathway_edge_indices[edge_i, 2]
+                    g = NN_nv.network_Chemical[1, dst, src]
+                    erev = NN_nv.network_Chemical[2, dst, src]
+                    integration_prep.sensory_path_edge_current_pA[k, edge_i] = g * s_step[src] * (erev - v_step[dst])
+                end
+            end
 
             step!(integrator_nv, NN_nv.timescale, true)
             step!(integrator_mb, NN_mb.timescale, true)
@@ -661,11 +715,21 @@ Main.eval("""
                     previous_q, q_final, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
                     q_span=NN_nv.tanimoto_q_span)
                 awb_current_final = TanimotoTemporalOdor.awb_current(awb_state_final,
-                    NN_nv.tanimoto_awb_gain_pA)
+                    NN_nv.tanimoto_awb_gain_pA) * NN_nv.tanimoto_awb_current_scale
                 integration_prep.tanimoto_q_derivative_per_s[end] = (q_final - previous_q) / NN_nv.timescale
                 for j in eachindex(NN_nv.tanimoto_awb_indices)
                     integration_prep.tanimoto_awb_integrator_state[end, j] = awb_state_final
                     integration_prep.tanimoto_awb_current_pA[end, j] = awb_current_final
+                end
+            end
+            if hasproperty(NN_nv, :cheng_awb_intensity_enabled) && NN_nv.cheng_awb_intensity_enabled
+                low_branch, high_branch, awb_current = ChengAWBIntensity.current(q_final,
+                    NN_nv.cheng_awb_gain_pA, NN_nv.cheng_awb_q_midpoint,
+                    NN_nv.cheng_awb_slope_per_q)
+                for j in eachindex(NN_nv.cheng_awb_indices)
+                    integration_prep.cheng_awb_low_branch[end, j] = low_branch
+                    integration_prep.cheng_awb_high_branch[end, j] = high_branch
+                    integration_prep.cheng_awb_current_pA[end, j] = awb_current
                 end
             end
             integration_prep.environment_q[end] = q_final
@@ -684,9 +748,15 @@ Main.eval("""
                      ("environment_adaptation", integration_prep.environment_adaptation)
                      ("environment_ash_current", integration_prep.environment_ash_current)
                      ("environment_head_position_native", integration_prep.environment_head_position_native)
+                     ("sensory_path_cell_chemical_current_pA", integration_prep.sensory_path_cell_chemical_current_pA)
+                     ("sensory_path_cell_gap_current_pA", integration_prep.sensory_path_cell_gap_current_pA)
+                     ("sensory_path_edge_current_pA", integration_prep.sensory_path_edge_current_pA)
                      ("tanimoto_awb_integrator_state", integration_prep.tanimoto_awb_integrator_state)
                      ("tanimoto_awb_current_pA", integration_prep.tanimoto_awb_current_pA)
                      ("tanimoto_q_derivative_per_s", integration_prep.tanimoto_q_derivative_per_s)
+                     ("cheng_awb_low_branch", integration_prep.cheng_awb_low_branch)
+                     ("cheng_awb_high_branch", integration_prep.cheng_awb_high_branch)
+                     ("cheng_awb_current_pA", integration_prep.cheng_awb_current_pA)
                      ("m1_glr1", integration_prep.m1_glr1)
                      ("m1_glr5", integration_prep.m1_glr5)
                      ("m1_original_edge_current_pA", integration_prep.m1_original_edge_current_pA)

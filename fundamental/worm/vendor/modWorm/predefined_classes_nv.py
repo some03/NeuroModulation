@@ -656,6 +656,13 @@ class CelegansWorm_NervousSystem_PPC_Julia:
                     i_Ext = i_Ext + p.tanimoto_awb_external_current
                     i_Ext_threshold = i_Ext_threshold + p.tanimoto_awb_external_current
                 end
+                if hasproperty(p, :cheng_awb_intensity_enabled) && p.cheng_awb_intensity_enabled
+                    # The PPC coupling loop refreshes this vector from live q.
+                    # Apply the sensory transduction current to both membrane
+                    # dynamics and the shared input-dependent Vth policy.
+                    i_Ext = i_Ext + p.cheng_awb_external_current
+                    i_Ext_threshold = i_Ext_threshold + p.cheng_awb_external_current
+                end
                 if hasproperty(p, :m3_saa_smd_enabled) && p.m3_saa_smd_enabled
                     # Source-informed hypothesis adapter: live dorsal/ventral
                     # SAA imbalance biases the corresponding SMD motor group.

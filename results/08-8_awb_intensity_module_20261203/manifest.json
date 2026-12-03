@@ -1,0 +1,85 @@
+{
+  "task": "08-8 source-informed AWB intensity-transduction hypothesis test",
+  "status": "completed_comparison",
+  "official_full_experiment_reproduction": false,
+  "seed": 8202027,
+  "duration_s": 22.0,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "threshold_policy": "same include-sensory policy in both conditions",
+  "condition_pair": {
+    "OFF": {
+      "run": "runs/cheng_awb_off/",
+      "reused_original_module_off": false
+    },
+    "ON": {
+      "run": "runs/cheng_awb_on_connected_v2/",
+      "module": {
+        "enabled": true,
+        "source": "Cheng et al. 2021, Frontiers in Molecular Neuroscience 14:748214, doi:10.3389/fnmol.2021.748214",
+        "component_source_sha256": "efa5f0f300d7ff44454b5da0df21c9e686dad2dcb600a0dc81aa56c43fd39fa9",
+        "targets": [
+          "AWBL",
+          "AWBR"
+        ],
+        "target_indices_zero_based": [
+          65,
+          74
+        ],
+        "input": "live unsmoothed head q from the W-N01/W-N02 field front end",
+        "outputs": "opposing low-q inward and high-q outward current proxies summed into Cook external current at AWBL/AWBR",
+        "gain_pA_per_cell": 5.0,
+        "q_midpoint": 0.5,
+        "slope_per_q": 12.0,
+        "action": "per-step AWB external current; downstream Cook connectome and body determine movement; no directional controller",
+        "assumptions": [
+          "W-N03 relative q substitutes for source IAA concentration",
+          "q=0.5 approximates crossover between tested low/high IAA concentrations",
+          "sigmoid slope 12 per q and ±5 pA/cell are implementation assumptions",
+          "bilateral AWBL/AWBR symmetric mapping",
+          "source IAA results do not establish the same mapping for W-N03 material"
+        ],
+        "invalid_when": [
+          "q is not a monotonic concentration proxy",
+          "W-N03 material is assumed identical to IAA without evidence",
+          "calibrated concentration-to-pA mapping is required"
+        ]
+      }
+    },
+    "superseded_invalid_ON": {
+      "run": "runs/cheng_awb_on/",
+      "status": "excluded_connection_bug",
+      "reason": "first adapter version affected the PPC-side threshold/muscle readout but its current was not included in the Cook membrane RHS; it is preserved as a debugging artifact and is not used for module-effect conclusions"
+    },
+    "reused_08_7_A_reference": "results/08-7_integrated_avoidance_20261203/runs/A/"
+  },
+  "matching": {
+    "same_initial_state_sha256": true,
+    "same_base_input_sha256": true,
+    "same_seed": true,
+    "same_duration": true,
+    "same_ASh_frontend_configuration": true,
+    "ASH_frontend_current_may_diverge_with_closed_loop_q": true,
+    "field_trajectory_allowed_to_diverge": true,
+    "Cheng_current_in_neural_RHS": true
+  },
+  "reused_reference_match": {
+    "A_seed": 8202027,
+    "initial_state_matches": true,
+    "base_input_matches": true,
+    "OFF_q_trace_matches_A": true
+  },
+  "source": "Cheng et al. 2021, Frontiers in Molecular Neuroscience 14:748214, doi:10.3389/fnmol.2021.748214",
+  "assumptions_and_limits": [
+    "W-N03 relative q substitutes for source IAA concentration",
+    "q=0.5 approximates crossover between tested low/high IAA concentrations",
+    "sigmoid slope 12 per q and ±5 pA/cell are implementation assumptions",
+    "bilateral AWBL/AWBR symmetric mapping",
+    "source IAA results do not establish the same mapping for W-N03 material"
+  ],
+  "controller": "OFF: no direct reversal/turn/gradient steering command",
+  "outputs": [
+    "report.md",
+    "data.csv",
+    "result.gif"
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "status": "completed",
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "profile_class": "official_components_composed_profile",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "gentle_posterior_touch",
+  "input_preset": "modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "protocol": "none",
+  "input_preset_truncated": true,
+  "input_last_exact_nonzero_s": 6.75,
+  "input_last_material_nonzero_gt_1e-9_pA_s": 5.39,
+  "sensory_adapter": "odor_module",
+  "sensory_threshold_mode": "include",
+  "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
+  "official_condition_modified": true,
+  "condition_derivation": {
+    "preset_prefix_only": true,
+    "sensory_current_excluded_from_Vth": false,
+    "sensory_current_scale_diagnostic_only": 100.0,
+    "tanimoto_awb_current_scale_diagnostic_only": 1.0,
+    "pathway_current_recording": true,
+    "derived_temporal_odor_module": true,
+    "saved_sensory_current_offline_replay": true,
+    "official_full_condition_reproduction": false
+  },
+  "runner_source_sha256": "1dfc1386e2e7ad16c7a49a12f8ab9002e8ed54e3b4a45e276917db2ab9f3e54d",
+  "julia_runtime": {
+    "executable": "/work/a-uchida/.juliaup/bin/julialauncher",
+    "version": "julia version 1.13.1",
+    "project": "/work/a-uchida/research/NeuroModulation/fundamental/worm/vendor/julia",
+    "resolution": "JULIA_EXECUTABLE > PATH > ~/.juliaup/bin/julia"
+  },
+  "ppc_source_sha256": "88bdb008b6dc892eef7707efed695a1766a9b70366adbfa56a36aa2d752e7a2d",
+  "network_interactions_source_sha256": "6dd24f2e3ea204545cce8c27d847dbf06358a0fbc4d095681b2943bcbe6d66b9",
+  "predefined_classes_nv_source_sha256": "100e7d007e537cca76b6b77c895692803ba15caf78f5d5cb311123568e59d404",
+  "odor_sensory_component_sha256": "8db788eaac11c57bd74da8b45adc1827fc4a43d7bd14771dd01efa5443f5253c",
+  "tanimoto_temporal_odor_adapter": {
+    "enabled": true,
+    "component_source_sha256": "772628608a23fa8ed51f035adadb82119d32ae9ffef2194b26e47af72de92996",
+    "source": "Tanimoto et al. 2017, eLife 6:e21629, doi:10.7554/eLife.21629",
+    "targets": [
+      "AWBL",
+      "AWBR"
+    ],
+    "target_indices_zero_based": [
+      65,
+      74
+    ],
+    "tau_s": 25.0,
+    "gain_pA_per_cell": 5.0,
+    "diagnostic_current_scale": 1.0,
+    "q_span": 1.0,
+    "action": "bounded leaky integral of negative live q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command",
+    "assumptions": [
+      "relative q substitutes for source 2-nonanone concentration",
+      "state maps calcium response to normalized 0..1 proxy",
+      "gain maps proxy to pA and is uncalibrated",
+      "bilateral input symmetry"
+    ],
+    "invalid_when": [
+      "q is not an aversive-odor proxy",
+      "source odor identity is assumed without evidence",
+      "a calibrated receptor/current conversion is required"
+    ]
+  },
+  "protocol_window": null,
+  "m1_glr_adapter": {
+    "enabled": false,
+    "component_source_sha256": "0ce2e8b9ec25fe6b28358e0bddaea0feff5076eddb30e2d70eff8da5da9d410b",
+    "source_targets": [],
+    "edge_current_column_order": [],
+    "mechanism": "ASH synaptic gate proxy drives low-threshold/fast GLR-1 and high-threshold/slow GLR-5 states; present ASH->AIB chemical edge is replaced, not added twice",
+    "glr1_tau_s": 0.15,
+    "glr5_tau_s": 1.5,
+    "glr1_weight": 0.7,
+    "glr5_weight": 0.3,
+    "reversal_mV": 0.0,
+    "derived_assumptions": [
+      "normalized activation curves",
+      "time constants",
+      "channel mixture weights"
+    ],
+    "source_scope": "Zou et al. 2018 quinine input in ASH and GLR-1/GLR-5 in AIB; not calibrated to W-N03 odor"
+  },
+  "m3_saa_smd_adapter": {
+    "enabled": false,
+    "component_source_sha256": "223fd806ac4c70b74fdf39f785254872481e8463ac895ee5ccec785a588ae70d",
+    "input_cells": [
+      "SAADL",
+      "SAADR",
+      "SAAVL",
+      "SAAVR"
+    ],
+    "target_cells": [
+      "SMDDL",
+      "SMDDR",
+      "SMDVL",
+      "SMDVR"
+    ],
+    "gain_pA": 5.0,
+    "action": "instantaneous dorsal-minus-ventral SAA activity biases bilateral SMD external currents; added direct hypothesis, not a reported monosynaptic input or timed sequence controller",
+    "source_scope": "Kramer et al. 2026 report SAA sensory/turn-angle-related activity and SMD turn execution/kinematics; gain and local mapping are derived assumptions"
+  },
+  "florman_escape_adapter": {
+    "enabled": false,
+    "component_source_sha256": "d8f7ed9708c1c63f5a34cde993eb1ec498d31ac345c429b9097887846706c123",
+    "release_sources": [
+      "RIML",
+      "RIMR",
+      "AVAL",
+      "AVAR"
+    ],
+    "tyramine_targets": [
+      "AVBL",
+      "AVBR"
+    ],
+    "flp18_targets": "body muscle-force output",
+    "mechanism": "RIM gate drives tyramine state and an AVB hyperpolarizing current proxy; RIM/AVA gates drive FLP-18 state and scale bilateral muscle force",
+    "tyramine_tau_s": 0.5,
+    "flp18_tau_s": 2.0,
+    "avb_current_gain_pA": 5.0,
+    "muscle_force_gain": 0.2,
+    "units": {
+      "current": "pA per AVB cell",
+      "force_gain": "dimensionless multiplier"
+    },
+    "assumptions": [
+      "RIM/AVA synaptic gates are normalized release proxies",
+      "state kinetics and magnitudes",
+      "AVB current substitutes for LGC-55 conductance",
+      "FLP-18 scales all muscle force, without tissue-specific NPR-5 kinetics"
+    ],
+    "source_scope": "Florman & Alkema 2022: escape-associated tyramine and FLP-18, LGC-55 targets, NPR-5 muscle action; mechanosensory escape only, not odor avoidance"
+  },
+  "sensory_replay": {
+    "source": "/work/a-uchida/research/NeuroModulation/results/08-8_sensory_gain_diagnostic_20261203/runs/replay_input.npz",
+    "source_sha256": "7ce60bb31653a144e8d047fa3f569c1ba871093c9025c4436ef5ff724c8e63d8",
+    "current_trace_sha256": "6ee20d236c3503d8532bca2ec54e8abeab51dab6b52bbeff72a181cb4d4790c4",
+    "diagnostic_current_scale": 100.0,
+    "current_targets": [
+      "ASHL",
+      "ASHR"
+    ],
+    "online_body_sampling": false
+  },
+  "sensory_pathway_current_diagnostic": {
+    "cells": [
+      "ASHL",
+      "ASHR",
+      "AWBL",
+      "AWBR",
+      "AIBL",
+      "AIBR",
+      "RIAL",
+      "RIAR",
+      "RIVL",
+      "RIVR",
+      "AVAL",
+      "AVAR",
+      "AVBL",
+      "AVBR",
+      "VB01",
+      "VD01"
+    ],
+    "cell_indices_zero_based": [
+      76,
+      80,
+      65,
+      74,
+      79,
+      93,
+      48,
+      56,
+      84,
+      92,
+      47,
+      55,
+      96,
+      105,
+      150,
+      166
+    ],
+    "chemical_edge_source_target": [
+      [
+        "ASHL",
+        "RIAL"
+      ],
+      [
+        "ASHR",
+        "AIBR"
+      ],
+      [
+        "ASHR",
+        "RIAR"
+      ],
+      [
+        "AWBL",
+        "RIAL"
+      ],
+      [
+        "AWBR",
+        "RIAR"
+      ],
+      [
+        "AIBR",
+        "RIAL"
+      ],
+      [
+        "RIAL",
+        "RIVL"
+      ],
+      [
+        "RIAL",
+        "RIVR"
+      ],
+      [
+        "RIAR",
+        "RIVL"
+      ]
+    ],
+    "chemical_edge_indices_zero_based_source_target": [
+      [
+        76,
+        48
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        80,
+        56
+      ],
+      [
+        65,
+        48
+      ],
+      [
+        74,
+        56
+      ],
+      [
+        93,
+        48
+      ],
+      [
+        48,
+        84
+      ],
+      [
+        48,
+        92
+      ],
+      [
+        56,
+        84
+      ]
+    ],
+    "chem_current_sign": "positive is effective inward/depolarizing current in Cook dv equation",
+    "gap_current_sign": "positive is effective inward/depolarizing current in Cook dv equation",
+    "edge_current_sign": "positive is effective inward/depolarizing current at the receiving cell",
+    "last_sample_recorded": "nsteps-1 neural coupling evaluations; final saved state has no following neural step"
+  },
+  "effective_input_sha256": "965a261c6c4ac7f95ca3881a4db74f2b3818b99656786595d802b0e28db3a110",
+  "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+  "environment_field": {
+    "enabled": true,
+    "indices": [
+      76,
+      80
+    ],
+    "gain_pA": 5.0,
+    "tau_s": 2.0,
+    "alpha": 0.5,
+    "current_scale": 100.0,
+    "include_sensory_in_threshold": true,
+    "normal_x": -1.0,
+    "normal_y": 0.0,
+    "boundary_native": 10.24,
+    "width_native": 2.0,
+    "coordinate_units": "Cook/PPC native body coordinates",
+    "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+    "replay_source": "/work/a-uchida/research/NeuroModulation/results/08-8_sensory_gain_diagnostic_20261203/runs/replay_input.npz",
+    "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+    "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q",
+    "temporal_odor_module": {
+      "module_id": "tanimoto_2017_temporal_odor_avoidance_awb_integrator",
+      "enabled": true,
+      "targets": [
+        "AWBL",
+        "AWBR"
+      ],
+      "tau_s": 25.0,
+      "gain_pA_per_cell": 5.0,
+      "diagnostic_current_scale": 1.0,
+      "q_span": 1.0,
+      "input": "leaky integration of negative q derivative sampled from current live head position",
+      "mapping_scope": "derived assumption; source reports 2-nonanone AWB calcium dynamics, not W-N03 current mapping"
+    },
+    "record_pathway_currents": true,
+    "pathway_cells": [
+      "ASHL",
+      "ASHR",
+      "AWBL",
+      "AWBR",
+      "AIBL",
+      "AIBR",
+      "RIAL",
+      "RIAR",
+      "RIVL",
+      "RIVR",
+      "AVAL",
+      "AVAR",
+      "AVBL",
+      "AVBR",
+      "VB01",
+      "VD01"
+    ],
+    "pathway_cell_indices": [
+      76,
+      80,
+      65,
+      74,
+      79,
+      93,
+      48,
+      56,
+      84,
+      92,
+      47,
+      55,
+      96,
+      105,
+      150,
+      166
+    ],
+    "pathway_chemical_edges": [
+      [
+        "ASHL",
+        "RIAL"
+      ],
+      [
+        "ASHR",
+        "AIBR"
+      ],
+      [
+        "ASHR",
+        "RIAR"
+      ],
+      [
+        "AWBL",
+        "RIAL"
+      ],
+      [
+        "AWBR",
+        "RIAR"
+      ],
+      [
+        "AIBR",
+        "RIAL"
+      ],
+      [
+        "RIAL",
+        "RIVL"
+      ],
+      [
+        "RIAL",
+        "RIVR"
+      ],
+      [
+        "RIAR",
+        "RIVL"
+      ]
+    ],
+    "pathway_edge_indices": [
+      [
+        76,
+        48
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        80,
+        56
+      ],
+      [
+        65,
+        48
+      ],
+      [
+        74,
+        56
+      ],
+      [
+        93,
+        48
+      ],
+      [
+        48,
+        84
+      ],
+      [
+        48,
+        92
+      ],
+      [
+        56,
+        84
+      ]
+    ]
+  },
+  "environment_sampling_position": "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step",
+  "input_preset_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+  "input_original_duration_s": 13.99,
+  "duration_s": 12.0,
+  "zero_padded_after_preset": false,
+  "dt_s": 0.01,
+  "seed": 8202027,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_body": 2.5e-06,
+  "atol_body": 0.001,
+  "official_notebook_settings": {
+    "Cook_adjustments": true,
+    "chemical_and_gap_nS_per_weight": 0.1,
+    "official_polarity_map": true,
+    "recomputed_Vth": true,
+    "all_neurons_active": true,
+    "sensory_current_in_input_dependent_Vth": true,
+    "proprioceptive_feedback": true,
+    "fluid_viscosity": 0.001,
+    "initial_body": "official sine-wave constructor; zero offset; zero degrees"
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "body_length_native": 20.4,
+  "body_segment_count": 24,
+  "body_segment_lengths_native": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "shapes": {
+    "voltage": [
+      1201,
+      279
+    ],
+    "muscle_input": [
+      1201,
+      96
+    ],
+    "calcium_proxy": [
+      1201,
+      48
+    ],
+    "activity": [
+      1201,
+      48
+    ],
+    "force": [
+      1201,
+      48
+    ],
+    "curvature": [
+      1201,
+      23
+    ],
+    "body_xy": [
+      1201,
+      24
+    ]
+  },
+  "muscle_force_replay_max_abs_error": 1.007265382213518e-10,
+  "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
+  "windows_after_5s": [
+    {
+      "window_s": [
+        5,
+        10.0
+      ],
+      "path_length_over_L": 0.650218320087839,
+      "net_displacement_over_L": 0.46301047081065944,
+      "forward_axis_mean_velocity_over_L_s": 0.07158992797855353,
+      "com_path_length_native": 13.264453729791914,
+      "com_net_displacement_native": 9.239266836806909
+    },
+    {
+      "window_s": [
+        10,
+        12.0
+      ],
+      "path_length_over_L": 0.22678685246050223,
+      "net_displacement_over_L": 0.18302529814462207,
+      "forward_axis_mean_velocity_over_L_s": -0.07985499198639887,
+      "com_path_length_native": 4.6264517901942455,
+      "com_net_displacement_native": 3.4834618469517693
+    }
+  ],
+  "motion_projection": "signed COM velocity projected onto the instantaneous head-to-tail body axis at each 10 ms interval; x/y are unsmoothed live body coordinates",
+  "voltage_range_mV": [
+    -34.99999999999979,
+    5760.814729716482
+  ],
+  "muscle_force_range_native": [
+    0.0,
+    5999.999999729812
+  ],
+  "curvature_range_native_inverse_length": [
+    -10.574935264978814,
+    9.370355316424044
+  ],
+  "cwd_restored": true,
+  "wall_s": 234.2398271560669,
+  "timeseries_sha256": "ad4bc4880621e65503c4c4a6c8edb3c04729813ddd272be4679f3c81eebc6500",
+  "analysis_scope": "fixed replay diagnostic; no body-to-field feedback; this condition is not a closed-loop exposure test"
+}

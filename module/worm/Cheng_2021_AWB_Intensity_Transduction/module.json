@@ -1,0 +1,40 @@
+{
+  "module_id": "cheng_2021_awb_intensity_dependent_opposing_current_proxy",
+  "version": "0.1.0",
+  "category": "source_informed_sensory_transduction_hypothesis",
+  "species": "Caenorhabditis elegans",
+  "source": "Cheng et al. (2021), Molecular Strategies for Intensity-Dependent Olfactory Processing in C. elegans, Frontiers in Molecular Neuroscience 14:748214, doi:10.3389/fnmol.2021.748214",
+  "source_scope": "In voltage-clamp experiments with isoamyl alcohol, AWB showed inward currents at 0.01% and outward currents at 1%; GPA-3 mediated the low-concentration branch and ODR-3 the high-concentration branch. TAX-2/TAX-4 CNG channels were required for IAA responses in AWB.",
+  "inputs": {
+    "q": "live unsmoothed W-N01/W-N02 relative field value at head position, [0,1]",
+    "parameters": "q midpoint, sigmoid slope, and per-cell current scale"
+  },
+  "states": {},
+  "outputs": {
+    "low_branch": "normalized low-q branch activation proxy",
+    "high_branch": "normalized high-q branch activation proxy",
+    "I_AWB": "gain_pA * (low_branch - high_branch), summed into Cook external current at AWBL/AWBR"
+  },
+  "targets": ["AWBL", "AWBR", "their existing Cook/PPC connectome targets"],
+  "units_and_scales": "q is dimensionless. gain=5 pA/cell, midpoint=0.5 and slope=12 per q are implementation assumptions. The source reports current polarity and pathway dependencies, not a q-to-pA conversion or these fitted parameters.",
+  "time_space": "evaluated once per 10 ms live PPC coupling step from the current unsmoothed head location; no future path or smoothed display coordinates",
+  "connection": "low relative q gives a positive inward-current proxy, high relative q gives a negative outward-current proxy, directly to AWBL/R; downstream Cook chemical/electrical currents and body equations are unchanged; no steering/reversal command",
+  "assumptions": [
+    "W-N03 field q monotonically represents the relevant odor intensity",
+    "IAA concentration-response branch polarity generalizes to the unidentified W-N03 material",
+    "q midpoint 0.5 stands for the low/high IAA branch crossover",
+    "sigmoid slope 12 per q and 5 pA/cell are derived implementation values",
+    "bilateral AWB response is symmetric"
+  ],
+  "invalid_when": [
+    "q is not a monotonic concentration proxy",
+    "W-N03 material is assumed to be IAA without evidence",
+    "quantitative calibrated concentration/current mapping is required"
+  ],
+  "verification": {
+    "component": "src/awb_intensity_response.jl",
+    "cook_integration": "enabled by --cheng-awb-intensity-adapter and sampled each PPC coupling step",
+    "biological_validation": false,
+    "official_experiment_reproduction": false
+  }
+}

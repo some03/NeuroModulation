@@ -1,0 +1,1623 @@
+condition,window,metric,cell,value,unit,note
+existing_threshold_pair,0_to_2s,sensory_current_identical,,1,boolean,same sensory waveform reaches neural RHS; Vth inclusion alone differs
+existing_threshold_pair,0_to_2s,sensory_current_abs_max,,1.877704388,pA/cell,
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,ASHL,0.01010745955,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,ASHL,0.7989251717,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,ASHL,0.8082549508,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,ASHL,0.003577176595,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,ASHR,0.00980754489,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,ASHR,0.6043738348,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,ASHR,0.6134556521,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,ASHR,0.002718702561,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AWBL,0.01113844833,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AWBL,0.02759750398,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AWBL,0.03819097072,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AWBL,0.0001823199674,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AWBR,0.01010260389,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AWBR,0.05907852508,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AWBR,0.06854598659,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AWBR,0.0003144694196,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AIBR,0.008999226372,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AIBR,0.02162680256,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AIBR,0.03016536443,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AIBR,0.0001457800769,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,RIAR,0.004921597286,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,RIAR,0.001723661419,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,RIAR,0.00649757352,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,RIAR,4.390061946e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,RIAL,0.006381157864,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,RIAL,0.00510234161,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,RIAL,0.0111934622,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,RIAL,6.191479746e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,RIVL,0.007896742391,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,RIVL,0.007662829712,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,RIVL,0.01525517705,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,RIVL,8.239067394e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,RIVR,0.008373786686,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,RIVR,0.007776313724,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,RIVR,0.01584813643,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,RIVR,8.51803971e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AVAL,0.009882883567,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AVAL,0.008774097734,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AVAL,0.01834528118,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AVAL,9.611447705e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AVAR,0.009352466947,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AVAR,0.01781759646,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AVAR,0.02674754503,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AVAR,0.0001317811805,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AVBL,0.01049635969,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AVBL,0.006197087289,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AVBL,0.01644222754,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AVBL,8.860166262e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,AVBR,0.009844728767,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,AVBR,0.005912409414,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,AVBR,0.01550838993,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,AVBR,8.452221806e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,VB01,0.009134264492,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,VB01,0.007699792721,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,VB01,0.01595458024,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,VB01,8.085140544e-05,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,V_rms_exclude_minus_include,VD01,0.01240021592,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,Vth_rms_exclude_minus_include,VD01,0.01241210783,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,VminusVth_rms_exclude_minus_include,VD01,0.02209694967,mV,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+existing_threshold_pair,0_to_2s,gate_rms_exclude_minus_include,VD01,0.0001023183842,unitless,same 2 s replay pair from 08-6; model-diagnostic threshold policy
+scale_1x,input_0_to_6p75s,q_min,,8.541426145e-05,relative q,
+scale_1x,input_0_to_6p75s,q_max,,0.2117463184,relative q,
+scale_1x,input_0_to_6p75s,ASH_current_mean,,0.08374198454,pA/cell,
+scale_1x,input_0_to_6p75s,ASH_current_max_abs,,0.9454361801,pA/cell,
+scale_1x,input_0_to_6p75s,AWB_current_mean,,0.1590184778,pA/cell,
+scale_1x,input_0_to_6p75s,AWB_current_max_abs,,0.9473574625,pA/cell,
+scale_1x,input_0_to_6p75s,V_mean,ASHL,7.885213659,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,ASHL,5.666932665,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,ASHL,2.218280994,mV,
+scale_1x,input_0_to_6p75s,gate_mean,ASHL,0.08972183815,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,ASHL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,ASHR,7.003057996,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,ASHR,4.944759731,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,ASHR,2.058298265,mV,
+scale_1x,input_0_to_6p75s,gate_mean,ASHR,0.08957897098,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,ASHR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AWBL,3.116269511,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AWBL,1.755757877,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AWBL,1.360511635,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AWBL,0.08938494105,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AWBL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AWBR,2.554959262,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AWBR,1.146810374,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AWBR,1.408148888,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AWBR,0.08933941665,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AWBR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AIBR,6.126814978,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AIBR,4.077366975,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AIBR,2.049448004,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AIBR,0.08963629039,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AIBR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AIBR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,RIAR,1.579268809,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,RIAR,0.5511823326,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,RIAR,1.028086476,mV,
+scale_1x,input_0_to_6p75s,gate_mean,RIAR,0.08901040978,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,RIAR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,RIAL,0.787013859,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,RIAL,0.03035979607,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,RIAL,0.7566540629,mV,
+scale_1x,input_0_to_6p75s,gate_mean,RIAL,0.08877904826,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,RIAL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,RIVL,8.587901777,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,RIVL,6.545018336,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,RIVL,2.042883441,mV,
+scale_1x,input_0_to_6p75s,gate_mean,RIVL,0.09007675775,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,RIVL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,RIVR,9.039575474,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,RIVR,6.933152898,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,RIVR,2.106422576,mV,
+scale_1x,input_0_to_6p75s,gate_mean,RIVR,0.09008098993,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,RIVR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AVAL,19.82737233,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AVAL,16.39755532,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AVAL,3.429817004,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AVAL,0.0895655396,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AVAL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AVAR,18.01070138,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AVAR,14.76536965,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AVAR,3.245331728,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AVAR,0.08940996646,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AVAR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AVBL,10.19047085,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AVBL,7.450101746,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AVBL,2.740369103,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AVBL,0.08971965975,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBL,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AVBL,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,AVBR,12.40826049,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,AVBR,9.480483585,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,AVBR,2.927776907,mV,
+scale_1x,input_0_to_6p75s,gate_mean,AVBR,0.09011328945,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBR,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,AVBR,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,VB01,7.51468153,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,VB01,5.068980696,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,VB01,2.445700835,mV,
+scale_1x,input_0_to_6p75s,gate_mean,VB01,0.08967671683,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,VB01,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,VB01,0,unitless,
+scale_1x,input_0_to_6p75s,V_mean,VD01,10.59846701,mV,
+scale_1x,input_0_to_6p75s,Vth_mean,VD01,8.046989241,mV,
+scale_1x,input_0_to_6p75s,VminusVth_mean,VD01,2.551477765,mV,
+scale_1x,input_0_to_6p75s,gate_mean,VD01,0.08964067052,unitless,
+scale_1x,input_0_to_6p75s,VminusVth_rms_vs_1x,VD01,0,mV,
+scale_1x,input_0_to_6p75s,gate_rms_vs_1x,VD01,0,unitless,
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHL,2.266408136,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,ASHL,2.671856246,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHR,3.335414785,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,ASHR,3.650011083,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBL,1.37460246,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AWBL,1.623009225,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBR,0.6710028137,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AWBR,1.010429348,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBL,10.32162298,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AIBL,10.48338928,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBR,17.54408522,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AIBR,17.73046383,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAL,4.291411349,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,RIAL,4.319150289,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAR,6.512323482,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,RIAR,6.579738656,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVL,2.993049348,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,RIVL,3.380118861,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVR,2.781531104,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,RIVR,3.194679015,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAL,119.8981177,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AVAL,120.4027712,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAR,107.7181642,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AVAR,108.1656014,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBL,31.28489858,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AVBL,31.54417722,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBR,40.178506,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,AVBR,40.48315202,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,VB01,2.6794485,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,VB01,3.160402326,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_chemical_inward_current_rms,VD01,2.632447504,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,net_gap_inward_current_rms,VD01,3.145631084,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,ASHL->RIAL,-0.01048833555,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,ASHL->RIAL,0.09996859877,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,ASHR->AIBR,-0.1198684737,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,ASHR->AIBR,0.3410977392,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,ASHR->RIAR,-0.01457308249,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,ASHR->RIAR,0.06191942412,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,AWBL->RIAL,-0.005961361767,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,AWBL->RIAL,0.05911726429,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,AWBR->RIAR,-0.007034948225,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,AWBR->RIAR,0.03004742338,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,AIBR->RIAL,-0.002214323634,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,AIBR->RIAL,0.02076691776,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVL,-0.2325748349,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVL,0.6449206118,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVR,-0.1842770852,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVR,0.505861182,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,edge_inward_current_mean,RIAR->RIVL,-0.05924194564,pA,
+scale_1x,input_0_to_6p75s,edge_inward_current_rms,RIAR->RIVL,0.1638469388,pA,delta_vs_1x_rms=0 pA
+scale_1x,input_0_to_6p75s,muscle_input_mean_abs_96ch,,25.91545445,native,
+scale_1x,input_0_to_6p75s,muscle_activity_mean_48ch,,0.5816084431,native,
+scale_1x,input_0_to_6p75s,muscle_force_mean_48ch,,3489.650659,native,
+scale_1x,input_0_to_6p75s,muscle_force_max_48ch,,6000,native,
+scale_1x,input_0_to_6p75s,current_axis_speed_mean,,0.03321714541,body_lengths/s,
+scale_1x,input_0_to_6p75s,backward_fraction,,0.4414814815,fraction,
+scale_1x,input_0_to_6p75s,stop_fraction_abs_speed_lt_0p01,,0.04,fraction,
+scale_1x,post_input_6p75_to_12s,q_min,,0,relative q,
+scale_1x,post_input_6p75_to_12s,q_max,,0.8521457495,relative q,
+scale_1x,post_input_6p75_to_12s,ASH_current_mean,,1.625270876,pA/cell,
+scale_1x,post_input_6p75_to_12s,ASH_current_max_abs,,3.072450557,pA/cell,
+scale_1x,post_input_6p75_to_12s,AWB_current_mean,,4.153032436,pA/cell,
+scale_1x,post_input_6p75_to_12s,AWB_current_max_abs,,5,pA/cell,
+scale_1x,post_input_6p75_to_12s,V_mean,ASHL,-0.1359184382,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,ASHL,-0.133996361,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,ASHL,-0.001922077251,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,ASHL,0.09090576011,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,ASHR,-0.4665093863,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,ASHR,-0.4644689669,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,ASHR,-0.002040419344,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,ASHR,0.09090731508,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AWBL,7.131234253,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AWBL,7.132128583,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AWBL,-0.0008943300907,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AWBL,0.09087779186,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AWBR,5.999039401,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AWBR,5.999995341,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AWBR,-0.0009559394278,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AWBR,0.09088429049,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AIBR,-1.270788321,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AIBR,-1.26832967,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AIBR,-0.002458651486,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AIBR,0.09090909026,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AIBR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AIBR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,RIAR,-0.5925903545,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,RIAR,-0.5914920004,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,RIAR,-0.001098354026,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,RIAR,0.0909092626,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,RIAL,-0.5779541405,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,RIAL,-0.5768238849,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,RIAL,-0.001130255638,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,RIAL,0.09090900873,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,RIVL,-1.906414191,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,RIVL,-1.902812503,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,RIVL,-0.003601687739,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,RIVL,0.09090933959,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,RIVR,-1.914548469,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,RIVR,-1.910919568,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,RIVR,-0.003628901794,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,RIVR,0.09090928889,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AVAL,-2.099977937,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AVAL,-2.095996709,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AVAL,-0.003981228508,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AVAL,0.09090979719,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AVAR,-2.175195402,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AVAR,-2.171044849,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AVAR,-0.004150553489,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AVAR,0.09090957796,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AVBL,-2.065996384,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AVBL,-2.062060163,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AVBL,-0.003936220836,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AVBL,0.09090946094,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBL,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBL,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,AVBR,-2.084196256,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,AVBR,-2.080221916,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,AVBR,-0.003974339635,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,AVBR,0.09090947609,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBR,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBR,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,VB01,-3.329541842,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,VB01,-3.289629877,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,VB01,-0.03991196493,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,VB01,0.0909095599,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VB01,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,VB01,0,unitless,
+scale_1x,post_input_6p75_to_12s,V_mean,VD01,-3.196475773,mV,
+scale_1x,post_input_6p75_to_12s,Vth_mean,VD01,-3.170754793,mV,
+scale_1x,post_input_6p75_to_12s,VminusVth_mean,VD01,-0.02572098035,mV,
+scale_1x,post_input_6p75_to_12s,gate_mean,VD01,0.09090975057,unitless,
+scale_1x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VD01,0,mV,
+scale_1x,post_input_6p75_to_12s,gate_rms_vs_1x,VD01,0,unitless,
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHL,0.1145156688,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHL,1.512589629,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHR,0.1760003337,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHR,1.56978487,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBL,1.389886157,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBL,2.546501552,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBR,0.6465658324,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBR,3.303491981,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBL,1.439939919,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBL,1.106340311,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBR,1.800860639,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBR,1.461004147,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAL,1.107777216,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAL,0.7623787774,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAR,1.1356241,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAR,0.7902680629,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVL,0.311665007,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVL,0.02337746908,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVR,0.2782156784,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVR,0.05407053053,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAL,5.934306095,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAL,6.056573931,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAR,4.677092458,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAR,4.62351295,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBL,3.039750862,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBL,2.72482683,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBR,3.293678568,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBR,2.980587281,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VB01,0.4516645765,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,VB01,0.9145343493,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VD01,0.3496855799,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,net_gap_inward_current_rms,VD01,0.2740970563,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,ASHL->RIAL,0.02621973193,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,ASHL->RIAL,0.02625009047,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->AIBR,0.0345904672,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->AIBR,0.03463194091,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->RIAR,0.01075367146,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->RIAR,0.01076415785,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,AWBL->RIAL,0.0157269258,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,AWBL->RIAL,0.01574506385,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,AWBR->RIAR,0.005375466084,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,AWBR->RIAR,0.00538070195,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,AIBR->RIAL,0.005244139423,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,AIBR->RIAL,0.005250209165,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVL,0.0691919427,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVL,0.06925909207,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVR,0.05211541321,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVR,0.05216617688,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,edge_inward_current_mean,RIAR->RIVL,0.01729803427,pA,
+scale_1x,post_input_6p75_to_12s,edge_inward_current_rms,RIAR->RIVL,0.01731482171,pA,delta_vs_1x_rms=0 pA
+scale_1x,post_input_6p75_to_12s,muscle_input_mean_abs_96ch,,3.802942966,native,
+scale_1x,post_input_6p75_to_12s,muscle_activity_mean_48ch,,0.5324069323,native,
+scale_1x,post_input_6p75_to_12s,muscle_force_mean_48ch,,3193.060412,native,
+scale_1x,post_input_6p75_to_12s,muscle_force_max_48ch,,5999.977066,native,
+scale_1x,post_input_6p75_to_12s,current_axis_speed_mean,,0.08046174408,body_lengths/s,
+scale_1x,post_input_6p75_to_12s,backward_fraction,,0.2838095238,fraction,
+scale_1x,post_input_6p75_to_12s,stop_fraction_abs_speed_lt_0p01,,0.03047619048,fraction,
+scale_1x,all_samples,q_trace_identical_to_1x,,1,boolean,
+scale_1x,all_samples,adaptation_trace_identical_to_1x,,1,boolean,
+scale_1x,all_samples,ASH_trace_scale_max_abs_error,,0,pA,
+scale_1x,all_samples,AWB_trace_scale_max_abs_error,,0,pA,
+scale_1x,all_samples,initial_state_hash_matches_1x,,1,boolean,
+scale_1x,all_samples,base_input_hash_matches_1x,,1,boolean,
+ash_100x,input_0_to_6p75s,q_min,,8.541426145e-05,relative q,
+ash_100x,input_0_to_6p75s,q_max,,0.2117463184,relative q,
+ash_100x,input_0_to_6p75s,ASH_current_mean,,8.374198454,pA/cell,
+ash_100x,input_0_to_6p75s,ASH_current_max_abs,,94.54361801,pA/cell,
+ash_100x,input_0_to_6p75s,AWB_current_mean,,0.1590184778,pA/cell,
+ash_100x,input_0_to_6p75s,AWB_current_max_abs,,0.9473574625,pA/cell,
+ash_100x,input_0_to_6p75s,V_mean,ASHL,15.20753054,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,ASHL,13.1007216,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,ASHL,2.106808938,mV,
+ash_100x,input_0_to_6p75s,gate_mean,ASHL,0.08967702864,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHL,1.091573407,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,ASHL,0.0002008381446,unitless,
+ash_100x,input_0_to_6p75s,V_mean,ASHR,12.54335365,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,ASHR,10.56829956,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,ASHR,1.975054083,mV,
+ash_100x,input_0_to_6p75s,gate_mean,ASHR,0.08955526266,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHR,0.8249381615,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,ASHR,0.0001206220951,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AWBL,3.371551488,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AWBL,2.012545405,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AWBL,1.359006083,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AWBL,0.08937715377,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBL,0.05828653593,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AWBL,3.533433106e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AWBR,3.100605424,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AWBR,1.696520537,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AWBR,1.404084887,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AWBR,0.08932839912,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBR,0.1058826002,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AWBR,6.085630907e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AIBR,6.327318993,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AIBR,4.278598694,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AIBR,2.0487203,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AIBR,0.08963115704,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AIBR,0.04183182273,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AIBR,1.629705378e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,RIAR,1.59581523,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,RIAR,0.5672205494,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,RIAR,1.02859468,mV,
+ash_100x,input_0_to_6p75s,gate_mean,RIAR,0.08900894527,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAR,0.009270861289,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,RIAR,3.65326187e-06,unitless,
+ash_100x,input_0_to_6p75s,V_mean,RIAL,0.8351975599,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,RIAL,0.07783574495,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,RIAL,0.7573618149,mV,
+ash_100x,input_0_to_6p75s,gate_mean,RIAL,0.08877831274,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAL,0.01622845137,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,RIAL,6.549792283e-06,unitless,
+ash_100x,input_0_to_6p75s,V_mean,RIVL,8.658973453,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,RIVL,6.616318954,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,RIVL,2.042654499,mV,
+ash_100x,input_0_to_6p75s,gate_mean,RIVL,0.09007218298,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVL,0.02127387247,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,RIVL,1.18972761e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,RIVR,9.111489193,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,RIVR,7.005509456,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,RIVR,2.105979737,mV,
+ash_100x,input_0_to_6p75s,gate_mean,RIVR,0.09007546012,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVR,0.02157932089,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,RIVR,1.309602197e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AVAL,19.90863792,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AVAL,16.479196,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AVAL,3.429441919,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AVAL,0.08956151775,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAL,0.02210210748,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AVAL,1.142427727e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AVAR,18.17515269,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AVAR,14.93115771,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AVAR,3.243994979,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AVAR,0.08940595865,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAR,0.0328936007,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AVAR,1.306725322e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AVBL,10.2479929,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AVBL,7.507764016,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AVBL,2.740228879,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AVBL,0.08971584697,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBL,0.01834819322,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AVBL,9.935347659e-06,unitless,
+ash_100x,input_0_to_6p75s,V_mean,AVBR,12.46305007,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,AVBR,9.535497002,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,AVBR,2.92755307,mV,
+ash_100x,input_0_to_6p75s,gate_mean,AVBR,0.09010917148,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBR,0.01807657252,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,AVBR,1.013465458e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,VB01,7.586276905,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,VB01,5.140625245,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,VB01,2.44565166,mV,
+ash_100x,input_0_to_6p75s,gate_mean,VB01,0.08967285989,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,VB01,0.02414976729,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,VB01,1.187884445e-05,unitless,
+ash_100x,input_0_to_6p75s,V_mean,VD01,10.7136255,mV,
+ash_100x,input_0_to_6p75s,Vth_mean,VD01,8.162480645,mV,
+ash_100x,input_0_to_6p75s,VminusVth_mean,VD01,2.551144852,mV,
+ash_100x,input_0_to_6p75s,gate_mean,VD01,0.08963527414,unitless,
+ash_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,VD01,0.03955822939,mV,
+ash_100x,input_0_to_6p75s,gate_rms_vs_1x,VD01,1.928878266e-05,unitless,
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHL,3.099554734,pA,delta_vs_1x_rms=2.1218975 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,ASHL,15.33676834,pA,delta_vs_1x_rms=15.101724 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHR,4.259004777,pA,delta_vs_1x_rms=2.6755329 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,ASHR,15.03573318,pA,delta_vs_1x_rms=14.587606 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBL,1.378759211,pA,delta_vs_1x_rms=0.097002533 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AWBL,1.621760601,pA,delta_vs_1x_rms=0.10330168 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBR,0.6791959756,pA,delta_vs_1x_rms=0.1145992 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AWBR,1.008291726,pA,delta_vs_1x_rms=0.12775948 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBL,10.32590477,pA,delta_vs_1x_rms=0.52952421 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AIBL,10.49602673,pA,delta_vs_1x_rms=0.53463608 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBR,17.55582041,pA,delta_vs_1x_rms=0.59670768 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AIBR,17.74732775,pA,delta_vs_1x_rms=0.6011944 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAL,4.283517706,pA,delta_vs_1x_rms=0.19020381 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIAL,4.31780501,pA,delta_vs_1x_rms=0.19142229 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAR,6.513843528,pA,delta_vs_1x_rms=0.064197747 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIAR,6.582500598,pA,delta_vs_1x_rms=0.064480207 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVL,2.993297428,pA,delta_vs_1x_rms=0.024228472 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIVL,3.381730774,pA,delta_vs_1x_rms=0.026120351 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVR,2.782174846,pA,delta_vs_1x_rms=0.021903943 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIVR,3.196672723,pA,delta_vs_1x_rms=0.023732521 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAL,119.9178986,pA,delta_vs_1x_rms=0.5161008 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVAL,120.4242452,pA,delta_vs_1x_rms=0.5177165 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAR,107.7508598,pA,delta_vs_1x_rms=1.0224487 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVAR,108.2011693,pA,delta_vs_1x_rms=1.0249537 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBL,31.287651,pA,delta_vs_1x_rms=0.17636887 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVBL,31.54766815,pA,delta_vs_1x_rms=0.17773694 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBR,40.18215792,pA,delta_vs_1x_rms=0.18043249 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVBR,40.48736417,pA,delta_vs_1x_rms=0.18169443 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,VB01,2.682106421,pA,delta_vs_1x_rms=0.018825324 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,VB01,3.163547937,pA,delta_vs_1x_rms=0.022217724 pA
+ash_100x,input_0_to_6p75s,net_chemical_inward_current_rms,VD01,2.632267201,pA,delta_vs_1x_rms=0.026097921 pA
+ash_100x,input_0_to_6p75s,net_gap_inward_current_rms,VD01,3.147133001,pA,delta_vs_1x_rms=0.037085714 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,ASHL->RIAL,-0.01265091828,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,ASHL->RIAL,0.09987885562,pA,delta_vs_1x_rms=0.004534887 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,ASHR->AIBR,-0.1253375748,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,ASHR->AIBR,0.3414795775,pA,delta_vs_1x_rms=0.011483685 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,ASHR->RIAR,-0.01488050927,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,ASHR->RIAR,0.06198011287,pA,delta_vs_1x_rms=0.00062474452 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,AWBL->RIAL,-0.007237825015,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,AWBL->RIAL,0.05899405702,pA,delta_vs_1x_rms=0.0027046942 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,AWBR->RIAR,-0.007184261015,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,AWBR->RIAR,0.0300646918,pA,delta_vs_1x_rms=0.0003075395 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,AIBR->RIAL,-0.002639517468,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,AIBR->RIAL,0.02073153248,pA,delta_vs_1x_rms=0.00090133729 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVL,-0.2351145431,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVL,0.6449578784,pA,delta_vs_1x_rms=0.0053794844 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVR,-0.1862056926,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVR,0.5058883448,pA,delta_vs_1x_rms=0.0040914121 pA
+ash_100x,input_0_to_6p75s,edge_inward_current_mean,RIAR->RIVL,-0.05986943015,pA,
+ash_100x,input_0_to_6p75s,edge_inward_current_rms,RIAR->RIVL,0.163839074,pA,delta_vs_1x_rms=0.0013430582 pA
+ash_100x,input_0_to_6p75s,muscle_input_mean_abs_96ch,,25.91834855,native,
+ash_100x,input_0_to_6p75s,muscle_activity_mean_48ch,,0.5817579178,native,
+ash_100x,input_0_to_6p75s,muscle_force_mean_48ch,,3490.547507,native,
+ash_100x,input_0_to_6p75s,muscle_force_max_48ch,,6000,native,
+ash_100x,input_0_to_6p75s,current_axis_speed_mean,,0.03762837889,body_lengths/s,
+ash_100x,input_0_to_6p75s,backward_fraction,,0.4251851852,fraction,
+ash_100x,input_0_to_6p75s,stop_fraction_abs_speed_lt_0p01,,0.03851851852,fraction,
+ash_100x,post_input_6p75_to_12s,q_min,,0,relative q,
+ash_100x,post_input_6p75_to_12s,q_max,,0.8521457495,relative q,
+ash_100x,post_input_6p75_to_12s,ASH_current_mean,,162.5270876,pA/cell,
+ash_100x,post_input_6p75_to_12s,ASH_current_max_abs,,307.2450557,pA/cell,
+ash_100x,post_input_6p75_to_12s,AWB_current_mean,,4.153032436,pA/cell,
+ash_100x,post_input_6p75_to_12s,AWB_current_max_abs,,5,pA/cell,
+ash_100x,post_input_6p75_to_12s,V_mean,ASHL,144.3247332,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,ASHL,144.141551,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,ASHL,0.1831822261,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,ASHL,0.09086720619,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHL,7.248555985,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHL,0.001565712619,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,ASHR,108.8141682,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,ASHR,108.6776246,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,ASHR,0.1365436519,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,ASHR,0.09090742258,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHR,5.476058678,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHR,0.0009380584883,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AWBL,12.12561101,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AWBL,12.11588067,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AWBL,0.009730342541,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AWBL,0.09087684406,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBL,0.2990210212,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBL,0.0002698788427,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AWBR,16.68811309,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AWBR,16.66881245,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AWBR,0.01930063718,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AWBR,0.09087874984,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBR,0.59570172,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBR,0.0004794929251,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AIBR,2.642764662,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AIBR,2.637191007,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AIBR,0.005573654766,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AIBR,0.09091519562,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AIBR,0.2075076887,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AIBR,0.0001269470947,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,RIAR,-0.2805385749,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,RIAR,-0.2802210535,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,RIAR,-0.0003175213721,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,RIAR,0.09090919018,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAR,0.01934252249,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAR,1.981078918e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,RIAL,0.3456300915,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,RIAL,0.3445929821,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,RIAL,0.001037109442,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,RIAL,0.09091093737,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAL,0.05080360419,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAL,3.724655071e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,RIVL,-0.5192252974,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,RIVL,-0.5190046197,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,RIVL,-0.0002206776202,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,RIVL,0.09090827817,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVL,0.08908654734,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVL,9.28929975e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,RIVR,-0.5067753702,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,RIVR,-0.50661794,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,RIVR,-0.0001574302402,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,RIVR,0.09090800522,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVR,0.09145630366,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVR,9.744995728e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AVAL,-0.5117271523,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AVAL,-0.5115082007,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AVAL,-0.0002189516364,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AVAL,0.09090945995,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAL,0.09743282466,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAL,9.202431303e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AVAR,1.048445368,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AVAR,1.046582499,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AVAR,0.00186286877,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AVAR,0.09091039886,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAR,0.1774050091,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAR,0.0001064281369,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AVBL,-0.9440000392,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AVBL,-0.9429463929,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AVBL,-0.001053646299,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AVBL,0.09090820179,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBL,0.07396789817,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBL,8.056109137e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,AVBR,-1.013727408,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,AVBR,-1.012517287,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,AVBR,-0.001210121189,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,AVBR,0.09090771192,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBR,0.07239679058,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBR,8.176470016e-05,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,VB01,-1.918891926,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,VB01,-1.899146952,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,VB01,-0.01974497354,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,VB01,0.09090704113,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VB01,0.3493411348,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,VB01,0.0001010516349,unitless,
+ash_100x,post_input_6p75_to_12s,V_mean,VD01,-0.9119158539,mV,
+ash_100x,post_input_6p75_to_12s,Vth_mean,VD01,-0.9292887398,mV,
+ash_100x,post_input_6p75_to_12s,VminusVth_mean,VD01,0.01737288584,mV,
+ash_100x,post_input_6p75_to_12s,gate_mean,VD01,0.09090491647,unitless,
+ash_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VD01,0.7592484654,mV,
+ash_100x,post_input_6p75_to_12s,gate_rms_vs_1x,VD01,0.0001648989253,unitless,
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHL,22.38375951,pA,delta_vs_1x_rms=22.346269 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHL,160.4902346,pA,delta_vs_1x_rms=158.97973 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHR,28.1523039,pA,delta_vs_1x_rms=28.178285 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHR,155.0988747,pA,delta_vs_1x_rms=153.52993 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBL,2.364710042,pA,delta_vs_1x_rms=1.0288643 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBL,1.621162002,pA,delta_vs_1x_rms=1.1344462 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBR,1.820346357,pA,delta_vs_1x_rms=1.2125591 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBR,2.163228735,pA,delta_vs_1x_rms=1.3726648 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBL,4.392302037,pA,delta_vs_1x_rms=5.5870328 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBL,4.729273138,pA,delta_vs_1x_rms=5.6493409 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBR,4.815765835,pA,delta_vs_1x_rms=6.3004513 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBR,5.122066771,pA,delta_vs_1x_rms=6.3498401 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAL,1.176646349,pA,delta_vs_1x_rms=2.0114747 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAL,1.390578841,pA,delta_vs_1x_rms=2.0177156 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAR,0.6295085382,pA,delta_vs_1x_rms=0.67948501 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAR,0.3753796844,pA,delta_vs_1x_rms=0.69362445 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVL,0.1500677937,pA,delta_vs_1x_rms=0.2576968 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVL,0.2875437738,pA,delta_vs_1x_rms=0.27261633 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVR,0.1338830647,pA,delta_vs_1x_rms=0.23240458 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVR,0.3017420865,pA,delta_vs_1x_rms=0.25601332 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAL,2.855084789,pA,delta_vs_1x_rms=5.4732144 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAL,3.708464798,pA,delta_vs_1x_rms=5.6989961 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAR,7.092598913,pA,delta_vs_1x_rms=10.809366 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAR,7.722562129,pA,delta_vs_1x_rms=11.053358 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBL,1.655442752,pA,delta_vs_1x_rms=1.8749379 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBL,1.337437587,pA,delta_vs_1x_rms=1.9109806 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBR,1.848447118,pA,delta_vs_1x_rms=1.9212433 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBR,1.509860786,pA,delta_vs_1x_rms=1.9566003 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VB01,0.64063869,pA,delta_vs_1x_rms=0.20761283 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,VB01,1.055554019,pA,delta_vs_1x_rms=0.31087639 pA
+ash_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VD01,0.1836431472,pA,delta_vs_1x_rms=0.29397473 pA
+ash_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,VD01,0.7647005977,pA,delta_vs_1x_rms=0.7941878 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHL->RIAL,-0.0154905412,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHL->RIAL,0.02764457497,pA,delta_vs_1x_rms=0.047408789 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->AIBR,-0.07170894564,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->AIBR,0.09219886962,pA,delta_vs_1x_rms=0.12077065 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->RIAR,0.005102263728,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->RIAR,0.005993006408,pA,delta_vs_1x_rms=0.0064395719 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,AWBL->RIAL,-0.00941376719,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,AWBL->RIAL,0.01671916173,pA,delta_vs_1x_rms=0.02858603 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,AWBR->RIAR,0.002545807183,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,AWBR->RIAR,0.002987597116,pA,delta_vs_1x_rms=0.0032197662 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,AIBR->RIAL,-0.003141996958,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,AIBR->RIAL,0.005578449237,pA,delta_vs_1x_rms=0.0095351007 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVL,0.01879533484,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVL,0.03332982683,pA,delta_vs_1x_rms=0.057275007 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVR,0.01375706206,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVR,0.02507255245,pA,delta_vs_1x_rms=0.043591708 pA
+ash_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAR->RIVL,0.004698117422,pA,
+ash_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAR->RIVL,0.008331536342,pA,delta_vs_1x_rms=0.014319129 pA
+ash_100x,post_input_6p75_to_12s,muscle_input_mean_abs_96ch,,3.979969627,native,
+ash_100x,post_input_6p75_to_12s,muscle_activity_mean_48ch,,0.5313649763,native,
+ash_100x,post_input_6p75_to_12s,muscle_force_mean_48ch,,3186.764441,native,
+ash_100x,post_input_6p75_to_12s,muscle_force_max_48ch,,5999.993833,native,
+ash_100x,post_input_6p75_to_12s,current_axis_speed_mean,,0.001989944711,body_lengths/s,
+ash_100x,post_input_6p75_to_12s,backward_fraction,,0.5066666667,fraction,
+ash_100x,post_input_6p75_to_12s,stop_fraction_abs_speed_lt_0p01,,0.06285714286,fraction,
+ash_100x,all_samples,q_trace_identical_to_1x,,1,boolean,
+ash_100x,all_samples,adaptation_trace_identical_to_1x,,1,boolean,
+ash_100x,all_samples,ASH_trace_scale_max_abs_error,,0,pA,
+ash_100x,all_samples,AWB_trace_scale_max_abs_error,,0,pA,
+ash_100x,all_samples,initial_state_hash_matches_1x,,1,boolean,
+ash_100x,all_samples,base_input_hash_matches_1x,,1,boolean,
+ash_500x,input_0_to_6p75s,q_min,,8.541426145e-05,relative q,
+ash_500x,input_0_to_6p75s,q_max,,0.2117463184,relative q,
+ash_500x,input_0_to_6p75s,ASH_current_mean,,41.87099227,pA/cell,
+ash_500x,input_0_to_6p75s,ASH_current_max_abs,,472.71809,pA/cell,
+ash_500x,input_0_to_6p75s,AWB_current_mean,,0.1590184778,pA/cell,
+ash_500x,input_0_to_6p75s,AWB_current_max_abs,,0.9473574625,pA/cell,
+ash_500x,input_0_to_6p75s,V_mean,ASHL,44.80744471,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,ASHL,43.13623246,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,ASHL,1.671212248,mV,
+ash_500x,input_0_to_6p75s,gate_mean,ASHL,0.08955539277,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHL,5.479956735,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,ASHL,0.0008462817462,unitless,
+ash_500x,input_0_to_6p75s,V_mean,ASHR,34.93923797,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,ASHR,33.28967263,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,ASHR,1.64956534,mV,
+ash_500x,input_0_to_6p75s,gate_mean,ASHR,0.08950063789,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHR,4.14143616,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,ASHR,0.0005153068714,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AWBL,4.405559557,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AWBL,3.05007077,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AWBL,1.355488788,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AWBL,0.08935771786,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBL,0.2898447512,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AWBL,0.0001623940389,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AWBR,5.309375206,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AWBR,3.917571699,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AWBR,1.391803507,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AWBR,0.08930128425,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBR,0.5276583026,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AWBR,0.0002820742028,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AIBR,7.13947289,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AIBR,5.091656144,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AIBR,2.047816746,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AIBR,0.08961868673,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AIBR,0.2087711608,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AIBR,7.050203532e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,RIAR,1.662755542,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,RIAR,0.6320214258,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,RIAR,1.030734116,mV,
+ash_500x,input_0_to_6p75s,gate_mean,RIAR,0.0890073779,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAR,0.04637124672,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,RIAR,1.193297546e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,RIAL,1.030361113,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,RIAL,0.2696577606,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,RIAL,0.760703352,mV,
+ash_500x,input_0_to_6p75s,gate_mean,RIAL,0.08878188201,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAL,0.08098195919,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,RIAL,3.128802035e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,RIVL,8.947229506,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,RIVL,6.90440226,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,RIVL,2.042827246,mV,
+ash_500x,input_0_to_6p75s,gate_mean,RIVL,0.09005856961,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVL,0.1064098523,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,RIVL,5.304179911e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,RIVR,9.403254122,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,RIVR,7.297859182,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,RIVR,2.10539494,mV,
+ash_500x,input_0_to_6p75s,gate_mean,RIVR,0.09005835088,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVR,0.1079786198,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,RIVR,5.829597966e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AVAL,20.23865293,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AVAL,16.80905731,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AVAL,3.429595614,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AVAL,0.0895488247,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAL,0.1104723379,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AVAL,5.102704557e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AVAR,18.84137194,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AVAR,15.60100844,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AVAR,3.240363495,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AVAR,0.08939375561,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAR,0.1643850689,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AVAR,5.797275124e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AVBL,10.48176911,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AVBL,7.740742885,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AVBL,2.741026223,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AVBL,0.08970420981,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBL,0.09184038912,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AVBL,4.450692264e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,AVBR,12.68602762,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,AVBR,9.757773434,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,AVBR,2.928254182,mV,
+ash_500x,input_0_to_6p75s,gate_mean,AVBR,0.09009693865,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBR,0.09033514594,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,AVBR,4.552947868e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,VB01,7.876362383,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,VB01,5.430098172,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,VB01,2.446264211,mV,
+ash_500x,input_0_to_6p75s,gate_mean,VB01,0.08966082378,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,VB01,0.1203748821,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,VB01,5.445270149e-05,unitless,
+ash_500x,input_0_to_6p75s,V_mean,VD01,11.17992027,mV,
+ash_500x,input_0_to_6p75s,Vth_mean,VD01,8.629112581,mV,
+ash_500x,input_0_to_6p75s,VminusVth_mean,VD01,2.550807686,mV,
+ash_500x,input_0_to_6p75s,gate_mean,VD01,0.08961862764,unitless,
+ash_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,VD01,0.1968486055,mV,
+ash_500x,input_0_to_6p75s,gate_rms_vs_1x,VD01,8.920988118e-05,unitless,
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHL,10.89962942,pA,delta_vs_1x_rms=10.668744 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,ASHL,76.19303517,pA,delta_vs_1x_rms=76.145605 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHR,13.83687588,pA,delta_vs_1x_rms=13.455622 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,ASHR,73.64702934,pA,delta_vs_1x_rms=73.558085 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBL,1.462348786,pA,delta_vs_1x_rms=0.48866077 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AWBL,1.682611055,pA,delta_vs_1x_rms=0.52045644 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBR,0.8793385322,pA,delta_vs_1x_rms=0.57750109 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AWBR,1.154096029,pA,delta_vs_1x_rms=0.64400878 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBL,10.61573886,pA,delta_vs_1x_rms=2.6684144 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AIBL,10.81952851,pA,delta_vs_1x_rms=2.6940915 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBR,17.80879266,pA,delta_vs_1x_rms=3.0103813 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AIBR,18.02165582,pA,delta_vs_1x_rms=3.033003 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAL,4.336922566,pA,delta_vs_1x_rms=0.96080478 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIAL,4.398865259,pA,delta_vs_1x_rms=0.96702322 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAR,6.525727684,pA,delta_vs_1x_rms=0.3245453 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIAR,6.600578739,pA,delta_vs_1x_rms=0.32601684 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVL,2.996644957,pA,delta_vs_1x_rms=0.12245016 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIVL,3.390640469,pA,delta_vs_1x_rms=0.13205267 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVR,2.786801607,pA,delta_vs_1x_rms=0.11054019 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIVR,3.206780625,pA,delta_vs_1x_rms=0.1198003 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAL,120.0232675,pA,delta_vs_1x_rms=2.6049043 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVAL,120.5358572,pA,delta_vs_1x_rms=2.6080644 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAR,107.9841278,pA,delta_vs_1x_rms=5.1548577 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVAR,108.4454802,pA,delta_vs_1x_rms=5.1629026 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBL,31.31011637,pA,delta_vs_1x_rms=0.89012889 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVBL,31.57306636,pA,delta_vs_1x_rms=0.8961731 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBR,40.20702872,pA,delta_vs_1x_rms=0.91124185 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVBR,40.51442622,pA,delta_vs_1x_rms=0.91691902 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,VB01,2.694297188,pA,delta_vs_1x_rms=0.095010033 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,VB01,3.177764421,pA,delta_vs_1x_rms=0.11265624 pA
+ash_500x,input_0_to_6p75s,net_chemical_inward_current_rms,VD01,2.634194118,pA,delta_vs_1x_rms=0.13158226 pA
+ash_500x,input_0_to_6p75s,net_gap_inward_current_rms,VD01,3.157944465,pA,delta_vs_1x_rms=0.18795409 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,ASHL->RIAL,-0.02128382501,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,ASHL->RIAL,0.1015331573,pA,delta_vs_1x_rms=0.022540005 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,ASHR->AIBR,-0.1473139273,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,ASHR->AIBR,0.3468534545,pA,delta_vs_1x_rms=0.057499223 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,ASHR->RIAR,-0.01611133443,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,ASHR->RIAR,0.06227921206,pA,delta_vs_1x_rms=0.0031217455 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,AWBL->RIAL,-0.0123967174,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,AWBL->RIAL,0.05974600698,pA,delta_vs_1x_rms=0.013642601 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,AWBR->RIAR,-0.007785677151,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,AWBR->RIAR,0.03016164971,pA,delta_vs_1x_rms=0.0015467057 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,AIBR->RIAL,-0.004360572155,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,AIBR->RIAL,0.02098451832,pA,delta_vs_1x_rms=0.0045557119 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVL,-0.245478027,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVL,0.6457220303,pA,delta_vs_1x_rms=0.027224589 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVR,-0.1940794713,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVR,0.506460899,pA,delta_vs_1x_rms=0.02070924 pA
+ash_500x,input_0_to_6p75s,edge_inward_current_mean,RIAR->RIVL,-0.06242744496,pA,
+ash_500x,input_0_to_6p75s,edge_inward_current_rms,RIAR->RIVL,0.1639508631,pA,delta_vs_1x_rms=0.006798197 pA
+ash_500x,input_0_to_6p75s,muscle_input_mean_abs_96ch,,25.98709612,native,
+ash_500x,input_0_to_6p75s,muscle_activity_mean_48ch,,0.578057224,native,
+ash_500x,input_0_to_6p75s,muscle_force_mean_48ch,,3468.343344,native,
+ash_500x,input_0_to_6p75s,muscle_force_max_48ch,,6000,native,
+ash_500x,input_0_to_6p75s,current_axis_speed_mean,,0.03644044228,body_lengths/s,
+ash_500x,input_0_to_6p75s,backward_fraction,,0.4,fraction,
+ash_500x,input_0_to_6p75s,stop_fraction_abs_speed_lt_0p01,,0.03703703704,fraction,
+ash_500x,post_input_6p75_to_12s,q_min,,0,relative q,
+ash_500x,post_input_6p75_to_12s,q_max,,0.8521457495,relative q,
+ash_500x,post_input_6p75_to_12s,ASH_current_mean,,812.635438,pA/cell,
+ash_500x,post_input_6p75_to_12s,ASH_current_max_abs,,1536.225278,pA/cell,
+ash_500x,post_input_6p75_to_12s,AWB_current_mean,,4.153032436,pA/cell,
+ash_500x,post_input_6p75_to_12s,AWB_current_max_abs,,5,pA/cell,
+ash_500x,post_input_6p75_to_12s,V_mean,ASHL,728.0966267,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,ASHL,727.0730555,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,ASHL,1.023571176,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,ASHL,0.09130434744,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHL,36.06713682,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHL,0.004007725967,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,ASHR,550.3933529,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,ASHR,549.6557804,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,ASHR,0.7375725377,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,ASHR,0.09122972315,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHR,27.24237023,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHR,0.002491805496,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AWBL,32.31896639,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AWBL,32.25225274,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AWBL,0.06671364464,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AWBL,0.09098557251,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBL,1.418547667,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBL,0.00104884702,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AWBR,59.89512776,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AWBR,59.77514422,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AWBR,0.1199835426,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AWBR,0.0910138996,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBR,2.859538758,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBR,0.001844173536,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AIBR,18.45724767,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AIBR,18.41707253,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AIBR,0.04017513938,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AIBR,0.09098676087,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AIBR,0.9821709367,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AIBR,0.0004222371088,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,RIAR,0.9816825629,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,RIAR,0.9774393381,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,RIAR,0.004243224843,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,RIAR,0.09092046311,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAR,0.08983765763,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAR,7.179563889e-05,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,RIAL,4.079139196,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,RIAL,4.067489414,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,RIAL,0.01164978189,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,RIAL,0.09093868307,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAL,0.2387156973,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAL,0.000128142823,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,RIVL,5.089779014,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,RIVL,5.072138345,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,RIVL,0.01764066951,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,RIVL,0.09094182352,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVL,0.4181615265,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVL,0.0003570177311,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,RIVR,5.185085522,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,RIVR,5.167328031,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,RIVR,0.01775749181,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,RIVR,0.09094002137,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVR,0.4279273841,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVR,0.0003721686262,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AVAL,5.91215395,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AVAL,5.890465569,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AVAL,0.02168838071,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AVAL,0.09096079701,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAL,0.4586923447,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAL,0.0003460344141,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AVAR,14.08064024,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AVAR,14.04709704,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AVAR,0.03354320576,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AVAR,0.09097461193,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAR,0.8542306464,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAR,0.0003928031052,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AVBL,3.595743972,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AVBL,3.578725405,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AVBL,0.01701856773,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AVBL,0.09095124594,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBL,0.3452874653,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBL,0.0003065285555,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,AVBR,3.317806283,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,AVBR,3.301440812,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,AVBR,0.01636547115,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,AVBR,0.09094781494,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBR,0.3382284087,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBR,0.0003160280212,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,VB01,3.768954612,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,VB01,3.718965875,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,VB01,0.04998873679,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,VB01,0.09094198629,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VB01,1.63419762,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,VB01,0.0004045611949,unitless,
+ash_500x,post_input_6p75_to_12s,V_mean,VD01,8.289776689,mV,
+ash_500x,post_input_6p75_to_12s,Vth_mean,VD01,8.127139757,mV,
+ash_500x,post_input_6p75_to_12s,VminusVth_mean,VD01,0.1626369326,mV,
+ash_500x,post_input_6p75_to_12s,gate_mean,VD01,0.09096113057,unitless,
+ash_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VD01,3.57344278,mV,
+ash_500x,post_input_6p75_to_12s,gate_rms_vs_1x,VD01,0.0006697179847,unitless,
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHL,112.5271697,pA,delta_vs_1x_rms=112.49003 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHL,802.9823627,pA,delta_vs_1x_rms=801.47186 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHR,141.901268,pA,delta_vs_1x_rms=141.92785 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHR,775.52751,pA,delta_vs_1x_rms=773.95859 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBL,6.47781709,pA,delta_vs_1x_rms=5.1882429 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBL,3.63872534,pA,delta_vs_1x_rms=5.7124497 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBR,6.709476229,pA,delta_vs_1x_rms=6.1164631 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBR,4.229940622,pA,delta_vs_1x_rms=6.9170197 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBL,26.93475176,pA,delta_vs_1x_rms=28.177672 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBL,27.54548115,pA,delta_vs_1x_rms=28.492659 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBR,30.24579477,pA,delta_vs_1x_rms=31.799084 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBR,30.78073885,pA,delta_vs_1x_rms=32.048846 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAL,9.198182701,pA,delta_vs_1x_rms=10.148266 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAL,9.514216666,pA,delta_vs_1x_rms=10.180765 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAR,2.49502382,pA,delta_vs_1x_rms=3.4307781 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAR,2.830994757,pA,delta_vs_1x_rms=3.4999116 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVL,1.037634331,pA,delta_vs_1x_rms=1.300219 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVL,1.390261315,pA,delta_vs_1x_rms=1.3758467 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVR,0.9378626303,pA,delta_vs_1x_rms=1.1723548 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVR,1.333715089,pA,delta_vs_1x_rms=1.2893832 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAL,22.58353193,pA,delta_vs_1x_rms=27.609771 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAL,24.147972,pA,delta_vs_1x_rms=28.694478 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAR,50.46564672,pA,delta_vs_1x_rms=54.503496 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAR,51.99634596,pA,delta_vs_1x_rms=55.708198 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBL,6.942858591,pA,delta_vs_1x_rms=9.4583175 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBL,7.31896085,pA,delta_vs_1x_rms=9.6384032 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBR,6.98179528,pA,delta_vs_1x_rms=9.6946035 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBR,7.334743787,pA,delta_vs_1x_rms=9.8713249 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VB01,1.457017293,pA,delta_vs_1x_rms=1.0466369 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,VB01,2.027382594,pA,delta_vs_1x_rms=1.5107262 pA
+ash_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VD01,1.194908457,pA,delta_vs_1x_rms=1.4775151 pA
+ash_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,VD01,3.708192102,pA,delta_vs_1x_rms=3.7741932 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHL->RIAL,-0.1841731803,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHL->RIAL,0.2163865943,pA,delta_vs_1x_rms=0.23893868 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->AIBR,-0.5018571139,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->AIBR,0.5796587035,pA,delta_vs_1x_rms=0.60956114 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->RIAR,-0.01775923422,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->RIAR,0.02357511003,pA,delta_vs_1x_rms=0.032442405 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,AWBL->RIAL,-0.1109340472,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,AWBL->RIAL,0.1305276859,pA,delta_vs_1x_rms=0.14403882 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,AWBR->RIAR,-0.008857181495,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,AWBR->RIAR,0.01174463878,pA,delta_vs_1x_rms=0.016181988 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,AIBR->RIAL,-0.0370489033,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,AIBR->RIAL,0.04362279359,pA,delta_vs_1x_rms=0.048124594 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVL,-0.1850036265,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVL,0.2308859906,pA,delta_vs_1x_rms=0.28922129 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVR,-0.1413504294,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVR,0.1761737597,pA,delta_vs_1x_rms=0.22012401 pA
+ash_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAR->RIVL,-0.04624624152,pA,
+ash_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAR->RIVL,0.05771554439,pA,delta_vs_1x_rms=0.072299503 pA
+ash_500x,post_input_6p75_to_12s,muscle_input_mean_abs_96ch,,11.30362198,native,
+ash_500x,post_input_6p75_to_12s,muscle_activity_mean_48ch,,0.5262838207,native,
+ash_500x,post_input_6p75_to_12s,muscle_force_mean_48ch,,3152.477355,native,
+ash_500x,post_input_6p75_to_12s,muscle_force_max_48ch,,5999.999751,native,
+ash_500x,post_input_6p75_to_12s,current_axis_speed_mean,,-0.2725786735,body_lengths/s,
+ash_500x,post_input_6p75_to_12s,backward_fraction,,0.8647619048,fraction,
+ash_500x,post_input_6p75_to_12s,stop_fraction_abs_speed_lt_0p01,,0.01904761905,fraction,
+ash_500x,all_samples,q_trace_identical_to_1x,,1,boolean,
+ash_500x,all_samples,adaptation_trace_identical_to_1x,,1,boolean,
+ash_500x,all_samples,ASH_trace_scale_max_abs_error,,0,pA,
+ash_500x,all_samples,AWB_trace_scale_max_abs_error,,0,pA,
+ash_500x,all_samples,initial_state_hash_matches_1x,,1,boolean,
+ash_500x,all_samples,base_input_hash_matches_1x,,1,boolean,
+awb_100x,input_0_to_6p75s,q_min,,8.541426145e-05,relative q,
+awb_100x,input_0_to_6p75s,q_max,,0.2117463184,relative q,
+awb_100x,input_0_to_6p75s,ASH_current_mean,,0.08374198454,pA/cell,
+awb_100x,input_0_to_6p75s,ASH_current_max_abs,,0.9454361801,pA/cell,
+awb_100x,input_0_to_6p75s,AWB_current_mean,,15.90184778,pA/cell,
+awb_100x,input_0_to_6p75s,AWB_current_max_abs,,94.73574625,pA/cell,
+awb_100x,input_0_to_6p75s,V_mean,ASHL,8.843761469,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,ASHL,6.635927086,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,ASHL,2.207834384,mV,
+awb_100x,input_0_to_6p75s,gate_mean,ASHL,0.08969561452,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHL,0.04192303971,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,ASHL,5.411765744e-05,unitless,
+awb_100x,input_0_to_6p75s,V_mean,ASHR,7.559167293,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,ASHR,5.507141667,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,ASHR,2.052025626,mV,
+awb_100x,input_0_to_6p75s,gate_mean,ASHR,0.08956292889,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHR,0.02496379676,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,ASHR,3.307486949e-05,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AWBL,36.6030056,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AWBL,35.55355326,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AWBL,1.049452337,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AWBL,0.0889635771,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBL,1.282218692,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AWBL,0.0008348960864,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AWBR,31.65107827,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AWBR,30.51298221,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AWBR,1.13809606,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AWBR,0.08899701615,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBR,1.10868265,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AWBR,0.0006813406504,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AIBR,6.251382001,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AIBR,4.203696812,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AIBR,2.047685189,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AIBR,0.08963117682,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AIBR,0.006399602323,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AIBR,1.052356345e-05,unitless,
+awb_100x,input_0_to_6p75s,V_mean,RIAR,1.613551724,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,RIAR,0.5860045909,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,RIAR,1.027547133,mV,
+awb_100x,input_0_to_6p75s,gate_mean,RIAR,0.08900873104,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAR,0.001929591906,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,RIAR,3.432378717e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,RIAL,0.8869690208,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,RIAL,0.1316894682,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,RIAL,0.7552795527,mV,
+awb_100x,input_0_to_6p75s,gate_mean,RIAL,0.08877480548,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAL,0.005325912481,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,RIAL,8.667491293e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,RIVL,8.653595533,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,RIVL,6.612052487,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,RIVL,2.041543047,mV,
+awb_100x,input_0_to_6p75s,gate_mean,RIVL,0.09007273042,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVL,0.004370838323,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,RIVL,8.456522509e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,RIVR,9.120158216,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,RIVR,7.015244709,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,RIVR,2.104913507,mV,
+awb_100x,input_0_to_6p75s,gate_mean,RIVR,0.09007648277,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVR,0.00499990915,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,RIVR,9.436228902e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AVAL,19.87210318,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AVAL,16.44346438,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AVAL,3.428638797,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AVAL,0.08956237044,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAL,0.003100617559,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AVAL,6.041335663e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AVAR,18.0631685,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AVAR,14.81905243,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AVAR,3.244116069,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AVAR,0.0894067209,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAR,0.003377172585,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AVAR,6.337534393e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AVBL,10.22794595,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AVBL,7.488505137,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AVBL,2.739440811,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AVBL,0.08971700573,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBL,0.002718748287,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AVBL,5.817637388e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,AVBR,12.44276919,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,AVBR,9.515871563,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,AVBR,2.926897627,mV,
+awb_100x,input_0_to_6p75s,gate_mean,AVBR,0.09011094454,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBR,0.002611327055,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,AVBR,5.774440979e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,VB01,7.59440864,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,VB01,5.149665955,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,VB01,2.444742685,mV,
+awb_100x,input_0_to_6p75s,gate_mean,VB01,0.08967268988,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,VB01,0.005491221662,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,VB01,8.279073936e-06,unitless,
+awb_100x,input_0_to_6p75s,V_mean,VD01,10.70777254,mV,
+awb_100x,input_0_to_6p75s,Vth_mean,VD01,8.157057206,mV,
+awb_100x,input_0_to_6p75s,VminusVth_mean,VD01,2.550715332,mV,
+awb_100x,input_0_to_6p75s,gate_mean,VD01,0.08963461825,unitless,
+awb_100x,input_0_to_6p75s,VminusVth_rms_vs_1x,VD01,0.01134792839,mV,
+awb_100x,input_0_to_6p75s,gate_rms_vs_1x,VD01,1.219248381e-05,unitless,
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHL,2.273224272,pA,delta_vs_1x_rms=0.22919118 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,ASHL,2.682609496,pA,delta_vs_1x_rms=0.24946827 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHR,3.336998105,pA,delta_vs_1x_rms=0.22174766 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,ASHR,3.654608161,pA,delta_vs_1x_rms=0.23550282 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBL,10.73189034,pA,delta_vs_1x_rms=10.680412 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AWBL,16.31006928,pA,delta_vs_1x_rms=16.109683 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBR,5.115635859,pA,delta_vs_1x_rms=5.1041442 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AWBR,21.90354669,pA,delta_vs_1x_rms=21.766934 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBL,10.31351341,pA,delta_vs_1x_rms=0.1936085 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AIBL,10.47892142,pA,delta_vs_1x_rms=0.19619088 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBR,17.53781468,pA,delta_vs_1x_rms=0.31079474 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AIBR,17.72759266,pA,delta_vs_1x_rms=0.31329808 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAL,4.259743186,pA,delta_vs_1x_rms=0.3368016 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIAL,4.303050758,pA,delta_vs_1x_rms=0.33813591 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAR,6.504607013,pA,delta_vs_1x_rms=0.11576259 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIAR,6.575607198,pA,delta_vs_1x_rms=0.11683274 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVL,2.992631827,pA,delta_vs_1x_rms=0.018940456 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIVL,3.380853334,pA,delta_vs_1x_rms=0.020065819 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVR,2.781115655,pA,delta_vs_1x_rms=0.020690265 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,RIVR,3.195621613,pA,delta_vs_1x_rms=0.022443696 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAL,119.8980347,pA,delta_vs_1x_rms=0.24113273 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVAL,120.4032823,pA,delta_vs_1x_rms=0.24463786 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAR,107.7193576,pA,delta_vs_1x_rms=0.27432974 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVAR,108.1674374,pA,delta_vs_1x_rms=0.27909664 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBL,31.28262545,pA,delta_vs_1x_rms=0.097745828 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVBL,31.54242125,pA,delta_vs_1x_rms=0.098840027 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBR,40.17677757,pA,delta_vs_1x_rms=0.096704593 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,AVBR,40.48180947,pA,delta_vs_1x_rms=0.097740376 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,VB01,2.681730152,pA,delta_vs_1x_rms=0.017805378 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,VB01,3.16346283,pA,delta_vs_1x_rms=0.018770095 pA
+awb_100x,input_0_to_6p75s,net_chemical_inward_current_rms,VD01,2.631617294,pA,delta_vs_1x_rms=0.021002187 pA
+awb_100x,input_0_to_6p75s,net_gap_inward_current_rms,VD01,3.146479636,pA,delta_vs_1x_rms=0.022113439 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,ASHL->RIAL,-0.01503586043,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,ASHL->RIAL,0.09920717756,pA,delta_vs_1x_rms=0.0079822885 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,ASHR->AIBR,-0.1232701538,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,ASHR->AIBR,0.3409832945,pA,delta_vs_1x_rms=0.0059740054 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,ASHR->RIAR,-0.01519794126,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,ASHR->RIAR,0.06184786163,pA,delta_vs_1x_rms=0.0010967451 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,AWBL->RIAL,-0.008707505119,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,AWBL->RIAL,0.05862494449,pA,delta_vs_1x_rms=0.0048232465 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,AWBR->RIAR,-0.007354709785,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,AWBR->RIAR,0.02999493977,pA,delta_vs_1x_rms=0.00057426806 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,AIBR->RIAL,-0.003123087907,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,AIBR->RIAL,0.0206209634,pA,delta_vs_1x_rms=0.0015958014 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVL,-0.2349658178,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVL,0.6448152553,pA,delta_vs_1x_rms=0.0042049306 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVR,-0.1864758341,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVR,0.5057765041,pA,delta_vs_1x_rms=0.0038659474 pA
+awb_100x,input_0_to_6p75s,edge_inward_current_mean,RIAR->RIVL,-0.05983936947,pA,
+awb_100x,input_0_to_6p75s,edge_inward_current_rms,RIAR->RIVL,0.163821486,pA,delta_vs_1x_rms=0.0010504933 pA
+awb_100x,input_0_to_6p75s,muscle_input_mean_abs_96ch,,25.92414034,native,
+awb_100x,input_0_to_6p75s,muscle_activity_mean_48ch,,0.580458266,native,
+awb_100x,input_0_to_6p75s,muscle_force_mean_48ch,,3482.749596,native,
+awb_100x,input_0_to_6p75s,muscle_force_max_48ch,,6000,native,
+awb_100x,input_0_to_6p75s,current_axis_speed_mean,,0.02924366103,body_lengths/s,
+awb_100x,input_0_to_6p75s,backward_fraction,,0.4459259259,fraction,
+awb_100x,input_0_to_6p75s,stop_fraction_abs_speed_lt_0p01,,0.04,fraction,
+awb_100x,post_input_6p75_to_12s,q_min,,0,relative q,
+awb_100x,post_input_6p75_to_12s,q_max,,0.8521457495,relative q,
+awb_100x,post_input_6p75_to_12s,ASH_current_mean,,1.625270876,pA/cell,
+awb_100x,post_input_6p75_to_12s,ASH_current_max_abs,,3.072450557,pA/cell,
+awb_100x,post_input_6p75_to_12s,AWB_current_mean,,415.3032436,pA/cell,
+awb_100x,post_input_6p75_to_12s,AWB_current_max_abs,,500,pA/cell,
+awb_100x,post_input_6p75_to_12s,V_mean,ASHL,25.18666607,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,ASHL,25.17290706,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,ASHL,0.01375901334,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,ASHL,0.09081098882,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHL,1.341388562,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHL,0.0001954098752,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,ASHR,14.2314083,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,ASHR,14.22307209,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,ASHR,0.008336207819,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,ASHR,0.09085917378,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHR,0.7787834366,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHR,0.0001087587936,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AWBL,890.1932863,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AWBL,889.8178547,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AWBL,0.3754316247,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AWBL,0.08883844249,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBL,46.68010007,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBL,0.003032337921,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AWBR,773.2812678,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AWBR,772.9464905,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AWBR,0.3347772504,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AWBR,0.08920074147,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBR,40.56020228,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBR,0.002704288824,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AIBR,2.030268418,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AIBR,2.030984475,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AIBR,-0.0007160571088,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AIBR,0.09089394815,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AIBR,0.1754077627,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AIBR,3.173547355e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,RIAR,0.3168843502,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,RIAR,0.3179492832,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,RIAR,-0.001064932965,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,RIAR,0.09090271373,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAR,0.04841794049,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAR,1.121584965e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,RIAL,2.070132333,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,RIAL,2.069569295,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,RIAL,0.0005630382037,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,RIAL,0.09089799157,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAL,0.1407926149,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAL,2.620057013e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,RIVL,-0.156834471,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,RIVL,-0.1521039933,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,RIVL,-0.004730477734,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,RIVL,0.09089014958,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVL,0.09409531159,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVL,3.314411684e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,RIVR,0.2286385544,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,RIVR,0.2330448035,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,RIVR,-0.004406249069,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,RIVR,0.09088905646,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVR,0.114840584,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVR,3.576714421e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AVAL,-0.9019955986,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AVAL,-0.8970050464,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AVAL,-0.00499055213,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AVAL,0.09089552632,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAL,0.06437833324,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAL,2.39575397e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AVAR,-0.7739297147,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AVAR,-0.7690297324,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AVAR,-0.004899982279,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AVAR,0.09089520886,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAR,0.0750950153,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAR,2.467618089e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AVBL,-1.064267173,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AVBL,-1.05909165,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AVBL,-0.005175523292,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AVBL,0.09089534247,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBL,0.05401846353,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBL,2.324676034e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,AVBR,-1.161316294,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,AVBR,-1.156005908,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,AVBR,-0.005310385858,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,AVBR,0.09089542722,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBR,0.04986941506,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBR,2.300450693e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,VB01,-1.222696088,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,VB01,-1.182399919,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,VB01,-0.04029616822,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,VB01,0.09089058358,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VB01,0.127329475,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,VB01,3.337173685e-05,unitless,
+awb_100x,post_input_6p75_to_12s,V_mean,VD01,-0.321854966,mV,
+awb_100x,post_input_6p75_to_12s,Vth_mean,VD01,-0.2961465228,mV,
+awb_100x,post_input_6p75_to_12s,VminusVth_mean,VD01,-0.02570844323,mV,
+awb_100x,post_input_6p75_to_12s,gate_mean,VD01,0.09088108128,unitless,
+awb_100x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VD01,0.2478720195,mV,
+awb_100x,post_input_6p75_to_12s,gate_rms_vs_1x,VD01,5.040675671e-05,unitless,
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHL,3.608620954,pA,delta_vs_1x_rms=3.6050652 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHL,2.635258294,pA,delta_vs_1x_rms=3.8785512 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHR,3.414342132,pA,delta_vs_1x_rms=3.4882921 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHR,2.333149759,pA,delta_vs_1x_rms=3.6552478 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBL,169.2426035,pA,delta_vs_1x_rms=167.85618 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBL,255.543842,pA,delta_vs_1x_rms=252.99756 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBR,80.85253787,pA,delta_vs_1x_rms=80.208272 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBR,345.1662735,pA,delta_vs_1x_rms=341.86313 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBL,1.741462604,pA,delta_vs_1x_rms=3.0502936 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBL,2.061546104,pA,delta_vs_1x_rms=3.0795694 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBR,3.233913869,pA,delta_vs_1x_rms=4.8947944 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBR,3.57360177,pA,delta_vs_1x_rms=4.9296604 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAL,4.272687753,pA,delta_vs_1x_rms=5.3098082 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAL,4.623443201,pA,delta_vs_1x_rms=5.3380324 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAR,0.8180548211,pA,delta_vs_1x_rms=1.824391 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAR,1.109763922,pA,delta_vs_1x_rms=1.8342926 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVL,0.09428259215,pA,delta_vs_1x_rms=0.29952188 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVL,0.3381991702,pA,delta_vs_1x_rms=0.31878678 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVR,0.1039154101,pA,delta_vs_1x_rms=0.32608717 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVR,0.4005114689,pA,delta_vs_1x_rms=0.34913917 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAL,2.574472082,pA,delta_vs_1x_rms=3.8068241 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAL,3.121959792,pA,delta_vs_1x_rms=3.8216902 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAR,1.434190802,pA,delta_vs_1x_rms=4.3315495 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAR,1.969747322,pA,delta_vs_1x_rms=4.3534123 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBL,1.634117052,pA,delta_vs_1x_rms=1.5443491 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBL,1.337168623,pA,delta_vs_1x_rms=1.5550353 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBR,1.892372597,pA,delta_vs_1x_rms=1.5284588 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBR,1.592617136,pA,delta_vs_1x_rms=1.5383259 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VB01,0.7235414327,pA,delta_vs_1x_rms=0.28037396 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,VB01,1.186295772,pA,delta_vs_1x_rms=0.30717787 pA
+awb_100x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VD01,0.1138835374,pA,delta_vs_1x_rms=0.32843672 pA
+awb_100x,post_input_6p75_to_12s,net_gap_inward_current_rms,VD01,0.5124213972,pA,delta_vs_1x_rms=0.40038744 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHL->RIAL,-0.09380463969,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHL->RIAL,0.1012473976,pA,delta_vs_1x_rms=0.12582214 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->AIBR,-0.05521704638,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->AIBR,0.06219740418,pA,delta_vs_1x_rms=0.094137862 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->RIAR,-0.00574386083,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->RIAR,0.007755374643,pA,delta_vs_1x_rms=0.017293956 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,AWBL->RIAL,-0.05526719542,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,AWBL->RIAL,0.05978104881,pA,delta_vs_1x_rms=0.074498181 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,AWBR->RIAR,-0.002843828289,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,AWBR->RIAR,0.003834006651,pA,delta_vs_1x_rms=0.0086088976 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,AIBR->RIAL,-0.01877245816,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,AIBR->RIAL,0.02025901983,pA,delta_vs_1x_rms=0.025174667 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVL,0.00571314823,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVL,0.02095715567,pA,delta_vs_1x_rms=0.066559219 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVR,-0.006203087383,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVR,0.01950086264,pA,delta_vs_1x_rms=0.061144188 pA
+awb_100x,post_input_6p75_to_12s,edge_inward_current_mean,RIAR->RIVL,0.001428801235,pA,
+awb_100x,post_input_6p75_to_12s,edge_inward_current_rms,RIAR->RIVL,0.005240184085,pA,delta_vs_1x_rms=0.016639586 pA
+awb_100x,post_input_6p75_to_12s,muscle_input_mean_abs_96ch,,4.119449832,native,
+awb_100x,post_input_6p75_to_12s,muscle_activity_mean_48ch,,0.5161721564,native,
+awb_100x,post_input_6p75_to_12s,muscle_force_mean_48ch,,3091.393577,native,
+awb_100x,post_input_6p75_to_12s,muscle_force_max_48ch,,5999.978639,native,
+awb_100x,post_input_6p75_to_12s,current_axis_speed_mean,,0.09210650321,body_lengths/s,
+awb_100x,post_input_6p75_to_12s,backward_fraction,,0.1428571429,fraction,
+awb_100x,post_input_6p75_to_12s,stop_fraction_abs_speed_lt_0p01,,0.04952380952,fraction,
+awb_100x,all_samples,q_trace_identical_to_1x,,1,boolean,
+awb_100x,all_samples,adaptation_trace_identical_to_1x,,1,boolean,
+awb_100x,all_samples,ASH_trace_scale_max_abs_error,,0,pA,
+awb_100x,all_samples,AWB_trace_scale_max_abs_error,,0,pA,
+awb_100x,all_samples,initial_state_hash_matches_1x,,1,boolean,
+awb_100x,all_samples,base_input_hash_matches_1x,,1,boolean,
+awb_500x,input_0_to_6p75s,q_min,,8.541426145e-05,relative q,
+awb_500x,input_0_to_6p75s,q_max,,0.2117463184,relative q,
+awb_500x,input_0_to_6p75s,ASH_current_mean,,0.08374198454,pA/cell,
+awb_500x,input_0_to_6p75s,ASH_current_max_abs,,0.9454361801,pA/cell,
+awb_500x,input_0_to_6p75s,AWB_current_mean,,79.50923888,pA/cell,
+awb_500x,input_0_to_6p75s,AWB_current_max_abs,,473.6787312,pA/cell,
+awb_500x,input_0_to_6p75s,V_mean,ASHL,12.72693046,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,ASHL,10.55105606,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,ASHL,2.175874407,mV,
+awb_500x,input_0_to_6p75s,gate_mean,ASHL,0.08962551258,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHL,0.2003752054,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,ASHL,0.0002001858989,unitless,
+awb_500x,input_0_to_6p75s,V_mean,ASHR,9.813780156,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,ASHR,7.779391913,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,ASHR,2.034388243,mV,
+awb_500x,input_0_to_6p75s,gate_mean,ASHR,0.08952473,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,ASHR,0.1178445328,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,ASHR,0.0001139141256,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AWBL,171.9981079,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AWBL,172.1103023,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AWBL,-0.1121943882,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AWBL,0.08790995597,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBL,6.329591586,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AWBL,0.002658459037,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AWBR,149.2708565,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AWBR,149.1641816,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AWBR,0.1066749542,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AWBR,0.08803384158,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AWBR,5.503534293,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AWBR,0.002407734331,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AIBR,6.757687704,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AIBR,4.714120398,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AIBR,2.043567306,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AIBR,0.08962040186,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AIBR,0.02917434813,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AIBR,3.327353739e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,RIAR,1.752999617,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,RIAR,0.7267005844,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,RIAR,1.026299033,mV,
+awb_500x,input_0_to_6p75s,gate_mean,RIAR,0.08900509425,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAR,0.008511829888,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,RIAR,1.1282093e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,RIAL,1.293230299,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,RIAL,0.5411022848,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,RIAL,0.7521280139,mV,
+awb_500x,input_0_to_6p75s,gate_mean,RIAL,0.0887662959,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIAL,0.02425155925,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,RIAL,2.766687343e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,RIVL,8.920865853,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,RIVL,6.88289754,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,RIVL,2.037968313,mV,
+awb_500x,input_0_to_6p75s,gate_mean,RIVL,0.09006111746,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVL,0.02024508178,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,RIVL,3.227768037e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,RIVR,9.44780641,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,RIVR,7.34692879,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,RIVR,2.10087762,mV,
+awb_500x,input_0_to_6p75s,gate_mean,RIVR,0.09006393963,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,RIVR,0.0230960679,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,RIVR,3.520749544e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AVAL,20.05478923,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AVAL,16.62895555,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AVAL,3.425833684,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AVAL,0.08955333213,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAL,0.01376779504,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AVAL,2.30514503e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AVAR,18.2770942,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AVAR,15.03595253,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AVAR,3.241141667,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AVAR,0.08939741544,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVAR,0.01523452544,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AVAR,2.400406605e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AVBL,10.38065493,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AVBL,7.643670351,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AVBL,2.736984583,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AVBL,0.08970921815,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBL,0.01226136795,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AVBL,2.216393391e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,AVBR,12.58355654,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,AVBR,9.658853295,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,AVBR,2.924703247,mV,
+awb_500x,input_0_to_6p75s,gate_mean,AVBR,0.09010420448,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,AVBR,0.01171878509,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,AVBR,2.214946094e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,VB01,7.917614741,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,VB01,5.475667004,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,VB01,2.441947737,mV,
+awb_500x,input_0_to_6p75s,gate_mean,VB01,0.08966079273,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,VB01,0.02659354294,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,VB01,3.23368416e-05,unitless,
+awb_500x,input_0_to_6p75s,V_mean,VD01,11.15053899,mV,
+awb_500x,input_0_to_6p75s,Vth_mean,VD01,8.601776259,mV,
+awb_500x,input_0_to_6p75s,VminusVth_mean,VD01,2.548762726,mV,
+awb_500x,input_0_to_6p75s,gate_mean,VD01,0.08961656884,unitless,
+awb_500x,input_0_to_6p75s,VminusVth_rms_vs_1x,VD01,0.05624643923,mV,
+awb_500x,input_0_to_6p75s,gate_rms_vs_1x,VD01,4.835311436e-05,unitless,
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHL,2.521557902,pA,delta_vs_1x_rms=1.1527148 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,ASHL,2.947777136,pA,delta_vs_1x_rms=1.2538493 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,ASHR,3.489473794,pA,delta_vs_1x_rms=1.1156088 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,ASHR,3.822854861,pA,delta_vs_1x_rms=1.1832286 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBL,53.76294847,pA,delta_vs_1x_rms=53.782227 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AWBL,81.38815448,pA,delta_vs_1x_rms=81.252154 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AWBR,25.67280207,pA,delta_vs_1x_rms=25.696655 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AWBR,109.8642899,pA,delta_vs_1x_rms=109.7461 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBL,10.31831118,pA,delta_vs_1x_rms=0.97837071 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AIBL,10.4989309,pA,delta_vs_1x_rms=0.99074909 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AIBR,17.56945343,pA,delta_vs_1x_rms=1.5705164 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AIBR,17.77335479,pA,delta_vs_1x_rms=1.5828621 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAL,4.402619776,pA,delta_vs_1x_rms=1.7033546 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIAL,4.505183754,pA,delta_vs_1x_rms=1.7102621 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIAR,6.494935602,pA,delta_vs_1x_rms=0.58502457 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIAR,6.579994787,pA,delta_vs_1x_rms=0.58985146 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVL,2.992288669,pA,delta_vs_1x_rms=0.095841196 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIVL,3.38526306,pA,delta_vs_1x_rms=0.10158774 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,RIVR,2.781112663,pA,delta_vs_1x_rms=0.10443066 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,RIVR,3.201226789,pA,delta_vs_1x_rms=0.11313331 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAL,119.9072169,pA,delta_vs_1x_rms=1.2188101 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVAL,120.4146887,pA,delta_vs_1x_rms=1.2318764 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVAR,107.736006,pA,delta_vs_1x_rms=1.3870649 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVAR,108.1865112,pA,delta_vs_1x_rms=1.4060035 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBL,31.2782419,pA,delta_vs_1x_rms=0.49414903 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVBL,31.54030345,pA,delta_vs_1x_rms=0.49899913 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,AVBR,40.17368111,pA,delta_vs_1x_rms=0.48887918 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,AVBR,40.48042585,pA,delta_vs_1x_rms=0.49350026 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,VB01,2.692236505,pA,delta_vs_1x_rms=0.089937996 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,VB01,3.176947765,pA,delta_vs_1x_rms=0.095559762 pA
+awb_500x,input_0_to_6p75s,net_chemical_inward_current_rms,VD01,2.630050617,pA,delta_vs_1x_rms=0.10594396 pA
+awb_500x,input_0_to_6p75s,net_gap_inward_current_rms,VD01,3.151943426,pA,delta_vs_1x_rms=0.11391804 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,ASHL->RIAL,-0.03345331893,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,ASHL->RIAL,0.1026513627,pA,delta_vs_1x_rms=0.040323248 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,ASHR->AIBR,-0.1370630978,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,ASHR->AIBR,0.3415988941,pA,delta_vs_1x_rms=0.030213761 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,ASHR->RIAR,-0.0177311179,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,ASHR->RIAR,0.06175987716,pA,delta_vs_1x_rms=0.0055461165 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,AWBL->RIAL,-0.01934792914,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,AWBL->RIAL,0.06035078208,pA,delta_vs_1x_rms=0.023281494 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,AWBR->RIAR,-0.00858325748,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,AWBR->RIAR,0.02989008257,pA,delta_vs_1x_rms=0.002745627 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,AIBR->RIAL,-0.006813780988,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,AIBR->RIAL,0.02129174348,pA,delta_vs_1x_rms=0.0080860457 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVL,-0.2446874077,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVL,0.6447126079,pA,delta_vs_1x_rms=0.02129245 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,RIAL->RIVR,-0.1954124687,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,RIAL->RIVR,0.5057681497,pA,delta_vs_1x_rms=0.019575615 pA
+awb_500x,input_0_to_6p75s,edge_inward_current_mean,RIAR->RIVL,-0.06226896612,pA,
+awb_500x,input_0_to_6p75s,edge_inward_current_rms,RIAR->RIVL,0.163795697,pA,delta_vs_1x_rms=0.0053225413 pA
+awb_500x,input_0_to_6p75s,muscle_input_mean_abs_96ch,,25.96857805,native,
+awb_500x,input_0_to_6p75s,muscle_activity_mean_48ch,,0.5775296122,native,
+awb_500x,input_0_to_6p75s,muscle_force_mean_48ch,,3465.177673,native,
+awb_500x,input_0_to_6p75s,muscle_force_max_48ch,,6000,native,
+awb_500x,input_0_to_6p75s,current_axis_speed_mean,,0.01667379476,body_lengths/s,
+awb_500x,input_0_to_6p75s,backward_fraction,,0.4518518519,fraction,
+awb_500x,input_0_to_6p75s,stop_fraction_abs_speed_lt_0p01,,0.04148148148,fraction,
+awb_500x,post_input_6p75_to_12s,q_min,,0,relative q,
+awb_500x,post_input_6p75_to_12s,q_max,,0.8521457495,relative q,
+awb_500x,post_input_6p75_to_12s,ASH_current_mean,,1.625270876,pA/cell,
+awb_500x,post_input_6p75_to_12s,ASH_current_max_abs,,3.072450557,pA/cell,
+awb_500x,post_input_6p75_to_12s,AWB_current_mean,,2076.516218,pA/cell,
+awb_500x,post_input_6p75_to_12s,AWB_current_max_abs,,2500,pA/cell,
+awb_500x,post_input_6p75_to_12s,V_mean,ASHL,127.976946,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,ASHL,127.4230219,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,ASHL,0.5539240677,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,ASHL,0.09260736173,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHL,6.820576563,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHL,0.002743850642,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,ASHR,73.76391395,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,ASHR,73.56667234,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,ASHR,0.1972416105,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,ASHR,0.09146357372,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,ASHR,3.915857714,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,ASHR,0.001099046627,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AWBL,4392.13929,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AWBL,4456.224829,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AWBL,-64.08553906,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AWBL,0.02894582159,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBL,246.6165168,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBL,0.07210257572,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AWBR,3845.028416,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AWBR,3871.720208,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AWBR,-26.69179227,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AWBR,0.0320349417,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AWBR,205.9782297,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AWBR,0.06936319826,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AIBR,15.20558304,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AIBR,15.36154668,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AIBR,-0.1559636318,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AIBR,0.09013446883,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AIBR,0.9026003447,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AIBR,0.001299882794,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,RIAR,4.050502183,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,RIAR,3.99245952,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,RIAR,0.05804266243,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,RIAR,0.09115208261,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAR,0.2581447763,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAR,0.0003471454661,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,RIAL,13.10625914,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,RIAL,12.76206699,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,RIAL,0.3441921466,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,RIAL,0.0924417366,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIAL,0.8339238065,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIAL,0.00195318591,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,RIVL,6.948239323,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,RIVL,6.921465745,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,RIVL,0.02677357811,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,RIVL,0.09098917342,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVL,0.474820688,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVL,0.0002000148981,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,RIVR,9.035071705,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,RIVR,8.895527111,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,RIVR,0.1395445935,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,RIVR,0.09151125348,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,RIVR,0.6091680845,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,RIVR,0.0008399568151,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AVAL,3.979174289,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AVAL,3.94740571,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AVAL,0.03176857896,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AVAL,0.09103744826,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAL,0.3270271752,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAL,0.0002062877642,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AVAR,4.919439151,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AVAR,4.895677809,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AVAR,0.02376134282,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AVAR,0.09099431728,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVAR,0.3788853586,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVAR,0.0001542845883,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AVBL,3.031094983,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AVBL,2.993306384,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AVBL,0.0377885994,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AVBL,0.09106818057,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBL,0.277925996,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBL,0.0002492426169,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,AVBR,2.613570514,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,AVBR,2.578200186,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,AVBR,0.03537032807,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,AVBR,0.09106041195,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,AVBR,0.2565783446,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,AVBR,0.0002372336524,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,VB01,7.245520254,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,VB01,7.331660516,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,VB01,-0.08614026204,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,VB01,0.09084294507,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VB01,0.6313881261,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,VB01,0.0001078709491,unitless,
+awb_500x,post_input_6p75_to_12s,V_mean,VD01,11.2210109,mV,
+awb_500x,post_input_6p75_to_12s,Vth_mean,VD01,11.31843235,mV,
+awb_500x,post_input_6p75_to_12s,VminusVth_mean,VD01,-0.0974214472,mV,
+awb_500x,post_input_6p75_to_12s,gate_mean,VD01,0.09058910845,unitless,
+awb_500x,post_input_6p75_to_12s,VminusVth_rms_vs_1x,VD01,1.191484596,mV,
+awb_500x,post_input_6p75_to_12s,gate_rms_vs_1x,VD01,0.0003602055588,unitless,
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHL,16.41826049,pA,delta_vs_1x_rms=16.419031 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHL,16.77615668,pA,delta_vs_1x_rms=18.089714 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,ASHR,17.47892102,pA,delta_vs_1x_rms=17.555443 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,ASHR,17.2042614,pA,delta_vs_1x_rms=18.611618 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBL,870.2451858,pA,delta_vs_1x_rms=868.85823 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBL,1255.566466,pA,delta_vs_1x_rms=1253.0203 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AWBR,416.2838523,pA,delta_vs_1x_rms=415.63924 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AWBR,1715.34467,pA,delta_vs_1x_rms=1712.0416 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBL,13.7096099,pA,delta_vs_1x_rms=15.073191 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBL,14.22057547,pA,delta_vs_1x_rms=15.26672 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AIBR,23.3960478,pA,delta_vs_1x_rms=25.097096 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AIBR,23.85427314,pA,delta_vs_1x_rms=25.23396 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAL,25.79816133,pA,delta_vs_1x_rms=26.847117 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAL,26.20696245,pA,delta_vs_1x_rms=26.927138 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIAR,8.053428925,pA,delta_vs_1x_rms=9.1292983 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIAR,8.409337828,pA,delta_vs_1x_rms=9.1582027 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVL,1.240734435,pA,delta_vs_1x_rms=1.5338176 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVL,1.628166148,pA,delta_vs_1x_rms=1.609 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,RIVR,1.308360097,pA,delta_vs_1x_rms=1.5719985 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,RIVR,1.704579634,pA,delta_vs_1x_rms=1.6533449 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAL,13.36541877,pA,delta_vs_1x_rms=18.914496 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAL,13.75249057,pA,delta_vs_1x_rms=18.951778 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVAR,17.28642257,pA,delta_vs_1x_rms=21.685189 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVAR,17.67992803,pA,delta_vs_1x_rms=21.773025 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBL,4.996562255,pA,delta_vs_1x_rms=7.8110421 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBL,5.340485132,pA,delta_vs_1x_rms=7.8628359 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,AVBR,4.700062292,pA,delta_vs_1x_rms=7.7353713 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,AVBR,5.035331701,pA,delta_vs_1x_rms=7.7811182 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VB01,1.838355242,pA,delta_vs_1x_rms=1.4032638 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,VB01,2.360538766,pA,delta_vs_1x_rms=1.5373849 pA
+awb_500x,post_input_6p75_to_12s,net_chemical_inward_current_rms,VD01,1.32113611,pA,delta_vs_1x_rms=1.6473453 pA
+awb_500x,post_input_6p75_to_12s,net_gap_inward_current_rms,VD01,2.096833617,pA,delta_vs_1x_rms=2.0538865 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHL->RIAL,-0.6084465518,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHL->RIAL,0.6436043502,pA,delta_vs_1x_rms=0.6683391 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->AIBR,-0.4169713801,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->AIBR,0.4403432052,pA,delta_vs_1x_rms=0.47312077 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,ASHR->RIAR,-0.07404345041,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,ASHR->RIAR,0.07885005857,pA,delta_vs_1x_rms=0.089022924 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,AWBL->RIAL,-0.06906134464,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,AWBL->RIAL,0.111291638,pA,delta_vs_1x_rms=0.12184019 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,AWBR->RIAR,-0.008203616544,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,AWBR->RIAR,0.01263868019,pA,delta_vs_1x_rms=0.016653938 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,AIBR->RIAL,-0.1176468099,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,AIBR->RIAL,0.1239651223,pA,delta_vs_1x_rms=0.12893234 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVL,-0.2573954383,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVL,0.2778822573,pA,delta_vs_1x_rms=0.34297477 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAL->RIVR,-0.2509933308,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAL->RIVR,0.2694893081,pA,delta_vs_1x_rms=0.31859084 pA
+awb_500x,post_input_6p75_to_12s,edge_inward_current_mean,RIAR->RIVL,-0.06322947905,pA,
+awb_500x,post_input_6p75_to_12s,edge_inward_current_rms,RIAR->RIVL,0.068162063,pA,delta_vs_1x_rms=0.084458456 pA
+awb_500x,post_input_6p75_to_12s,muscle_input_mean_abs_96ch,,5.689382248,native,
+awb_500x,post_input_6p75_to_12s,muscle_activity_mean_48ch,,0.4848593081,native,
+awb_500x,post_input_6p75_to_12s,muscle_force_mean_48ch,,2899.174949,native,
+awb_500x,post_input_6p75_to_12s,muscle_force_max_48ch,,5999.998264,native,
+awb_500x,post_input_6p75_to_12s,current_axis_speed_mean,,0.05034179846,body_lengths/s,
+awb_500x,post_input_6p75_to_12s,backward_fraction,,0.2323809524,fraction,
+awb_500x,post_input_6p75_to_12s,stop_fraction_abs_speed_lt_0p01,,0.08761904762,fraction,
+awb_500x,all_samples,q_trace_identical_to_1x,,1,boolean,
+awb_500x,all_samples,adaptation_trace_identical_to_1x,,1,boolean,
+awb_500x,all_samples,ASH_trace_scale_max_abs_error,,0,pA,
+awb_500x,all_samples,AWB_trace_scale_max_abs_error,,0,pA,
+awb_500x,all_samples,initial_state_hash_matches_1x,,1,boolean,
+awb_500x,all_samples,base_input_hash_matches_1x,,1,boolean,

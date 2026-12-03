@@ -1,0 +1,85 @@
+{
+  "task": "08-8 fixed sensory waveform gain diagnostic",
+  "status": "completed",
+  "diagnostic_only": true,
+  "official_experiment_reproduction": false,
+  "source_run": "results/08-8_temporal_odor_20261203/runs/E_awb_current_connected/",
+  "source_timeseries_sha256": "5e01ad0a0e3870cb07d5422dea287bfddebc45004fefc8f83db10d85b74b87ca",
+  "replay": {
+    "duration_s": 12.0,
+    "dt_s": 0.01,
+    "samples": 1201,
+    "seed": 8202027,
+    "sensory_current_targets": [
+      "ASHL",
+      "ASHR"
+    ],
+    "sensory_current_pA_sha256": "6ee20d236c3503d8532bca2ec54e8abeab51dab6b52bbeff72a181cb4d4790c4",
+    "q_sha256": "c7812e243a4f0995b1675774c6c977f7b310877525ab5669b0c4e3f3591ff2a6",
+    "ASH_current_trace_fixed_across_conditions": true,
+    "q_and_adaptation_trace_fixed_across_conditions": true,
+    "body_to_field_feedback": "disabled for replay; q/current are fixed saved traces",
+    "replay_input_npz": "/work/a-uchida/research/NeuroModulation/results/08-8_sensory_gain_diagnostic_20261203/runs/replay_input.npz",
+    "replay_input_npz_sha256": "7ce60bb31653a144e8d047fa3f569c1ba871093c9025c4436ef5ff724c8e63d8"
+  },
+  "common": {
+    "base_input": "gentle_posterior_touch preset; all 6.75 s exact nonzero samples retained",
+    "initial_state_and_seed": "same official constructor and seed; matched hashes checked below",
+    "field_parameters": {
+      "normal": [
+        -1.0,
+        0.0
+      ],
+      "boundary_native": 10.24,
+      "width_native": 2.0
+    },
+    "threshold_mode": "include; unchanged across all gain arms",
+    "solver": "standard run_baseline.py defaults",
+    "feedback_controllers": "no direct turn/reversal controller; AWB temporal adapter is enabled at the requested scale",
+    "pathway_recording": "selected postsynaptic net chemical/electrical current plus selected chemical edge current; positive means effective inward current in Cook dv equation"
+  },
+  "conditions": {
+    "scale_1x": {
+      "ash_sensory_current_scale": 1.0,
+      "awb_current_scale": 1.0,
+      "run_dir": "runs/scale_1x/",
+      "status": "completed",
+      "run_manifest_sha256": "438b3dcb733f861bd20ea12bc0b1002be97fdd91d6ee7174801522638404a9df"
+    },
+    "ash_100x": {
+      "ash_sensory_current_scale": 100.0,
+      "awb_current_scale": 1.0,
+      "run_dir": "runs/ash_100x/",
+      "status": "completed",
+      "run_manifest_sha256": "2a94669619fd16d38f7b7ebb386831b4a371866fb135f3bf9fdeea86e9be6906"
+    },
+    "ash_500x": {
+      "ash_sensory_current_scale": 500.0,
+      "awb_current_scale": 1.0,
+      "run_dir": "runs/ash_500x/",
+      "status": "completed",
+      "run_manifest_sha256": "61e51434d5b6f7ebdd1ce3701d3ec057f808ccaa7a54df8b1080eeac63e60b4c"
+    },
+    "awb_100x": {
+      "ash_sensory_current_scale": 1.0,
+      "awb_current_scale": 100.0,
+      "run_dir": "runs/awb_100x/",
+      "status": "completed",
+      "run_manifest_sha256": "4d85ca2ddc9cd5f8c0b871fb9e80daabf7f6765873937676e3c6ccfcd34f4488"
+    },
+    "awb_500x": {
+      "ash_sensory_current_scale": 1.0,
+      "awb_current_scale": 500.0,
+      "run_dir": "runs/awb_500x/",
+      "status": "completed",
+      "run_manifest_sha256": "538942d8e2a89c95290805cd3a6a777e5a406b9dbf4bbee7f375318b82aab42d"
+    }
+  },
+  "matching": {
+    "all_initial_state_hashes_equal": true,
+    "all_base_input_hashes_equal": true,
+    "all_seed_equal": true,
+    "all_duration_equal": true,
+    "all_conditions_completed": true
+  }
+}
