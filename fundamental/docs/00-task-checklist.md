@@ -67,7 +67,7 @@ W-B08/W-B09は指定時刻・神経への刺激応答。「回避・旋回自体
 | --- | --- | --- | --- | --- |
 | ☑ | W-N01 | 匂い・嫌悪物質の場 | 身体位置に応じた濃度・時間変化の取得 | prototype field componentあり。移設後regression・Cook統合は別 |
 | ☑ | W-N02 | 環境場→感覚入力 | 対象物質・細胞、濃度変換・適応・単位・出典 | 無次元q→ASHL/Rの仮置き適応→Cook input接続を3 s ON/G=0で確認。回避・物理校正・空間閉ループは別（`results/W-N02/handoff.md`） |
-| ☐ | W-N03 | 環境依存の操舵・回避 | 位置→感覚→回路→筋→移動→位置更新を閉じ、曝露・移動方向で評価 | 閉ループ接続達成を維持。既存G=0/G=5出力の伝達解析でq→ASH→ASH直接下流interneuron→motor neuronまで差、筋・運動差は小さい。曝露低下・回避はなし（`results/W-N03/handoff.md`） |
+| ☐ | W-N03 | 環境依存の操舵・回避 | 位置→感覚→回路→筋→移動→位置更新を閉じ、曝露・移動方向で評価 | 閉ループ接続達成を維持。08-7ではfrontend/M1/M3の4条件比較を完了。M1 ONで曝露が増え、M3のSMD追加電流と筋差は小さく、低q移動・回避は未確認（`results/08-7_integrated_avoidance_20261203/`、`results/W-N03/handoff.md`） |
 | ☐ | W-N04 | 食物・摂食入力 | 食物分布、接触／摂食の定義、感覚入力との違い | ingestion proxy部品あり。spatial food field/contact定義・Cook integrationは未達 |
 | ☐ | W-N05 | 摂食→NSM | NSM活動・適応、基盤にない細胞の追加方法 | 2 NSM proxy stateをCook 279 Vとは別に実装・部品確認。膜電位を持つNSM neuron追加ではない |
 | ☐ | W-N06 | 放出・受容体型作用 | 5-HT/MOD-1型・PDF/PDFR-1型の状態、作用先、時間、単位 | release/receptor proxyとtarget-currentは部品確認。係数校正・分子同定なし |
@@ -139,6 +139,18 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 - [x] W-B09：前進中RIVL/R各2700 pA・3秒の派生pulseを実行。移動方向差は後退として確認、lateral turn/official mappingは未確認。
 - [x] W-N02：q→ASH電流→Cook入力のON/G=0を同seedで短時間実行する。
 - [x] W-N03：current unsmoothed body stateを読む0.01 s field hookをCook/PPCへ接続し、G=0/G=5を実行。閉ループ接続は達成、最小回避傾向は未達。
+
+### 08-7：追加知見モジュールの統合比較（2026-12-03）
+
+| 判定 | 条件 | 最小応答・経路差 | 公式条件の再現・限界 |
+|---|---|---|---|
+| ☑ | A frontend ON / M1 OFF / M3 OFF | 22 s、seed 8202027、同一初期状態・入力・場でB–Dの対照として実行。8–22 sの累積q曝露7.983、頭部q 0.515→0.457 | 派生場配置。公式例の完全再現ではない |
+| ☑ | B frontend ON / M1 ON / M3 OFF | ASH→AIB既存辺を1回置換し、受容体状態・置換電流の変化を保存。累積曝露10.965、Aより増加 | GLR写像の忌避物質への適用・パラメーターは仮定。忌避寄与なし |
+| ☑ | C frontend ON / M1 OFF / M3 ON | SAA差→SMD電流を接続。評価窓の最大約1.3×10⁻⁵ pA/cell、筋活動はAとほぼ同じ | 瞬時signed mappingとgainは仮定。行動差は小さい |
+| ☑ | D frontend ON / M1 ON / M3 ON | 両作用経路を同時接続。累積曝露11.048、低q移動・曝露抑制は見られない | 1 seedの条件内観測。生理学的校正・完全再現ではない |
+| △ | 全条件の行動評価 | 現在体軸後退、頭部q、累積曝露、q≥0.5滞在率、体軸角、GIFを比較。すべての条件で短い後退があり刺激誘発とは言えない。回避行動は未達 | 次候補は、匂い誘導性再配向の時間系列（反転後の旋回方向・振幅選択）。M3の根拠なしgain探索はしない |
+
+比較と出力生成: `fundamental/worm/run_08_7_integrated_avoidance.py`。manifest、条件別run、代表神経・筋・身体CSV、等縮尺GIFは`results/08-7_integrated_avoidance_20261203/`。
 
 ### 08-6補足：診断・候補モジュール（2026-12-03）
 

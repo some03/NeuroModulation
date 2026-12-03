@@ -1,0 +1,168 @@
+{
+  "task": "08-7 integrated avoidance evaluation",
+  "status": "completed_comparison",
+  "seed": 8202027,
+  "duration_s": 22.0,
+  "dt_s": 0.01,
+  "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+  "tolerances": {
+    "rtol_nv": 5e-06,
+    "atol_nv": 0.001,
+    "rtol_body": 2.5e-06,
+    "atol_body": 0.001
+  },
+  "julia_runtime": {
+    "executable": "/work/a-uchida/.juliaup/bin/julialauncher",
+    "version": "julia version 1.13.1",
+    "project": "/work/a-uchida/research/NeuroModulation/fundamental/worm/vendor/julia",
+    "resolution": "JULIA_EXECUTABLE > PATH > ~/.juliaup/bin/julia"
+  },
+  "conditions": {
+    "A": {
+      "sensory_frontend": "ON",
+      "M1_GLr1_GLr5": false,
+      "M3_SAA_SMD": false,
+      "threshold_policy": "include sensory input in compute_Vth for all conditions",
+      "manifest": "results/08-7_integrated_avoidance_20261203/runs/A/run_manifest.json"
+    },
+    "B": {
+      "sensory_frontend": "ON",
+      "M1_GLr1_GLr5": true,
+      "M3_SAA_SMD": false,
+      "threshold_policy": "include sensory input in compute_Vth for all conditions",
+      "manifest": "results/08-7_integrated_avoidance_20261203/runs/B/run_manifest.json"
+    },
+    "C": {
+      "sensory_frontend": "ON",
+      "M1_GLr1_GLr5": false,
+      "M3_SAA_SMD": true,
+      "threshold_policy": "include sensory input in compute_Vth for all conditions",
+      "manifest": "results/08-7_integrated_avoidance_20261203/runs/C/run_manifest.json"
+    },
+    "D": {
+      "sensory_frontend": "ON",
+      "M1_GLr1_GLr5": true,
+      "M3_SAA_SMD": true,
+      "threshold_policy": "include sensory input in compute_Vth for all conditions",
+      "manifest": "results/08-7_integrated_avoidance_20261203/runs/D/run_manifest.json"
+    }
+  },
+  "matched_comparison": {
+    "same_initial_state": true,
+    "same_base_input": true,
+    "same_field_parameters": true,
+    "same_solver": true,
+    "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+    "effective_input_sha256": "2ff56ce18dd8582d2cc0e9248f6e0b1e7274e920155b6c66a5d51a1378c5fb30"
+  },
+  "input": {
+    "preset": "Cook/modWorm gentle_posterior_touch",
+    "original_array_duration_s": 13.99,
+    "last_exact_nonzero_s": 6.75,
+    "last_material_nonzero_gt_1e-9_pA_s": 5.39,
+    "zero_padded_to_s": 22.0
+  },
+  "field_placement": {
+    "normal": [
+      -1.0,
+      0.0
+    ],
+    "boundary_native": 10.24,
+    "width_native": 2.0,
+    "gain_pA": 5.0,
+    "adapter": "Project_2026_Odor_Sensory_Adapter native_field → adaptation_step → odor_sense",
+    "threshold_policy": "include sensory current in Vth; held fixed across A-D",
+    "placement_reason": "Prior matched forward-start trace reached head x≈−10.24 native at 8s. With normal −x and boundary 10.24, q≈0.5 at the expected start of the 8–22s evaluation, leaving a rising gradient during evaluation. This is a derived placement, not a source-exact stimulus geometry.",
+    "observed_per_condition": {
+      "A": {
+        "initial_head_q": 0.007550828221889069,
+        "q_at_8s": 0.5146028969852238,
+        "q_at_22s": 0.45739706607791003,
+        "sampled_head_position_at_8s_native": [
+          -10.35685640877355,
+          -7.799206651947279
+        ],
+        "input_last_exact_nonzero_s": 6.75,
+        "input_last_material_nonzero_gt_1e-9_pA_s": 5.39,
+        "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+        "effective_input_sha256": "2ff56ce18dd8582d2cc0e9248f6e0b1e7274e920155b6c66a5d51a1378c5fb30"
+      },
+      "B": {
+        "initial_head_q": 0.007550828221889069,
+        "q_at_8s": 0.5804938158996845,
+        "q_at_22s": 0.7835970159124893,
+        "sampled_head_position_at_8s_native": [
+          -10.889601761252907,
+          -6.507215027047955
+        ],
+        "input_last_exact_nonzero_s": 6.75,
+        "input_last_material_nonzero_gt_1e-9_pA_s": 5.39,
+        "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+        "effective_input_sha256": "2ff56ce18dd8582d2cc0e9248f6e0b1e7274e920155b6c66a5d51a1378c5fb30"
+      },
+      "C": {
+        "initial_head_q": 0.007550828221889069,
+        "q_at_8s": 0.4623777696415761,
+        "q_at_22s": 0.48191261553413506,
+        "sampled_head_position_at_8s_native": [
+          -9.938452201401358,
+          -7.690420417791885
+        ],
+        "input_last_exact_nonzero_s": 6.75,
+        "input_last_material_nonzero_gt_1e-9_pA_s": 5.39,
+        "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+        "effective_input_sha256": "2ff56ce18dd8582d2cc0e9248f6e0b1e7274e920155b6c66a5d51a1378c5fb30"
+      },
+      "D": {
+        "initial_head_q": 0.007550828221889069,
+        "q_at_8s": 0.5935579081909786,
+        "q_at_22s": 0.7891017665212109,
+        "sampled_head_position_at_8s_native": [
+          -10.997386633382929,
+          -6.460842414280568
+        ],
+        "input_last_exact_nonzero_s": 6.75,
+        "input_last_material_nonzero_gt_1e-9_pA_s": 5.39,
+        "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+        "effective_input_sha256": "2ff56ce18dd8582d2cc0e9248f6e0b1e7274e920155b6c66a5d51a1378c5fb30"
+      }
+    },
+    "online_position_source": "unsmoothed live PPC body state inside each coupling step; saved to sensory_head_position_native; display-smoothed coordinates are not used"
+  },
+  "controller": "OFF: no reversal FSM, direct turn command, or gradient-aware controller",
+  "module_details": {
+    "M1": {
+      "source": "Zou et al. 2018, https://doi.org/10.1038/s41467-018-06819-5",
+      "action": "replace present ASH→AIB edge once using receiver-side Vpost current; columns carry original and receptor-replaced edge currents",
+      "hypotheses": "quinine-context receptor activation curves, release proxy, time constants, weights, 0 mV reversal; not calibrated for odor"
+    },
+    "M3": {
+      "source": "Kramer et al. 2026, https://doi.org/10.1038/s41593-026-02257-5",
+      "action": "instantaneous SAAD−SAAV gate imbalance adds opposite signed current to SMDD/SMDV",
+      "hypothesis": "direct local mapping and 5 pA gain are implementation assumptions; paper supports SAA/SMD roles, not this exact edge/gain"
+    },
+    "Florman": {
+      "included": false,
+      "reason": "source concerns mechanosensory escape; no established odor-field application"
+    },
+    "Ghosh": {
+      "included": false,
+      "reason": "source concerns food odor versus high-osmolarity threat and internal state; not required for this first four-condition comparison"
+    }
+  },
+  "source_sha256": {
+    "runner": "b15ac32f85acfc05514f9eaacc1d936a9abd2d1e8099eec52ddc7230c233d9ad",
+    "ppc": "50b8a4e84fe8cdafa93361bc4ceb2bba3caf952c608374d8250c645c3a934fa9",
+    "network_interactions": "6dd24f2e3ea204545cce8c27d847dbf06358a0fbc4d095681b2943bcbe6d66b9",
+    "sensory_adapter": "8db788eaac11c57bd74da8b45adc1827fc4a43d7bd14771dd01efa5443f5253c",
+    "m1_component": "0ce2e8b9ec25fe6b28358e0bddaea0feff5076eddb30e2d70eff8da5da9d410b",
+    "m3_component": "223fd806ac4c70b74fdf39f785254872481e8463ac895ee5ccec785a588ae70d"
+  },
+  "deliverables": [
+    "report.md",
+    "manifest.json",
+    "data.csv",
+    "comparison.gif"
+  ],
+  "interpretation_scope": "single-seed observation under this profile; no biological calibration or full paper reproduction"
+}

@@ -419,8 +419,11 @@ Main.eval("""
                 environment_q = zeros(NN_nv.nsteps),
                 environment_adaptation = zeros(NN_nv.nsteps),
                 environment_ash_current = zeros(NN_nv.nsteps, 2),
+                environment_head_position_native = fill(NaN, NN_nv.nsteps, 2),
                 m1_glr1 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 m1_glr5 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
+                m1_original_edge_current_pA = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
+                m1_replaced_edge_current_pA = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 florman_tyramine = zeros(NN_nv.nsteps),
                 florman_flp18 = zeros(NN_nv.nsteps),
                 florman_avb_current_pA = zeros(NN_nv.nsteps))
@@ -504,11 +507,17 @@ Main.eval("""
             end
             if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
                 for j in eachindex(NN_nv.m1_source_indices)
-                    drive = clamp(integration_prep.s_solution[k, NN_nv.m1_source_indices[j]], 0.0, 1.0)
+                    src, dst = NN_nv.m1_source_indices[j], NN_nv.m1_target_indices[j]
+                    drive = clamp(integration_prep.s_solution[k, src], 0.0, 1.0)
                     glr1_target = drive / (0.25 + drive)
                     glr5_target = drive^2 / (0.65^2 + drive^2)
                     integration_prep.m1_glr1[k+1, j] = integration_prep.m1_glr1[k, j] + NN_nv.timescale / NN_nv.m1_glr1_tau_s * (glr1_target - integration_prep.m1_glr1[k, j])
                     integration_prep.m1_glr5[k+1, j] = integration_prep.m1_glr5[k, j] + NN_nv.timescale / NN_nv.m1_glr5_tau_s * (glr5_target - integration_prep.m1_glr5[k, j])
+                    g = NN_nv.network_Chemical[1, dst, src]
+                    erev = NN_nv.network_Chemical[2, dst, src]
+                    receptor_open = NN_nv.m1_glr1_weight * integration_prep.m1_glr1[k, j] + NN_nv.m1_glr5_weight * integration_prep.m1_glr5[k, j]
+                    integration_prep.m1_original_edge_current_pA[k, j] = g * integration_prep.s_solution[k, src] * (integration_prep.v_solution[k, dst] - erev)
+                    integration_prep.m1_replaced_edge_current_pA[k, j] = g * receptor_open * integration_prep.v_solution[k, dst]
                 end
                 NN_nv.m1_glr1_state .= integration_prep.m1_glr1[k, :]
                 NN_nv.m1_glr5_state .= integration_prep.m1_glr5[k, :]
@@ -522,6 +531,8 @@ Main.eval("""
                     # Sample the live, unsmoothed PPC body state at this coupling step.
                     body = integration_prep.b_solution[k, :]
                     body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+                    integration_prep.environment_head_position_native[k, 1] = body_x[1]
+                    integration_prep.environment_head_position_native[k, 2] = body_y[1]
                     if NN_nv.env_use_odor_sensory_components
                         q = OdorSensoryComponents.native_field(body_x[1], body_y[1];
                             width_native=NN_nv.env_width_native,
@@ -584,6 +595,36 @@ Main.eval("""
 
         end
 
+        # Record the final live field sample at t=tf for plotting/exposure
+        # summaries. No neural/body step follows, so this sample is not applied
+        # to the neural RHS.
+        if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled && !NN_nv.env_sensory_replay
+            body = integration_prep.b_solution[end, :]
+            body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+            x_head, y_head = body_x[1], body_y[1]
+            integration_prep.environment_head_position_native[end, 1] = x_head
+            integration_prep.environment_head_position_native[end, 2] = y_head
+            if NN_nv.env_use_odor_sensory_components
+                q_final = OdorSensoryComponents.native_field(x_head, y_head;
+                    width_native=NN_nv.env_width_native,
+                    normal=(NN_nv.env_normal_x, NN_nv.env_normal_y),
+                    boundary_native=NN_nv.env_boundary_native)
+                b_final = OdorSensoryComponents.adaptation_step(integration_prep.environment_q[end-1],
+                    integration_prep.environment_adaptation[end-1], NN_nv.timescale; tau=NN_nv.env_tau_s)
+                current_final = OdorSensoryComponents.odor_sense(q_final, b_final,
+                    NN_nv.env_gain_pA; alpha=NN_nv.env_alpha)
+            else
+                qz_final = (NN_nv.env_normal_x*x_head + NN_nv.env_normal_y*y_head - NN_nv.env_boundary_native) / NN_nv.env_width_native
+                q_final = 1.0 / (1.0 + exp(-clamp(qz_final, -60.0, 60.0)))
+                b_final = integration_prep.environment_adaptation[end-1] + NN_nv.timescale *
+                    (integration_prep.environment_q[end-1] - integration_prep.environment_adaptation[end-1]) / NN_nv.env_tau_s
+                current_final = NN_nv.env_gain_pA * max(q_final - NN_nv.env_alpha*b_final, 0.0)
+            end
+            integration_prep.environment_q[end] = q_final
+            integration_prep.environment_adaptation[end] = b_final
+            integration_prep.environment_ash_current[end, :] .= current_final
+        end
+
         x0, y0 = integration_prep.b_solution[:, 1], integration_prep.b_solution[:, 2]
         phi = integration_prep.b_solution[:, 3:end]
 
@@ -594,8 +635,11 @@ Main.eval("""
                      ("environment_q", integration_prep.environment_q)
                      ("environment_adaptation", integration_prep.environment_adaptation)
                      ("environment_ash_current", integration_prep.environment_ash_current)
+                     ("environment_head_position_native", integration_prep.environment_head_position_native)
                      ("m1_glr1", integration_prep.m1_glr1)
                      ("m1_glr5", integration_prep.m1_glr5)
+                     ("m1_original_edge_current_pA", integration_prep.m1_original_edge_current_pA)
+                     ("m1_replaced_edge_current_pA", integration_prep.m1_replaced_edge_current_pA)
                      ("florman_tyramine", integration_prep.florman_tyramine)
                      ("florman_flp18", integration_prep.florman_flp18)
                      ("florman_avb_current_pA", integration_prep.florman_avb_current_pA)

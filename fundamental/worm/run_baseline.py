@@ -453,6 +453,10 @@ def main() -> None:
     sensory_q_saved = np.asarray(sol["environment_q"]) if dynamic_sensory else sensory_q
     sensory_adaptation_saved = np.asarray(sol["environment_adaptation"]) if dynamic_sensory else sensory_adaptation
     sensory_current_saved = np.asarray(sol["environment_ash_current"]) if dynamic_sensory else sensory_current
+    sensory_head_position_saved = (np.asarray(sol["environment_head_position_native"])
+                                   if dynamic_sensory else np.full((nsteps, 2), np.nan))
+    nonzero_input_samples = np.flatnonzero(np.any(stim != 0.0, axis=1))
+    material_input_samples = np.flatnonzero(np.any(np.abs(stim) > 1e-9, axis=1))
     saa_difference = (np.clip(gate[:, [neuron_names["SAADL"], neuron_names["SAADR"]]], 0.0, 1.0).mean(axis=1)
                       - np.clip(gate[:, [neuron_names["SAAVL"], neuron_names["SAAVR"]]], 0.0, 1.0).mean(axis=1))
     m3_current_saved = np.column_stack((args.m3_saa_smd_adapter * 5.0 * saa_difference,
@@ -472,8 +476,11 @@ def main() -> None:
         center_of_mass_native=com, head_forward_axis_unit=forward,
         current_body_axis_unit=current_axis, sensory_q=sensory_q_saved,
         sensory_adaptation=sensory_adaptation_saved, sensory_current_pA=sensory_current_saved,
+        sensory_head_position_native=sensory_head_position_saved,
         m1_glr1_receptor_state=np.asarray(sol["m1_glr1"]),
         m1_glr5_receptor_state=np.asarray(sol["m1_glr5"]),
+        m1_original_edge_current_pA=np.asarray(sol["m1_original_edge_current_pA"]),
+        m1_replaced_edge_current_pA=np.asarray(sol["m1_replaced_edge_current_pA"]),
         m3_saa_smd_current_pA=m3_current_saved,
         florman_tyramine_state=np.asarray(sol["florman_tyramine"]),
         florman_flp18_state=np.asarray(sol["florman_flp18"]),
@@ -484,6 +491,8 @@ def main() -> None:
         "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
         "condition": args.input, "input_preset": str(preset_rel) if args.input != "no_input" else None, "protocol": args.protocol,
         "input_preset_truncated": bool(args.input != "no_input" and duration < original_duration),
+        "input_last_exact_nonzero_s": float(nonzero_input_samples[-1] * dt) if len(nonzero_input_samples) else None,
+        "input_last_material_nonzero_gt_1e-9_pA_s": float(material_input_samples[-1] * dt) if len(material_input_samples) else None,
         "sensory_adapter": args.sensory_adapter if dynamic_sensory else None,
         "sensory_threshold_mode": args.sensory_threshold_mode if dynamic_sensory else None,
         "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
@@ -507,6 +516,7 @@ def main() -> None:
         "m1_glr_adapter": {"enabled": bool(args.m1_glr_adapter),
             "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py"),
             "source_targets": [[edge[0], edge[1]] for edge in m1_edges],
+            "edge_current_column_order": [[edge[0], edge[1]] for edge in m1_edges],
             "mechanism": "ASH synaptic gate proxy drives low-threshold/fast GLR-1 and high-threshold/slow GLR-5 states; present ASH->AIB chemical edge is replaced, not added twice",
             "glr1_tau_s": 0.15, "glr5_tau_s": 1.5,
             "glr1_weight": 0.7, "glr5_weight": 0.3,
@@ -536,6 +546,7 @@ def main() -> None:
         "effective_input_sha256": hashlib.sha256(np.asarray(stim, dtype="<f8").tobytes()).hexdigest(),
         "initial_state_sha256": initial_state_hash.hexdigest(),
         "environment_field": environment_field_manifest,
+        "environment_sampling_position": ("head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step" if dynamic_sensory else None),
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
