@@ -6,6 +6,7 @@ Copyright (c) 2024-2025 University of Washington. Developed in UW NeuroAI Lab by
 __author__ = 'Jimin Kim: jk55@u.washington.edu'
 
 import numpy as np
+import json
 
 from scipy import integrate, interpolate
 from collections import namedtuple
@@ -226,9 +227,53 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
         vars_NN_nv["env_sensory_enabled"] = True
         vars_NN_nv["env_sensory_current"] = np.zeros(NN_nv.network_Size)
         vars_NN_nv["env_sensory_indices"] = np.asarray(sensory_field["indices"], dtype=int) + 1
+        vars_NN_nv["env_threshold_includes_sensory"] = bool(
+            sensory_field.get("include_sensory_in_threshold", True))
+        vars_NN_nv["env_sensory_replay"] = "replay_current_pA" in sensory_field
+        if vars_NN_nv["env_sensory_replay"]:
+            for key in ("replay_current_pA", "replay_q", "replay_adaptation"):
+                arr = np.asarray(sensory_field[key], dtype=float)
+                if arr.shape[0] != nsteps:
+                    raise ValueError(f"{key} length does not match PPC steps")
+                vars_NN_nv[f"env_{key}"] = arr
+        adapter_path = sensory_field.get("adapter_module_path")
+        if adapter_path:
+            source = json.dumps(str(adapter_path))
+            Main.eval(f'if !isdefined(Main, :OdorSensoryComponents); Base.include(Main, {source}); end')
+            vars_NN_nv["env_use_odor_sensory_components"] = True
+        else:
+            vars_NN_nv["env_use_odor_sensory_components"] = False
         for key in ("gain_pA", "tau_s", "alpha", "normal_x", "normal_y",
                     "boundary_native", "width_native"):
             vars_NN_nv[f"env_{key}"] = float(sensory_field[key])
+
+    m1_adapter = getattr(NN_nv, "m1_adapter", None)
+    if m1_adapter is not None:
+        vars_NN_nv["m1_glr_enabled"] = bool(m1_adapter["enabled"])
+        vars_NN_nv["m1_source_indices"] = np.asarray(m1_adapter["source_indices"], dtype=int) + 1
+        vars_NN_nv["m1_target_indices"] = np.asarray(m1_adapter["target_indices"], dtype=int) + 1
+        vars_NN_nv["m1_glr1_state"] = np.zeros(len(m1_adapter["source_indices"]))
+        vars_NN_nv["m1_glr5_state"] = np.zeros(len(m1_adapter["source_indices"]))
+        vars_NN_nv["m1_glr1_tau_s"] = float(m1_adapter.get("glr1_tau_s", 0.15))
+        vars_NN_nv["m1_glr5_tau_s"] = float(m1_adapter.get("glr5_tau_s", 1.5))
+        vars_NN_nv["m1_glr1_weight"] = float(m1_adapter.get("glr1_weight", 0.7))
+        vars_NN_nv["m1_glr5_weight"] = float(m1_adapter.get("glr5_weight", 0.3))
+
+    m3_adapter = getattr(NN_nv, "m3_adapter", None)
+    if m3_adapter is not None:
+        vars_NN_nv["m3_saa_smd_enabled"] = bool(m3_adapter["enabled"])
+        for key in ("saa_dorsal_indices", "saa_ventral_indices", "smd_dorsal_indices", "smd_ventral_indices"):
+            vars_NN_nv[f"m3_{key}"] = np.asarray(m3_adapter[key], dtype=int) + 1
+        vars_NN_nv["m3_gain_pA"] = float(m3_adapter["gain_pA"])
+
+    florman = getattr(NN_nv, "florman_adapter", None)
+    if florman is not None:
+        vars_NN_nv["florman_enabled"] = bool(florman["enabled"])
+        vars_NN_nv["florman_external_current"] = np.zeros(NN_nv.network_Size)
+        for key in ("rim_indices", "ava_indices", "avb_indices"):
+            vars_NN_nv[f"florman_{key}"] = np.asarray(florman[key], dtype=int) + 1
+        for key in ("tyramine_tau_s", "flp18_tau_s", "avb_current_gain_pA", "muscle_force_gain"):
+            vars_NN_nv[f"florman_{key}"] = float(florman[key])
 
     if type(extv_mat) != bool:
 
@@ -247,6 +292,8 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
     x, y = b_sim.solve_xy(NN_mb, ppc_solution_dict["x0"], ppc_solution_dict["y0"], ppc_solution_dict["phi"])
     x_post, y_post = b_sim.postprocess_xy(NN_mb, x, y)
 
+    ppc_solution_dict["x_solution_raw"] = x
+    ppc_solution_dict["y_solution_raw"] = y
     ppc_solution_dict["x_solution"] = x_post
     ppc_solution_dict["y_solution"] = y_post
 
@@ -371,7 +418,12 @@ Main.eval("""
                 b_solution = b_solution,
                 environment_q = zeros(NN_nv.nsteps),
                 environment_adaptation = zeros(NN_nv.nsteps),
-                environment_ash_current = zeros(NN_nv.nsteps, 2))
+                environment_ash_current = zeros(NN_nv.nsteps, 2),
+                m1_glr1 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
+                m1_glr5 = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
+                florman_tyramine = zeros(NN_nv.nsteps),
+                florman_flp18 = zeros(NN_nv.nsteps),
+                florman_avb_current_pA = zeros(NN_nv.nsteps))
 
     end
 
@@ -429,28 +481,86 @@ Main.eval("""
 
         while k < integration_prep.nsteps
 
-            i_ext_step = integration_prep.input_mat[k, :]
-            if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled
-                # Sample the live, unsmoothed PPC body state at this coupling step.
-                body = integration_prep.b_solution[k, :]
-                body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
-                qz = (NN_nv.env_normal_x * body_x[1] + NN_nv.env_normal_y * body_y[1] - NN_nv.env_boundary_native) / NN_nv.env_width_native
-                q = 1.0 / (1.0 + exp(-clamp(qz, -60.0, 60.0)))
-                b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1] + NN_nv.timescale * (integration_prep.environment_q[k-1] - integration_prep.environment_adaptation[k-1]) / NN_nv.env_tau_s
-                current = NN_nv.env_gain_pA * max(q - NN_nv.env_alpha * b, 0.0)
-                fill!(NN_nv.env_sensory_current, 0.0)
-                for (j, cell_index) in enumerate(NN_nv.env_sensory_indices)
-                    NN_nv.env_sensory_current[cell_index] = current
-                    integration_prep.environment_ash_current[k, j] = current
+            i_ext_step = copy(integration_prep.input_mat[k, :])
+            if hasproperty(NN_nv, :florman_enabled) && NN_nv.florman_enabled
+                rim_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_rim_indices]), 0.0, 1.0)
+                ava_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_ava_indices]), 0.0, 1.0)
+                integration_prep.florman_tyramine[k+1] = integration_prep.florman_tyramine[k] + NN_nv.timescale / NN_nv.florman_tyramine_tau_s * (rim_drive - integration_prep.florman_tyramine[k])
+                peptide_drive = max(rim_drive, ava_drive)
+                integration_prep.florman_flp18[k+1] = integration_prep.florman_flp18[k] + NN_nv.timescale / NN_nv.florman_flp18_tau_s * (peptide_drive - integration_prep.florman_flp18[k])
+                avb_current = -NN_nv.florman_avb_current_gain_pA * integration_prep.florman_tyramine[k]
+                integration_prep.florman_avb_current_pA[k] = avb_current
+                for cell_index in NN_nv.florman_avb_indices
+                    NN_nv.florman_external_current[cell_index] = avb_current
+                    i_ext_step[cell_index] += avb_current
                 end
+            end
+            if hasproperty(NN_nv, :m3_saa_smd_enabled) && NN_nv.m3_saa_smd_enabled
+                saa_d = clamp.(integration_prep.s_solution[k, NN_nv.m3_saa_dorsal_indices], 0.0, 1.0)
+                saa_v = clamp.(integration_prep.s_solution[k, NN_nv.m3_saa_ventral_indices], 0.0, 1.0)
+                saa_drive = mean(saa_d) - mean(saa_v)
+                i_ext_step[NN_nv.m3_smd_dorsal_indices] .+= NN_nv.m3_gain_pA * saa_drive
+                i_ext_step[NN_nv.m3_smd_ventral_indices] .-= NN_nv.m3_gain_pA * saa_drive
+            end
+            if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
+                for j in eachindex(NN_nv.m1_source_indices)
+                    drive = clamp(integration_prep.s_solution[k, NN_nv.m1_source_indices[j]], 0.0, 1.0)
+                    glr1_target = drive / (0.25 + drive)
+                    glr5_target = drive^2 / (0.65^2 + drive^2)
+                    integration_prep.m1_glr1[k+1, j] = integration_prep.m1_glr1[k, j] + NN_nv.timescale / NN_nv.m1_glr1_tau_s * (glr1_target - integration_prep.m1_glr1[k, j])
+                    integration_prep.m1_glr5[k+1, j] = integration_prep.m1_glr5[k, j] + NN_nv.timescale / NN_nv.m1_glr5_tau_s * (glr5_target - integration_prep.m1_glr5[k, j])
+                end
+                NN_nv.m1_glr1_state .= integration_prep.m1_glr1[k, :]
+                NN_nv.m1_glr5_state .= integration_prep.m1_glr5[k, :]
+            end
+            if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled
+                if NN_nv.env_sensory_replay
+                    q = NN_nv.env_replay_q[k]
+                    b = NN_nv.env_replay_adaptation[k]
+                    current_l, current_r = NN_nv.env_replay_current_pA[k, 1], NN_nv.env_replay_current_pA[k, 2]
+                else
+                    # Sample the live, unsmoothed PPC body state at this coupling step.
+                    body = integration_prep.b_solution[k, :]
+                    body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+                    if NN_nv.env_use_odor_sensory_components
+                        q = OdorSensoryComponents.native_field(body_x[1], body_y[1];
+                            width_native=NN_nv.env_width_native,
+                            normal=(NN_nv.env_normal_x, NN_nv.env_normal_y),
+                            boundary_native=NN_nv.env_boundary_native)
+                        previous_q = k == 1 ? 0.0 : integration_prep.environment_q[k-1]
+                        previous_b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1]
+                        b = OdorSensoryComponents.adaptation_step(previous_q, previous_b,
+                            NN_nv.timescale; tau=NN_nv.env_tau_s)
+                        current = OdorSensoryComponents.odor_sense(q, b,
+                            NN_nv.env_gain_pA; alpha=NN_nv.env_alpha)
+                    else
+                        qz = (NN_nv.env_normal_x * body_x[1] + NN_nv.env_normal_y * body_y[1] - NN_nv.env_boundary_native) / NN_nv.env_width_native
+                        q = 1.0 / (1.0 + exp(-clamp(qz, -60.0, 60.0)))
+                        b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1] + NN_nv.timescale * (integration_prep.environment_q[k-1] - integration_prep.environment_adaptation[k-1]) / NN_nv.env_tau_s
+                        current = NN_nv.env_gain_pA * max(q - NN_nv.env_alpha * b, 0.0)
+                    end
+                    current_l, current_r = current, current
+                end
+                fill!(NN_nv.env_sensory_current, 0.0)
+                NN_nv.env_sensory_current[NN_nv.env_sensory_indices[1]] = current_l
+                NN_nv.env_sensory_current[NN_nv.env_sensory_indices[2]] = current_r
+                integration_prep.environment_ash_current[k, 1] = current_l
+                integration_prep.environment_ash_current[k, 2] = current_r
                 integration_prep.environment_q[k] = q
                 integration_prep.environment_adaptation[k] = b
+                i_ext_base = i_ext_step
                 i_ext_step = i_ext_step + NN_nv.env_sensory_current
+                i_ext_threshold = NN_nv.env_threshold_includes_sensory ? i_ext_step : i_ext_base
+            else
+                i_ext_threshold = i_ext_step
             end
 
-            integration_prep.vthmat[k, :] = compute_Vth(NN_nv, i_ext_step)
+            integration_prep.vthmat[k, :] = compute_Vth(NN_nv, i_ext_threshold)
 
             muscle_force_k = forward_Muscles(NN_mb, integration_prep.v_solution[k, :], integration_prep.vthmat[k, :])
+            if hasproperty(NN_nv, :florman_enabled) && NN_nv.florman_enabled
+                muscle_force_k .*= 1.0 + NN_nv.florman_muscle_force_gain * integration_prep.florman_flp18[k]
+            end
             integration_prep.muscle_force[k, :] = muscle_force_k
             NN_mb.fR[:], NN_mb.fL[:] = muscle_force_k[1:NN_mb.body_SegCount-1], muscle_force_k[NN_mb.body_SegCount+1:end-1]
 
@@ -484,6 +594,11 @@ Main.eval("""
                      ("environment_q", integration_prep.environment_q)
                      ("environment_adaptation", integration_prep.environment_adaptation)
                      ("environment_ash_current", integration_prep.environment_ash_current)
+                     ("m1_glr1", integration_prep.m1_glr1)
+                     ("m1_glr5", integration_prep.m1_glr5)
+                     ("florman_tyramine", integration_prep.florman_tyramine)
+                     ("florman_flp18", integration_prep.florman_flp18)
+                     ("florman_avb_current_pA", integration_prep.florman_avb_current_pA)
                      ("x0", x0)
                      ("y0", y0)
                      ("phi", phi)

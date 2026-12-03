@@ -158,7 +158,21 @@ Main.eval("""
 
     function fwd_i_Chemical(p, v, s)
 
-        return vec(sum((p.network_Chemical[1, :, :] .* s') .* (hcat(v) .- p.network_Chemical[2, :, :]), dims = 2))
+        current = vec(sum((p.network_Chemical[1, :, :] .* s') .* (hcat(v) .- p.network_Chemical[2, :, :]), dims = 2))
+        if hasproperty(p, :m1_glr_enabled) && p.m1_glr_enabled
+            # Replace only recorded ASH->AIB edges with a two-timescale
+            # receptor proxy. GLR-1/GLR-5 are modeled as cationic (Erev=0 mV).
+            for j in eachindex(p.m1_source_indices)
+                src, dst = p.m1_source_indices[j], p.m1_target_indices[j]
+                g = p.network_Chemical[1, dst, src]
+                if g != 0
+                    current[dst] -= g * s[src] * (v[dst] - p.network_Chemical[2, dst, src])
+                    receptor_open = p.m1_glr1_weight * p.m1_glr1_state[j] + p.m1_glr5_weight * p.m1_glr5_state[j]
+                    current[dst] += g * receptor_open * v[dst]
+                end
+            end
+        end
+        return current
 
     end
 

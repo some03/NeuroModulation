@@ -32,9 +32,9 @@ def load_module(name: str, path: Path):
     return module
 
 
-glr = load_module("glutamate_receptors", ROOT / "Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py")
-rim = load_module("rim_ash_modulation", ROOT / "Ghosh_2016_Hunger_Dependent_Multisensory_Decisions/src/rim_ash_modulation.py")
-seq = load_module("sequence_observer", ROOT / "Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning/src/sequence_observer.py")
+glr = load_module("glutamate_receptors", ROOT / "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py")
+rim = load_module("rim_ash_modulation", ROOT / "module/worm/Ghosh_2016_Hunger_Dependent_Multisensory_Decisions/src/rim_ash_modulation.py")
+seq = load_module("sequence_observer", ROOT / "module/worm/Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning/src/sequence_observer.py")
 
 
 def append(rows, record_type, **kwargs):

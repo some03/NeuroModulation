@@ -1,0 +1,37 @@
+{
+  "module_id": "ghosh_2016_rim_tyramine_ash_state_modulation",
+  "version": "0.1.0",
+  "category": "additional_B_mechanistic_component_with_hypothesis",
+  "species": "Caenorhabditis elegans",
+  "source": "Ghosh et al. (2016), Neuron 90(4):672-686, doi:10.1016/j.neuron.2016.10.030",
+  "source_scope": "In a high-osmolarity plus food-odor decision context, RIM tyramine/TYRA-2 positive feedback modulates ASH sensitivity; food deprivation suppresses this pathway in the authors' model and changes threat tolerance.",
+  "inputs": {
+    "rim_activity": "normalized activity proxy",
+    "food_deprivation": "0..1 experimental-state proxy"
+  },
+  "states": {
+    "tyramine": "normalized release proxy",
+    "tyra2": "normalized receptor occupancy proxy"
+  },
+  "outputs": {
+    "ash_gain": "dimensionless multiplier candidate"
+  },
+  "targets": [
+    "ASH sensitivity in high-osmolarity plus food-odor decision context; not a W-N03 odor current"
+  ],
+  "units_and_scales": "Unitless uncalibrated implementation. Published causal direction represented; release/state kinetics and gain are illustrative and not the fitted article model.",
+  "time_space": "discrete local update; extrasynaptic RIM-to-ASH relation abstracted; no spatial diffusion represented",
+  "connection": "separate Ghosh mechanism module; no Cook/PPC run and no W-N03 field coupling claimed",
+  "assumptions": [
+    "food-deprivation proxy",
+    "release/state kinetics",
+    "gain magnitude"
+  ],
+  "verification": {
+    "implementation": "implemented",
+    "component": "run once across food-state contrast",
+    "cook_integration": "not_run",
+    "behavior": "not_evaluated",
+    "biological_validation": "not_claimed"
+  }
+}

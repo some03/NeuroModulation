@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -13,7 +15,7 @@ import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
-from fundamental.projects.odor_sensory import adapt_relative_stimulus
+from module.worm.Project_2026_Odor_Sensory_Adapter.src.odor_sensory import adapt_relative_stimulus
 
 WORM_ROOT = Path(__file__).resolve().parent
 VENDOR_ROOT = WORM_ROOT / "vendor"
@@ -32,6 +34,32 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def configure_julia_runtime() -> dict[str, str]:
+    """Resolve Julia before modWorm imports PyJulia, independent of login PATH."""
+    configured = os.environ.get("JULIA_EXECUTABLE")
+    candidate = configured or shutil.which("julia")
+    if not candidate:
+        juliaup = Path.home() / ".juliaup" / "bin" / "julia"
+        if juliaup.is_file():
+            candidate = str(juliaup)
+    if not candidate:
+        raise FileNotFoundError(
+            "Julia executable not found; set JULIA_EXECUTABLE or install Juliaup"
+        )
+    executable = Path(candidate).expanduser().resolve()
+    if not executable.is_file() or not os.access(executable, os.X_OK):
+        raise FileNotFoundError(f"JULIA_EXECUTABLE is not an executable file: {executable}")
+    os.environ["JULIA_EXECUTABLE"] = str(executable)
+    os.environ["PATH"] = str(executable.parent) + os.pathsep + os.environ.get("PATH", "")
+    project = WORM_ROOT / "vendor" / "julia"
+    os.environ["JULIA_PROJECT"] = str(project)
+    version = subprocess.run(
+        [str(executable), "--version"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    return {"executable": str(executable), "version": version, "project": str(project.resolve()),
+            "resolution": "JULIA_EXECUTABLE > PATH > ~/.juliaup/bin/julia"}
 
 
 def load_official():
@@ -69,6 +97,18 @@ def main() -> None:
                                            "riv_turn"), default="none")
     ap.add_argument("--protocol-start-s", type=float, default=4.0)
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
+    ap.add_argument("--sensory-adapter", choices=("native", "odor_module"), default="native")
+    ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default="include")
+    ap.add_argument("--m1-glr-adapter", action="store_true",
+                    help="replace present ASH->AIB chemical edges with a derived GLR-1/GLR-5 kinetic proxy")
+    ap.add_argument("--m3-saa-smd-adapter", action="store_true",
+                    help="enable source-informed SAA-imbalance to SMD-current hypothesis adapter")
+    ap.add_argument("--florman-escape-adapter", action="store_true",
+                    help="enable derived RIM tyramine/FLP-18 AVB and muscle proxies from Florman et al. 2022")
+    ap.add_argument("--sensory-replay-npz", default=None,
+                    help="offline diagnostic replay of saved sensory_current_pA (N×2) and optional q/adaptation arrays")
+    ap.add_argument("--allow-truncated-preset", action="store_true",
+                    help="explicitly run a short prefix of an official input preset as a derived condition")
     ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default="none")
     ap.add_argument("--field-width-native", type=float, default=2.0)
     ap.add_argument("--field-boundary-native", type=float, default=0.0)
@@ -80,6 +120,14 @@ def main() -> None:
     ap.add_argument("--atol-body", type=float, default=1e-3)
     ap.add_argument("--out", default="results/locomotion08_4/official_cook_baseline/cli_run")
     args = ap.parse_args()
+
+    launched_source_hashes = {
+        "runner": sha256(Path(__file__).resolve()),
+        "ppc": sha256(WORM_ROOT / "vendor/modWorm/proprioception_simulation.py"),
+        "network_interactions": sha256(WORM_ROOT / "vendor/modWorm/network_interactions.py"),
+        "predefined_classes_nv": sha256(WORM_ROOT / "vendor/modWorm/predefined_classes_nv.py"),
+    }
+    julia_runtime = configure_julia_runtime()
 
     caller_cwd = Path.cwd()
     (m_dyn, mb_params, n_inter, n_params, classes_mb, classes_nv,
@@ -102,7 +150,7 @@ def main() -> None:
     duration = original_duration if args.duration_s is None else args.duration_s
     if abs(duration / dt - round(duration / dt)) > 1e-8:
         raise ValueError("duration must be a multiple of the model timestep")
-    if args.input != "no_input" and duration < original_duration:
+    if args.input != "no_input" and duration < original_duration and not args.allow_truncated_preset:
         raise ValueError("official touch runs must preserve the full official preset")
     nsteps = round(duration / dt) + 1
     stim = np.zeros((nsteps, 279), dtype=float)
@@ -113,6 +161,21 @@ def main() -> None:
     sensory_q = np.zeros(nsteps, dtype=float)
     sensory_adaptation = np.zeros(nsteps, dtype=float)
     sensory_current = np.zeros(nsteps, dtype=float)
+    sensory_replay = None
+    if args.sensory_replay_npz:
+        replay_path = Path(args.sensory_replay_npz)
+        if not replay_path.is_absolute():
+            replay_path = PROJECT_ROOT / replay_path
+        with np.load(replay_path) as replay:
+            replay_current = np.asarray(replay["sensory_current_pA"], dtype=float)
+            if replay_current.shape != (nsteps, 2):
+                raise ValueError(f"replay sensory_current_pA must have shape {(nsteps, 2)}, got {replay_current.shape}")
+            sensory_replay = {"current": replay_current,
+                              "q": np.asarray(replay["sensory_q"], dtype=float) if "sensory_q" in replay else np.zeros(nsteps),
+                              "adaptation": np.asarray(replay["sensory_adaptation"], dtype=float) if "sensory_adaptation" in replay else np.zeros(nsteps),
+                              "source": str(replay_path.resolve())}
+    if sensory_replay is not None and args.field_mode != "smooth_boundary":
+        raise ValueError("sensory-current replay requires --field-mode smooth_boundary")
     if args.protocol in ("ash_sensory",):
         names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
         targets, start_s, stop_s = ("ASHL", "ASHR"), 1.0, 3.0
@@ -257,6 +320,38 @@ def main() -> None:
     nn.network_Chemical = n_inter.init_network_Chemical(
         conn_map=conn_syn, conductance_map=np.ones((279, 279)) * 0.1,
         polarity_map=n_params.CE.ei_map, active_mask=np.ones(279, dtype=bool))
+    m1_edges = []
+    if args.m1_glr_adapter:
+        neuron_names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+        for source in ("ASHL", "ASHR"):
+            for target in ("AIBL", "AIBR"):
+                si, ti = neuron_names[source], neuron_names[target]
+                if nn.network_Chemical[0, ti, si] != 0:
+                    m1_edges.append((source, target, si, ti))
+        if not m1_edges:
+            raise RuntimeError("M1 enabled but the Cook chemical matrix has no ASH->AIB edge")
+        nn.m1_adapter = {"enabled": True,
+                         "source_indices": [edge[2] for edge in m1_edges],
+                         "target_indices": [edge[3] for edge in m1_edges],
+                         "glr1_tau_s": 0.15, "glr5_tau_s": 1.5,
+                         "glr1_weight": 0.7, "glr5_weight": 0.3}
+    neuron_names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+    if args.m3_saa_smd_adapter:
+        cell_groups = {
+            "saa_dorsal_indices": ("SAADL", "SAADR"),
+            "saa_ventral_indices": ("SAAVL", "SAAVR"),
+            "smd_dorsal_indices": ("SMDDL", "SMDDR"),
+            "smd_ventral_indices": ("SMDVL", "SMDVR"),
+        }
+        nn.m3_adapter = {"enabled": True, "gain_pA": 5.0,
+                         **{key: [neuron_names[name] for name in pair] for key, pair in cell_groups.items()}}
+    if args.florman_escape_adapter:
+        nn.florman_adapter = {"enabled": True,
+            "rim_indices": [neuron_names["RIML"], neuron_names["RIMR"]],
+            "ava_indices": [neuron_names["AVAL"], neuron_names["AVAR"]],
+            "avb_indices": [neuron_names["AVBL"], neuron_names["AVBR"]],
+            "tyramine_tau_s": 0.5, "flp18_tau_s": 2.0,
+            "avb_current_gain_pA": 5.0, "muscle_force_gain": 0.2}
     n_inter.init_vth_Linear(nn)
     mb.fluid_Viscosity = 0.001
 
@@ -276,11 +371,23 @@ def main() -> None:
             raise ValueError("field normal must be unit length and width positive")
         sensory_field = {"enabled": True, "indices": [names["ASHL"], names["ASHR"]],
                          "gain_pA": args.sensory_gain_pA, "tau_s": 2.0, "alpha": 0.5,
+                         "include_sensory_in_threshold": args.sensory_threshold_mode == "include",
                          "normal_x": nx, "normal_y": ny,
                          "boundary_native": args.field_boundary_native,
                          "width_native": args.field_width_native,
                          "coordinate_units": "Cook/PPC native body coordinates",
                          "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)"}
+        if sensory_replay is not None:
+            sensory_field["replay_current_pA"] = sensory_replay["current"]
+            sensory_field["replay_q"] = sensory_replay["q"]
+            sensory_field["replay_adaptation"] = sensory_replay["adaptation"]
+            sensory_field["replay_q"] = sensory_replay["q"]
+            sensory_field["replay_adaptation"] = sensory_replay["adaptation"]
+            sensory_field["replay_source"] = sensory_replay["source"]
+        if args.sensory_adapter == "odor_module":
+            sensory_field["adapter_module_path"] = str(
+                (PROJECT_ROOT / "module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl").resolve())
+            sensory_field["adapter_equation"] = "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
     sol = ppc.run_network_julia(
         nn, mb, stim, rtol_nv=args.rtol_nv, atol_nv=args.atol_nv,
         rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field)
@@ -289,8 +396,10 @@ def main() -> None:
     threshold = np.asarray(sol["v_threshold"])
     force = np.asarray(sol["muscle_force"])
     phi = np.asarray(sol["phi"])
-    x = np.asarray(sol["x_solution"])
-    y = np.asarray(sol["y_solution"])
+    x = np.asarray(sol["x_solution_raw"])
+    y = np.asarray(sol["y_solution_raw"])
+    x_display = np.asarray(sol["x_solution"])
+    y_display = np.asarray(sol["y_solution"])
     if voltage.shape != (nsteps, 279) or not all(np.isfinite(a).all() for a in (voltage, gate, threshold, force, phi, x, y)):
         raise RuntimeError("non-finite or malformed official solution")
 
@@ -299,6 +408,8 @@ def main() -> None:
     calcium_proxy = m_dyn.fwd_muscle_Calcium(mb, muscle_input, False)
     activity = m_dyn.fwd_muscle_Activity(mb, calcium_proxy)
     replay_force = m_dyn.fwd_muscle_Force(mb, activity)
+    if args.florman_escape_adapter:
+        replay_force[:-1] *= 1.0 + 0.2 * np.asarray(sol["florman_flp18"])[:-1, None]
     # Upstream PPC loop computes force before each step, leaving its final
     # saved row zero; the final row is never applied to the body.
     force_replay_error = float(np.max(np.abs(replay_force[:-1] - force[:-1])))
@@ -311,19 +422,23 @@ def main() -> None:
     com = np.column_stack((x.mean(axis=1), y.mean(axis=1)))
     tangent = x[0, 1] - x[0, 0], y[0, 1] - y[0, 0]
     forward = -np.asarray(tangent) / np.linalg.norm(tangent)
+    current_axis = -np.column_stack((x[:, 1] - x[:, 0], y[:, 1] - y[:, 0]))
+    current_axis /= np.linalg.norm(current_axis, axis=1)[:, None]
 
     def motion(a: float, b: float) -> dict:
         lo, hi = round(a / dt), min(nsteps - 1, round(b / dt))
         points = head[lo:hi + 1]
         center = com[lo:hi + 1]
-        delta = np.diff(points, axis=0)
         cdelta = np.diff(center, axis=0)
         span = (hi - lo) * dt
         net = points[-1] - points[0]
+        axis_mid = current_axis[lo:hi] + current_axis[lo+1:hi+1]
+        axis_mid /= np.linalg.norm(axis_mid, axis=1)[:, None]
+        signed_body_axis_speed = np.einsum("ij,ij->i", cdelta, axis_mid).mean() / (dt * body_length)
         return {
-            "window_s": [a, hi * dt], "path_length_over_L": float(np.linalg.norm(delta, axis=1).sum() / body_length),
+            "window_s": [a, hi * dt], "path_length_over_L": float(np.linalg.norm(cdelta, axis=1).sum() / body_length),
             "net_displacement_over_L": float(np.linalg.norm(net) / body_length),
-            "forward_axis_mean_velocity_over_L_s": float(np.dot(net, forward) / (span * body_length)),
+            "forward_axis_mean_velocity_over_L_s": float(signed_body_axis_speed),
             "com_path_length_native": float(np.linalg.norm(cdelta, axis=1).sum()),
             "com_net_displacement_native": float(np.linalg.norm(center[-1] - center[0])),
         }
@@ -338,24 +453,89 @@ def main() -> None:
     sensory_q_saved = np.asarray(sol["environment_q"]) if dynamic_sensory else sensory_q
     sensory_adaptation_saved = np.asarray(sol["environment_adaptation"]) if dynamic_sensory else sensory_adaptation
     sensory_current_saved = np.asarray(sol["environment_ash_current"]) if dynamic_sensory else sensory_current
+    saa_difference = (np.clip(gate[:, [neuron_names["SAADL"], neuron_names["SAADR"]]], 0.0, 1.0).mean(axis=1)
+                      - np.clip(gate[:, [neuron_names["SAAVL"], neuron_names["SAAVR"]]], 0.0, 1.0).mean(axis=1))
+    m3_current_saved = np.column_stack((args.m3_saa_smd_adapter * 5.0 * saa_difference,
+                                        -args.m3_saa_smd_adapter * 5.0 * saa_difference))
+    environment_field_manifest = dict(sensory_field) if sensory_field is not None else None
+    if environment_field_manifest is not None:
+        for replay_key in ("replay_current_pA", "replay_q", "replay_adaptation"):
+            environment_field_manifest.pop(replay_key, None)
     np.savez_compressed(
         out_npz, time_s=np.arange(nsteps) * dt, voltage_mV=voltage,
         synaptic_gate=gate, threshold_mV=threshold, input_current_pA=stim,
         muscle_input_native=muscle_input, calcium_proxy_native=calcium_proxy,
         muscle_activity_native=activity, muscle_force_native=force,
         phi_rad=phi, curvature_native_inverse_length=curvature,
-        x_body_native=x, y_body_native=y, center_of_mass_native=com,
-        head_forward_axis_unit=forward, sensory_q=sensory_q_saved,
-        sensory_adaptation=sensory_adaptation_saved, sensory_current_pA=sensory_current_saved)
+        x_body_native=x, y_body_native=y,
+        x_body_display_smoothed=x_display, y_body_display_smoothed=y_display,
+        center_of_mass_native=com, head_forward_axis_unit=forward,
+        current_body_axis_unit=current_axis, sensory_q=sensory_q_saved,
+        sensory_adaptation=sensory_adaptation_saved, sensory_current_pA=sensory_current_saved,
+        m1_glr1_receptor_state=np.asarray(sol["m1_glr1"]),
+        m1_glr5_receptor_state=np.asarray(sol["m1_glr5"]),
+        m3_saa_smd_current_pA=m3_current_saved,
+        florman_tyramine_state=np.asarray(sol["florman_tyramine"]),
+        florman_flp18_state=np.asarray(sol["florman_flp18"]),
+        florman_avb_current_pA=np.asarray(sol["florman_avb_current_pA"]))
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
         "profile_class": "official_components_composed_profile",
         "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
         "condition": args.input, "input_preset": str(preset_rel) if args.input != "no_input" else None, "protocol": args.protocol,
+        "input_preset_truncated": bool(args.input != "no_input" and duration < original_duration),
+        "sensory_adapter": args.sensory_adapter if dynamic_sensory else None,
+        "sensory_threshold_mode": args.sensory_threshold_mode if dynamic_sensory else None,
+        "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
+        "official_condition_modified": bool(
+            (dynamic_sensory and args.sensory_threshold_mode == "exclude") or
+            (sensory_replay is not None) or
+            (args.input != "no_input" and duration < original_duration)),
+        "condition_derivation": {
+            "preset_prefix_only": bool(args.input != "no_input" and duration < original_duration),
+            "sensory_current_excluded_from_Vth": bool(dynamic_sensory and args.sensory_threshold_mode == "exclude"),
+            "saved_sensory_current_offline_replay": sensory_replay is not None,
+            "official_full_condition_reproduction": False if (sensory_replay is not None or (args.input != "no_input" and duration < original_duration)) else None,
+        },
+        "runner_source_sha256": launched_source_hashes["runner"],
+        "julia_runtime": julia_runtime,
+        "ppc_source_sha256": launched_source_hashes["ppc"],
+        "network_interactions_source_sha256": launched_source_hashes["network_interactions"],
+        "predefined_classes_nv_source_sha256": launched_source_hashes["predefined_classes_nv"],
+        "odor_sensory_component_sha256": sha256(PROJECT_ROOT / "module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl") if dynamic_sensory and args.sensory_adapter == "odor_module" else None,
         "protocol_window": protocol_window,
+        "m1_glr_adapter": {"enabled": bool(args.m1_glr_adapter),
+            "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/glutamate_receptors.py"),
+            "source_targets": [[edge[0], edge[1]] for edge in m1_edges],
+            "mechanism": "ASH synaptic gate proxy drives low-threshold/fast GLR-1 and high-threshold/slow GLR-5 states; present ASH->AIB chemical edge is replaced, not added twice",
+            "glr1_tau_s": 0.15, "glr5_tau_s": 1.5,
+            "glr1_weight": 0.7, "glr5_weight": 0.3,
+            "reversal_mV": 0.0,
+            "derived_assumptions": ["normalized activation curves", "time constants", "channel mixture weights"],
+            "source_scope": "Zou et al. 2018 quinine input in ASH and GLR-1/GLR-5 in AIB; not calibrated to W-N03 odor"},
+        "m3_saa_smd_adapter": {"enabled": bool(args.m3_saa_smd_adapter),
+            "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning/src/sequence_observer.py"),
+            "input_cells": ["SAADL", "SAADR", "SAAVL", "SAAVR"],
+            "target_cells": ["SMDDL", "SMDDR", "SMDVL", "SMDVR"],
+            "gain_pA": 5.0,
+            "action": "instantaneous dorsal-minus-ventral SAA activity biases bilateral SMD external currents; added direct hypothesis, not a reported monosynaptic input or timed sequence controller",
+            "source_scope": "Kramer et al. 2026 report SAA sensory/turn-angle-related activity and SMD turn execution/kinematics; gain and local mapping are derived assumptions"},
+        "florman_escape_adapter": {"enabled": bool(args.florman_escape_adapter),
+            "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Florman_2022_Escape_Cotransmission/src/escape_cotransmission.py"),
+            "release_sources": ["RIML", "RIMR", "AVAL", "AVAR"],
+            "tyramine_targets": ["AVBL", "AVBR"], "flp18_targets": "body muscle-force output",
+            "mechanism": "RIM gate drives tyramine state and an AVB hyperpolarizing current proxy; RIM/AVA gates drive FLP-18 state and scale bilateral muscle force",
+            "tyramine_tau_s": 0.5, "flp18_tau_s": 2.0, "avb_current_gain_pA": 5.0, "muscle_force_gain": 0.2,
+            "units": {"current": "pA per AVB cell", "force_gain": "dimensionless multiplier"},
+            "assumptions": ["RIM/AVA synaptic gates are normalized release proxies", "state kinetics and magnitudes", "AVB current substitutes for LGC-55 conductance", "FLP-18 scales all muscle force, without tissue-specific NPR-5 kinetics"],
+            "source_scope": "Florman & Alkema 2022: escape-associated tyramine and FLP-18, LGC-55 targets, NPR-5 muscle action; mechanosensory escape only, not odor avoidance"},
+        "sensory_replay": ({"source": sensory_replay["source"],
+            "source_sha256": sha256(Path(sensory_replay["source"])),
+            "current_trace_sha256": hashlib.sha256(np.asarray(sensory_replay["current"], dtype="<f8").tobytes()).hexdigest(),
+            "online_body_sampling": False} if sensory_replay else None),
         "effective_input_sha256": hashlib.sha256(np.asarray(stim, dtype="<f8").tobytes()).hexdigest(),
         "initial_state_sha256": initial_state_hash.hexdigest(),
-        "environment_field": sensory_field,
+        "environment_field": environment_field_manifest,
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
@@ -364,6 +544,7 @@ def main() -> None:
         "rtol_body": args.rtol_body, "atol_body": args.atol_body,
         "official_notebook_settings": {"Cook_adjustments": True, "chemical_and_gap_nS_per_weight": 0.1,
             "official_polarity_map": True, "recomputed_Vth": True, "all_neurons_active": True,
+            "sensory_current_in_input_dependent_Vth": (args.sensory_threshold_mode == "include") if dynamic_sensory else None,
             "proprioceptive_feedback": True, "fluid_viscosity": 0.001,
             "initial_body": "official sine-wave constructor; zero offset; zero degrees"},
         "sheet_adapter": sheet_adapter_calls,
@@ -375,6 +556,7 @@ def main() -> None:
         "muscle_force_replay_max_abs_error": force_replay_error,
         "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
         "windows_after_5s": windows,
+        "motion_projection": "signed COM velocity projected onto the instantaneous head-to-tail body axis at each 10 ms interval; x/y are unsmoothed live body coordinates",
         "voltage_range_mV": [float(voltage.min()), float(voltage.max())],
         "muscle_force_range_native": [float(force.min()), float(force.max())],
         "curvature_range_native_inverse_length": [float(curvature.min()), float(curvature.max())],

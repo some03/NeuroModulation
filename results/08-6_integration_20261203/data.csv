@@ -1,0 +1,366 @@
+comparison,condition,metric,cell_or_population,value,unit,notes,evidence
+V1 matched posterior-touch input,no_touch,current_body_axis_speed_0_2s,,-0.162524114,body_lengths/s,seed=8202027; matched_init=True,v1_no_touch_live
+V1 matched posterior-touch input,touch_prefix,current_body_axis_speed_0_2s,,-0.126878145,body_lengths/s,"seed=8202027; matched_init=True; 4s preset prefix, derived condition",v1_touch_live
+V1 matched posterior-touch input,no_touch,current_body_axis_speed_2_4s,,-0.3792456642,body_lengths/s,seed=8202027; matched_init=True,v1_no_touch_live
+V1 matched posterior-touch input,touch_prefix,current_body_axis_speed_2_4s,,0.1181619023,body_lengths/s,"seed=8202027; matched_init=True; 4s preset prefix, derived condition",v1_touch_live
+V1 matched posterior-touch input,touch_prefix,input_current_abs_max,,2999.379108,pA/cell,same seed and initial state as no-touch; 4s preset prefix,v1_touch_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,ASHL,9.316445653,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,ASHL,9.322290237,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,ASHL,0.002003802035,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,ASHL,4.483341155,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,ASHL,4.483341155,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,ASHL,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,ASHL,6.728178724,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,ASHL,6.732224654,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,ASHL,0.002003802035,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,ASHL,0.09104790922,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,ASHL,0.09105813797,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,ASHL,9.229276688e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,AIBL,6.07930834,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,AIBL,6.110253053,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,AIBL,0.03565048336,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,AIBL,1.417151286,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,AIBL,1.417151286,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,AIBL,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,AIBL,6.07930834,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,AIBL,6.110253053,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AIBL,0.03565048336,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,AIBL,0.09100061342,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,AIBL,0.09120287193,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,AIBL,0.0001723648166,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,AIBR,6.022932428,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,AIBR,6.03513429,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,AIBR,0.01197118984,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,AIBR,1.343660266,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,AIBR,1.343660266,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,AIBR,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,AIBR,6.022932428,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,AIBR,6.03513429,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AIBR,0.01197118984,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,AIBR,0.09090727853,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,AIBR,0.09097224642,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,AIBR,5.762227739e-05,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,AVAL,6.773374359,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,AVAL,6.775895588,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,AVAL,0.0005831627053,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,AVAL,2.128158599,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,AVAL,2.128158599,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,AVAL,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,AVAL,6.773374359,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,AVAL,6.775895588,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AVAL,0.0005831627053,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,AVAL,0.09094956035,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,AVAL,0.09095223535,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,AVAL,2.716938389e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,AVBL,6.779838427,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,AVBL,6.782298856,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,AVBL,0.0006715679019,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,AVBL,2.0874639,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,AVBL,2.0874639,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,AVBL,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,AVBL,6.779838427,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,AVBL,6.782298856,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AVBL,0.0006715679019,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,AVBL,0.09098816422,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,AVBL,0.09099140057,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,AVBL,3.120325244e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,VB01,7.126136173,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,VB01,7.128659232,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,VB01,0.0005591486691,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,VB01,3.331293568,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,VB01,3.331293568,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,VB01,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,VB01,7.126136173,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,VB01,7.128659232,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VB01,0.0005591486691,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,VB01,0.09090555515,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,VB01,0.09090842878,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,VB01,2.842521982e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_mV_p2p,VD01,7.517279142,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_mV_p2p,VD01,7.520860203,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_mV_rms_difference,VD01,0.001223640612,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,threshold_mV_p2p,VD01,3.228570277,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,threshold_mV_p2p,VD01,3.228570277,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,threshold_mV_rms_difference,VD01,0,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,voltage_minus_threshold_mV_p2p,VD01,7.517279142,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,voltage_minus_threshold_mV_p2p,VD01,7.520860203,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VD01,0.001223640612,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,synaptic_gate_p2p,VD01,0.09106262785,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,synaptic_gate_p2p,VD01,0.0910708958,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,synaptic_gate_rms_difference,VD01,7.406435163e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,muscle_activity_native_mean,all 48 channels,0.4157829076,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,muscle_activity_native_mean,all 48 channels,0.4165548765,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,muscle_activity_native_rms_difference,all 48 channels,0.006996657484,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,OFF,muscle_force_native_mean,all 48 channels,2492.517746,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON,muscle_force_native_mean,all 48 channels,2497.149559,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 ASH→AIB edge replacement,ON_minus_OFF,muscle_force_native_rms_difference,all 48 channels,41.9799449,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m1_on_live
+M1 GLR ON/OFF,ON,GLR-1_state_max,GLR-1,0.2667988396,unitless,state is driven by ASH synaptic gate proxy,m1_on_live
+M1 GLR ON/OFF,ON,GLR-5_state_max,GLR-5,0.01730788985,unitless,state is driven by ASH synaptic gate proxy,m1_on_live
+M1 GLR ON/OFF,OFF,current_body_axis_speed_0_1s,,-0.100409556,body_lengths/s,,m1_m3_off_live
+M1 GLR ON/OFF,OFF,current_body_axis_speed_1_3s,,-0.3104675199,body_lengths/s,,m1_m3_off_live
+M1 GLR ON/OFF,OFF,current_body_axis_speed_3_4s,,-0.2995279273,body_lengths/s,,m1_m3_off_live
+M1 GLR ON/OFF,ON,current_body_axis_speed_0_1s,,-0.09959533448,body_lengths/s,,m1_on_live
+M1 GLR ON/OFF,ON,current_body_axis_speed_1_3s,,-0.3106384155,body_lengths/s,,m1_on_live
+M1 GLR ON/OFF,ON,current_body_axis_speed_3_4s,,-0.2964233193,body_lengths/s,,m1_on_live
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,SAADL,6.348501946,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,SAADL,6.348423313,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,SAADL,0.0001248783961,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,SAADL,1.495013002,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,SAADL,1.495013483,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,SAADL,1.548147151e-05,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,SAADL,6.348501946,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,SAADL,6.3484519,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,SAADL,0.0001188371481,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,SAADL,0.09096834804,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,SAADL,0.0909683558,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,SAADL,1.460161446e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,SAAVL,6.37332322,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,SAAVL,6.373210728,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,SAAVL,0.0001831764115,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,SAAVL,1.772054087,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,SAAVL,1.772055156,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,SAAVL,3.438029431e-05,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,SAAVL,6.37332322,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,SAAVL,6.37327421,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,SAAVL,0.0001724872703,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,SAAVL,0.09100053218,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,SAAVL,0.09100054547,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,SAAVL,1.448467763e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,SMDDL,6.078730126,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,SMDDL,6.079745295,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,SMDDL,0.0004976797116,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,SMDDL,1.884009523,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,SMDDL,1.885246978,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,SMDDL,0.0003953920081,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,SMDDL,6.078730126,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,SMDDL,6.079015213,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,SMDDL,0.0002203328743,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,SMDDL,0.09091174321,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,SMDDL,0.09091175097,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,SMDDL,1.714366023e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,SMDVL,5.826416514,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,SMDVL,5.825168528,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,SMDVL,0.001167609728,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,SMDVL,1.867153808,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,SMDVL,1.867169244,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,SMDVL,0.000496605668,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,SMDVL,5.826416514,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,SMDVL,5.825960172,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,SMDVL,0.0009878531656,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,SMDVL,0.09106178954,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,SMDVL,0.09106180017,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,SMDVL,1.342372398e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,RIVL,6.660401607,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,RIVL,6.660127034,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,RIVL,0.0002180663794,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,RIVL,1.938158998,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,RIVL,1.938161513,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,RIVL,8.091931287e-05,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,RIVL,6.660401607,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,RIVL,6.66027645,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,RIVL,0.0001758139948,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,RIVL,0.09095973814,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,RIVL,0.09095974575,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,RIVL,1.399659789e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,VB01,7.126136173,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,VB01,7.125768583,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,VB01,0.000259521318,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,VB01,3.331293568,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,VB01,3.331297134,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,VB01,0.0001147076184,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,VB01,7.126136173,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,VB01,7.125980387,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VB01,0.0001876934973,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,VB01,0.09090555515,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,VB01,0.09090556207,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,VB01,1.373677574e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_mV_p2p,VD01,7.517279142,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_mV_p2p,VD01,7.517349601,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_mV_rms_difference,VD01,0.0001415824785,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,threshold_mV_p2p,VD01,3.228570277,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,threshold_mV_p2p,VD01,3.228684098,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,threshold_mV_rms_difference,VD01,3.636803468e-05,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,voltage_minus_threshold_mV_p2p,VD01,7.517279142,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,voltage_minus_threshold_mV_p2p,VD01,7.517274384,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VD01,0.0001447150991,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,synaptic_gate_p2p,VD01,0.09106262785,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,synaptic_gate_p2p,VD01,0.09106263946,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,synaptic_gate_rms_difference,VD01,1.513293205e-06,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,muscle_activity_native_mean,all 48 channels,0.4157829076,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,muscle_activity_native_mean,all 48 channels,0.4158105367,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,muscle_activity_native_rms_difference,all 48 channels,0.00134073647,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,OFF,muscle_force_native_mean,all 48 channels,2492.517746,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON,muscle_force_native_mean,all 48 channels,2492.68352,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA dorsal/ventral imbalance → SMD current,ON_minus_OFF,muscle_force_native_rms_difference,all 48 channels,8.044418818,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,m1_m3_off_live;m3_on_final
+M3 SAA→SMD adapter,ON,SAA_to_SMD_current_abs_max,SMDD/SMDV,0.002726214554,pA/cell,5 pA gain; locally signed live SAA population difference,m3_on_final
+M3 SAA→SMD adapter,OFF,current_body_axis_speed_0_1s,,-0.100409556,body_lengths/s,,m1_m3_off_live
+M3 SAA→SMD adapter,OFF,current_body_axis_speed_1_3s,,-0.3104675199,body_lengths/s,,m1_m3_off_live
+M3 SAA→SMD adapter,OFF,current_body_axis_speed_3_4s,,-0.2995279273,body_lengths/s,,m1_m3_off_live
+M3 SAA→SMD adapter,ON,current_body_axis_speed_0_1s,,-0.1004107849,body_lengths/s,,m3_on_final
+M3 SAA→SMD adapter,ON,current_body_axis_speed_1_3s,,-0.3109749654,body_lengths/s,,m3_on_final
+M3 SAA→SMD adapter,ON,current_body_axis_speed_3_4s,,-0.2986347508,body_lengths/s,,m3_on_final
+V2 saved-current replay,pair,same_initial_state,,1,boolean,same 2s saved W-N03 sensory current; offline replay diagnostic,
+V2 saved-current replay,pair,sensory_current_exactly_identical,,1,boolean,max_abs_diff=0 pA,
+V2 saved-current replay,pair,sensory_current_abs_max,,1.877704388,pA/cell,same saved W-N03 current trace,
+V2 saved-current replay,pair,q_max,,0.3779457439,unitless,q replay is diagnostic metadata; current is the matched neural input,
+V2 saved-current replay,include,voltage_mV_p2p,ASHL,4.508705559,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,ASHL,4.489278486,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,ASHL,0.01010745955,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,ASHL,1.85046841,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,ASHL,1.85046841,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,ASHL,0.7989251717,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,ASHL,0.09082094143,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,ASHL,0.09092417301,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,ASHL,0.003577176595,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,ASHL,0.8082549508,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,ASHR,4.775905052,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,ASHR,4.755786232,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,ASHR,0.00980754489,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,ASHR,1.718540544,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,ASHR,1.718540544,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,ASHR,0.6043738348,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,ASHR,0.09090366482,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,ASHR,0.09098315455,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,ASHR,0.002718702561,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,ASHR,0.6134556521,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,AIBL,5.757670661,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,AIBL,5.733649088,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,AIBL,0.01130611191,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,AIBL,1.417151286,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,AIBL,1.417151286,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,AIBL,0.02536634933,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,AIBL,0.09087062845,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,AIBL,0.09088088407,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,AIBL,0.000172798538,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,AIBL,0.03619098957,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,AIBR,5.709359931,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,AIBR,5.689460851,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,AIBR,0.008999226372,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,AIBR,1.343660266,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,AIBR,1.343660266,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,AIBR,0.02162680256,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,AIBR,0.09077925739,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,AIBR,0.09078796718,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,AIBR,0.0001457800769,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,AIBR,0.03016536443,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,AVAL,6.55954923,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,AVAL,6.540748287,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,AVAL,0.009882883567,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,AVAL,2.128158599,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,AVAL,2.128158599,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,AVAL,0.008774097734,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,AVAL,0.09081607727,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,AVAL,0.09082392867,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,AVAL,9.611447705e-05,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,AVAL,0.01834528118,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,AVBL,6.586412706,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,AVBL,6.567126221,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,AVBL,0.01049635969,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,AVBL,2.0874639,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,AVBL,2.0874639,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,AVBL,0.006197087289,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,AVBL,0.09085392394,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,AVBL,0.09086187664,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,AVBL,8.860166262e-05,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,AVBL,0.01644222754,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,VB01,6.92803525,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,VB01,6.912539029,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,VB01,0.009134264492,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,VB01,3.331293568,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,VB01,3.331293568,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,VB01,0.007699792721,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,VB01,0.0908043814,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,VB01,0.0908101886,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,VB01,8.085140544e-05,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,VB01,0.01595458024,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,voltage_mV_p2p,VD01,7.289034702,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,voltage_mV_p2p,VD01,7.271357949,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_mV_rms_difference,VD01,0.01240021592,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,threshold_mV_p2p,VD01,3.228570277,mV,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,threshold_mV_p2p,VD01,3.228570277,mV,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,threshold_mV_rms_difference,VD01,0.01241210783,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,include,synaptic_gate_p2p,VD01,0.09092442484,unitless,same saved current fed to neural RHS; included in Vth,v2_threshold_include_rerun
+V2 saved-current replay,exclude,synaptic_gate_p2p,VD01,0.09093169732,unitless,same saved current fed to neural RHS; omitted only from Vth,v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,synaptic_gate_rms_difference,VD01,0.0001023183842,unitless,,v2_threshold_include_rerun;v2_threshold_exclude
+V2 saved-current replay,exclude_minus_include,voltage_minus_threshold_rms_difference,VD01,0.02209694967,mV,,v2_threshold_include_rerun;v2_threshold_exclude
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_mV_p2p,RIML,223.6359625,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_mV_p2p,RIML,223.6375039,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_mV_rms_difference,RIML,0.001254090772,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,threshold_mV_p2p,RIML,27.04386499,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,threshold_mV_p2p,RIML,27.04657472,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,threshold_mV_rms_difference,RIML,0.00239804001,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_minus_threshold_mV_p2p,RIML,220.8244955,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_minus_threshold_mV_p2p,RIML,220.8245121,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,RIML,0.001611616785,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,synaptic_gate_p2p,RIML,0.0909749318,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,synaptic_gate_p2p,RIML,0.09097494836,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,synaptic_gate_rms_difference,RIML,3.973260136e-08,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_mV_p2p,AVAL,410.2792798,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_mV_p2p,AVAL,410.2789743,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_mV_rms_difference,AVAL,0.0001082681065,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,threshold_mV_p2p,AVAL,101.3734899,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,threshold_mV_p2p,AVAL,101.3807018,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,threshold_mV_rms_difference,AVAL,0.006382340348,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_minus_threshold_mV_p2p,AVAL,408.1531565,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_minus_threshold_mV_p2p,AVAL,408.1532006,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AVAL,0.006388266817,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,synaptic_gate_p2p,AVAL,0.09207260497,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,synaptic_gate_p2p,AVAL,0.09207260497,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,synaptic_gate_rms_difference,AVAL,1.337706108e-07,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_mV_p2p,AVBL,301.3078628,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_mV_p2p,AVBL,301.3074443,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_mV_rms_difference,AVBL,0.0001255272891,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,threshold_mV_p2p,AVBL,52.18828212,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,threshold_mV_p2p,AVBL,52.32611865,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,threshold_mV_rms_difference,AVBL,0.1219814453,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_minus_threshold_mV_p2p,AVBL,299.221239,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_minus_threshold_mV_p2p,AVBL,299.2220823,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,AVBL,0.1219865279,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,synaptic_gate_p2p,AVBL,0.09246667529,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,synaptic_gate_p2p,AVBL,0.09246695933,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,synaptic_gate_rms_difference,AVBL,2.002300702e-07,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_mV_p2p,VB01,269.4809644,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_mV_p2p,VB01,269.4818371,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_mV_rms_difference,VB01,0.001900822113,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,threshold_mV_p2p,VB01,45.96143264,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,threshold_mV_p2p,VB01,45.99320288,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,threshold_mV_rms_difference,VB01,0.02811577242,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_minus_threshold_mV_p2p,VB01,265.6202001,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_minus_threshold_mV_p2p,VB01,265.6203945,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VB01,0.02667664526,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,synaptic_gate_p2p,VB01,0.09241716835,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,synaptic_gate_p2p,VB01,0.09241741358,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,synaptic_gate_rms_difference,VB01,1.960363177e-07,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_mV_p2p,VD01,291.515363,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_mV_p2p,VD01,291.5167516,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_mV_rms_difference,VD01,0.002613548993,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,threshold_mV_p2p,VD01,61.6921615,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,threshold_mV_p2p,VD01,61.69728245,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,threshold_mV_rms_difference,VD01,0.004531896381,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,voltage_minus_threshold_mV_p2p,VD01,287.8670486,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,voltage_minus_threshold_mV_p2p,VD01,287.8670799,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,voltage_minus_threshold_mV_rms_difference,VD01,0.002983573579,mV,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,synaptic_gate_p2p,VD01,0.09254159194,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,synaptic_gate_p2p,VD01,0.09254157817,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,synaptic_gate_rms_difference,VD01,2.782565798e-08,unitless,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,muscle_activity_native_mean,all 48 channels,0.6211157126,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,muscle_activity_native_mean,all 48 channels,0.6296850067,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,muscle_activity_native_rms_difference,all 48 channels,0.07854369796,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,OFF,muscle_force_native_mean,all 48 channels,3724.521348,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON,muscle_force_native_mean,all 48 channels,3811.951874,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman RIM tyramine / FLP-18 derived adapters,ON_minus_OFF,muscle_force_native_rms_difference,all 48 channels,479.094443,native,seed=8202027; duration=4.0s; same_init=True; same_input=True,v1_touch_live;florman_on_touch_final
+Florman escape cotransmission,ON,florman_tyramine_state_max,,0.09087770441,unitless,clipped normalized RIM/AVA gate-driven source-scoped proxy,florman_on_touch_final
+Florman escape cotransmission,ON,florman_flp18_state_max,,0.07807660109,unitless,clipped normalized RIM/AVA gate-driven source-scoped proxy,florman_on_touch_final
+Florman escape cotransmission,ON,florman_avb_current_pA_max,,0.4543852007,pA/cell,clipped normalized RIM/AVA gate-driven source-scoped proxy,florman_on_touch_final
+Florman escape cotransmission,OFF,current_body_axis_speed_0_1s,,-0.138353361,body_lengths/s,,v1_touch_live
+Florman escape cotransmission,ON,current_body_axis_speed_0_1s,,-0.1317400762,body_lengths/s,,florman_on_touch_final
+Florman escape cotransmission,OFF,current_body_axis_speed_1_3s,,0.002634772464,body_lengths/s,,v1_touch_live
+Florman escape cotransmission,ON,current_body_axis_speed_1_3s,,0.004816307136,body_lengths/s,,florman_on_touch_final
+Florman escape cotransmission,OFF,current_body_axis_speed_3_4s,,0.1156513306,body_lengths/s,,v1_touch_live
+Florman escape cotransmission,ON,current_body_axis_speed_3_4s,,0.1061150626,body_lengths/s,,florman_on_touch_final
+Ghosh 2016 separate context projection,food_deprivation=0,RIM_gate_max,RIML/R,0.09110678655,unitless,Cook touch trace is only a drive input; no high-osmolarity/food-odor environment represented,v1_touch_live
+Ghosh 2016 separate context projection,food_deprivation=0,ASH_gain_candidate_max,ASH,1.0740897,unitless,component recurrence; illustrative gain/kinetics,module/worm/Ghosh_2016_Hunger_Dependent_Multisensory_Decisions
+Ghosh 2016 separate context projection,food_deprivation=1,RIM_gate_max,RIML/R,0.09110678655,unitless,Cook touch trace is only a drive input; no high-osmolarity/food-odor environment represented,v1_touch_live
+Ghosh 2016 separate context projection,food_deprivation=1,ASH_gain_candidate_max,ASH,1,unitless,component recurrence; illustrative gain/kinetics,module/worm/Ghosh_2016_Hunger_Dependent_Multisensory_Decisions
+Florman escape cotransmission,module-vs-integrated,tyramine_state_max_abs_error,,3.321811587e-07,unitless,same clipped RIM/AVA gate drive and discrete recurrence,florman_on_touch_final
+Florman escape cotransmission,module-vs-integrated,flp18_state_max_abs_error,,8.304528967e-08,unitless,same clipped RIM/AVA gate drive and discrete recurrence,florman_on_touch_final

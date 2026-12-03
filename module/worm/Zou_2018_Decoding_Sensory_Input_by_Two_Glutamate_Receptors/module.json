@@ -1,0 +1,40 @@
+{
+  "module_id": "zou_2018_glr1_glr5_aib_quinine",
+  "version": "0.1.0",
+  "category": "additional_A_hypothesis_component",
+  "species": "Caenorhabditis elegans",
+  "source": "Zou et al. (2018), Nature Communications 9:4311, doi:10.1038/s41467-018-06819-5",
+  "source_scope": "GLR-1 in AIB contributes to quinine/ASH-input reversal initiation; GLR-5 contributes to sustained AIB calcium signaling and reversal duration in high-quinine conditions.",
+  "inputs": {
+    "ash_release_gate": "normalized ASH gate used as glutamate proxy"
+  },
+  "states": {
+    "glr1": "low-threshold fast receptor proxy",
+    "glr5": "high-threshold slow receptor proxy",
+    "store_ca": "slow intracellular-store proxy"
+  },
+  "outputs": {
+    "glr1_drive": "unitless fast AIB excitatory proxy",
+    "glr5_ca": "unitless sustained AIB calcium proxy"
+  },
+  "targets": [
+    "ASH->AIBL/AIBR chemical-edge replacement in optional Cook/PPC adapter"
+  ],
+  "units_and_scales": "All states dimensionless; Cook receptor output uses retained edge conductance and 0 mV reversal. Time constants, Hill thresholds, and receptor mixture weights are derived assumptions.",
+  "time_space": "discrete component update; local AIB proxy; illustrative time constants are assumptions",
+  "connection": "M1 Cook/PPC adapter implemented and compared OFF/ON for a short ASH pulse. Derived mechanism, not a quinine/odor-calibrated model.",
+  "assumptions": [
+    "normalized ASH gate as glutamate release",
+    "Hill thresholds 0.25/0.65",
+    "time constants 0.15/1.5 s",
+    "0.7/0.3 receptor mixture",
+    "no quinine concentration mapping"
+  ],
+  "verification": {
+    "implementation": "implemented",
+    "component": "run once with low/high pulse",
+    "cook_integration": "short matched OFF/ON completed",
+    "behavior": "not_evaluated",
+    "biological_validation": "not_claimed"
+  }
+}

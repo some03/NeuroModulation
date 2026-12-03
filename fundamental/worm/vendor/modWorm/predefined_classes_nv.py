@@ -486,6 +486,10 @@ class CelegansWorm_NervousSystem_Julia:
                 i_Electrical = fwd_i_Electrical(p, v)
                 i_Chemical = fwd_i_Chemical(p, v, s)
                 i_Ext = p.interp_i_Ext(t)
+                if hasproperty(p, :florman_enabled) && p.florman_enabled
+                    i_Ext = i_Ext + p.florman_external_current
+                    i_Ext_threshold = i_Ext
+                end
                 ds = fwd_activity_Chemical(p, v, s, compute_Vth(p, i_Ext))
                 dv = (-(i_Linear + i_Electrical + i_Chemical) + i_Ext)./p.neuron_C
 
@@ -639,13 +643,25 @@ class CelegansWorm_NervousSystem_PPC_Julia:
                 i_Electrical = fwd_i_Electrical(p, v)
                 i_Chemical = fwd_i_Chemical(p, v, s)
                 i_Ext = p.interp_i_Ext(t)
+                i_Ext_threshold = i_Ext
                 if hasproperty(p, :env_sensory_enabled) && p.env_sensory_enabled
-                    # Same zero-order-held sensory current is included in both
-                    # the neural RHS and its input-dependent threshold.
                     i_Ext = i_Ext + p.env_sensory_current
+                    if p.env_threshold_includes_sensory
+                        i_Ext_threshold = i_Ext
+                    end
+                end
+                if hasproperty(p, :m3_saa_smd_enabled) && p.m3_saa_smd_enabled
+                    # Source-informed hypothesis adapter: live dorsal/ventral
+                    # SAA imbalance biases the corresponding SMD motor group.
+                    saa_d = clamp.(s[p.m3_saa_dorsal_indices], 0.0, 1.0)
+                    saa_v = clamp.(s[p.m3_saa_ventral_indices], 0.0, 1.0)
+                    saa_drive = mean(saa_d) - mean(saa_v)
+                    i_Ext[p.m3_smd_dorsal_indices] .+= p.m3_gain_pA * saa_drive
+                    i_Ext[p.m3_smd_ventral_indices] .-= p.m3_gain_pA * saa_drive
+                    i_Ext_threshold = i_Ext
                 end
 
-                ds = fwd_activity_Chemical(p, v, s, compute_Vth(p, i_Ext))
+                ds = fwd_activity_Chemical(p, v, s, compute_Vth(p, i_Ext_threshold))
                 dv = (-(i_Linear + i_Electrical + i_Chemical) + i_Ext)./p.neuron_C
 
                 du[:] = [dv; ds]

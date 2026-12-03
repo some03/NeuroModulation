@@ -144,15 +144,16 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 
 | 判定 | 作業 | 最小応答の確認 | 公式条件の再現・統合 |
 |---|---|---|---|
-| △ | V1 刺激と初期過渡の分離 | 既存同seed no-touchとの冒頭後退を記述。身体・筋の初期状態が不一致で因果判定には使えず | 同じ全初期状態からのno-touch/touch実行はJulia不在でsolver起動できず、未確認 |
-| ☑ | V2 W-N03伝達診断 | 既存G=0/G=5のq、ASH/AIB、command interneurons、運動神経、筋、体軸速度を同じ時刻基準で記録。差が先に縮む段階をASHのVth/gate変換と特定 | 既存Cook出力解析。edge別電流は未記録。追加候補をCookへ統合した再現ではない |
+| △ | V1 刺激と初期過渡の分離 | seed 8202027・初期状態hash一致の4秒pairを現在体軸で比較。touch armはgentle posterior preset先頭4秒の派生条件 | 起動・solver・保存まで完了。ただしtouchで最大電位5760.56 mV、筋力6000 native capに達し、運動の生理学的解釈はできない。公式preset全体の再現ではない |
+| ☑ | V2 W-N03伝達診断 | 同一保存I_sensのinclude/excludeを2秒比較。入力配列は完全一致。ASH/AIB等のV/Vth/gate、筋、速度をdata.csvに記録 | Vth計算への算入だけを変える診断比較。閾値への感覚電流反映はモデル診断であり生理学的妥当性の証明ではない |
 | ☑ | V3 濃度レベル・変化・履歴 | q一定/増加/低下を分けて感覚adapterの履歴状態と電流を実行。現行状態は低域フィルタ履歴で、符号付きdq/dtは入力されない | 独立部品確認。位置更新・環境閉ループ・回避の再現ではない |
-| ☑ | M1 GLR-1/GLR-5→AIB | Zou 2018のキニーネ文脈に対応する高速/低速proxyと細胞内Ca proxyを低/高入力で実行 | 無次元の仮定部品のみ。キニーネ公式条件・Cook接続・W-N03効果は未確認 |
-| ☑ | M2 RIM/tyramine/TYRA-2→ASH | 同じRIM入力でfood-deprivation proxy 0/1を比較し、release/occupancy/gain出力を確認 | 由来文脈はfood odor＋高浸透圧。現行式は仮定、論文モデル再現・Cook接続なし |
-| ☑ | M3 嗅覚旋回系列observer | SMB/SAA/RMD/SMD/RIVの合成活動順をread-only観測し、段階ラベルを出力 | 合成系列のみ。神経電流・操舵指令なし。生体系列/Cook統合は未確認 |
-| ☑ | 08-6最小完了 | 伝達が縮む箇所、場履歴の限界、追加候補の作用先・根拠・仮定を記録 | 生物学的妥当性・公式例完全再現・W-N03忌避は未達のまま区別 |
+| △ | M1 GLR-1/GLR-5→AIB | ASH→AIB既存edgeを置換するoptional adapterを接続し、同一初期状態・入力で4秒OFF/ON | AIB receptor状態に差は届くが1–3秒体軸速度は−0.31047/−0.31064 L/sでほぼ同じ。受容体写像・閾値・kineticsは仮定、Zouのキニーネ文脈を越えた妥当性未確認 |
+| △ | M2 RIM/tyramine/TYRA-2→ASH | Cookの記録済みRIM gateを独立moduleへ入力しdeprivation proxy 0/1を投影 | food odor＋高浸透圧の条件がなく、Cook/W-N03へ接続せず。式・尺度は仮定で論文モデル再現ではない |
+| △ | Florman 2022 mechanical escape | RIM/AVA由来状態からAVB入力と筋力係数へoptional作用を追加し、同一touch-prefixでOFF/ON | 経路と状態更新は確認。基準touch runが5760.56 mV・筋力capのため行動効果は評価不能。受容体詳細と作用尺度は未実装/仮定 |
+| △ | M3 Kramer由来観測＋局所作用仮説 | observerを保持し、live SAAD−SAAV gate差からSMDD/SMDVへ反対符号の5 pA尺度電流をCook RHS/Vthへ接続。4秒OFF/ON | 実測最大0.00273 pA/cell、運動差小。論文はSAA/SMD役割を支持するがこの直接写像・gainは指定しない派生仮説。旋回・忌避は未確認 |
+| △ | 08-6最小統合 | Julia起動を修復し、touch/no-touch、保存感覚電流の閾値include/exclude、M1/M3、Flormanの短時間比較とGhosh独立projectionを記録 | 動作経路の接続確認まで。touch対照は数値異常、M1/M3効果は小さく、仮定の妥当性・公式例完全再現・W-N03忌避は未達 |
 
-詳細は[`08-6 result handoff`](../../results/08-6_diagnostics_20261203/deliverables/report.md)、統合データとGIFも同ディレクトリ。実行時設定は`results/08-6_diagnostics_20261203/manifest.json`。handoffはレポート・データ・GIFの3ファイルとし、内部manifestは親ディレクトリに保持。
+詳細は[`08-6統合結果`](../../results/08-6_integration_20261203/report.md)、統合データとGIFも同ディレクトリ。実行時設定は`results/08-6_diagnostics_20261203/manifest.json`。resultディレクトリはreport.md・data.csv・result.gifの3ファイル。runごとのtimeseriesとmanifestはintegration/に保持。
 
 今回の実施結果は各項目の`results/W-*/handoff.md`に保存する。今回の5件以外の未チェック機能は本依頼の対象外とする。
 
