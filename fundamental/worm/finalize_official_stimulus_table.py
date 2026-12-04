@@ -191,9 +191,9 @@ def render_gif(grouped):
             comtrail,=ax.plot([],[],lw=.7,alpha=.55,color=color); stamp=ax.text(.02,.97,"",transform=ax.transAxes,va="top",fontsize=8)
             ax.set_title(f"{title}\n{'Control' if ci==0 else 'Stimulus'}",fontsize=10)
             artists.append((cid,body,head,comtrail,stamp))
-    fig.suptitle("Official modWorm stimulus table • raw 10 ms Cook/PPC trajectory • 2 fps",y=.999,fontsize=16)
+    fig.suptitle("Official modWorm stimulus table • raw 10 ms Cook/PPC trajectory • 10 fps",y=.999,fontsize=16)
     fig.tight_layout(rect=(0,0,1,.995))
-    maxt=max(trace["t"][-1] for trace in traces.values()); frame_times=np.arange(0,maxt+.001,.5)
+    maxt=max(trace["t"][-1] for trace in traces.values()); frame_times=np.arange(0,maxt+.001,.1)
     def update(fi):
         t=frame_times[fi]
         for cid,body,head,trail,stamp in artists:
@@ -204,7 +204,7 @@ def render_gif(grouped):
                            [float(tr["rows"][j]["COM_y_native"]) for j in ids])
             stamp.set_text(f"t={tr['t'][idx]:.1f}s")
         return [a for group in artists for a in group[1:]]
-    FuncAnimation(fig,update,frames=len(frame_times),interval=500,blit=False).save(OUT/"result.gif",writer=PillowWriter(fps=2),dpi=90)
+    FuncAnimation(fig,update,frames=len(frame_times),interval=100,blit=False).save(OUT/"result.gif",writer=PillowWriter(fps=10),dpi=90)
     plt.close(fig)
 
 
@@ -277,7 +277,7 @@ def report_text(grouped, sums):
               "全試行は同一seed・初期化経路。新規試行のfull NPZ/runner manifestは一時領域の後処理で破棄されたため、結果の再判定データはdata.csvの全10ms運動・入力列として保持した。新規試行は初期状態hashを保存できなかった点を制約に記録し、入力hashは対象入力列のCSV再計算値。", "",
               "## まとめ", "",
               "判定値は全条件を同じ座標/軸式で再集計した窓別表に示す。RIVは対照のCOM変位差が刺激前から残るため、その条件間差をRIVの因果的効果として解釈しない。前進開始中回避の対照条件・前方接触の全波形窓の評価は、それぞれ保存結果の範囲で記載し、公式完全再現とは扱わない。", "",
-              "成果物は report.md / data.csv / result.gif の3ファイル。GIFパネルのタイトルに項目名と対象刺激を入れ、全比較で同一スケール・2 fpsを使用。"]
+              "成果物は report.md / data.csv / result.gif の3ファイル。GIFパネルのタイトルに項目名と対象刺激を入れ、全比較で同一スケール・10 fpsを使用。"]
     return "\n".join(lines)+"\n"
 
 
