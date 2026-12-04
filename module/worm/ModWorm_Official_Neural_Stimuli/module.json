@@ -19,9 +19,11 @@
   "connection": "Optional direct external current summed into the standard Cook input array before the unchanged PPC neural-muscle-body solver.",
   "profiles": {
     "figure3_forward_backward": "Published bilateral PLM/AVB forward segment (0-10 s), blank transition (10-15 s), then ALM/AVA/AVD/AVE backward segment (15-25 s).",
+    "figure3_turn_forward_combined_derived": "Reported ASK/AWC/AIB turn-group currents added to the reported PLM/AVB forward-start recipe. Bilateral target symmetry and 0-10 s duration are derived assumptions.",
     "turn_ask_awc_aib": "Reported 0.3/0.6/0.5 nA amplitudes; bilateral targets and 0-10 s duration are derived because the exact side/timing input array is not specified in the text.",
     "avoidance_alm_avm": "Published 6 s onset and 2 s duration; prior forward recipe establishes movement. Uses the first 2 s ALML waveform from the official gentle-anterior preset on ALML/R and AVM; AVM waveform mapping is an explicit derived assumption.",
-    "riv_turn": "Published 2.7 nA RIV pulses, 3 s long every 6 s during forward locomotion. Uses bilateral RIV pulses at 6-9, 12-15, and 18-21 s after a 0-10 s PLM/AVB start; start phase and locomotor initiation recipe are derived compatibility assumptions."
+    "riv_turn": "Published 2.7 nA RIV pulses, 3 s long every 6 s during forward locomotion. Uses bilateral RIV pulses at 6-9, 12-15, and 18-21 s after a 0-10 s PLM/AVB start; start phase and locomotor initiation recipe are derived compatibility assumptions.",
+    "riv_touch_forward_start_derived": "Published bilateral RIV magnitude, 3 s pulse duration, and 6 s recurrence. Uses the gentle-posterior-touch preset as a locally verified forward startup and starts RIV pulses at 8, 14, and 20 s; startup recipe and phase are derived assumptions."
   },
   "limitations": [
     "Official source papers do not publish all underlying trial arrays or full initial-state settings.",

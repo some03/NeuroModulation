@@ -45,6 +45,15 @@ def build_profile(profile_id, *, dt, duration_s, neuron_indices, preset_loader):
         })]
         details = "Reported amplitudes; bilateral homologs and 0-10 s constant exposure are derived due unspecified side and array timing."
         published_schedule_match = False
+    elif profile_id == "figure3_turn_forward_combined_derived":
+        turn = _event("figure3_turn_group_derived_bilateral", 0, 10, {
+            "ASKL": 0.3, "ASKR": 0.3,
+            "AWCL": 0.6, "AWCR": 0.6,
+            "AIBL": 0.5, "AIBR": 0.5,
+        })
+        events = [fwd, turn]
+        details = "Adds the reported ASK/AWC/AIB currents to the reported 0-10 s PLM/AVB forward recipe; bilateral targets and 0-10 s turn-group timing are explicit derived assumptions."
+        published_schedule_match = False
     elif profile_id == "avoidance_alm_avm":
         ant = np.asarray(preset_loader("gentle_anterior_touch"), dtype=float)
         source_index = neuron_indices["ALML"]
@@ -69,6 +78,20 @@ def build_profile(profile_id, *, dt, duration_s, neuron_indices, preset_loader):
                            "currents_pA": {"RIVL": 2700.0, "RIVR": 2700.0},
                            "source_amplitude_nA": {"RIVL": 2.7, "RIVR": 2.7}})
         details = "Published bilateral RIV magnitude/duration/6 s recurrence retained; first pulse starts at 6 s after a published PLM+AVB forward-start recipe (derived context)."
+        published_schedule_match = False
+    elif profile_id == "riv_touch_forward_start_derived":
+        events = []
+        # A locally verified posterior-touch preset produces forward body-axis
+        # velocity around 7-8 s. The source specifies 3 s pulses every 6 s but
+        # not their phase relative to the locomotion trigger; choose phase 8 s
+        # to avoid the 0-6.75 s startup-current interval.
+        for start in (8.0, 14.0, 20.0):
+            events.append({"profile_event": "RIV_2p7nA_repeat_6s_derived_phase",
+                           "start_s": start, "stop_s": start + 3.0,
+                           "targets": ["RIVL", "RIVR"],
+                           "currents_pA": {"RIVL": 2700.0, "RIVR": 2700.0},
+                           "source_amplitude_nA": {"RIVL": 2.7, "RIVR": 2.7}})
+        details = "Published bilateral RIV magnitude, 3 s pulse duration, and 6 s recurrence; phase 8 s and gentle-posterior-touch startup are derived to begin after an observed forward interval and avoid overlapping startup input."
         published_schedule_match = False
     else:
         raise ValueError(f"unknown direct stimulus profile: {profile_id}")
