@@ -191,6 +191,15 @@ Fig. 6Aは刺激前5–6秒にすでに後退していたため、前進中回�
 
 結果は[`08-10 公式刺激表`](../../results/official_stimulus_table_20261204/report.md)、同じ場所の`data.csv`と`result.gif`。GIFは全比較を同一縮尺・10 fpsで表示し、各パネルのタイトルに項目名と刺激対象を記載。08-9の感覚経路/W-N02結果は変更せず再実行もしない。
 
+### 08-11 公式notebook経路でCook/PPC刺激確認（2026-12-04）
+
+- [x] 公式notebook 1.4の実行経路を使い、Cook接続を設定してFig. 3Eの前進・移行・後退位相と4種の公式touch presetをseed 8202027・標準許容差・CPUで実行。追加生理機構・場・外力はOFF。Julia launcher、標準許容差、入力列、初期状態hashをmanifestへ保存。
+- [x] 24点の未平滑化身体座標、頭部前方軸（先頭体節角+180°）、COM差分からの現在体軸速度を共通解析として保存。旧runnerにFig. 3同条件の比較系列がないため数値比較はせず、touch既存系列のみ可能な窓で併記。
+- [ ] Fig. 3E前進位相は後退方向、後退位相はほぼ静止。前進・後退開始の公式動作は再現せず。Gentle posteriorとharsh anterior touchのみ方向部分確認。他2 touch presetは期待方向を再現せず。
+- [ ] Fig. 6 timed avoidance、RIV旋回、ASK/AWC/AIB旋回は、公式入力の波形・時刻・左右写像を確定できず未実行。派生入力で公式再現を装っていない。
+
+結果は[`08-11 公式notebook Cook/PPC`](../../results/08-11_official_notebook_cook_20261204/report.md)、同じ場所の`data.csv`と`result.gif`。GIFは共通座標範囲・2 fps。CSVには10 ms時系列と実入力、初期状態・設定を保存。
+
 ### 08-6補足：診断・候補モジュール（2026-12-03）
 
 | 判定 | 作業 | 最小応答の確認 | 公式条件の再現・統合 |
