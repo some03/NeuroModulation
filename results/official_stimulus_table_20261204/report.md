@@ -6,6 +6,8 @@ Kim et al. Fig. 3Eの0–10秒前進、10–15秒遷移、15–25秒後退の対
 
 seed=8202027、dt=0.01 s、標準許容差 (neural rtol=5e-6/atol=1e-3; body rtol=2.5e-6/atol=1e-3)、Cook/PPC CPU (CVODE_BDF neural + Tsit5 body)。新規9条件と既存no-input/gentle-posterior raw 10 ms系列2本を使用。Julia `/work/a-uchida/.juliaup/bin/julialauncher`, version 1.13.1。判定は全条件共通でCOM差分をphi0+180°（頭部前方軸）へ投影した速度で再計算。phi0（頭から尾への向き）と頭部前方軸を別々に保存する。GIFの中心線は保存segment angleとbody segment lengthから描画。
 
+算出元は`fundamental/worm/run_baseline.py`。保存された未平滑化native座標から頭部=`(x[:,0],y[:,0])`、COM=`(mean(x,axis=1),mean(y,axis=1))`。従来の瞬時軸は最初の座標segment差分を正規化して反転した向き、従来の区間速度もCOM差分を隣接瞬時軸の平均へ投影していた（同ファイル559–578行）。今回は全出力でそのlegacy列を残しつつ、別途、体節角`phi0`の向き（頭→尾）とその反対の頭部前方軸`phi0+180°`を統一して再計算した。速度は隣接COM差分の中間方向投影を`dt×20.4`（native body length）で割った値。動画はhead座標へ保存体節角と各segment lengthを積分して身体中心線を再構成しており、速度判定には使っていない。
+
 RIV刺激前の0–8秒では、PLML/R入力と24体節角は完全一致した。旧保存軸の最大34.846°差はphi0由来の共通軸へ再計算すると解消するが、保存COMの隣接10 ms変位は最大0.02384 native unit（平均差0.00763）異なる。再計算速度も最大差0.1101、絶対差平均0.02378 BL/s（対照平均+0.04832、RIV条件+0.04483 BL/s）残る。角度と入力の一致に対し位置/並進の系列が異なるため、RIV前運動の対照は同一でなく、刺激効果の確定は保留。保存済み座標からはこの位置系列差の由来を分離できず、同一ランナーでの対照/RIV対を追加すれば初めて再現性を判定できる。
 
 Fig. 6の正確な試行波形・初期状態は公開資料/ローカルpresetから確定しない部分が残る。ALM波形の移動、AVMへの複製、RIV位相8秒、posterior-touch始動、ASK/AWC/AIB左右対称・0–10秒窓は派生仮定であり、公式完全再現とは呼ばない。公式ページがPVCも挙げるが、PVC単独の独立した数値刺激例は確認できなかった。細胞名は現行ledgerからindexへ解決し、数値indexを直書きしていない。
