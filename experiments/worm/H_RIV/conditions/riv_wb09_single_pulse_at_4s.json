@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_RIV",
+  "condition_id": "wb09_bilateral_RIV_pulse",
+  "classification": "H",
+  "purpose": "RIV入力から生じる運動・進路変化の確認",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "cpu",
+    "solver_detail": {
+      "neural": "CVODE_BDF",
+      "body": "Tsit5",
+      "PPC": "CPU"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 13.99,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "historical_derived_single_pulse",
+    "targets": [
+      "RIVL",
+      "RIVR"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "bilateral_RIV_single_pulse",
+        "type": "constant_current",
+        "start_s": 4,
+        "stop_s": 7,
+        "currents_nA": {
+          "RIVL": 2.7,
+          "RIVR": 2.7
+        },
+        "targets": [
+          "RIVL",
+          "RIVR"
+        ]
+      }
+    ],
+    "base_input": "gentle posterior touch preset, additive; overlaps 4–6.75 s",
+    "composition": "samplewise additive"
+  },
+  "comparison": {
+    "control_condition_id": "gentle_posterior_preset_only",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "gentle posterior preset only (same base input without the added stimulus)"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "bilateral mapping and first phase at 4 s are assumed."
+    ],
+    "reported_or_documented_parts": ""
+  },
+  "runner": {
+    "script": "fundamental/worm/run_baseline.py",
+    "historical_command": [
+      "--input",
+      "gentle_posterior_touch",
+      "--protocol",
+      "riv_turn",
+      "--protocol-start-s",
+      "4",
+      "--duration-s",
+      "13.99",
+      "--seed",
+      "8202027",
+      "--solver-backend",
+      "cpu"
+    ],
+    "profile_id": null,
+    "reference": "Historical run_manifest.json records this runner protocol; input recipe is transcribed here for lookup."
+  },
+  "existing_results": [
+    "results/W-B09/rivlr_2700pA_3s_seed8202027/",
+    "results/W-B09/turn_test_20261203/"
+  ],
+  "rerun_for_reorganization": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_RIV",
+  "condition_id": "wb09_unilateral_laterality_followup",
+  "classification": "H",
+  "purpose": "RIV入力から生じる運動・進路変化の確認",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "Cook/PPC",
+    "add_on_modules": {},
+    "solver_backend": "cpu"
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 13.99,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "derived unilateral RIV pulse comparison",
+    "unit": "pA per cell",
+    "events": [
+      {
+        "targets": [
+          "RIVL"
+        ],
+        "current_pA": 2700,
+        "start_s": 8,
+        "stop_s": 11
+      },
+      {
+        "targets": [
+          "RIVR"
+        ],
+        "current_pA": 2700,
+        "start_s": 8,
+        "stop_s": 11
+      }
+    ],
+    "base_input": "gentle posterior start control",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "classification": "H: lateral mapping/timing assumption"
+  },
+  "classification_basis": {
+    "assumptions": [
+      "Unilateral side mapping and pulse time at 8–11 s are derived; not official RIV mapping."
+    ]
+  },
+  "comparison": {
+    "control_condition_id": "gentle_posterior_start"
+  },
+  "existing_results": [
+    "results/W-B09/turn_test_20261203/"
+  ],
+  "rerun_for_reorganization": false,
+  "runner": {
+    "script": "historical run record",
+    "profile_id": null,
+    "historical_command": "See results/W-B09/turn_test_20261203/manifest.json; no new run."
+  }
+}

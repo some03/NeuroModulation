@@ -2,6 +2,10 @@
 
 Worm-specific modules live under this directory. The official Cook/PPC baseline remains under `fundamental/worm/`; this tree contains separate additions, prior project models, and comparison mechanisms.
 
+## Input adapters
+
+- `ModWorm_Official_Neural_Stimuli/`: shared event expansion and cell-name-to-ledger resolution. Experiment-specific stimulus recipes are stored in `experiments/worm/`; this adapter contains no per-experiment waveform or timing table.
+
 ## Active or currently exercised by the Cook/08-6 paths
 
 - `Project_2026_Odor_Sensory_Adapter/`: active W-N02/W-N03 relative-field sensory adapter and Julia field/adaptation component used by the PPC hook. It contains no direct reversal/turn controller.

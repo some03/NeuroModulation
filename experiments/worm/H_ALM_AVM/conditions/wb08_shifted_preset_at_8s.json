@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_ALM_AVM",
+  "condition_id": "nonoverlap_shifted_preset",
+  "classification": "H",
+  "purpose": "ALM/AVMの時刻付き前方刺激比較",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "cpu",
+    "solver_detail": {
+      "neural": "CVODE_BDF",
+      "body": "Tsit5",
+      "PPC": "CPU"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 22,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "preset_segment_shift_and_copy",
+    "targets": [
+      "ALML",
+      "ALMR",
+      "AVM"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "full_gentle_anterior_matrix_shifted_to_8s",
+        "type": "preset_matrix_segment",
+        "start_s": 8,
+        "stop_s": 21.99,
+        "targets": [
+          "ALML",
+          "ALMR",
+          "AVM"
+        ],
+        "source_preset_id": "gentle_anterior_touch",
+        "source_segment_s": [
+          0,
+          13.99
+        ],
+        "column_mapping": "each target receives its own original preset column; no waveform copy across targets"
+      }
+    ],
+    "base_input": "unmodified gentle posterior preset; no exact input-sample overlap",
+    "composition": "samplewise additive"
+  },
+  "comparison": {
+    "control_condition_id": "gentle_posterior_preset_only",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "gentle posterior preset only (same base input without the added stimulus)"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "ALMR and AVM use copied ALML waveform.",
+      "This is a derived timing/mapping, not Fig. 6A exact condition."
+    ],
+    "reported_or_documented_parts": "W-B07B08 A/B/C comparison shifts the original full gentle-anterior array to t=8 s; the actual delivered matrix is preserved in the historical run files."
+  },
+  "runner": {
+    "script": "fundamental/worm/run_baseline.py",
+    "historical_command": [
+      "--input",
+      "gentle_posterior_touch",
+      "--protocol",
+      "anterior_preset_shift",
+      "--protocol-start-s",
+      "8",
+      "--duration-s",
+      "22",
+      "--seed",
+      "8202027",
+      "--solver-backend",
+      "cpu"
+    ],
+    "profile_id": "wb07b08_anterior_preset_nonoverlap",
+    "reference": "Condition JSON is loadable through the shared adapter. Historical output used the equivalent runner protocol recorded in historical_command; no run was repeated.",
+    "command": [
+      "fundamental/worm/run_baseline.py",
+      "--input",
+      "gentle_posterior_touch",
+      "--direct-stimulus-profile",
+      "wb07b08_anterior_preset_nonoverlap",
+      "--duration-s",
+      "22",
+      "--seed",
+      "8202027",
+      "--solver-backend",
+      "cpu"
+    ]
+  },
+  "existing_results": [
+    "results/W-B07B08/input_nonoverlap_20261203/"
+  ],
+  "rerun_for_reorganization": false
+}

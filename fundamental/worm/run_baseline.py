@@ -204,7 +204,13 @@ def main() -> None:
             start_i, stop_i = round(event["start_s"] / dt), round(event["stop_s"] / dt)
             if start_i < 0 or stop_i > nsteps or stop_i <= start_i:
                 raise ValueError(f"direct stimulus event outside run: {event}")
-            if "source_preset" in event:
+            if "source_preset_by_target" in event:
+                for name, wave in event["source_preset_by_target"].items():
+                    source = np.asarray(wave, dtype=float)
+                    if source.shape != (stop_i - start_i,):
+                        raise ValueError(f"preset matrix waveform length mismatch for {event['profile_event']} / {name}")
+                    stim[start_i:stop_i, neuron_indices[name]] += source
+            elif "source_preset" in event:
                 source = np.asarray(event["source_preset"], dtype=float)
                 if source.shape != (stop_i - start_i,):
                     raise ValueError(f"direct stimulus waveform length mismatch for {event['profile_event']}")

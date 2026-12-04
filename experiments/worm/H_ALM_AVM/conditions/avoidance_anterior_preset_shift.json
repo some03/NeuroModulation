@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_ALM_AVM",
+  "condition_id": "preset_waveform_shifted_to_6s",
+  "classification": "H",
+  "purpose": "ALM/AVMの時刻付き前方刺激比較",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "cpu",
+    "solver_detail": {
+      "neural": "CVODE_BDF",
+      "body": "Tsit5",
+      "PPC": "CPU",
+      "gpu_role": "saved-motion-analysis-only where applicable"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 20,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "preset_segment_shift_and_copy",
+    "targets": [
+      "ALML",
+      "ALMR",
+      "AVM"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "forward_start",
+        "type": "constant_current",
+        "start_s": 0,
+        "stop_s": 6,
+        "currents_nA": {
+          "PLML": 0.7,
+          "PLMR": 0.7,
+          "AVBL": 1.3,
+          "AVBR": 1.3
+        },
+        "targets": [
+          "PLML",
+          "PLMR",
+          "AVBL",
+          "AVBR"
+        ]
+      },
+      {
+        "name": "shifted_gentle_anterior_first_2s",
+        "type": "preset_segment",
+        "start_s": 6,
+        "stop_s": 8,
+        "targets": [
+          "ALML",
+          "ALMR",
+          "AVM"
+        ],
+        "source_cell": "ALML",
+        "source_preset_id": "gentle_anterior_touch",
+        "source_segment_s": [
+          0,
+          2
+        ]
+      }
+    ],
+    "base_input": "PLM/AVB forward start [0,6 s] or matched no-input according to run record",
+    "composition": "samplewise additive"
+  },
+  "comparison": {
+    "control_condition_id": "forward_start_control",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "forward start control (same base input without the added stimulus)"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "ALMR/AVM receive copied ALML waveform.",
+      "Source Fig. 6A does not specify waveform amplitude/shape and exact forward-start array."
+    ],
+    "reported_or_documented_parts": "The first 2 s of the gentle anterior ALML waveform are shifted to 6–8 s, copied to ALMR and AVM."
+  },
+  "runner": {
+    "script": "fundamental/worm/run_baseline.py",
+    "command": [
+      "--input",
+      "no_input",
+      "--direct-stimulus-profile",
+      "avoidance_alm_avm",
+      "--duration-s",
+      "20",
+      "--seed",
+      "8202027",
+      "--solver-backend",
+      "cpu"
+    ],
+    "profile_id": "avoidance_alm_avm",
+    "reference": "Existing direct-stimulus profile entry point; definition is loaded from this experiment condition JSON."
+  },
+  "existing_results": [],
+  "rerun_for_reorganization": false,
+  "removed_results_by_user_request": {
+    "paths": [
+      "results/08-9_direct_stimuli_sensory_path_20261203_retry1/"
+    ],
+    "note": "The user authorized deletion of results/08-6 through results/08-9; condition recipe and source assumptions remain recorded here."
+  }
+}

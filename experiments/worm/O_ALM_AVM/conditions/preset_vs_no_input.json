@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "O_ALM_AVM",
+  "condition_id": "preset_vs_no_input",
+  "classification": "O",
+  "purpose": "公式ALM/AVM前方接触presetの応答確認",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "gpu",
+    "solver_detail": {
+      "neural": "CUDA Tsit5",
+      "body": "CPU Tsit5",
+      "PPC": "CPU"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 13.99,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "official_preset",
+    "targets": [
+      "ALML",
+      "ALMR",
+      "AVM"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [],
+    "base_input": null,
+    "composition": "direct external-current array",
+    "preset_id": "gentle_anterior_touch",
+    "preset_file": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_ant_touch.npy",
+    "preset_sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "duration_source": "preset array sampling; 13.99 s"
+  },
+  "comparison": {
+    "control_condition_id": "no_input",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "same base/start input without the added stimulus"
+  },
+  "classification_basis": {
+    "official_input_condition": true,
+    "assumptions": [],
+    "reported_or_documented_parts": "Unmodified array from the pinned official modWorm snapshot; conditions in the saved aggregate datasets are named gentle_anterior_touch."
+  },
+  "runner": {
+    "script": "fundamental/worm/run_official_notebook_cook.py",
+    "scenario": "official_baseline",
+    "profile_id": null,
+    "reference": "Official-baseline scenario condition ID `gentle_anterior_touch` in the runner; scenario writes the shared six-condition result dataset.",
+    "preset_condition_id": "gentle_anterior_touch",
+    "command": [
+      "fundamental/worm/run_official_notebook_cook.py",
+      "--solver-backend",
+      "gpu",
+      "--scenario",
+      "official_baseline"
+    ]
+  },
+  "existing_results": [
+    "results/08-12_official_notebook_cook_gpu_20261204/data.csv",
+    "results/08-11_official_notebook_cook_20261204/data.csv"
+  ],
+  "rerun_for_reorganization": false
+}

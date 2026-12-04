@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_ASK_AWC_AIB",
+  "condition_id": "turn_group_only_derived",
+  "classification": "H",
+  "purpose": "ASK/AWC/AIB群刺激による運動・進路応答",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "cpu",
+    "solver_detail": {
+      "neural": "CVODE_BDF",
+      "body": "Tsit5",
+      "PPC": "CPU",
+      "gpu_role": "saved-motion-analysis-only where applicable"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 13.99,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "derived_bilateral_steps",
+    "targets": [
+      "ASKL",
+      "ASKR",
+      "AWCL",
+      "AWCR",
+      "AIBL",
+      "AIBR"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "ASK_AWC_AIB_group",
+        "type": "constant_current",
+        "start_s": 0,
+        "stop_s": 10,
+        "currents_nA": {
+          "ASKL": 0.3,
+          "ASKR": 0.3,
+          "AWCL": 0.6,
+          "AWCR": 0.6,
+          "AIBL": 0.5,
+          "AIBR": 0.5
+        },
+        "targets": [
+          "ASKL",
+          "ASKR",
+          "AWCL",
+          "AWCR",
+          "AIBL",
+          "AIBR"
+        ]
+      }
+    ],
+    "base_input": null,
+    "composition": "direct external-current array"
+  },
+  "comparison": {
+    "control_condition_id": "no_input",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "same base/start input without the added stimulus"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "Exact timing and smooth transitions are unknown; use 0–10 s rectangle.",
+      "No full official input mapping asserted."
+    ],
+    "reported_or_documented_parts": "Reported group amplitudes; locally assumed bilateral targets and 0–10 s step."
+  },
+  "runner": {
+    "script": "fundamental/worm/run_baseline.py",
+    "command": [
+      "--input",
+      "no_input",
+      "--direct-stimulus-profile",
+      "turn_ask_awc_aib",
+      "--duration-s",
+      "13.99",
+      "--seed",
+      "8202027",
+      "--solver-backend",
+      "cpu"
+    ],
+    "profile_id": "turn_ask_awc_aib",
+    "reference": "Existing direct-stimulus profile entry point; definition is loaded from this experiment condition JSON."
+  },
+  "existing_results": [],
+  "rerun_for_reorganization": false,
+  "removed_results_by_user_request": {
+    "paths": [
+      "results/08-9_direct_stimuli_sensory_path_20261203_retry1/"
+    ],
+    "note": "The user authorized deletion of results/08-6 through results/08-9; condition recipe and source assumptions remain recorded here."
+  }
+}
