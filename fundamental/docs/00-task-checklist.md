@@ -200,6 +200,15 @@ Fig. 6Aは刺激前5–6秒にすでに後退していたため、前進中回�
 
 結果は[`08-11 公式notebook Cook/PPC`](../../results/08-11_official_notebook_cook_20261204/report.md)、同じ場所の`data.csv`と`result.gif`。GIFは共通座標範囲・10 fpsで、タイトルに項目名と刺激対象を日本語表示。CSVには10 ms時系列と実入力、初期状態・設定を保存。
 
+### 08-12 公式notebook Cook/PPCのGPU solver比較（2026-12-04）
+
+- [x] H100 GPUでFig. 3Eの三位相と公式touch preset 4条件を実行。08-11 CPU出力とseed・初期状態hash・実入力hashを全6条件で一致させた。Julia 1.13.1、CUDA runtime 13.1.0、seed 8202027、標準許容差。
+- [x] CUDA adapterの実行不整合を修正：PPC呼出し前にCUDAをロードし、GPU RHSが使用する数値配列だけをdeviceへ転送。元のCook接続・神経/筋/身体/PPC方程式・係数は変更していない。
+- [ ] GPU variantでもFig. 3前進位相は後退方向（−0.10802 BL/s）、後退位相はほぼ静止（+0.00052 BL/s）。開始運動は未再現。Gentle posteriorとharsh anteriorは方向のみ部分確認、gentle anteriorは不一致。Harsh posteriorはCPU −0.03006 / GPU +0.13270 BL/sと符号が変わり、積分器/backend依存が大きい。
+- [ ] GPU neural Tsit5は公式notebookのCPU CVODE_BDFと異なる派生solver。生理機構・接続・係数の不整合修正は行っていない。強い非生理的電位値・筋活動飽和域もあり、行動妥当性は未確立。Fig. 6A、RIV旋回、ASK/AWC/AIBの公式入力条件は未確定のため未実行。
+
+GPU実行とCPU比較の証拠（10 ms時系列・実入力・初期状態・manifest情報）および日本語タイトル/10 fps GIFは[`08-12 GPU比較`](../../results/08-12_official_notebook_cook_gpu_20261204/)に保存。公式刺激表はGPU variantの結果で上書きせず、CPU結果とのsolver比較を追補した。
+
 ### 08-6補足：診断・候補モジュール（2026-12-03）
 
 | 判定 | 作業 | 最小応答の確認 | 公式条件の再現・統合 |

@@ -201,7 +201,7 @@ def run_network_julia_ensemble(NN_nv_ens, NN_mb_ens, input_mat_ens, extv_mat_ens
 
 def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = False, maxiters_mb = 1e6, verbose_period = False, 
                       rtol_nv = 5e-6, atol_nv = 1e-3, rtol_mb = 2.5e-6, atol_mb = 1e-3,
-                      sensory_field = None):
+                      sensory_field = None, solver_backend = "cpu"):
 
     NN_nv.forward_Network()
     NN_nv.compute_Vth()
@@ -220,6 +220,9 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
     vars_NN_nv["input_mat"] = input_mat
     vars_NN_nv["input_FDB"] = np.zeros(NN_nv.network_Size)
     vars_NN_nv["id"] = 0
+    if solver_backend not in ("cpu", "gpu"):
+        raise ValueError(f"unknown solver backend: {solver_backend}")
+    vars_NN_nv["solver_backend"] = solver_backend
 
     if sensory_field is not None:
         if not sensory_field.get("enabled", False):
@@ -488,10 +491,35 @@ Main.eval("""
 
     function configure_ode_solver_ppc(NN_nv, NN_mb, integration_prep, rtol_nv, atol_nv, rtol_mb, atol_mb)  
 
-        r_nv = ODEProblem(forward_Network!, NN_nv.initcond, (0, integration_prep.tf), NN_nv)
+        if hasproperty(NN_nv, :solver_backend) && NN_nv.solver_backend == "gpu"
+            if !isdefined(Main, :CUDA)
+                Core.eval(Main, :(using CUDA))
+            end
+            CUDA.functional() || error("CUDA solver requested, but CUDA.functional() is false on this node")
+            # Keep interpolation objects, strings, and other host-only metadata
+            # out of the device parameter. CUDA kernels only need these numeric
+            # arrays for the base Cook membrane/gate equations.
+            gpu_nv = (
+                network_Size = NN_nv.network_Size,
+                input_FDB = CUDA.CuArray(Array(NN_nv.input_FDB)),
+                neuron_Linear = CUDA.CuArray(Array(NN_nv.neuron_Linear)),
+                neuron_Chemical = CUDA.CuArray(Array(NN_nv.neuron_Chemical)),
+                neuron_C = CUDA.CuArray(Array(NN_nv.neuron_C)),
+                network_Electrical = CUDA.CuArray(Array(NN_nv.network_Electrical)),
+                network_Chemical = CUDA.CuArray(Array(NN_nv.network_Chemical)),
+                gpu_solver_enabled = true,
+                gpu_external_current = CUDA.CuArray(zeros(NN_nv.network_Size)),
+                gpu_threshold = CUDA.CuArray(zeros(NN_nv.network_Size)))
+            r_nv = ODEProblem(forward_Network!, CUDA.CuArray(Array(NN_nv.initcond)),
+                              (0, integration_prep.tf), gpu_nv)
+            integrator_nv = init(r_nv, Tsit5(), reltol = rtol_nv, abstol = atol_nv,
+                                 save_everystep = false, dtmax = NN_nv.timescale)
+        else
+            NN_nv = merge(NN_nv, (gpu_solver_enabled = false,))
+            r_nv = ODEProblem(forward_Network!, NN_nv.initcond, (0, integration_prep.tf), NN_nv)
+            integrator_nv = init(r_nv, CVODE_BDF(), reltol = rtol_nv, abstol = atol_nv, save_everystep = false)
+        end
         r_mb = ODEProblem(forward_Body!, NN_mb.initcond, (0, integration_prep.tf), NN_mb)
-
-        integrator_nv = init(r_nv, CVODE_BDF(), reltol = rtol_nv, abstol = atol_nv, save_everystep = false)
 
         if NN_mb.stiffness == true
 
@@ -667,11 +695,25 @@ Main.eval("""
                 end
             end
 
+            if hasproperty(integrator_nv.p, :gpu_solver_enabled) && integrator_nv.p.gpu_solver_enabled
+                # The 10 ms PPC controller composes every external drive on
+                # the host. Upload that final vector once per coupling step;
+                # neural state integration itself stays resident on CUDA.
+                copyto!(integrator_nv.p.gpu_external_current, i_ext_step)
+                copyto!(integrator_nv.p.gpu_threshold, integration_prep.vthmat[k, :])
+                copyto!(integrator_nv.p.input_FDB, NN_nv.input_FDB)
+                if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
+                    copyto!(integrator_nv.p.m1_glr1_state, NN_nv.m1_glr1_state)
+                    copyto!(integrator_nv.p.m1_glr5_state, NN_nv.m1_glr5_state)
+                end
+            end
+
             step!(integrator_nv, NN_nv.timescale, true)
             step!(integrator_mb, NN_mb.timescale, true)
 
-            integration_prep.v_solution[k+1, :] = integrator_nv.u[1:NN_nv.network_Size]
-            integration_prep.s_solution[k+1, :] = integrator_nv.u[NN_nv.network_Size+1:NN_nv.network_Size*2]
+            u_nv_host = integrator_nv.p.gpu_solver_enabled ? Array(integrator_nv.u) : integrator_nv.u
+            integration_prep.v_solution[k+1, :] = u_nv_host[1:NN_nv.network_Size]
+            integration_prep.s_solution[k+1, :] = u_nv_host[NN_nv.network_Size+1:NN_nv.network_Size*2]
             integration_prep.b_solution[k+1, :] = integrator_mb.u[1:2+NN_mb.body_SegCount]
 
             if verbose_period != 0
@@ -765,6 +807,11 @@ Main.eval("""
                      ("florman_tyramine", integration_prep.florman_tyramine)
                      ("florman_flp18", integration_prep.florman_flp18)
                      ("florman_avb_current_pA", integration_prep.florman_avb_current_pA)
+                     ("solver_metadata", integrator_nv.p.gpu_solver_enabled ?
+                         Dict("backend" => "CUDA.jl GPU neural Tsit5 + CPU body Tsit5",
+                              "device" => string(CUDA.device()),
+                              "cuda_jl_version" => string(pkgversion(CUDA))) :
+                         Dict("backend" => "CPU CVODE_BDF neural + CPU body Tsit5"))
                      ("x0", x0)
                      ("y0", y0)
                      ("phi", phi)

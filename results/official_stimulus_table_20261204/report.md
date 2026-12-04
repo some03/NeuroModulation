@@ -55,3 +55,7 @@ Fig. 6の正確な試行波形・初期状態は公開資料/ローカルpreset�
 判定値は全条件を同じ座標/軸式で再集計した窓別表に示す。RIVは対照のCOM変位差が刺激前から残るため、その条件間差をRIVの因果的効果として解釈しない。前進開始中回避の対照条件・前方接触の全波形窓の評価は、それぞれ保存結果の範囲で記載し、公式完全再現とは扱わない。
 
 成果物は report.md / data.csv / result.gif の3ファイル。GIFパネルのタイトルに項目名と対象刺激を入れ、全比較で同一スケール・10 fpsを使用。
+
+## 08-12 GPU solver比較の追補
+
+公式notebook経路のCPU結果はこの表のまま維持する。08-12では同じCook接続・seed・初期状態hash・刺激入力を用い、H100上の既存CUDA neural Tsit5 + CPU body Tsit5 variantを比較実行した。Fig. 3前進開始はGPUでも後退方向、後退開始はほぼ静止で、公式方向を再現しなかった。Gentle posterior/harsh anteriorは方向のみ部分確認。Harsh posteriorはCPU −0.0301、GPU +0.1327 BL/sと符号が反転し、積分器/backend感度がある。このGPU系列を公式notebook solverの再現結果としては扱わない。詳細な設定・全10 ms時系列・動画は[`08-12 GPU比較`](../08-12_official_notebook_cook_gpu_20261204/)を参照。

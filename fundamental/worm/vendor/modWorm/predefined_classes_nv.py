@@ -481,7 +481,7 @@ class CelegansWorm_NervousSystem_Julia:
             function forward_Network!(du, u, p, t)
 
                 v, s = u[1:p.network_Size], u[p.network_Size+1:end]
-                
+
                 i_Linear = fwd_i_Linear(p, v)
                 i_Electrical = fwd_i_Electrical(p, v)
                 i_Chemical = fwd_i_Chemical(p, v, s)
@@ -637,6 +637,21 @@ class CelegansWorm_NervousSystem_PPC_Julia:
             function forward_Network!(du, u, p, t)
 
                 v, s = u[1:p.network_Size], u[p.network_Size+1:end]
+
+                # Experimental CUDA path: the PPC coordinator uploads its
+                # composed external current and threshold once per coupling
+                # interval. The official CVODE RHS remains unchanged below.
+                if hasproperty(p, :gpu_solver_enabled) && p.gpu_solver_enabled
+                    v = v .+ p.input_FDB
+                    i_Linear = fwd_i_Linear(p, v)
+                    i_Electrical = fwd_i_Electrical(p, v)
+                    i_Chemical = fwd_i_Chemical(p, v, s)
+                    i_Ext = p.gpu_external_current
+                    ds = fwd_activity_Chemical(p, v, s, p.gpu_threshold)
+                    du[1:p.network_Size] .= (-(i_Linear + i_Electrical + i_Chemical) + i_Ext) ./ p.neuron_C
+                    du[p.network_Size+1:end] .= ds
+                    return nothing
+                end
                 v = v .+ p.input_FDB
                 
                 i_Linear = fwd_i_Linear(p, v)

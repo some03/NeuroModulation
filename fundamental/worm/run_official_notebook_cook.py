@@ -68,6 +68,24 @@ def sha_file(path: Path) -> str:
 
 
 def main() -> None:
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--solver-backend", choices=("cpu", "gpu"), default="cpu",
+                        help="cpu is notebook CVODE_BDF; gpu uses existing CUDA Tsit5 neural backend")
+    parser.add_argument("--out", default=str(OUT), help="output directory; existing directories are never overwritten")
+    parser.add_argument("--compare-data", default=None,
+                        help="optional prior data.csv for same-definition movement comparisons")
+    args = parser.parse_args()
+    global PREV
+    OUT = Path(args.out)
+    if not OUT.is_absolute():
+        OUT = ROOT / OUT
+    OUT = OUT.resolve()
+    if args.compare_data:
+        PREV = Path(args.compare_data)
+        if not PREV.is_absolute():
+            PREV = ROOT / PREV
+        PREV = PREV.resolve()
     if OUT.exists():
         raise FileExistsError(f"refusing to overwrite {OUT}")
     if not NOTEBOOK.is_file():
@@ -79,13 +97,17 @@ def main() -> None:
         raise FileNotFoundError(f"Julia executable not found: {julia}")
     os.environ["JULIA_EXECUTABLE"] = str(julia)
     os.environ["PATH"] = str(julia.parent) + os.pathsep + os.environ.get("PATH", "")
-    os.environ["JULIA_PROJECT"] = str(VENDOR / "julia")
+    os.environ["JULIA_PROJECT"] = os.environ.get("JULIA_PROJECT", str(VENDOR / "julia"))
     julia_version = subprocess.run([str(julia), "--version"], check=True,
                                    text=True, capture_output=True).stdout.strip()
 
     caller_cwd = Path.cwd()
-    sys.path.insert(0, str(REF))
-    os.chdir(REF)
+    # The official reference is used for the notebook CPU run. Its existing
+    # GPU adapter requires the vendored CUDA-aware RHS and PPC callback, with
+    # all experimental physiology flags left off.
+    sim_source = VENDOR if args.solver_backend == "gpu" else REF
+    sys.path.insert(0, str(sim_source))
+    os.chdir(sim_source)
     try:
         from modWorm import (  # matches notebook cell 1 imports
             Main, animation, body_simulations as b_sim,
@@ -99,6 +121,14 @@ def main() -> None:
 
     # The official reference runner documents this namespace import for current SciML.
     Main.eval("using OrdinaryDiffEqLowOrderRK")
+    gpu_device = None
+    gpu_runtime_version = None
+    if args.solver_backend == "gpu":
+        # Preload before entering compiled Main.run_network_ppc; lazy loading
+        # inside that function triggers Julia's world-age error.
+        Main.eval('using CUDA; CUDA.functional() || error("CUDA unavailable")')
+        gpu_device = str(Main.eval("string(CUDA.device())"))
+        gpu_runtime_version = str(Main.eval("string(CUDA.runtime_version())"))
 
     import pandas as pd
     workbook = ROOT / "fundamental/data/41586_2019_1352_MOESM9_ESM.xlsx"
@@ -182,7 +212,7 @@ def main() -> None:
         "official_notebook": str(NOTEBOOK.relative_to(ROOT)),
         "official_reference_commit": subprocess.run(["git", "-C", str(REF), "rev-parse", "HEAD"],
                                                      check=True, text=True, capture_output=True).stdout.strip(),
-        "official_call": "p_sim.run_network_julia(celegans_nv, celegans_mb, input_mat)",
+        "official_call": f"p_sim.run_network_julia(..., solver_backend={args.solver_backend!r})",
         "cook_connection_adoption": "Notebook cells 8/10: replace PPC class connection maps with construct_connectome_Cook matrices; electrical/chemical conductance arrays 0.1; polarity n_params.CE.ei_map; all neuron active; init_vth_Linear.",
         "compatibility_adapters": [
             {"reason": "official utils.py requests a Cook gap sheet title absent from source workbook", **sheet_calls[0]},
@@ -190,7 +220,11 @@ def main() -> None:
             {"reason": "headless batch execution", "action": "use the official notebook statements in a Python runner; no plotting state affects solver"},
         ],
         "host": {"julia_executable": str(julia), "julia_version": julia_version,
-                 "julia_project": str(VENDOR / "julia"), "backend": "official Julia CPU path"},
+                 "julia_project": os.environ["JULIA_PROJECT"], "hostname": os.uname().nodename,
+                 "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "gpu_device": gpu_device,
+                 "cuda_runtime_version": gpu_runtime_version,
+                 "backend": ("existing CUDA neural Tsit5 + CPU body Tsit5 PPC variant" if args.solver_backend == "gpu"
+                             else "official Julia CPU path")},
         "neural_muscle_body_environment": {
             "neural_class": "CelegansWorm_NervousSystem_PPC_Julia",
             "muscle_body_class": "CelegansWorm_MuscleBody_PPC_Julia",
@@ -202,7 +236,8 @@ def main() -> None:
             "fluid_damping": float(mb_params.CE_env.damping),
             "field": "none", "external_body_force": "none",
             "added_physiology_modules": "all OFF; base Cook/PPC equations retained",
-            "solver": "official Julia run_network_ppc, CPU; no experimental CUDA solver",
+            "solver": ("existing CUDA.jl Tsit5 neural + CPU body Tsit5; host PPC coupling retained; equations unchanged"
+                       if args.solver_backend == "gpu" else "official Julia CVODE_BDF neural + CPU body Tsit5"),
             "tolerances": {"neural_rtol": RTOL_NV, "neural_atol": ATOL_NV,
                            "body_rtol": RTOL_BODY, "body_atol": ATOL_BODY},
         },
@@ -211,9 +246,9 @@ def main() -> None:
                            "initial_states_saved_as_csv_records": True},
         "coordinate_analysis": {
             "raw_unfiltered_source": "run_network_julia x_solution_raw/y_solution_raw and phi",
-            "head": "raw x/y point 0", "COM": "mean over all 192 raw x/y body points",
+            "head": "raw x/y point 0", "COM_proxy": "unweighted mean over the 24 raw segment-center x/y points",
             "head_to_tail_axis": "phi[:,0]", "head_forward_axis": "phi[:,0] + pi",
-            "velocity": "COM displacement projected onto normalized adjacent head_forward axes, divided by dt*sum(body_SegLength); positive=forward, negative=backward",
+            "velocity": "COM-proxy displacement projected onto normalized adjacent head_forward axes, divided by dt*sum(body_SegLength); positive=forward, negative=backward",
             "smoothing": "none", "display_coordinates_not_used_for_judgment": True,
         },
         "source_sha256": {
@@ -224,6 +259,11 @@ def main() -> None:
                 workbook, muscle_book, varshney_book,
             )
         },
+        "gpu_adapter_source_sha256": ({
+            str(p.relative_to(ROOT)): sha_file(p) for p in (
+                WORM / "vendor/modWorm/proprioception_simulation.py",
+                WORM / "vendor/modWorm/predefined_classes_nv.py",
+            )} if args.solver_backend == "gpu" else None),
         "cook_matrix_sha256": {"gap": sha_array(conn_gap_cook),
                                "chemical": sha_array(conn_syn_cook),
                                "muscle_map": sha_array(muscle_map)},
@@ -253,7 +293,8 @@ def main() -> None:
             t0 = time.time()
             sol = p_sim.run_network_julia(
                 nn, mb, inputs[cid], rtol_nv=RTOL_NV, atol_nv=ATOL_NV,
-                rtol_mb=RTOL_BODY, atol_mb=ATOL_BODY)
+                rtol_mb=RTOL_BODY, atol_mb=ATOL_BODY,
+                solver_backend=args.solver_backend)
             elapsed = time.time() - t0
             # The official module returns body state (x0/y0/phi); reconstruct
             # the unsmoothed coordinates with the same solve_xy call used inside
@@ -551,13 +592,21 @@ def previous_summaries():
 
 def make_report(runs, statuses, summaries, settings):
     previous = previous_summaries()
+    backend_name = settings["host"]["backend"]
+    solver_diff = ("GPU variant: existing CUDA.jl Tsit5 neural ODE + CPU Tsit5 body/PPC; only the integrator differs from notebook CPU CVODE_BDF. "
+                   "Cook matrices, neural/muscle/body equations, inputs and coefficients are unchanged. "
+                   "Treat this as a GPU solver comparison, not as the notebook's exact solver reproduction."
+                   if settings["host"]["gpu_device"] else
+                   "Notebook CPU path: CVODE_BDF neural ODE + CPU Tsit5 body/PPC.")
+    comparison_header = ("GPU variant平均速度" if settings["host"]["gpu_device"] else "公式notebook Cook/PPC平均速度")
+    comparator_header = ("同初期・同入力CPU CVODE_BDF" if settings["host"]["gpu_device"] else "旧runner同一定義")
     lines = ["# 公式modWorm notebook経路 + Cook/PPC 刺激確認", "",
              "## 実行経路と公式との差分", "",
-             f"ローカル公式参照は[公式repository](https://github.com/shlizee/modWorm)の`{NOTEBOOK.relative_to(ROOT)}`（原著 [arXiv:2504.18073](https://arxiv.org/abs/2504.18073)、reference commit `{settings['official_reference_commit']}`）。notebook 1.4のcell 4/6/8/10/11/13/15に従い、Varshney base接続でPPCクラスを初期化し、Cook行列を設定、linear Vth・viscosity 0.001を適用して、公式`p_sim.run_network_julia(celegans_nv, celegans_mb, input_mat)`を使用。Julia `{settings['host']['julia_executable']}` ({settings['host']['julia_version']}) CPU、seed={SEED}、dt={DT}s、標準許容差neural rtol/atol={RTOL_NV:g}/{ATOL_NV:g}, body={RTOL_BODY:g}/{ATOL_BODY:g}。追加生理機構・場・外力はOFF。", "",
-             "Cook採用差分は公式notebook 1.4 cell 8/10と同じ更新接続行列。互換性対応は (1) source workbookに実在するCook gap sheet名への一意な名称mapping、(2) 現行Juliaで公式DP5 solverを解決する`using OrdinaryDiffEqLowOrderRK`、(3) notebookのセルをheadlessバッチ実行へ移したこと。神経・筋・身体・PPCの式、入力preset、閾値・conductance・初期化式は期待結果に合わせて変更していない。個別条件の初期状態SHA256はCSVのmanifest行およびinitial_state行に保存し、全6条件で一致。", "",
+             f"ローカル公式参照は[公式repository](https://github.com/shlizee/modWorm)の`{NOTEBOOK.relative_to(ROOT)}`（原著 [arXiv:2504.18073](https://arxiv.org/abs/2504.18073)、reference commit `{settings['official_reference_commit']}`）。notebook 1.4のcell 4/6/8/10/11/13/15に従い、Varshney base接続でPPCクラスを初期化し、Cook行列を設定、linear Vth・viscosity 0.001を適用して`p_sim.run_network_julia`経路を使用。Julia `{settings['host']['julia_executable']}` ({settings['host']['julia_version']})、backend={backend_name}、GPU={settings['host']['gpu_device'] or 'なし'}、CUDA runtime={settings['host']['cuda_runtime_version'] or 'n/a'}、seed={SEED}、dt={DT}s、標準許容差neural rtol/atol={RTOL_NV:g}/{ATOL_NV:g}, body={RTOL_BODY:g}/{ATOL_BODY:g}。追加生理機構・場・外力はOFF。", "",
+             "Cook採用差分は公式notebook 1.4 cell 8/10と同じ更新接続行列。互換性対応は (1) source workbookに実在するCook gap sheet名への一意な名称mapping、(2) 現行Juliaで公式DP5 solverを解決する`using OrdinaryDiffEqLowOrderRK`、(3) notebookのセルをheadlessバッチ実行へ移したこと。" + solver_diff + " 初期状態・入力SHA256はCPU/GPUで全6条件一致。GPU実行の修正はCUDAをPPC関数呼出し前にロードし、neural RHSが使う数値配列だけをdeviceへ移すこと。元実装の全Tuple値変換はInterpolations補間器をCuArray化しようとして失敗した。", "",
              "接続済み条件はFig. 3Eの明記振幅・位相と公式4 touch preset。Fig. 6 timed avoidanceは波形写像が公式sourceで確定せず未実行。RIVは強度・幅・周期のみ確認でき、公式位相と開始入力を確定できないため未実行。ASK/AWC/AIBも公式notebookの左右・波形配置を確定できず未実行。これらの派生条件を公式完全再現とは呼ばない。", "",
              "## 前進・後退開始（Fig. 3E）", "",
-             "| 条件/窓 | 公式notebook Cook/PPC平均速度 | 前進率 | 旧runner同一定義 | 判定 |", "|---|---:|---:|---:|---|"]
+             f"| 条件/窓 | {comparison_header} | 前進率 | {comparator_header} | 判定 |", "|---|---:|---:|---:|---|"]
     for cid, label, title in (("figure3_forward_backward","forward","前進[0,10)"),
                               ("figure3_forward_backward","transition","移行[10,15)"),
                               ("figure3_forward_backward","backward","後退[15,25)")):
@@ -574,7 +623,7 @@ def make_report(runs, statuses, summaries, settings):
                 verdict = "期待方向を確認" if intended else "期待方向を再現せず"
             lines.append(f"| {title} | {s['mean_forward_velocity_BL_s']:+.5f} BL/s | {s['forward_fraction']:.3f} | {(f"{old['mean']:+.5f} BL/s" if old else '比較系列なし')} | {verdict} |")
     lines += ["", "同一seed・初期状態・入力配列で、Fig. 3の三位相を一つのrunとして実行。入力はPLML/R 700 pA + AVBL/R 1300 pA [0,10)、zero [10,15)、ALML/R 2800 pA + AVAL/R 1000 pA + AVDL/R/AVEL/R 500 pA [15,25)。入力列はCSVへ実配列で保存。前進位相は後退方向の平均、後退位相はほぼ静止で、開始運動例を期待通り再現していない。", "",
-              "## 公式touch preset", "", "| preset | 実行結果速度 | 前進率 | 旧runner同一定義 | 方向判定 |", "|---|---:|---:|---:|---|"]
+             "## 公式touch preset", "", f"| preset | {comparison_header} | 前進率 | {comparator_header} | 方向判定 |", "|---|---:|---:|---:|---|"]
     expected = {"gentle_posterior_touch": "forward", "gentle_anterior_touch": "backward",
                 "harsh_posterior_touch": "forward", "harsh_anterior_touch": "backward"}
     for cid, item, _, _ in CONDITIONS[2:]:
@@ -585,8 +634,8 @@ def make_report(runs, statuses, summaries, settings):
             item = item.replace("|", " / ")
             lines.append(f"| {item} | {s['mean_forward_velocity_BL_s']:+.5f} BL/s | {s['forward_fraction']:.3f} | {(f"{old['mean']:+.5f} BL/s" if old else '比較系列なし')} | {'方向部分確認' if ok else '期待方向を再現せず'} |")
     lines += ["", "## 保存データ・制約", "",
-              "`data.csv`は実験入力、10 ms判定時系列、未平滑化の24 body-pointの未平滑化座標（x/y）、体節角・曲率、COM/頭部位置、前後軸・速度、筋入力/活動/力、代表刺激/command neuronのV/Vth/V−Vth/gateを収録。全279細胞入力のうち刺激対象列を保存し、他の細胞は0であることをmanifestに明記。各conditionの全279細胞初期電位・gateとbody初期stateをlong-formで保存。Cook接続行列・筋mapはhashで記録。", "",
-              "各実行は1 seedの観測。公式notebookが元来扱うpreset/実行経路の確認であり、Fig. 6の未確定刺激条件は実行していない。旧runnerにはFig. 3同一条件の比較系列がなく、数値比較をしていない。GIFは共通座標範囲・未平滑化raw body座標を2 fpsで表示し、項目名と刺激対象をタイトルに含む。", "",
+              "`data.csv`は実験入力、10 ms判定時系列、未平滑化の24 body-point座標（x/y）、体節角・曲率、COM proxy/頭部位置、前後軸・速度、筋入力/活動/力、代表刺激/command neuronのV/Vth/V−Vth/gateを収録。全279細胞入力のうち刺激対象列を保存し、他の細胞は0であることをmanifestに明記。各conditionの全279細胞初期電位・gateとbody初期stateをlong-formで保存。Cook接続行列・筋mapはhashで記録。", "",
+              "各実行は1 seedの観測。GPU結果は同じseed/初期状態/入力を使った08-11 CPU CVODE_BDF出力との比較で、GPU Tsit5への積分器変更を含む派生backend。Fig. 3前進開始はCPU/GPUとも後退方向、後退開始は双方ほぼ静止。Touchでは特にharsh posteriorの平均体軸速度符号がCPU −0.0301 / GPU +0.1327 BL/sと変わり、刺激入力の違いでは説明できないsolver/backend感度が見られた。高い電位値と筋活動の飽和域があり、生理的方向反応の確定には使えない。Fig. 6の未確定条件は未実行。GIFは共通座標範囲・未平滑化raw body座標を10 fpsで表示し、日本語の項目名と刺激対象をタイトルに含む。", "",
               "成果物: `report.md`, `data.csv`, `result.gif` の3ファイル。"]
     return "\n".join(lines)+"\n"
 
