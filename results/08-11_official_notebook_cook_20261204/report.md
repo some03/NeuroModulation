@@ -33,4 +33,4 @@ Cook採用差分は公式notebook 1.4 cell 8/10と同じ更新接続行列。互
 
 各実行は1 seedの観測。公式notebookが元来扱うpreset/実行経路の確認であり、Fig. 6の未確定刺激条件は実行していない。08-10の旧touch runner結果は同じ速度定義で再集計した旧比較として併記し、Fig. 3の同条件系列は存在しないため数値比較していない。
 
-成果物: `report.md`, `data.csv`, `result.gif` の3ファイル。GIFは未平滑化raw body座標を共通座標範囲で2 fps表示し、各項目名と刺激対象を英語タイトルに含む。
+成果物: `report.md`, `data.csv`, `result.gif` の3ファイル。GIFは未平滑化raw body座標を共通座標範囲で10 fps表示する。各パネルのタイトルは日本語で項目名と刺激対象を示し、IPAゴシックを使用。

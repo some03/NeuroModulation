@@ -198,7 +198,7 @@ Fig. 6Aは刺激前5–6秒にすでに後退していたため、前進中回�
 - [ ] Fig. 3E前進位相は後退方向、後退位相はほぼ静止。前進・後退開始の公式動作は再現せず。Gentle posteriorとharsh anterior touchのみ方向部分確認。他2 touch presetは期待方向を再現せず。
 - [ ] Fig. 6 timed avoidance、RIV旋回、ASK/AWC/AIB旋回は、公式入力の波形・時刻・左右写像を確定できず未実行。派生入力で公式再現を装っていない。
 
-結果は[`08-11 公式notebook Cook/PPC`](../../results/08-11_official_notebook_cook_20261204/report.md)、同じ場所の`data.csv`と`result.gif`。GIFは共通座標範囲・2 fps。CSVには10 ms時系列と実入力、初期状態・設定を保存。
+結果は[`08-11 公式notebook Cook/PPC`](../../results/08-11_official_notebook_cook_20261204/report.md)、同じ場所の`data.csv`と`result.gif`。GIFは共通座標範囲・10 fpsで、タイトルに項目名と刺激対象を日本語表示。CSVには10 ms時系列と実入力、初期状態・設定を保存。
 
 ### 08-6補足：診断・候補モジュール（2026-12-03）
 

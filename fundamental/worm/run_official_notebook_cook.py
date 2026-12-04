@@ -443,6 +443,7 @@ def write_gif(runs):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation, PillowWriter
+    from matplotlib.font_manager import FontProperties
     ids = [cid for cid, *_ in CONDITIONS if cid in runs]
     if not ids:
         raise RuntimeError("no completed run to animate")
@@ -453,14 +454,15 @@ def write_gif(runs):
     y_max = max(float(runs[c]["y_body_raw_native"].max()) for c in ids)
     half = max(x_max - x_min, y_max - y_min, 20.4) * 0.53
     x_center, y_center = (x_min + x_max) / 2, (y_min + y_max) / 2
-    english_titles = {
-        "figure3_forward_backward": "Fig. 3E forward / transition / backward | PLM+AVB, then ALM+AVA+D+E",
-        "no_input": "Matched no-input control",
-        "gentle_posterior_touch": "Official gentle posterior touch | PLML/R",
-        "gentle_anterior_touch": "Official gentle anterior touch | ALML/R + AVM",
-        "harsh_posterior_touch": "Official harsh posterior touch | PVD + PDE",
-        "harsh_anterior_touch": "Official harsh anterior touch | FLP + ADE + BDU + SDQR",
+    title_ja = {
+        "figure3_forward_backward": "Fig. 3E 前進・移行・後退開始｜PLML/R＋AVBL/R → ALML/R＋AVAL/R＋AVDL/R＋AVEL/R",
+        "no_input": "入力なし対照",
+        "gentle_posterior_touch": "公式 弱い後方接触｜PLML/R",
+        "gentle_anterior_touch": "公式 弱い前方接触｜ALML/R＋AVM",
+        "harsh_posterior_touch": "公式 強い後方接触｜PVD＋PDE",
+        "harsh_anterior_touch": "公式 強い前方接触｜FLP＋ADE＋BDU＋SDQR",
     }
+    jp_font = FontProperties(fname=str(Path(__file__).resolve().parent / "assets" / "ipag.ttf"))
     fig, axes = plt.subplots(len(ids), 1, figsize=(9, 2.25*len(ids)), squeeze=False, dpi=75)
     artists = []
     for ri, cid in enumerate(ids):
@@ -471,12 +473,12 @@ def write_gif(runs):
         ax.set_aspect("equal", adjustable="box"); ax.grid(alpha=.15)
         line, = ax.plot([], [], lw=2, color="#27808a")
         head, = ax.plot([], [], "o", color="#e5ad42", ms=3)
-        ax.set_title(english_titles[cid], fontsize=9, loc="left")
+        ax.set_title(title_ja[cid], fontsize=9, loc="left", fontproperties=jp_font)
         stamp = ax.text(.99, .9, "", transform=ax.transAxes, ha="right")
         artists.append((cid, line, head, stamp))
-    fig.suptitle("Official modWorm notebook 1.4 • Cook/PPC • raw body coordinates", y=.999)
+    fig.suptitle("公式modWorm notebook 1.4・Cook/PPC・未平滑化身体座標", y=.999, fontproperties=jp_font)
     fig.tight_layout(rect=(0, 0, 1, .995))
-    times = np.arange(0, max_points + 1e-6, 0.5)
+    times = np.arange(0, max_points + 1e-6, 0.1)
     def update(frame):
         t = times[frame]
         for cid, line, head, stamp in artists:
@@ -486,7 +488,7 @@ def write_gif(runs):
             stamp.set_text(f"t={a['time_s'][i]:.1f} s")
         return [artist for group in artists for artist in group[1:]]
     FuncAnimation(fig, update, frames=len(times), interval=500, blit=False).save(
-        OUT / "result.gif", writer=PillowWriter(fps=2), dpi=75)
+        OUT / "result.gif", writer=PillowWriter(fps=10), dpi=75)
     plt.close(fig)
 
 
