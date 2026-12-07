@@ -1,0 +1,28 @@
+{
+  "experiment_id": "H_ASH_AIB_AVA_RIM_reversal_candidates",
+  "input_origin": "H",
+  "base_profile": "worm_modworm_1_0_42_ppc_v1",
+  "source_input": "official gentle posterior touch preset, unchanged, used as forward-start input",
+  "seed": 8202027,
+  "duration_s": 22.0,
+  "dt_s": 0.01,
+  "solver": "GPU CUDA neural Tsit5; CPU body Tsit5 and PPC coupling",
+  "sensory_frontend": {"module": "W-N02/W-N03", "enabled": true, "current_scale": 500.0, "threshold_includes_sensory": true, "status": "diagnostic scale, not biological calibration"},
+  "existing_module": {"M1_Zou2018_ASH_AIB": true, "reason": "same prior 500x reversal comparison baseline"},
+  "additional_modules": {
+    "avr14": {"module_id": "avr14_aib_rim_disinhibition_hypothesis", "source": "Piggott et al. 2011", "on_condition": "replace existing Cook AIB→RIM current"},
+    "twk40": {"module_id": "ava_twk40_leak_hypothesis", "source": "Meng et al. 2024", "on_condition": "add assumed AVA ohmic leak"},
+    "nmr1": {"module_id": "nmr1_ava_slow_current_hypothesis", "source": "Brockie et al. 2001", "on_condition": "replace 25% of selected existing excitatory AVA edge current by slow component"},
+    "rim_state": {"module_id": "rim_state_dependent_locomotion_hypothesis", "source": "Li et al. 2021", "on_condition": "add assumed state-dependent AVB inhibitory current; native gap/chemical edges retained"}
+  },
+  "conditions": [
+    {"id": "A_control", "reversal_modules": []},
+    {"id": "B_avr14", "reversal_modules": ["avr14"]},
+    {"id": "C_twk40", "reversal_modules": ["twk40"]},
+    {"id": "D_nmr1", "reversal_modules": ["nmr1"]},
+    {"id": "E_rim_state", "reversal_modules": ["rim_state"]},
+    {"id": "F_all", "reversal_modules": ["avr14", "twk40", "nmr1", "rim_state"]}
+  ],
+  "fixed": {"initialization": "official Cook notebook sine body constructor", "field": "smooth boundary from prior 500x ABC comparison", "Mellem": false, "M3": false, "direct_behavior_controller": false, "native_neural_muscle_body_equations": "unchanged"},
+  "classification": "derived hypothesis experiment; not an official modWorm reproduction"
+}
