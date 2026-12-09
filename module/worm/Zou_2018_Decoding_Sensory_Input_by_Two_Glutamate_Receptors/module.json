@@ -36,5 +36,9 @@
     "cook_integration": "short matched OFF/ON completed",
     "behavior": "not_evaluated",
     "biological_validation": "not_claimed"
-  }
+  },
+  "ppc_integration_entrypoints": [
+    "src/ppc_step.jl",
+    "src/chemical_replacement.jl"
+  ]
 }

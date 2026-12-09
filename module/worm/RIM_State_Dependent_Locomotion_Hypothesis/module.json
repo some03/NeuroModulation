@@ -1,0 +1,19 @@
+{
+  "module_id": "rim_state_dependent_locomotion_hypothesis",
+  "version": "0.1.0",
+  "source": "Li et al. 2021, Nature Communications 12:4022, doi:10.1038/s41467-021-24327-9",
+  "source_scope": "Depolarized RIM prolongs reversals via transmitter outputs; hyperpolarized RIM stabilizes forward locomotion via gap junctions.",
+  "input": "bilateral Cook RIM gate",
+  "state": "low-pass RIM activity proxy",
+  "output": "hypothesis tyramine-like hyperpolarizing current at AVB",
+  "units": "tau=0.5 s and gain=5 pA/cell are assumptions",
+  "connection": "Optional additive PPC pathway; native Cook chemical and gap currents remain unchanged.",
+  "assumptions": [
+    "RIM gate as release proxy",
+    "AVB current as target proxy",
+    "kinetics and gain"
+  ],
+  "status": "hypothesis adapter; behavior not validated",
+  "implementation_entrypoint": "src/ppc_current.jl",
+  "integration_note": "PPC adapter applies the existing 10 ms current correction; Vth policy and CPU/GPU hooks remain in the base PPC integrator."
+}

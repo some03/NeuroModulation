@@ -1,0 +1,1183 @@
+{
+  "schema_version": "2.0",
+  "description": "刺激条件ごとのディレクトリindex。刺激ごとの強度・倍率・波形・対象・根拠は各directory/condition.jsonを参照。",
+  "current_unit": "pA per target cell unless condition declares another unit",
+  "time_unit": "s",
+  "neuron_ledger": "fundamental/worm/vendor/modWorm/neurons.json",
+  "stimulations": [
+    {
+      "id": "alm_avm_6_8_assumed",
+      "directory": "stimulation/worm/alm_avm_6_8_assumed",
+      "kind": "direct",
+      "origin": "user_assumed_derived",
+      "targets": [
+        {
+          "cell": "ALML",
+          "current_pA": 6800
+        },
+        {
+          "cell": "ALMR",
+          "current_pA": 6800
+        },
+        {
+          "cell": "AVM",
+          "current_pA": 3000
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/alm_avm_6_8_assumed/condition.json",
+      "name": "ALM・AVM追加刺激（仮定）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "alm_avm_6_8_assumed",
+        "id": "alm_avm_6_8_assumed",
+        "name": "ALM・AVM追加刺激（仮定）",
+        "kind": "direct",
+        "origin": "user_assumed_derived",
+        "targets": [
+          {
+            "cell": "ALML",
+            "current_pA": 6800
+          },
+          {
+            "cell": "ALMR",
+            "current_pA": 6800
+          },
+          {
+            "cell": "AVM",
+            "current_pA": 3000
+          }
+        ],
+        "waveform": "rectangular_step",
+        "intervals_s": [
+          [
+            6,
+            8
+          ]
+        ],
+        "interval_convention": "start inclusive, stop exclusive",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "対象別に加算。PLM presetは6.75秒まで非ゼロで0.75秒重なる。",
+        "source": "results/仮定刺激の運動確認/condition_modules.json",
+        "note": "公式Fig.6Aの完全再現ではなく振幅・波形等を仮定。"
+      }
+    },
+    {
+      "id": "ash_environment_gain5_scale1",
+      "directory": "stimulation/worm/ash_environment_gain5_scale1",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL"
+        },
+        {
+          "cell": "ASHR"
+        }
+      ],
+      "scale": 1,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale1/condition.json",
+      "name": "環境場からASH（5 pA × 1）",
+      "gain_pA": 5.0,
+      "multiplier": 1,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ash_environment_gain5_scale1",
+        "id": "ash_environment_gain5_scale1",
+        "name": "環境場からASH（5 pA × 1）",
+        "kind": "environment_to_sensory_current",
+        "origin": "derived_uncalibrated",
+        "targets": [
+          {
+            "cell": "ASHL"
+          },
+          {
+            "cell": "ASHR"
+          }
+        ],
+        "gain_pA": 5.0,
+        "multiplier": 1,
+        "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 1",
+        "theoretical_upper_bound_pA_per_cell": 5.0,
+        "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+        "field": {
+          "formula": "q = 1/(1+exp(x_head/2))",
+          "width_native": 2.0,
+          "boundary_native": 0.0,
+          "normal": [
+            -1,
+            0
+          ],
+          "units": "q dimensionless; x in Cook/PPC native units"
+        },
+        "adaptation": {
+          "state": "b",
+          "tau_s": 2.0,
+          "alpha": 0.5,
+          "update": "10 msごとに過去濃度を一次遅れで追従"
+        },
+        "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+        "waveform": "live_position_and_adaptation_dependent",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+        "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+      }
+    },
+    {
+      "id": "ash_environment_gain5_scale100",
+      "directory": "stimulation/worm/ash_environment_gain5_scale100",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL"
+        },
+        {
+          "cell": "ASHR"
+        }
+      ],
+      "scale": 100,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale100/condition.json",
+      "name": "環境場からASH（5 pA × 100）",
+      "gain_pA": 5.0,
+      "multiplier": 100,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ash_environment_gain5_scale100",
+        "id": "ash_environment_gain5_scale100",
+        "name": "環境場からASH（5 pA × 100）",
+        "kind": "environment_to_sensory_current",
+        "origin": "derived_uncalibrated",
+        "targets": [
+          {
+            "cell": "ASHL"
+          },
+          {
+            "cell": "ASHR"
+          }
+        ],
+        "gain_pA": 5.0,
+        "multiplier": 100,
+        "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 100",
+        "theoretical_upper_bound_pA_per_cell": 500.0,
+        "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+        "field": {
+          "formula": "q = 1/(1+exp(x_head/2))",
+          "width_native": 2.0,
+          "boundary_native": 0.0,
+          "normal": [
+            -1,
+            0
+          ],
+          "units": "q dimensionless; x in Cook/PPC native units"
+        },
+        "adaptation": {
+          "state": "b",
+          "tau_s": 2.0,
+          "alpha": 0.5,
+          "update": "10 msごとに過去濃度を一次遅れで追従"
+        },
+        "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+        "waveform": "live_position_and_adaptation_dependent",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+        "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+      }
+    },
+    {
+      "id": "ash_environment_gain5_scale200",
+      "directory": "stimulation/worm/ash_environment_gain5_scale200",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL"
+        },
+        {
+          "cell": "ASHR"
+        }
+      ],
+      "scale": 200,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale200/condition.json",
+      "name": "環境場からASH（5 pA × 200）",
+      "gain_pA": 5.0,
+      "multiplier": 200,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ash_environment_gain5_scale200",
+        "id": "ash_environment_gain5_scale200",
+        "name": "環境場からASH（5 pA × 200）",
+        "kind": "environment_to_sensory_current",
+        "origin": "derived_uncalibrated",
+        "targets": [
+          {
+            "cell": "ASHL"
+          },
+          {
+            "cell": "ASHR"
+          }
+        ],
+        "gain_pA": 5.0,
+        "multiplier": 200,
+        "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 200",
+        "theoretical_upper_bound_pA_per_cell": 1000.0,
+        "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+        "field": {
+          "formula": "q = 1/(1+exp(x_head/2))",
+          "width_native": 2.0,
+          "boundary_native": 0.0,
+          "normal": [
+            -1,
+            0
+          ],
+          "units": "q dimensionless; x in Cook/PPC native units"
+        },
+        "adaptation": {
+          "state": "b",
+          "tau_s": 2.0,
+          "alpha": 0.5,
+          "update": "10 msごとに過去濃度を一次遅れで追従"
+        },
+        "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+        "waveform": "live_position_and_adaptation_dependent",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+        "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+      }
+    },
+    {
+      "id": "ash_environment_gain5_scale3",
+      "directory": "stimulation/worm/ash_environment_gain5_scale3",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL"
+        },
+        {
+          "cell": "ASHR"
+        }
+      ],
+      "scale": 3,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale3/condition.json",
+      "name": "環境場からASH（5 pA × 3）",
+      "gain_pA": 5.0,
+      "multiplier": 3,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ash_environment_gain5_scale3",
+        "id": "ash_environment_gain5_scale3",
+        "name": "環境場からASH（5 pA × 3）",
+        "kind": "environment_to_sensory_current",
+        "origin": "derived_uncalibrated",
+        "targets": [
+          {
+            "cell": "ASHL"
+          },
+          {
+            "cell": "ASHR"
+          }
+        ],
+        "gain_pA": 5.0,
+        "multiplier": 3,
+        "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 3",
+        "theoretical_upper_bound_pA_per_cell": 15.0,
+        "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+        "field": {
+          "formula": "q = 1/(1+exp(x_head/2))",
+          "width_native": 2.0,
+          "boundary_native": 0.0,
+          "normal": [
+            -1,
+            0
+          ],
+          "units": "q dimensionless; x in Cook/PPC native units"
+        },
+        "adaptation": {
+          "state": "b",
+          "tau_s": 2.0,
+          "alpha": 0.5,
+          "update": "10 msごとに過去濃度を一次遅れで追従"
+        },
+        "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+        "waveform": "live_position_and_adaptation_dependent",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+        "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+      }
+    },
+    {
+      "id": "ash_environment_gain5_scale500",
+      "directory": "stimulation/worm/ash_environment_gain5_scale500",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL"
+        },
+        {
+          "cell": "ASHR"
+        }
+      ],
+      "scale": 500,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale500/condition.json",
+      "name": "環境場からASH（5 pA × 500）",
+      "gain_pA": 5.0,
+      "multiplier": 500,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ash_environment_gain5_scale500",
+        "id": "ash_environment_gain5_scale500",
+        "name": "環境場からASH（5 pA × 500）",
+        "kind": "environment_to_sensory_current",
+        "origin": "derived_uncalibrated",
+        "targets": [
+          {
+            "cell": "ASHL"
+          },
+          {
+            "cell": "ASHR"
+          }
+        ],
+        "gain_pA": 5.0,
+        "multiplier": 500,
+        "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 500",
+        "theoretical_upper_bound_pA_per_cell": 2500.0,
+        "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+        "field": {
+          "formula": "q = 1/(1+exp(x_head/2))",
+          "width_native": 2.0,
+          "boundary_native": 0.0,
+          "normal": [
+            -1,
+            0
+          ],
+          "units": "q dimensionless; x in Cook/PPC native units"
+        },
+        "adaptation": {
+          "state": "b",
+          "tau_s": 2.0,
+          "alpha": 0.5,
+          "update": "10 msごとに過去濃度を一次遅れで追従"
+        },
+        "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+        "waveform": "live_position_and_adaptation_dependent",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+        "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+      }
+    },
+    {
+      "id": "ask_awc_aib_added_0_10",
+      "directory": "stimulation/worm/ask_awc_aib_added_0_10",
+      "kind": "direct",
+      "origin": "reported_amplitudes_derived_window",
+      "targets": [
+        {
+          "cell": "ASKL",
+          "current_pA": 300
+        },
+        {
+          "cell": "ASKR",
+          "current_pA": 300
+        },
+        {
+          "cell": "AWCL",
+          "current_pA": 600
+        },
+        {
+          "cell": "AWCR",
+          "current_pA": 600
+        },
+        {
+          "cell": "AIBL",
+          "current_pA": 500
+        },
+        {
+          "cell": "AIBR",
+          "current_pA": 500
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/ask_awc_aib_added_0_10/condition.json",
+      "name": "ASK・AWC・AIB追加刺激（仮定）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "ask_awc_aib_added_0_10",
+        "id": "ask_awc_aib_added_0_10",
+        "name": "ASK・AWC・AIB追加刺激（仮定）",
+        "kind": "direct",
+        "origin": "reported_amplitudes_derived_window",
+        "targets": [
+          {
+            "cell": "ASKL",
+            "current_pA": 300
+          },
+          {
+            "cell": "ASKR",
+            "current_pA": 300
+          },
+          {
+            "cell": "AWCL",
+            "current_pA": 600
+          },
+          {
+            "cell": "AWCR",
+            "current_pA": 600
+          },
+          {
+            "cell": "AIBL",
+            "current_pA": 500
+          },
+          {
+            "cell": "AIBR",
+            "current_pA": 500
+          }
+        ],
+        "waveform": "rectangular_step",
+        "intervals_s": [
+          [
+            0,
+            10
+          ]
+        ],
+        "interval_convention": "start inclusive, stop exclusive",
+        "combine_with": [
+          "figure3_forward_step"
+        ],
+        "composition": "PLM/AVB前進入力と同時に加算。",
+        "source": "results/仮定刺激の運動確認/condition_modules.json",
+        "note": "時刻・矩形波形は仮定。"
+      }
+    },
+    {
+      "id": "figure3_backward_step",
+      "directory": "stimulation/worm/figure3_backward_step",
+      "kind": "direct",
+      "origin": "reported_amplitude_and_window_derived_waveform",
+      "targets": [
+        {
+          "cell": "ALML",
+          "current_pA": 2800
+        },
+        {
+          "cell": "ALMR",
+          "current_pA": 2800
+        },
+        {
+          "cell": "AVAL",
+          "current_pA": 1000
+        },
+        {
+          "cell": "AVAR",
+          "current_pA": 1000
+        },
+        {
+          "cell": "AVDL",
+          "current_pA": 500
+        },
+        {
+          "cell": "AVDR",
+          "current_pA": 500
+        },
+        {
+          "cell": "AVEL",
+          "current_pA": 500
+        },
+        {
+          "cell": "AVER",
+          "current_pA": 500
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/figure3_backward_step/condition.json",
+      "name": "後退開始（Fig.3派生step）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "figure3_backward_step",
+        "id": "figure3_backward_step",
+        "name": "後退開始（Fig.3派生step）",
+        "kind": "direct",
+        "origin": "reported_amplitude_and_window_derived_waveform",
+        "targets": [
+          {
+            "cell": "ALML",
+            "current_pA": 2800
+          },
+          {
+            "cell": "ALMR",
+            "current_pA": 2800
+          },
+          {
+            "cell": "AVAL",
+            "current_pA": 1000
+          },
+          {
+            "cell": "AVAR",
+            "current_pA": 1000
+          },
+          {
+            "cell": "AVDL",
+            "current_pA": 500
+          },
+          {
+            "cell": "AVDR",
+            "current_pA": 500
+          },
+          {
+            "cell": "AVEL",
+            "current_pA": 500
+          },
+          {
+            "cell": "AVER",
+            "current_pA": 500
+          }
+        ],
+        "waveform": "rectangular_step",
+        "intervals_s": [
+          [
+            15,
+            25
+          ]
+        ],
+        "interval_convention": "start inclusive, stop exclusive",
+        "source": "Kim et al. 2025 Fig.3; results/公式刺激の運動確認/condition_modules.json",
+        "note": "10–15秒は無入力。波形切替は仮定。ALMは本文・図注の2.8 nAを採用。"
+      }
+    },
+    {
+      "id": "figure3_forward_step",
+      "directory": "stimulation/worm/figure3_forward_step",
+      "kind": "direct",
+      "origin": "reported_amplitude_and_window_derived_waveform",
+      "targets": [
+        {
+          "cell": "PLML",
+          "current_pA": 700
+        },
+        {
+          "cell": "PLMR",
+          "current_pA": 700
+        },
+        {
+          "cell": "AVBL",
+          "current_pA": 1300
+        },
+        {
+          "cell": "AVBR",
+          "current_pA": 1300
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/figure3_forward_step/condition.json",
+      "name": "前進開始（Fig.3派生step）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "figure3_forward_step",
+        "id": "figure3_forward_step",
+        "name": "前進開始（Fig.3派生step）",
+        "kind": "direct",
+        "origin": "reported_amplitude_and_window_derived_waveform",
+        "targets": [
+          {
+            "cell": "PLML",
+            "current_pA": 700
+          },
+          {
+            "cell": "PLMR",
+            "current_pA": 700
+          },
+          {
+            "cell": "AVBL",
+            "current_pA": 1300
+          },
+          {
+            "cell": "AVBR",
+            "current_pA": 1300
+          }
+        ],
+        "waveform": "rectangular_step",
+        "intervals_s": [
+          [
+            0,
+            10
+          ]
+        ],
+        "interval_convention": "start inclusive, stop exclusive",
+        "source": "Kim et al. 2025 Fig.3; results/公式刺激の運動確認/condition_modules.json",
+        "note": "振幅と区間は報告値、滑らかな切替の数値設定は確定できず矩形を採用。ASK/AWC/AIB刺激と組み合わせる実行もある。"
+      }
+    },
+    {
+      "id": "gentle_anterior_touch",
+      "directory": "stimulation/worm/gentle_anterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "AVM",
+          "index_zero_based": 192,
+          "peak_pA": 2998.9939496086004,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 11.53
+        },
+        {
+          "cell": "ALML",
+          "index_zero_based": 196,
+          "peak_pA": 6797.719619112828,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 11.53
+        },
+        {
+          "cell": "ALMR",
+          "index_zero_based": 197,
+          "peak_pA": 6797.719619112828,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 11.53
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/gentle_anterior_touch/condition.json",
+      "name": "弱い前方接触（公式preset）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "gentle_anterior_touch",
+        "id": "gentle_anterior_touch",
+        "name": "弱い前方接触（公式preset）",
+        "kind": "direct",
+        "origin": "official_preset",
+        "targets": [
+          {
+            "cell": "AVM",
+            "index_zero_based": 192,
+            "peak_pA": 2998.9939496086004,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 11.53
+          },
+          {
+            "cell": "ALML",
+            "index_zero_based": 196,
+            "peak_pA": 6797.719619112828,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 11.53
+          },
+          {
+            "cell": "ALMR",
+            "index_zero_based": 197,
+            "peak_pA": 6797.719619112828,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 11.53
+          }
+        ],
+        "current_units": "pA per cell",
+        "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+        "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_gentle_ant_touch.npy",
+        "input_array_sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+        "dt_s": 0.01,
+        "array_samples": 1400,
+        "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+        "condition_file": "condition/worm/O_ALM_AVM/conditions/preset_vs_no_input.json"
+      }
+    },
+    {
+      "id": "gentle_posterior_touch",
+      "directory": "stimulation/worm/gentle_posterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "PLMR",
+          "index_zero_based": 276,
+          "peak_pA": 2999.3791079461444,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.75
+        },
+        {
+          "cell": "PLML",
+          "index_zero_based": 278,
+          "peak_pA": 2999.3791079461444,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.75
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/gentle_posterior_touch/condition.json",
+      "name": "弱い後方接触（公式preset）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "gentle_posterior_touch",
+        "id": "gentle_posterior_touch",
+        "name": "弱い後方接触（公式preset）",
+        "kind": "direct",
+        "origin": "official_preset",
+        "targets": [
+          {
+            "cell": "PLMR",
+            "index_zero_based": 276,
+            "peak_pA": 2999.3791079461444,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.75
+          },
+          {
+            "cell": "PLML",
+            "index_zero_based": 278,
+            "peak_pA": 2999.3791079461444,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.75
+          }
+        ],
+        "current_units": "pA per cell",
+        "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+        "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "input_array_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "dt_s": 0.01,
+        "array_samples": 1400,
+        "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+        "condition_file": "condition/worm/O_PLM/conditions/preset_vs_no_input.json"
+      }
+    },
+    {
+      "id": "harsh_anterior_touch",
+      "directory": "stimulation/worm/harsh_anterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "FLPL",
+          "index_zero_based": 143,
+          "peak_pA": 1699.9993648293428,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "FLPR",
+          "index_zero_based": 144,
+          "peak_pA": 1699.9993648293428,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "ADEL",
+          "index_zero_based": 149,
+          "peak_pA": 1699.9993648293428,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "ADER",
+          "index_zero_based": 151,
+          "peak_pA": 1699.9993648293428,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "BDUR",
+          "index_zero_based": 175,
+          "peak_pA": 3999.998505480806,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "BDUL",
+          "index_zero_based": 176,
+          "peak_pA": 3999.998505480806,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        },
+        {
+          "cell": "SDQR",
+          "index_zero_based": 178,
+          "peak_pA": 3999.998505480806,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 13.23
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/harsh_anterior_touch/condition.json",
+      "name": "強い前方接触（公式preset）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "harsh_anterior_touch",
+        "id": "harsh_anterior_touch",
+        "name": "強い前方接触（公式preset）",
+        "kind": "direct",
+        "origin": "official_preset",
+        "targets": [
+          {
+            "cell": "FLPL",
+            "index_zero_based": 143,
+            "peak_pA": 1699.9993648293428,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "FLPR",
+            "index_zero_based": 144,
+            "peak_pA": 1699.9993648293428,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "ADEL",
+            "index_zero_based": 149,
+            "peak_pA": 1699.9993648293428,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "ADER",
+            "index_zero_based": 151,
+            "peak_pA": 1699.9993648293428,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "BDUR",
+            "index_zero_based": 175,
+            "peak_pA": 3999.998505480806,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "BDUL",
+            "index_zero_based": 176,
+            "peak_pA": 3999.998505480806,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          },
+          {
+            "cell": "SDQR",
+            "index_zero_based": 178,
+            "peak_pA": 3999.998505480806,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 13.23
+          }
+        ],
+        "current_units": "pA per cell",
+        "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+        "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_harsh_ant_touch.npy",
+        "input_array_sha256": "95b502df36f0e3e28f0232b940226333aa15690ac446b0faee89d532c334a987",
+        "dt_s": 0.01,
+        "array_samples": 1400,
+        "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+        "condition_file": "condition/worm/O_FLP_ADE_BDU_SDQR/conditions/preset_vs_no_input.json"
+      }
+    },
+    {
+      "id": "harsh_posterior_touch",
+      "directory": "stimulation/worm/harsh_posterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "PDEL",
+          "index_zero_based": 220,
+          "peak_pA": 3999.9995498593516,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.76
+        },
+        {
+          "cell": "PDER",
+          "index_zero_based": 222,
+          "peak_pA": 3999.9995498593516,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.76
+        },
+        {
+          "cell": "PVDL",
+          "index_zero_based": 225,
+          "peak_pA": 3999.9995498593516,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.76
+        },
+        {
+          "cell": "PVDR",
+          "index_zero_based": 226,
+          "peak_pA": 3999.9995498593516,
+          "nonzero_first_sample_s": 0.0,
+          "nonzero_last_sample_s": 6.76
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/harsh_posterior_touch/condition.json",
+      "name": "強い後方接触（公式preset）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "harsh_posterior_touch",
+        "id": "harsh_posterior_touch",
+        "name": "強い後方接触（公式preset）",
+        "kind": "direct",
+        "origin": "official_preset",
+        "targets": [
+          {
+            "cell": "PDEL",
+            "index_zero_based": 220,
+            "peak_pA": 3999.9995498593516,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.76
+          },
+          {
+            "cell": "PDER",
+            "index_zero_based": 222,
+            "peak_pA": 3999.9995498593516,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.76
+          },
+          {
+            "cell": "PVDL",
+            "index_zero_based": 225,
+            "peak_pA": 3999.9995498593516,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.76
+          },
+          {
+            "cell": "PVDR",
+            "index_zero_based": 226,
+            "peak_pA": 3999.9995498593516,
+            "nonzero_first_sample_s": 0.0,
+            "nonzero_last_sample_s": 6.76
+          }
+        ],
+        "current_units": "pA per cell",
+        "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+        "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_harsh_post_touch.npy",
+        "input_array_sha256": "8f5fd5f237a5de634f4a32f3d56fc30419840172d798f5c3bfd03125220203f5",
+        "dt_s": 0.01,
+        "array_samples": 1400,
+        "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+        "condition_file": "condition/worm/O_PVD_PDE/conditions/preset_vs_no_input.json"
+      }
+    },
+    {
+      "id": "nacl_context_experience_1x",
+      "directory": "stimulation/worm/nacl_context_experience_1x",
+      "kind": "environmental_NaCl_experience_and_test",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        "ASER",
+        "AIB",
+        "AIYR",
+        "SMBD"
+      ],
+      "scale": 1,
+      "condition_file": "stimulation/worm/nacl_context_experience_1x/condition.json",
+      "name": "塩経験・濃度条件（1×）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "nacl_context_experience_1x",
+        "kind": "environmental_NaCl_experience_and_test",
+        "origin": "derived_uncalibrated",
+        "field": {
+          "q": "live smooth-boundary Cook/PPC field",
+          "mapping_mM": "C=50+(q-0.5)*150*1",
+          "contrast_scale": 1,
+          "units": "mM",
+          "initial_q_observed": 0.560079,
+          "initial_concentration_mM": 59.011849999999995
+        },
+        "experience_conditions": [
+          {
+            "NaCl_mM": 25,
+            "food_present": true
+          },
+          {
+            "NaCl_mM": 100,
+            "food_present": true
+          }
+        ],
+        "test_conditions": [
+          "same field and initial body state after experience at 25mM",
+          "same field and initial body state after experience at 100mM",
+          "context-fixed control for each experience concentration"
+        ],
+        "duration_s": 20,
+        "seed": 8202027,
+        "modules": [
+          "Hiroki_2022_Salt_Context_Decoding",
+          "Vidal_Saez_2024_Multiscale_Salt",
+          "Matsumoto_2024_SMBD_Phase_Integration",
+          "Hironaka_Sumi_2025_ASER_AIY"
+        ],
+        "scale_note": "1x is an uncalibrated q-to-mM mapping; 500x is a nonphysiological signal-scale diagnostic. At 500x the measured initial q maps to ~4556mM.",
+        "results": [
+          "results/塩経験多階層統合比較_通常/"
+        ]
+      }
+    },
+    {
+      "id": "nacl_context_experience_500x",
+      "directory": "stimulation/worm/nacl_context_experience_500x",
+      "kind": "environmental_NaCl_experience_and_test",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        "ASER",
+        "AIB",
+        "AIYR",
+        "SMBD"
+      ],
+      "scale": 500,
+      "condition_file": "stimulation/worm/nacl_context_experience_500x/condition.json",
+      "name": "塩経験・濃度条件（500×）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "nacl_context_experience_500x",
+        "kind": "environmental_NaCl_experience_and_test",
+        "origin": "derived_uncalibrated",
+        "field": {
+          "q": "live smooth-boundary Cook/PPC field",
+          "mapping_mM": "C=50+(q-0.5)*150*500",
+          "contrast_scale": 500,
+          "units": "mM",
+          "initial_q_observed": 0.560079,
+          "initial_concentration_mM": 4555.924999999999
+        },
+        "experience_conditions": [
+          {
+            "NaCl_mM": 25,
+            "food_present": true
+          },
+          {
+            "NaCl_mM": 100,
+            "food_present": true
+          }
+        ],
+        "test_conditions": [
+          "same field and initial body state after experience at 25mM",
+          "same field and initial body state after experience at 100mM",
+          "context-fixed control for each experience concentration"
+        ],
+        "duration_s": 20,
+        "seed": 8202027,
+        "modules": [
+          "Hiroki_2022_Salt_Context_Decoding",
+          "Vidal_Saez_2024_Multiscale_Salt",
+          "Matsumoto_2024_SMBD_Phase_Integration",
+          "Hironaka_Sumi_2025_ASER_AIY"
+        ],
+        "scale_note": "1x is an uncalibrated q-to-mM mapping; 500x is a nonphysiological signal-scale diagnostic. At 500x the measured initial q maps to ~4556mM.",
+        "results": [
+          "results/塩経験多階層統合比較_濃度500倍/"
+        ]
+      }
+    },
+    {
+      "id": "no_input",
+      "directory": "stimulation/worm/no_input",
+      "kind": "direct",
+      "origin": "control",
+      "targets": [],
+      "scale": null,
+      "condition_file": "stimulation/worm/no_input/condition.json",
+      "name": "無入力",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "no_input",
+        "id": "no_input",
+        "name": "無入力",
+        "kind": "direct",
+        "origin": "control",
+        "targets": [],
+        "current_pA_per_cell": 0.0,
+        "waveform": "全細胞で0",
+        "duration_s": "実行時間全体",
+        "note": "開始入力・感覚入力を含めない無入力対照。"
+      }
+    },
+    {
+      "id": "riv_pulse_train_assumed",
+      "directory": "stimulation/worm/riv_pulse_train_assumed",
+      "kind": "direct",
+      "origin": "user_assumed_derived",
+      "targets": [
+        {
+          "cell": "RIVL",
+          "current_pA": 2700
+        },
+        {
+          "cell": "RIVR",
+          "current_pA": 2700
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/riv_pulse_train_assumed/condition.json",
+      "name": "RIV反復刺激（仮定）",
+      "gain_pA": null,
+      "multiplier": null,
+      "data": {
+        "schema_version": "1.0",
+        "stimulus_id": "riv_pulse_train_assumed",
+        "id": "riv_pulse_train_assumed",
+        "name": "RIV反復刺激（仮定）",
+        "kind": "direct",
+        "origin": "user_assumed_derived",
+        "targets": [
+          {
+            "cell": "RIVL",
+            "current_pA": 2700
+          },
+          {
+            "cell": "RIVR",
+            "current_pA": 2700
+          }
+        ],
+        "waveform": "rectangular_step",
+        "intervals_s": [
+          [
+            8,
+            11
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            20,
+            23
+          ]
+        ],
+        "interval_convention": "start inclusive, stop exclusive",
+        "combine_with": [
+          "gentle_posterior_touch"
+        ],
+        "composition": "対象別に加算。PLM presetとの時間重複なし。",
+        "source": "results/仮定刺激の運動確認/condition_modules.json",
+        "note": "左右割当・最初の時刻・開始入力は仮定。"
+      }
+    }
+  ],
+  "organization_rule": "各刺激種・倍率・強度条件を独立ディレクトリへ分離。接触・直接電流、環境感覚入力、NaCl経験条件を混在させない。"
+}

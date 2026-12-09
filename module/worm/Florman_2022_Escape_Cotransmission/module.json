@@ -5,12 +5,37 @@
   "species": "Caenorhabditis elegans",
   "source": "Florman & Alkema (2022), PLoS Genetics 18:e1010091, doi:10.1371/journal.pgen.1010091",
   "source_scope": "Mechanically triggered escape. Tyramine from RIM acts at LGC-55 targets including AVB and neck muscle; tyramine acts at SER-2 on VD motor neurons; FLP-18 from RIM/AVA activates NPR-5 in neck/body muscle and enhances calcium-dependent bending.",
-  "inputs": {"rim_activity": "normalized Cook gate proxy", "ava_activity": "normalized Cook gate proxy"},
-  "states": {"tyramine": "normalized low-pass release proxy", "flp18": "normalized low-pass peptide-release proxy"},
-  "outputs": {"avb_hyperpolarizing_current_pA": "derived current substitute for LGC-55 conductance", "muscle_force_multiplier": "derived proxy for NPR-5-mediated muscle excitability"},
-  "targets": ["AVBL/AVBR current proxy", "bilateral Cook muscle-force output"],
+  "inputs": {
+    "rim_activity": "normalized Cook gate proxy",
+    "ava_activity": "normalized Cook gate proxy"
+  },
+  "states": {
+    "tyramine": "normalized low-pass release proxy",
+    "flp18": "normalized low-pass peptide-release proxy"
+  },
+  "outputs": {
+    "avb_hyperpolarizing_current_pA": "derived current substitute for LGC-55 conductance",
+    "muscle_force_multiplier": "derived proxy for NPR-5-mediated muscle excitability"
+  },
+  "targets": [
+    "AVBL/AVBR current proxy",
+    "bilateral Cook muscle-force output"
+  ],
   "units_and_scales": "Tyramine/FLP-18 proxies are normalized. Tau 0.5/2 s, AVB current gain 5 pA, and muscle gain 0.2 are illustrative assumptions, not fitted measurements.",
   "connection": "Optional Cook/PPC adapter; off by default. Does not implement SER-2 to VD or neck-specific antagonism.",
-  "assumptions": ["RIM/AVA gate as peptide/amine release", "state kinetics", "AVB current replacing receptor conductance", "uniform muscle-force multiplier"],
-  "verification": {"component": "implemented", "Cook_integration": "optional adapter; short paired run required", "behavior": "not claimed", "biological_validation": "not claimed"}
+  "assumptions": [
+    "RIM/AVA gate as peptide/amine release",
+    "state kinetics",
+    "AVB current replacing receptor conductance",
+    "uniform muscle-force multiplier"
+  ],
+  "verification": {
+    "component": "implemented",
+    "Cook_integration": "optional adapter; short paired run required",
+    "behavior": "not claimed",
+    "biological_validation": "not claimed"
+  },
+  "ppc_integration_entrypoints": [
+    "src/ppc_step.jl"
+  ]
 }

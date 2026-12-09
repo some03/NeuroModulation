@@ -1,0 +1,8 @@
+{
+  "module_id": "ppc_extension_bridge",
+  "version": "0.1.0",
+  "purpose": "Configure optional sensory and neural adapters against the Cook cell ledger and existing edges.",
+  "entrypoint": "src/configure.py",
+  "classification": "integration bridge; numerical and biological assumptions remain in individual module documentation",
+  "scope": "Optional adapters only; baseline model equations remain in fundamental/worm."
+}

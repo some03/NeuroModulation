@@ -1,0 +1,1 @@
+{"name":"yaminabe-neural-viewer","version":"0.3.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","check":"node --check dist/app.js && node --check dist/data.js && node --check dist/network-style.js && node --check dist/paper-anatomy.js"}}

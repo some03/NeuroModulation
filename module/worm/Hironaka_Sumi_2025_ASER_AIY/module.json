@@ -1,0 +1,25 @@
+{
+  "module_id": "hironaka_sumi_2025_aser_aiy",
+  "source": "Hironaka & Sumi 2025, eLife 14:RP104456, DOI 10.7554/eLife.104456",
+  "implementation": "reduced Cook/PPC proxy; parameter scales are assumptions",
+  "scope": "ASER basal glutamate and AIY receptor decoding as a separate hypothesized pathway; Cook ASER→AIYR native edge is replaced with a signed current proxy; optimization from reference code is not used.",
+  "connected_by": "module/worm/Project_2026_Odor_Sensory_Adapter/src/ppc_sensory_step.jl",
+  "source_url": "https://doi.org/10.7554/eLife.104456",
+  "implementation_scope": "Extension proxy: replaces the Cook ASER→AIYR edge with a signed current based on the relative ASER release proxy. Current scale and cross-model integration are assumptions.",
+  "status": "source-informed reduced hypothesis; not a parameter-fitted reproduction",
+  "condition_sets": [
+    "condition/worm/H_ASER/conditions/all_modules/"
+  ],
+  "result_reference": "results/塩経験多階層機構の入力倍率比較/",
+  "targets": [
+    "ASER",
+    "AIYR"
+  ],
+  "inputs": [
+    "relative ASER release proxy"
+  ],
+  "states": [],
+  "outputs": [
+    "signed AIYR current proxy"
+  ]
+}

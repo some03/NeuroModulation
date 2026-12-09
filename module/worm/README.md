@@ -15,6 +15,7 @@ Worm-specific modules live under this directory. The official Cook/PPC baseline 
 - `Florman_2022_Escape_Cotransmission/`: separate escape-context tyramine and FLP-18 mechanism with optional Cook/PPC AVB-current and muscle-force proxies; not an odor-avoidance model.
 - `Tanimoto_2017_Temporal_Odor_Avoidance/`: source-informed AWB decrease-response candidate connected to live W-N03 q and Cook/PPC AWBL/R current. The q-to-current scale is an explicit uncalibrated hypothesis; 08-8 found no avoidance in the tested condition.
 - `Cheng_2021_AWB_Intensity_Transduction/`: source-informed low/high-intensity opposing AWB current hypothesis connected to the live W-N03 q hook. Its concentration crossover, sigmoid slope, material identity, and pA scale are uncalibrated; it is compared against the 08-7 A control in `results/08-8_awb_intensity_module_20261203/`.
+- `AVR14_AIB_RIM_Disinhibition/`, `AVA_TWK40_Leak_Hypothesis/`, `NMR1_AVA_Slow_Current_Hypothesis/`, `RIM_State_Dependent_Locomotion_Hypothesis/`: optional, uncalibrated Cook/PPC reversal-path hypotheses used in `experiments/worm/H_ASH/`. Each mechanism is independently switchable; the adapter preserves/repairs existing Cook currents and records its added or replaced current.
 
 ## Separate historical/project models
 

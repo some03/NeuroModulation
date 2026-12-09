@@ -4,13 +4,36 @@
   "category": "project_authored_additional_module",
   "species": "Caenorhabditis elegans-inspired 279-neuron Cook/PPC model",
   "source": "Project-derived adapter; no single formal paper attribution",
-  "inputs": {"q": "dimensionless relative local field intensity in [0,1]", "head_position": "Cook/PPC native body coordinates for Julia field callback"},
-  "states": {"b": "first-order adaptation state, dimensionless"},
-  "outputs": {"I_sens": "effective external current added to ASHL/R, pA per cell"},
-  "targets": ["ASHL", "ASHR"],
+  "inputs": {
+    "q": "dimensionless relative local field intensity in [0,1]",
+    "head_position": "Cook/PPC native body coordinates for Julia field callback"
+  },
+  "states": {
+    "b": "first-order adaptation state, dimensionless"
+  },
+  "outputs": {
+    "I_sens": "effective external current added to ASHL/R, pA per cell"
+  },
+  "targets": [
+    "ASHL",
+    "ASHR"
+  ],
   "units_and_calibration": "gain=5 pA/cell, tau=2 s, alpha=0.5; engineering proxies, not calibrated receptor measurements",
   "time_space": "updated each 10 ms Cook/PPC coupling step; local field evaluated at live head position",
   "connection": "current body state -> local field q -> adaptation/current -> Cook external input; no direct reversal/turn controller in this module",
-  "assumptions": ["smooth logistic boundary field", "native-coordinate width and boundary", "relative q-to-ASH scaling", "forward-Euler adaptation"],
-  "verification": {"historical_WN02_WN03_connection": "preserved in results/W-N02 and results/W-N03", "relocated_python_import": "verified", "relocated_Julia_runtime": "not_run; Julia executable unavailable", "avoidance": "not_observed in existing W-N03 outputs"}
+  "assumptions": [
+    "smooth logistic boundary field",
+    "native-coordinate width and boundary",
+    "relative q-to-ASH scaling",
+    "forward-Euler adaptation"
+  ],
+  "verification": {
+    "historical_WN02_WN03_connection": "preserved in results/W-N02 and results/W-N03",
+    "relocated_python_import": "verified",
+    "relocated_Julia_runtime": "not_run; Julia executable unavailable",
+    "avoidance": "not_observed in existing W-N03 outputs"
+  },
+  "ppc_integration_entrypoints": [
+    "src/ppc_sensory_step.jl"
+  ]
 }

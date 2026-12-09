@@ -98,9 +98,19 @@ def main() -> None:
     ap.add_argument("--protocol-start-s", type=float, default=4.0)
     ap.add_argument("--direct-stimulus-profile", default=None,
                     help="apply a named, source-annotated direct neural stimulus profile")
+    ap.add_argument("--direct-stimulus-json", default=None,
+                    help="apply a JSON direct-current stimulus with targets, intervals_s, and current_pA")
     ap.add_argument("--riv-side", choices=("bilateral", "left", "right"), default="bilateral",
                     help="derived RIV pulse laterality; applies only to protocol=riv_turn")
     ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
+    ap.add_argument("--salt-experience-mM", type=float, default=None,
+                    help="enable ASER salt-context hypothesis after conditioning at this NaCl concentration")
+    ap.add_argument("--salt-concentration-contrast-scale", type=float, default=1.0,
+                    help="diagnostic multiplier on field concentration deviation around the 50 mM reference")
+    ap.add_argument("--salt-history-off", action="store_true",
+                    help="diagnostic control: keep live salt sensing but freeze context state to zero")
+    ap.add_argument("--salt-extended-modules", action="store_true",
+                    help="enable Vidal-Saez DAG/PKC/UNC64, Hironaka ASER-AIY, and Matsumoto phase-gated SMBD proxies")
     ap.add_argument("--sensory-adapter", choices=("native", "odor_module"), default="native")
     ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default="include")
     ap.add_argument("--m1-glr-adapter", action="store_true",
@@ -109,6 +119,8 @@ def main() -> None:
                     help="replace existing ASH->AVA Cook edge with a source-informed GLR-1/2 receptor-state proxy")
     ap.add_argument("--m3-saa-smd-adapter", action="store_true",
                     help="enable source-informed SAA-imbalance to SMD-current hypothesis adapter")
+    ap.add_argument("--reversal-module-set", default="",
+                    help="comma-separated candidate modules: avr14,twk40,nmr1,rim_state")
     ap.add_argument("--florman-escape-adapter", action="store_true",
                     help="enable derived RIM tyramine/FLP-18 AVB and muscle proxies from Florman et al. 2022")
     ap.add_argument("--tanimoto-temporal-odor-adapter", action="store_true",
@@ -132,10 +144,19 @@ def main() -> None:
     ap.add_argument("--field-boundary-native", type=float, default=0.0)
     ap.add_argument("--field-normal-x", type=float, default=-1.0)
     ap.add_argument("--field-normal-y", type=float, default=0.0)
+    ap.add_argument("--field-boundaries-json", default=None,
+                    help="JSON array of [normal_x, normal_y, boundary_native, width_native] entries; q is the maximum across boundaries")
+    ap.add_argument("--field-schedule-json", default=None,
+                    help="JSON array of [time_s, concentration_contrast_scale] field keyframes, linearly interpolated")
+    ap.add_argument("--field-schedules-json", default=None,
+                    help="JSON array of per-boundary keyframe arrays [{time,scale}, ...]")
     ap.add_argument("--rtol-nv", type=float, default=5e-6)
     ap.add_argument("--atol-nv", type=float, default=1e-3)
     ap.add_argument("--rtol-body", type=float, default=2.5e-6)
     ap.add_argument("--atol-body", type=float, default=1e-3)
+    ap.add_argument("--solver-backend", choices=("cpu", "gpu"), default="cpu",
+                    help="use the official CPU stiff solver or the experimental CUDA neural solver")
+    ap.add_argument("--gpu-vth-policy", choices=("base", "frozen"), default="base", help="GPU Vth baseline or frozen added mechanism equilibrium")
     ap.add_argument("--out", default="results/locomotion08_4/official_cook_baseline/cli_run")
     args = ap.parse_args()
     if not np.isfinite(args.sensory_current_scale) or args.sensory_current_scale < 0:
@@ -150,9 +171,6 @@ def main() -> None:
         raise ValueError("AWB current scaling requires --tanimoto-temporal-odor-adapter")
     if args.cheng_awb_intensity_adapter and args.tanimoto_temporal_odor_adapter:
         raise ValueError("use one AWB transduction/history adapter per run to prevent double counting")
-    if args.m1_glr_adapter and args.mellem_ash_ava_adapter:
-        raise ValueError("M1 and Mellem adapters share a replacement engine; run them as separate conditions")
-
     launched_source_hashes = {
         "runner": sha256(Path(__file__).resolve()),
         "ppc": sha256(WORM_ROOT / "vendor/modWorm/proprioception_simulation.py"),
@@ -225,6 +243,43 @@ def main() -> None:
         direct_stimulus_manifest["resolved_target_indices_zero_based"] = {
             name: neuron_indices[name] for name in sorted({name for e in profile["events"] for name in e["targets"]})
         }
+    if args.direct_stimulus_json:
+        if args.direct_stimulus_profile:
+            raise ValueError("choose either a direct stimulus profile or direct stimulus JSON")
+        direct = json.loads(Path(args.direct_stimulus_json).read_text(encoding="utf-8"))
+        neuron_indices = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
+        events = direct.get("events") or [direct]
+        applied_events = []
+        for event in events:
+            targets = event.get("targets", [])
+            intervals = event.get("intervals_s", [])
+            if not targets or not intervals:
+                raise ValueError("each direct stimulus event needs targets and intervals_s")
+            resolved = {}
+            for target in targets:
+                name = target.get("cell")
+                if name not in neuron_indices:
+                    raise ValueError(f"unknown direct-stimulation cell: {name}")
+                resolved[name] = float(target.get("current_pA", target.get("peak_pA", 0.0)))
+                if not np.isfinite(resolved[name]):
+                    raise ValueError(f"invalid direct-stimulation current: {name}")
+            applied_intervals = []
+            for interval in intervals:
+                if not isinstance(interval, (list, tuple)) or len(interval) != 2:
+                    raise ValueError(f"invalid stimulus interval: {interval}")
+                start_s, stop_s = map(float, interval)
+                start_i, stop_i = round(start_s / dt), round(stop_s / dt)
+                if start_i < 0 or stop_i > nsteps or stop_i <= start_i:
+                    raise ValueError(f"direct stimulus interval outside run: {interval}")
+                for name, current in resolved.items():
+                    stim[start_i:stop_i, neuron_indices[name]] += current
+                applied_intervals.append([start_i * dt, stop_i * dt])
+            applied_events.append({"id": event.get("id"), "targets": sorted(resolved),
+                                   "currents_pA": resolved, "intervals_s": applied_intervals,
+                                   "source": event.get("source")})
+        direct_stimulus_manifest = {"id": direct.get("id"), "name": direct.get("name"),
+                                    "kind": direct.get("kind"), "events": applied_events,
+                                    "application": "sample-aligned rectangular currents injected into Cook external-input matrix"}
     protocol_window = None
     sensory_q = np.zeros(nsteps, dtype=float)
     sensory_adaptation = np.zeros(nsteps, dtype=float)
@@ -396,77 +451,9 @@ def main() -> None:
     nn.network_Chemical = n_inter.init_network_Chemical(
         conn_map=conn_syn, conductance_map=np.ones((279, 279)) * 0.1,
         polarity_map=n_params.CE.ei_map, active_mask=np.ones(279, dtype=bool))
-    m1_edges = []
-    if args.m1_glr_adapter:
-        neuron_names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
-        for source in ("ASHL", "ASHR"):
-            for target in ("AIBL", "AIBR"):
-                si, ti = neuron_names[source], neuron_names[target]
-                if nn.network_Chemical[0, ti, si] != 0:
-                    m1_edges.append((source, target, si, ti))
-        if not m1_edges:
-            raise RuntimeError("M1 enabled but the Cook chemical matrix has no ASH->AIB edge")
-        nn.m1_adapter = {"enabled": True,
-                         "source_indices": [edge[2] for edge in m1_edges],
-                         "target_indices": [edge[3] for edge in m1_edges],
-                         "glr1_tau_s": 0.15, "glr5_tau_s": 1.5,
-                         "glr1_weight": 0.7, "glr5_weight": 0.3}
-    neuron_names = {n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]}
-    if args.mellem_ash_ava_adapter:
-        from module.worm.Mellem_2002_ASH_AVA_Glutamatergic.src.ash_ava_adapter import (
-            cook_adapter_spec,
-        )
-        edges = []
-        for source in ("ASHL", "ASHR"):
-            for target in ("AVAL", "AVAR"):
-                si, ti = neuron_names[source], neuron_names[target]
-                if nn.network_Chemical[0, ti, si] != 0:
-                    edges.append((source, target, si, ti))
-        if not edges:
-            raise RuntimeError("Mellem adapter enabled but no Cook ASH->AVA edge exists")
-        # Reuse the existing single-edge receptor replacement engine.  Only the
-        # fast GLR-1/2-like state is active; the source gives receptor dependence
-        # but not a kinetic parameterization, so tau is explicitly assumed.
-        nn.m1_adapter = cook_adapter_spec(
-            [edge[2] for edge in edges], [edge[3] for edge in edges])
-        nn.mellem_adapter = {"enabled": True, "edges": [[e[0], e[1]] for e in edges]}
-    if args.m3_saa_smd_adapter:
-        cell_groups = {
-            "saa_dorsal_indices": ("SAADL", "SAADR"),
-            "saa_ventral_indices": ("SAAVL", "SAAVR"),
-            "smd_dorsal_indices": ("SMDDL", "SMDDR"),
-            "smd_ventral_indices": ("SMDVL", "SMDVR"),
-        }
-        nn.m3_adapter = {"enabled": True, "gain_pA": 5.0,
-                         **{key: [neuron_names[name] for name in pair] for key, pair in cell_groups.items()}}
-    if args.florman_escape_adapter:
-        nn.florman_adapter = {"enabled": True,
-            "rim_indices": [neuron_names["RIML"], neuron_names["RIMR"]],
-            "ava_indices": [neuron_names["AVAL"], neuron_names["AVAR"]],
-            "avb_indices": [neuron_names["AVBL"], neuron_names["AVBR"]],
-            "tyramine_tau_s": 0.5, "flp18_tau_s": 2.0,
-            "avb_current_gain_pA": 5.0, "muscle_force_gain": 0.2}
-    if args.tanimoto_temporal_odor_adapter:
-        if args.field_mode != "smooth_boundary" or args.sensory_adapter != "odor_module":
-            raise ValueError("the temporal odor adapter requires the live smooth-boundary odor sensory frontend")
-        nn.tanimoto_temporal_odor_adapter = {
-            "enabled": True,
-            "awb_indices": [neuron_names["AWBL"], neuron_names["AWBR"]],
-            "tau_s": 25.0,
-            "gain_pA": 5.0,
-            "q_span": 1.0,
-            "current_scale": args.tanimoto_awb_current_scale,
-            "component_path": str((PROJECT_ROOT / "module/worm/Tanimoto_2017_Temporal_Odor_Avoidance/src/temporal_odor_response.jl").resolve()),
-        }
-    if args.cheng_awb_intensity_adapter:
-        nn.cheng_awb_intensity_adapter = {
-            "enabled": True,
-            "awb_indices": [neuron_names["AWBL"], neuron_names["AWBR"]],
-            "gain_pA": 5.0,
-            "q_midpoint": 0.5,
-            "slope_per_q": 12.0,
-            "component_path": str((PROJECT_ROOT / "module/worm/Cheng_2021_AWB_Intensity_Transduction/src/awb_intensity_response.jl").resolve()),
-        }
+    from module.worm.PPC_Extension_Bridge.src.configure import configure_extensions
+    (m1_edges, neuron_names, reversal_modules, reversal_module_edges, nmr1_edges,
+     mellem_edges, replacement_edges) = configure_extensions(args, nn, VENDOR_ROOT, PROJECT_ROOT)
     n_inter.init_vth_Linear(nn)
     mb.fluid_Viscosity = 0.001
 
@@ -493,6 +480,87 @@ def main() -> None:
                          "width_native": args.field_width_native,
                          "coordinate_units": "Cook/PPC native body coordinates",
                          "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)"}
+        parsed_boundaries = []
+        if args.field_boundaries_json:
+            boundaries = json.loads(args.field_boundaries_json)
+            if not isinstance(boundaries, list) or not boundaries:
+                raise ValueError("field boundaries must be a non-empty JSON list")
+            parsed_boundaries = []
+            for entry in boundaries:
+                if not isinstance(entry, list) or len(entry) != 4:
+                    raise ValueError("each field boundary must be [normal_x, normal_y, boundary_native, width_native]")
+                bx, by, bb, bw = map(float, entry)
+                if not all(np.isfinite(v) for v in (bx, by, bb, bw)) or abs(np.hypot(bx, by) - 1.0) > 1e-9 or bw <= 0:
+                    raise ValueError(f"invalid field boundary: {entry}")
+                parsed_boundaries.append([bx, by, bb, bw])
+            sensory_field["boundaries_native"] = parsed_boundaries
+            sensory_field["q_definition"] = "maximum of logistic fields across configured parallel-or-oriented boundaries"
+        if args.field_schedule_json:
+            schedule = json.loads(args.field_schedule_json)
+            if not isinstance(schedule, list) or not schedule:
+                raise ValueError("field schedule must be a non-empty JSON list")
+            parsed_schedule = []
+            for entry in schedule:
+                if not isinstance(entry, list) or len(entry) != 2:
+                    raise ValueError("each field schedule keyframe must be [time_s, concentration_contrast_scale]")
+                at, scale = map(float, entry)
+                if not np.isfinite(at) or not np.isfinite(scale) or at < 0 or at > duration or scale < 0 or (parsed_schedule and at <= parsed_schedule[-1][0]):
+                    raise ValueError(f"invalid or unsorted field schedule keyframe: {entry}")
+                parsed_schedule.append([at, scale])
+            if abs(parsed_schedule[0][0]) > 1e-9:
+                raise ValueError("the first field schedule keyframe must start at 0 seconds")
+            sensory_field["schedule"] = parsed_schedule
+            sensory_field["q_schedule_definition"] = "q(t,x,y)=clamp(0.5+scale(t)*(spatial_q(x,y)-0.5),0,1); linear interpolation between keyframes; hold last value after final keyframe"
+        if args.field_schedules_json:
+            schedules = json.loads(args.field_schedules_json)
+            if not isinstance(schedules, list) or not parsed_boundaries or len(schedules) != len(parsed_boundaries):
+                raise ValueError("field schedules must contain one schedule per field boundary")
+            parsed_schedules = []
+            for schedule in schedules:
+                if not isinstance(schedule, list) or not schedule:
+                    raise ValueError("each field boundary requires a non-empty schedule")
+                parsed = []
+                for entry in schedule:
+                    if not isinstance(entry, dict) or not {"time", "scale"}.issubset(entry):
+                        raise ValueError("each field keyframe must contain time and scale")
+                    at, scale = float(entry["time"]), float(entry["scale"])
+                    if not np.isfinite(at) or not np.isfinite(scale) or at < 0 or at > duration or scale < 0 or (parsed and at <= parsed[-1][0]):
+                        raise ValueError(f"invalid or unsorted field schedule keyframe: {entry}")
+                    parsed.append([at, scale])
+                parsed_schedules.append(parsed)
+            sensory_field["boundary_schedules"] = parsed_schedules
+            sensory_field["q_schedule_definition"] = "each boundary has an independent concentration contrast scale; each schedule is linearly interpolated and holds its last value"
+        if args.salt_experience_mM is not None:
+            names.update({n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]})
+            sensory_field["salt_context"] = {
+                "experienced_mM": args.salt_experience_mM,
+                "history_enabled": not args.salt_history_off,
+                "aib_indices": [names["AIBL"], names["AIBR"]],
+                "initial_test_mM": 50.0, "baseline_mM": 50.0, "range_mM": 150.0,
+                "tau_s": 30.0, "release_gain": 0.25, "receptor_gain_pA": 5.0,
+                "exc_inhib_ratio": 0.5,
+                "concentration_contrast_scale": args.salt_concentration_contrast_scale,
+                "component_path": str((PROJECT_ROOT / "module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl").resolve()),
+                "vidal_step_path": str((PROJECT_ROOT / "module/worm/Vidal_Saez_2024_Multiscale_Salt/src/step.jl").resolve()),
+                "hironaka_step_path": str((PROJECT_ROOT / "module/worm/Hironaka_Sumi_2025_ASER_AIY/src/step.jl").resolve()),
+                "matsumoto_step_path": str((PROJECT_ROOT / "module/worm/Matsumoto_2024_SMBD_Phase_Integration/src/step.jl").resolve()),
+                "extended_modules": args.salt_extended_modules,
+                "aiy_index": names["AIYR"], "smbd_indices": [names["SMBDL"], names["SMBDR"]],
+            }
+            if args.salt_extended_modules:
+                sensory_field["salt_context"].update({
+                    "extension_derivative_scale": 5.0, "dag_tau_s": 0.5, "dag_pkc_gain": 1.0,
+                    "pkc_tau_s": 2.0, "pkc_width_mM": 20.0, "unc64_tau_s": 2.0,
+                    "unc64_gain": 0.2, "aiy_gain_pA": 5.0, "aiy_reference": 0.5,
+                    "smbd_gain_pA": 0.05,
+                    "extended_module_ids": [
+                        "vidal_saez_2024_multiscale_salt",
+                        "hironaka_sumi_2025_aser_aiy",
+                        "matsumoto_2024_smbd_phase_integration",
+                    ],
+                })
+                # Replace the existing ASER->AIYR Cook chemical edge before applying Hironaka-style decoding.
+                nn.network_Chemical[0, names["AIYR"], names["ASER"]] = 0.0
         if sensory_replay is not None:
             sensory_field["replay_current_pA"] = sensory_replay["current"]
             sensory_field["replay_q"] = sensory_replay["q"]
@@ -533,7 +601,9 @@ def main() -> None:
                                                        for src, dst in sensory_field["pathway_chemical_edges"]]
     sol = ppc.run_network_julia(
         nn, mb, stim, rtol_nv=args.rtol_nv, atol_nv=args.atol_nv,
-        rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field)
+        rtol_mb=args.rtol_body, atol_mb=args.atol_body, sensory_field=sensory_field,
+        solver_backend=args.solver_backend, gpu_vth_policy=args.gpu_vth_policy)
+    solver_metadata = {str(k): str(v) for k, v in sol["solver_metadata"].items()}
     voltage = np.asarray(sol["v_solution"])
     gate = np.asarray(sol["s_solution"])
     threshold = np.asarray(sol["v_threshold"])
@@ -611,6 +681,9 @@ def main() -> None:
     np.savez_compressed(
         out_npz, time_s=np.arange(nsteps) * dt, voltage_mV=voltage,
         synaptic_gate=gate, threshold_mV=threshold, input_current_pA=stim,
+        feedback_voltage_mV=np.asarray(sol["feedback_voltage_mV"]),
+        electrical_conductance_nS=np.asarray(nn.network_Electrical),
+        chemical_parameters=np.asarray(nn.network_Chemical),
         muscle_input_native=muscle_input, calcium_proxy_native=calcium_proxy,
         muscle_activity_native=activity, muscle_force_native=force,
         phi_rad=phi, curvature_native_inverse_length=curvature,
@@ -636,7 +709,22 @@ def main() -> None:
         cheng_awb_current_pA=np.asarray(sol["cheng_awb_current_pA"]),
         florman_tyramine_state=np.asarray(sol["florman_tyramine"]),
         florman_flp18_state=np.asarray(sol["florman_flp18"]),
-        florman_avb_current_pA=np.asarray(sol["florman_avb_current_pA"]))
+        florman_avb_current_pA=np.asarray(sol["florman_avb_current_pA"]),
+        reversal_avr14_state=np.asarray(sol["reversal_avr14_state"]),
+        reversal_nmr1_state=np.asarray(sol["reversal_nmr1_state"]),
+        reversal_rim_state=np.asarray(sol["reversal_rim_state"]),
+        reversal_external_current_pA=np.asarray(sol["reversal_external_current_pA"]),
+        reversal_avr14_edge_current_pA=np.asarray(sol["reversal_avr14_edge_current_pA"]),
+        reversal_nmr1_edge_current_pA=np.asarray(sol["reversal_nmr1_edge_current_pA"]),
+        salt_nacl_mM=np.asarray(sol["salt_nacl_mM"]),
+        salt_context_state=np.asarray(sol["salt_context_state"]),
+        salt_aser_release=np.asarray(sol["salt_aser_release"]),
+        salt_aib_current_pA=np.asarray(sol["salt_aib_current_pA"]),
+        salt_dag_state=np.asarray(sol["salt_dag_state"]),
+        salt_pkc_state=np.asarray(sol["salt_pkc_state"]),
+        salt_unc64_state=np.asarray(sol["salt_unc64_state"]),
+        salt_aiy_current_pA=np.asarray(sol["salt_aiy_current_pA"]),
+        salt_smbd_current_pA=np.asarray(sol["salt_smbd_current_pA"]))
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
         "profile_class": "official_components_composed_profile",
@@ -654,6 +742,7 @@ def main() -> None:
             bool(direct_stimulus_manifest) or
             args.tanimoto_temporal_odor_adapter or
             args.cheng_awb_intensity_adapter or
+            args.m1_glr_adapter or args.mellem_ash_ava_adapter or bool(reversal_modules) or
             (sensory_replay is not None) or
             (args.input != "no_input" and duration < original_duration)),
         "condition_derivation": {
@@ -665,6 +754,9 @@ def main() -> None:
             "pathway_current_recording": bool(args.record_sensory_pathway_currents),
             "derived_temporal_odor_module": bool(args.tanimoto_temporal_odor_adapter),
             "derived_cheng_awb_intensity_module": bool(args.cheng_awb_intensity_adapter),
+            "derived_m1_glr_adapter": bool(args.m1_glr_adapter),
+            "derived_mellem_ash_ava_adapter": bool(args.mellem_ash_ava_adapter),
+            "derived_reversal_modules": sorted(reversal_modules),
             "saved_sensory_current_offline_replay": sensory_replay is not None,
             "direct_stimulus_profile": args.direct_stimulus_profile,
             "official_full_condition_reproduction": False if (args.sensory_current_scale != 1.0 or direct_stimulus_manifest or sensory_replay is not None or args.tanimoto_temporal_odor_adapter or args.cheng_awb_intensity_adapter or (args.input != "no_input" and duration < original_duration)) else None,
@@ -710,7 +802,8 @@ def main() -> None:
         "mellem_ash_ava_adapter": {
             "enabled": bool(args.mellem_ash_ava_adapter),
             "source": "Mellem et al. 2002 / Piggott et al. 2011, ASH-AVA glutamatergic transmission and GLR-1/GLR-2-dependent AVA currents",
-            "targets": [[e[0], e[1]] for e in edges] if args.mellem_ash_ava_adapter else [],
+            "targets": [[e[0], e[1]] for e in mellem_edges],
+            "edge_current_column_order": [[e[0], e[1]] for e in mellem_edges],
             "action": "replace each existing ASH->AVA Cook edge once with a first-order fast receptor-open state that follows the ASH gate linearly; retained Cook conductance; 0 mV reversal",
             "assumptions": ["ASH gate is a glutamate-release proxy", "linear receptor occupancy and 0.15 s receptor-state tau are not specified by the cited experiments", "GLR-1/2 receptor state is represented by one normalized proxy", "not calibrated to W-N03 material"],
             "source_scope": "nose touch / optogenetic ASH activation, not the current W-N03 material",
@@ -725,6 +818,27 @@ def main() -> None:
             "reversal_mV": 0.0,
             "derived_assumptions": ["normalized activation curves", "time constants", "channel mixture weights"],
             "source_scope": "Zou et al. 2018 quinine input in ASH and GLR-1/GLR-5 in AIB; not calibrated to W-N03 odor"},
+        "receptor_edge_models": [{
+            "source": entry["edge"][0], "target": entry["edge"][1], "model": entry["model"],
+            "glr1_tau_s": entry["glr1_tau_s"], "glr5_tau_s": entry["glr5_tau_s"],
+            "glr1_weight": entry["glr1_weight"], "glr5_weight": entry["glr5_weight"],
+            "glr1_mode_code": entry["glr1_mode"],
+        } for entry in replacement_edges],
+        "reversal_module_adapter": ({
+            "enabled_modules": sorted(reversal_modules),
+            "avr14": {"source_edges": [[e[0], e[1]] for e in reversal_module_edges],
+                       "action": "replace native Cook AIB->RIM chemical current with first-order AVR-14-like inhibitory current",
+                       "tau_s": 0.15, "chloride_reversal_mV": -60.0,
+                       "assumption": "ECl and receptor kinetics are implementation hypotheses; nose-touch AIB/RIM evidence is not W-N03 validation"},
+            "twk40": {"targets": ["AVAL", "AVAR"], "added_leak_nS": 0.1, "E_K_mV": -70.0,
+                       "assumption": "Cook leak increment and E_K are illustrative, not measured TWK-40 parameters"},
+            "nmr1": {"replaced_edge_fraction": 0.25,
+                      "edges": [[e[0], e[1]] for e in nmr1_edges],
+                      "tau_on_s": 0.15, "tau_off_s": 2.0,
+                      "assumption": "slow component fraction and kinetics are illustrative; replaces part of native AVA excitation, not a fitted NMR-1 current"},
+            "rim_state": {"targets": ["AVBL", "AVBR"], "state_tau_s": 0.5, "hyperpolarizing_current_pA": 5.0,
+                           "assumption": "RIM gate-to-tyramine proxy and current scale are illustrative; Cook gap coupling remains intact"},
+        } if reversal_modules else None),
         "m3_saa_smd_adapter": {"enabled": bool(args.m3_saa_smd_adapter),
             "component_source_sha256": sha256(PROJECT_ROOT / "module/worm/Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning/src/sequence_observer.py"),
             "input_cells": ["SAADL", "SAADR", "SAAVL", "SAAVR"],
@@ -760,11 +874,27 @@ def main() -> None:
         "effective_input_sha256": hashlib.sha256(np.asarray(stim, dtype="<f8").tobytes()).hexdigest(),
         "initial_state_sha256": initial_state_hash.hexdigest(),
         "environment_field": environment_field_manifest,
+        "salt_context": (None if not sensory_field or "salt_context" not in sensory_field else {
+            **sensory_field["salt_context"],
+            "conditioned_state_initial": float(nn.salt_conditioned_state),
+            "test_state_initial": float(nn.salt_context_state[0]),
+            "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
+            "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
+            "threshold_policy": args.sensory_threshold_mode,
+            "extended_modules_enabled": args.salt_extended_modules,
+            "extended_module_assumptions": ("Vidal DAG/PKC/UNC64 proxy; Hironaka ASER-AIYR replaces native Cook edge with bilateral/AIYR signed current proxy; Matsumoto NaCl-downstep x sin(head angle) SMBD current proxy" if args.salt_extended_modules else None),
+        }),
         "environment_sampling_position": (("fixed saved q/current replay; no online body-to-field feedback" if sensory_replay is not None else "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step") if dynamic_sensory else None),
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
-        "dt_s": dt, "seed": args.seed, "solver": "official CVODE_BDF neural + official Tsit5 body with PPC loop",
+        "dt_s": dt, "seed": args.seed,
+        "solver": ("GPU CUDA Tsit5 neural + CPU Tsit5 body with PPC loop" if args.solver_backend == "gpu"
+                   else "official CVODE_BDF neural + official Tsit5 body with PPC loop"),
+        "solver_backend_requested": args.solver_backend,
+        "gpu_vth_policy": args.gpu_vth_policy if args.solver_backend == "gpu" else None,
+        "solver_backend_scope": "neural ODE on CUDA; body ODE and 10 ms PPC coupling remain CPU" if args.solver_backend == "gpu" else "CPU",
+        "solver_metadata": solver_metadata,
         "rtol_nv": args.rtol_nv, "atol_nv": args.atol_nv,
         "rtol_body": args.rtol_body, "atol_body": args.atol_body,
         "official_notebook_settings": {"Cook_adjustments": True, "chemical_and_gap_nS_per_weight": 0.1,

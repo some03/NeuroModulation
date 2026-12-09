@@ -1,0 +1,38 @@
+{
+  "module_id": "hiroki_2022_salt_context_decoding",
+  "version": "0.1.0",
+  "status": "source-informed reduced hypothesis; not a parameter-fitted reproduction",
+  "source": "Hiroki et al., Nature Communications (2022), DOI 10.1038/s41467-022-30279-7",
+  "targets": [
+    "ASER",
+    "AIB"
+  ],
+  "inputs": [
+    "NaCl concentration (mM)",
+    "conditioned concentration (mM)",
+    "elapsed time (s)"
+  ],
+  "states": [
+    "context_state (dimensionless)"
+  ],
+  "outputs": [
+    "relative ASER glutamate release proxy",
+    "bilateral AIB current proxy (pA)"
+  ],
+  "assumptions": [
+    "0-150 mM field map from normalized q",
+    "50 mM reference",
+    "300 s conditioning",
+    "tau 30 s",
+    "release/current gains",
+    "bilateral Cook ASER-to-AIB integration proxy"
+  ],
+  "equations_file": "src/salt_context.jl",
+  "source_url": "https://doi.org/10.1038/s41467-022-30279-7",
+  "implementation_scope": "Base hypothesis: experience-dependent ASER release proxy and AIB decoding. The running model uses a dimensionless context state, a relative release value, and signed AIB current; these scales are integration assumptions.",
+  "connected_by": "module/worm/Project_2026_Odor_Sensory_Adapter/src/ppc_sensory_step.jl",
+  "condition_sets": [
+    "condition/worm/H_ASER/conditions/all_modules/"
+  ],
+  "result_reference": "results/塩経験多階層機構の入力倍率比較/"
+}

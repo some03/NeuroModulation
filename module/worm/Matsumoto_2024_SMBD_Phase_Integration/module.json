@@ -1,0 +1,26 @@
+{
+  "module_id": "matsumoto_2024_smbd_phase_integration",
+  "source": "Matsumoto et al. 2024, PNAS 121:e2310735121, DOI 10.1073/pnas.2310735121",
+  "implementation": "reduced Cook/PPC proxy; parameter scales are assumptions",
+  "scope": "SMBD NaCl-decrease response depends on head-bending phase; implementation uses sin(head angle) phase proxy and assumed pA mapping.",
+  "connected_by": "module/worm/Project_2026_Odor_Sensory_Adapter/src/ppc_sensory_step.jl",
+  "source_url": "https://doi.org/10.1073/pnas.2310735121",
+  "implementation_scope": "Extension proxy: NaCl down-steps produce an SMBD current gated by positive sin(head bend angle). The phase and pA mapping are assumptions.",
+  "status": "source-informed reduced hypothesis; not a parameter-fitted reproduction",
+  "condition_sets": [
+    "condition/worm/H_ASER/conditions/all_modules/"
+  ],
+  "result_reference": "results/塩経験多階層機構の入力倍率比較/",
+  "targets": [
+    "SMBDL",
+    "SMBDR"
+  ],
+  "inputs": [
+    "NaCl down-step proxy",
+    "head-bend angle"
+  ],
+  "states": [],
+  "outputs": [
+    "phase-gated SMBD current proxy"
+  ]
+}

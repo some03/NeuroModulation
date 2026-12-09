@@ -1,0 +1,19 @@
+{
+  "module_id": "ava_twk40_leak_hypothesis",
+  "version": "0.1.0",
+  "source": "Meng et al. 2024, Science Advances 10:eadk1997, doi:10.1126/sciadv.adk1997",
+  "source_scope": "AVA TWK-40 leak affects AVA voltage/excitability and locomotor-state dynamics.",
+  "input": "AVA membrane voltage",
+  "state": "none; instantaneous ohmic current",
+  "output": "additional AVA leak current",
+  "units": "0.1 nS and EK=-70 mV are illustrative assumptions",
+  "connection": "Optional PPC current added to AVA external drive; native equations preserved.",
+  "assumptions": [
+    "conductance",
+    "potassium reversal",
+    "transfer to Cook membrane model"
+  ],
+  "status": "hypothesis adapter; behavior not validated",
+  "implementation_entrypoint": "src/ppc_current.jl",
+  "integration_note": "PPC adapter applies the existing 10 ms current correction; Vth policy and CPU/GPU hooks remain in the base PPC integrator."
+}

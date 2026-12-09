@@ -1,0 +1,32 @@
+{
+  "module_id": "cuda_cook_neural_ode_solver",
+  "version": "0.1.0",
+  "category": "solver_backend",
+  "purpose": "Optional CUDA.jl adaptive ODE backend for the 279-cell Cook neural state in the existing PPC loop.",
+  "implementation": {
+    "entrypoint": "fundamental/worm/run.sh --solver-backend gpu",
+    "runtime": "CUDA.jl 6.5.1",
+    "integrator": "OrdinaryDiffEq Tsit5 adaptive GPU-array integration, synchronized to each 10 ms PPC interval",
+    "source_files": [
+      "fundamental/worm/run_baseline.py",
+      "fundamental/worm/vendor/modWorm/proprioception_simulation.py",
+      "fundamental/worm/vendor/modWorm/predefined_classes_nv.py",
+      "fundamental/worm/vendor/modWorm/network_interactions.py"
+    ]
+  },
+  "equations": "Preserves the existing Cook leak, electrical, chemical, gate and input-dependent threshold equations. External drive and proprioceptive feedback are composed by the existing host PPC callback and uploaded at each coupling boundary.",
+  "scope": {
+    "cuda": "neural ODE state and dense connectome current evaluation",
+    "cpu": "PPC coupling callback, sensory/adapter updates, muscle readout and body ODE (Tsit5)",
+    "changed_physiology": false,
+    "official_solver_equivalence": false
+  },
+  "activation": "Explicit opt-in via --solver-backend gpu; default remains official CPU CVODE_BDF + CPU Tsit5.",
+  "verification_status": "pending GPU allocation and matched short-run comparison",
+  "limitations": [
+    "Tsit5 is an explicit adaptive method replacing stiff CVODE_BDF on the GPU path; numerical and performance comparison is required before routine use.",
+    "Only the neural ODE is GPU-resident; the complete coupled Cook/PPC model is a hybrid CPU/GPU solver.",
+    "CUDA.jl is added to the existing Julia project; no Python GPU package or model coefficient is changed."
+  ],
+  "frozen_vth_entrypoint": "src/frozen_vth.jl"
+}

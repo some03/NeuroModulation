@@ -1,0 +1,20 @@
+{
+  "module_id": "nmr1_ava_slow_current_hypothesis",
+  "version": "0.1.0",
+  "source": "Brockie et al. 2001, Neuron 31:617-630, PMID:11545720",
+  "source_scope": "NMR-1-dependent slow NMDA-activated current in AVA; reversal frequency phenotype.",
+  "input": "existing Cook excitatory chemical edges terminating on AVA",
+  "state": "low-pass presynaptic gate proxy",
+  "output": "slow component blended into the existing edge current",
+  "units": "fraction 0.25, tau_on=0.15 s, tau_off=2 s are implementation assumptions",
+  "connection": "Optional PPC correction replaces 25% of each selected fast Cook edge with its slow proxy; no duplicate edge.",
+  "assumptions": [
+    "selected Cook inputs are glutamatergic NMR-1 inputs",
+    "component fraction",
+    "kinetics",
+    "source stimulation context transfers to sensory input"
+  ],
+  "status": "hypothesis adapter; behavior not validated",
+  "implementation_entrypoint": "src/ppc_current.jl",
+  "integration_note": "PPC adapter applies the existing 10 ms current correction; Vth policy and CPU/GPU hooks remain in the base PPC integrator."
+}

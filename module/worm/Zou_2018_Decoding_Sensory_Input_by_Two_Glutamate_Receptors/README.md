@@ -7,6 +7,6 @@ The paper reports distinct roles in AIB under ASH/quinine conditions: GLR-1 is r
 - Input: normalized ASH glutamate-release proxy in `[0,1]`.
 - State/output: fast GLR-1 occupancy; slow GLR-5 occupancy and intracellular calcium proxy.
 - Target: added AIB proxy state only. No Cook/PPC input or behavior controller is connected.
-- Verification: run `.venv/bin/python fundamental/worm/run_08_6_diagnostics.py` from the repository root; the common 08-6 runner executes the component and records low/high stimulus responses.
+- Verification: run `.venv/bin/python experiments/worm/_historical/run_08_6_diagnostics.py` from the repository root; the common 08-6 runner executes the component and records low/high stimulus responses.
 
 Quinine is the demonstrated stimulus context. Do not generalize this component to octanol/odor avoidance without a separate hypothesis and test. GLR-1/GLR-5 mechanisms do not establish that either receptor is necessary for W-N03.

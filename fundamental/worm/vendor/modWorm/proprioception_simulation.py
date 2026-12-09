@@ -201,7 +201,7 @@ def run_network_julia_ensemble(NN_nv_ens, NN_mb_ens, input_mat_ens, extv_mat_ens
 
 def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = False, maxiters_mb = 1e6, verbose_period = False, 
                       rtol_nv = 5e-6, atol_nv = 1e-3, rtol_mb = 2.5e-6, atol_mb = 1e-3,
-                      sensory_field = None, solver_backend = "cpu"):
+                      sensory_field = None, solver_backend = "cpu", gpu_vth_policy = "base"):
 
     NN_nv.forward_Network()
     NN_nv.compute_Vth()
@@ -223,88 +223,13 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
     if solver_backend not in ("cpu", "gpu"):
         raise ValueError(f"unknown solver backend: {solver_backend}")
     vars_NN_nv["solver_backend"] = solver_backend
+    if gpu_vth_policy not in ("base", "frozen"):
+        raise ValueError("invalid GPU Vth policy")
+    vars_NN_nv["gpu_vth_policy"] = gpu_vth_policy
 
-    if sensory_field is not None:
-        if not sensory_field.get("enabled", False):
-            raise ValueError("sensory_field must be omitted or enabled")
-        vars_NN_nv["env_sensory_enabled"] = True
-        vars_NN_nv["env_sensory_current"] = np.zeros(NN_nv.network_Size)
-        vars_NN_nv["env_sensory_indices"] = np.asarray(sensory_field["indices"], dtype=int) + 1
-        vars_NN_nv["env_threshold_includes_sensory"] = bool(
-            sensory_field.get("include_sensory_in_threshold", True))
-        vars_NN_nv["env_sensory_current_scale"] = float(sensory_field.get("current_scale", 1.0))
-        vars_NN_nv["env_pathway_cell_indices"] = np.asarray(
-            sensory_field.get("pathway_cell_indices", []), dtype=int) + 1
-        vars_NN_nv["env_pathway_edge_indices"] = np.asarray(
-            sensory_field.get("pathway_edge_indices", []), dtype=int).reshape((-1, 2)) + 1
-        vars_NN_nv["env_sensory_replay"] = "replay_current_pA" in sensory_field
-        if vars_NN_nv["env_sensory_replay"]:
-            for key in ("replay_current_pA", "replay_q", "replay_adaptation"):
-                arr = np.asarray(sensory_field[key], dtype=float)
-                if arr.shape[0] != nsteps:
-                    raise ValueError(f"{key} length does not match PPC steps")
-                vars_NN_nv[f"env_{key}"] = arr
-        adapter_path = sensory_field.get("adapter_module_path")
-        if adapter_path:
-            source = json.dumps(str(adapter_path))
-            Main.eval(f'if !isdefined(Main, :OdorSensoryComponents); Base.include(Main, {source}); end')
-            vars_NN_nv["env_use_odor_sensory_components"] = True
-        else:
-            vars_NN_nv["env_use_odor_sensory_components"] = False
-        for key in ("gain_pA", "tau_s", "alpha", "normal_x", "normal_y",
-                    "boundary_native", "width_native"):
-            vars_NN_nv[f"env_{key}"] = float(sensory_field[key])
-    temporal_odor = getattr(NN_nv, "tanimoto_temporal_odor_adapter", None)
-    if temporal_odor is not None:
-        vars_NN_nv["tanimoto_temporal_odor_enabled"] = bool(temporal_odor["enabled"])
-        vars_NN_nv["tanimoto_awb_indices"] = np.asarray(temporal_odor["awb_indices"], dtype=int) + 1
-        vars_NN_nv["tanimoto_awb_tau_s"] = float(temporal_odor["tau_s"])
-        vars_NN_nv["tanimoto_awb_gain_pA"] = float(temporal_odor["gain_pA"])
-        vars_NN_nv["tanimoto_q_span"] = float(temporal_odor["q_span"])
-        vars_NN_nv["tanimoto_awb_current_scale"] = float(temporal_odor.get("current_scale", 1.0))
-        vars_NN_nv["tanimoto_awb_external_current"] = np.zeros(NN_nv.network_Size)
-        component_path = json.dumps(str(temporal_odor["component_path"]))
-        Main.eval(f'if !isdefined(Main, :TanimotoTemporalOdor); Base.include(Main, {component_path}); end')
-
-    cheng_awb = getattr(NN_nv, "cheng_awb_intensity_adapter", None)
-    if cheng_awb is not None:
-        vars_NN_nv["cheng_awb_intensity_enabled"] = bool(cheng_awb["enabled"])
-        vars_NN_nv["cheng_awb_indices"] = np.asarray(cheng_awb["awb_indices"], dtype=int) + 1
-        vars_NN_nv["cheng_awb_gain_pA"] = float(cheng_awb["gain_pA"])
-        vars_NN_nv["cheng_awb_q_midpoint"] = float(cheng_awb["q_midpoint"])
-        vars_NN_nv["cheng_awb_slope_per_q"] = float(cheng_awb["slope_per_q"])
-        vars_NN_nv["cheng_awb_external_current"] = np.zeros(NN_nv.network_Size)
-        component_path = json.dumps(str(cheng_awb["component_path"]))
-        Main.eval(f'if !isdefined(Main, :ChengAWBIntensity); Base.include(Main, {component_path}); end')
-
-    m1_adapter = getattr(NN_nv, "m1_adapter", None)
-    if m1_adapter is not None:
-        vars_NN_nv["m1_glr_enabled"] = bool(m1_adapter["enabled"])
-        vars_NN_nv["m1_source_indices"] = np.asarray(m1_adapter["source_indices"], dtype=int) + 1
-        vars_NN_nv["m1_target_indices"] = np.asarray(m1_adapter["target_indices"], dtype=int) + 1
-        vars_NN_nv["m1_glr1_state"] = np.zeros(len(m1_adapter["source_indices"]))
-        vars_NN_nv["m1_glr5_state"] = np.zeros(len(m1_adapter["source_indices"]))
-        vars_NN_nv["m1_glr1_tau_s"] = float(m1_adapter.get("glr1_tau_s", 0.15))
-        vars_NN_nv["m1_glr5_tau_s"] = float(m1_adapter.get("glr5_tau_s", 1.5))
-        vars_NN_nv["m1_glr1_weight"] = float(m1_adapter.get("glr1_weight", 0.7))
-        vars_NN_nv["m1_glr5_weight"] = float(m1_adapter.get("glr5_weight", 0.3))
-        vars_NN_nv["m1_glr1_mode"] = str(m1_adapter.get("glr1_mode", "thresholded"))
-
-    m3_adapter = getattr(NN_nv, "m3_adapter", None)
-    if m3_adapter is not None:
-        vars_NN_nv["m3_saa_smd_enabled"] = bool(m3_adapter["enabled"])
-        for key in ("saa_dorsal_indices", "saa_ventral_indices", "smd_dorsal_indices", "smd_ventral_indices"):
-            vars_NN_nv[f"m3_{key}"] = np.asarray(m3_adapter[key], dtype=int) + 1
-        vars_NN_nv["m3_gain_pA"] = float(m3_adapter["gain_pA"])
-
-    florman = getattr(NN_nv, "florman_adapter", None)
-    if florman is not None:
-        vars_NN_nv["florman_enabled"] = bool(florman["enabled"])
-        vars_NN_nv["florman_external_current"] = np.zeros(NN_nv.network_Size)
-        for key in ("rim_indices", "ava_indices", "avb_indices"):
-            vars_NN_nv[f"florman_{key}"] = np.asarray(florman[key], dtype=int) + 1
-        for key in ("tyramine_tau_s", "flp18_tau_s", "avb_current_gain_pA", "muscle_force_gain"):
-            vars_NN_nv[f"florman_{key}"] = float(florman[key])
+    from module.worm.PPC_Extension_Bridge.src.ppc_configure import configure_ppc_extensions
+    (temporal_odor, cheng_awb, m1_adapter, reversal_adapter, m3_adapter, florman) = configure_ppc_extensions(
+        vars_NN_nv, NN_nv, sensory_field, nsteps, Main)
 
     if type(extv_mat) != bool:
 
@@ -317,6 +242,41 @@ def run_network_julia(NN_nv, NN_mb, input_mat, extv_mat = False, stiffness_mb = 
     vars_NN_mb["stiffness"] = stiffness_mb
     vars_NN_mb["maxiters"] = maxiters_mb
     vars_NN_mb["id"] = 0
+
+    # Load CUDA before entering the Julia PPC function so that the solver does
+    # not define CUDA dynamically inside a compiled Julia call (world-age error).
+    if vars_NN_nv.get("solver_backend") == "gpu":
+        Main.eval("using CUDA")
+        if reversal_adapter is not None and gpu_vth_policy == "frozen":
+            from pathlib import Path
+            root = Path(__file__).resolve().parents[4]
+            component = json.dumps(str(root / "module" / "worm" / "CUDA_Neural_ODE_Solver" / "src" / "frozen_vth.jl"))
+            Main.eval(f'Base.include(Main, {component})')
+
+    if reversal_adapter is not None:
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[4]
+        for folder in ('AVR14_AIB_RIM_Disinhibition', 'NMR1_AVA_Slow_Current_Hypothesis', 'AVA_TWK40_Leak_Hypothesis', 'RIM_State_Dependent_Locomotion_Hypothesis'):
+            component = json.dumps(str(root / "module" / "worm" / folder / "src" / "ppc_current.jl"))
+            Main.eval(f'Base.include(Main, {component})')
+
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[4]
+    ppc_components = ["module/worm/Project_2026_Odor_Sensory_Adapter/src/ppc_sensory_step.jl"]
+    if temporal_odor is not None:
+        ppc_components.append("module/worm/Tanimoto_2017_Temporal_Odor_Avoidance/src/ppc_step.jl")
+    if cheng_awb is not None:
+        ppc_components.append("module/worm/Cheng_2021_AWB_Intensity_Transduction/src/ppc_step.jl")
+    if m1_adapter is not None:
+        ppc_components.append("module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/ppc_step.jl")
+        ppc_components.append("module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors/src/chemical_replacement.jl")
+    if m3_adapter is not None:
+        ppc_components.append("module/worm/Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning/src/ppc_step.jl")
+    if florman is not None:
+        ppc_components.append("module/worm/Florman_2022_Escape_Cotransmission/src/ppc_step.jl")
+    for component in ppc_components:
+        source = json.dumps(str(root / component))
+        Main.eval(f'Base.include(Main, {source})')
 
     ppc_solution_dict = Main.run_network_ppc(vars_NN_nv, vars_NN_mb, verbose_period, rtol_nv, atol_nv, rtol_mb, atol_mb)
 
@@ -445,11 +405,21 @@ Main.eval("""
                 v_solution = v_solution,
                 s_solution = s_solution,
                 vthmat = vthmat,
+                feedback_voltage_mV = zeros(NN_nv.nsteps, NN_nv.network_Size),
                 muscle_force = muscle_force,
                 b_solution = b_solution,
                 environment_q = zeros(NN_nv.nsteps),
                 environment_adaptation = zeros(NN_nv.nsteps),
                 environment_ash_current = zeros(NN_nv.nsteps, 2),
+                salt_nacl_mM = zeros(NN_nv.nsteps),
+                salt_context_state = zeros(NN_nv.nsteps),
+                salt_aser_release = zeros(NN_nv.nsteps),
+                salt_aib_current_pA = zeros(NN_nv.nsteps),
+                salt_dag_state = zeros(NN_nv.nsteps),
+                salt_pkc_state = zeros(NN_nv.nsteps),
+                salt_unc64_state = zeros(NN_nv.nsteps),
+                salt_aiy_current_pA = zeros(NN_nv.nsteps),
+                salt_smbd_current_pA = zeros(NN_nv.nsteps),
                 environment_head_position_native = fill(NaN, NN_nv.nsteps, 2),
                 sensory_path_cell_chemical_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
                 sensory_path_cell_gap_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
@@ -466,7 +436,13 @@ Main.eval("""
                 m1_replaced_edge_current_pA = hasproperty(NN_nv, :m1_glr_enabled) ? zeros(NN_nv.nsteps, length(NN_nv.m1_source_indices)) : zeros(NN_nv.nsteps, 0),
                 florman_tyramine = zeros(NN_nv.nsteps),
                 florman_flp18 = zeros(NN_nv.nsteps),
-                florman_avb_current_pA = zeros(NN_nv.nsteps))
+                florman_avb_current_pA = zeros(NN_nv.nsteps),
+                reversal_avr14_state = zeros(NN_nv.nsteps, hasproperty(NN_nv, :avr14_source_indices) ? length(NN_nv.avr14_source_indices) : 0),
+                reversal_nmr1_state = zeros(NN_nv.nsteps, hasproperty(NN_nv, :nmr1_source_indices) ? length(NN_nv.nmr1_source_indices) : 0),
+                reversal_rim_state = zeros(NN_nv.nsteps),
+                reversal_external_current_pA = zeros(NN_nv.nsteps, NN_nv.network_Size),
+                reversal_avr14_edge_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :avr14_source_indices) ? length(NN_nv.avr14_source_indices) : 0),
+                reversal_nmr1_edge_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :nmr1_source_indices) ? length(NN_nv.nmr1_source_indices) : 0))
 
     end
 
@@ -509,7 +485,39 @@ Main.eval("""
                 network_Chemical = CUDA.CuArray(Array(NN_nv.network_Chemical)),
                 gpu_solver_enabled = true,
                 gpu_external_current = CUDA.CuArray(zeros(NN_nv.network_Size)),
+                gpu_internal_current = CUDA.CuArray(zeros(NN_nv.network_Size)),
                 gpu_threshold = CUDA.CuArray(zeros(NN_nv.network_Size)))
+            if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
+                src, dst = Int.(Array(NN_nv.m1_source_indices)), Int.(Array(NN_nv.m1_target_indices))
+                edge_count = length(src)
+                target_map = zeros(Float64, NN_nv.network_Size, edge_count)
+                for j in eachindex(src)
+                    target_map[dst[j], j] = 1.0
+                end
+                n = NN_nv.network_Size
+                channel_count = size(NN_nv.network_Chemical, 1)
+                channel_count == 2 || error("expected Cook chemical tensor channels [conductance, reversal], got $channel_count")
+                current_indices = 1 .+ channel_count .* (dst .- 1) .+ channel_count*n .* (src .- 1)
+                reversal_indices = 2 .+ channel_count .* (dst .- 1) .+ channel_count*n .* (src .- 1)
+                host_chemical = Array(NN_nv.network_Chemical)
+                expected_g = [NN_nv.network_Chemical[1, dst[j], src[j]] for j in eachindex(src)]
+                expected_erev = [NN_nv.network_Chemical[2, dst[j], src[j]] for j in eachindex(src)]
+                all(isapprox.(host_chemical[current_indices], expected_g; atol=0.0, rtol=1e-12)) ||
+                    error("CUDA receptor conductance indices do not match Cook ASH edge order")
+                all(isapprox.(host_chemical[reversal_indices], expected_erev; atol=0.0, rtol=1e-12)) ||
+                    error("CUDA receptor reversal indices do not match Cook ASH edge order")
+                gpu_nv = merge(gpu_nv, (
+                    m1_glr_enabled = true,
+                    m1_source_indices = CUDA.CuArray(src),
+                    m1_target_indices = CUDA.CuArray(dst),
+                    m1_current_linear_indices = CUDA.CuArray(current_indices),
+                    m1_erev_linear_indices = CUDA.CuArray(reversal_indices),
+                    m1_target_map = CUDA.CuArray(target_map),
+                    m1_glr1_weight = CUDA.CuArray(Array(NN_nv.m1_glr1_weight)),
+                    m1_glr5_weight = CUDA.CuArray(Array(NN_nv.m1_glr5_weight)),
+                    m1_glr1_state = CUDA.CuArray(zeros(edge_count)),
+                    m1_glr5_state = CUDA.CuArray(zeros(edge_count))))
+            end
             r_nv = ODEProblem(forward_Network!, CUDA.CuArray(Array(NN_nv.initcond)),
                               (0, integration_prep.tf), gpu_nv)
             integrator_nv = init(r_nv, Tsit5(), reltol = rtol_nv, abstol = atol_nv,
@@ -550,135 +558,55 @@ Main.eval("""
         while k < integration_prep.nsteps
 
             i_ext_step = copy(integration_prep.input_mat[k, :])
+            reversal_current = zeros(NN_nv.network_Size)
+            if hasproperty(NN_nv, :reversal_modules)
+                if "avr14" in NN_nv.reversal_modules
+                    reversal_avr14_current!(NN_nv, integration_prep, k, reversal_current)
+                end
+                if "nmr1" in NN_nv.reversal_modules
+                    reversal_nmr1_current!(NN_nv, integration_prep, k, reversal_current)
+                end
+                if "twk40" in NN_nv.reversal_modules
+                    reversal_twk40_current!(NN_nv, integration_prep, k, reversal_current)
+                end
+                if "rim_state" in NN_nv.reversal_modules
+                    reversal_rim_state_current!(NN_nv, integration_prep, k, reversal_current)
+                end
+                integration_prep.reversal_external_current_pA[k, :] .= reversal_current
+                if NN_nv.solver_backend != "gpu"
+                    i_ext_step .+= reversal_current
+                end
+            end
             if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
                 fill!(NN_nv.tanimoto_awb_external_current, 0.0)
             end
             if hasproperty(NN_nv, :florman_enabled) && NN_nv.florman_enabled
-                rim_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_rim_indices]), 0.0, 1.0)
-                ava_drive = clamp(mean(integration_prep.s_solution[k, NN_nv.florman_ava_indices]), 0.0, 1.0)
-                integration_prep.florman_tyramine[k+1] = integration_prep.florman_tyramine[k] + NN_nv.timescale / NN_nv.florman_tyramine_tau_s * (rim_drive - integration_prep.florman_tyramine[k])
-                peptide_drive = max(rim_drive, ava_drive)
-                integration_prep.florman_flp18[k+1] = integration_prep.florman_flp18[k] + NN_nv.timescale / NN_nv.florman_flp18_tau_s * (peptide_drive - integration_prep.florman_flp18[k])
-                avb_current = -NN_nv.florman_avb_current_gain_pA * integration_prep.florman_tyramine[k]
-                integration_prep.florman_avb_current_pA[k] = avb_current
-                for cell_index in NN_nv.florman_avb_indices
-                    NN_nv.florman_external_current[cell_index] = avb_current
-                    i_ext_step[cell_index] += avb_current
-                end
+                florman_ppc_step!(NN_nv, integration_prep, k, i_ext_step)
             end
             if hasproperty(NN_nv, :m3_saa_smd_enabled) && NN_nv.m3_saa_smd_enabled
-                saa_d = clamp.(integration_prep.s_solution[k, NN_nv.m3_saa_dorsal_indices], 0.0, 1.0)
-                saa_v = clamp.(integration_prep.s_solution[k, NN_nv.m3_saa_ventral_indices], 0.0, 1.0)
-                saa_drive = mean(saa_d) - mean(saa_v)
-                i_ext_step[NN_nv.m3_smd_dorsal_indices] .+= NN_nv.m3_gain_pA * saa_drive
-                i_ext_step[NN_nv.m3_smd_ventral_indices] .-= NN_nv.m3_gain_pA * saa_drive
+                m3_ppc_step!(NN_nv, integration_prep, k, i_ext_step)
             end
             if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
-                for j in eachindex(NN_nv.m1_source_indices)
-                    src, dst = NN_nv.m1_source_indices[j], NN_nv.m1_target_indices[j]
-                    drive = clamp(integration_prep.s_solution[k, src], 0.0, 1.0)
-                    glr1_target = NN_nv.m1_glr1_mode == "linear_gate" ? drive : drive / (0.25 + drive)
-                    glr5_target = drive^2 / (0.65^2 + drive^2)
-                    integration_prep.m1_glr1[k+1, j] = integration_prep.m1_glr1[k, j] + NN_nv.timescale / NN_nv.m1_glr1_tau_s * (glr1_target - integration_prep.m1_glr1[k, j])
-                    integration_prep.m1_glr5[k+1, j] = integration_prep.m1_glr5[k, j] + NN_nv.timescale / NN_nv.m1_glr5_tau_s * (glr5_target - integration_prep.m1_glr5[k, j])
-                    g = NN_nv.network_Chemical[1, dst, src]
-                    erev = NN_nv.network_Chemical[2, dst, src]
-                    receptor_open = NN_nv.m1_glr1_weight * integration_prep.m1_glr1[k, j] + NN_nv.m1_glr5_weight * integration_prep.m1_glr5[k, j]
-                    integration_prep.m1_original_edge_current_pA[k, j] = g * integration_prep.s_solution[k, src] * (integration_prep.v_solution[k, dst] - erev)
-                    integration_prep.m1_replaced_edge_current_pA[k, j] = g * receptor_open * integration_prep.v_solution[k, dst]
-                end
-                NN_nv.m1_glr1_state .= integration_prep.m1_glr1[k, :]
-                NN_nv.m1_glr5_state .= integration_prep.m1_glr5[k, :]
+                m1_ppc_step!(NN_nv, integration_prep, k)
             end
-            if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled
-                if NN_nv.env_sensory_replay
-                    q = NN_nv.env_replay_q[k]
-                    b = NN_nv.env_replay_adaptation[k]
-                    current_l, current_r = NN_nv.env_replay_current_pA[k, 1], NN_nv.env_replay_current_pA[k, 2]
-                else
-                    # Sample the live, unsmoothed PPC body state at this coupling step.
-                    body = integration_prep.b_solution[k, :]
-                    body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
-                    integration_prep.environment_head_position_native[k, 1] = body_x[1]
-                    integration_prep.environment_head_position_native[k, 2] = body_y[1]
-                    if NN_nv.env_use_odor_sensory_components
-                        q = OdorSensoryComponents.native_field(body_x[1], body_y[1];
-                            width_native=NN_nv.env_width_native,
-                            normal=(NN_nv.env_normal_x, NN_nv.env_normal_y),
-                            boundary_native=NN_nv.env_boundary_native)
-                        previous_q = k == 1 ? 0.0 : integration_prep.environment_q[k-1]
-                        previous_b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1]
-                        b = OdorSensoryComponents.adaptation_step(previous_q, previous_b,
-                            NN_nv.timescale; tau=NN_nv.env_tau_s)
-                        current = OdorSensoryComponents.odor_sense(q, b,
-                            NN_nv.env_gain_pA; alpha=NN_nv.env_alpha)
-                    else
-                        qz = (NN_nv.env_normal_x * body_x[1] + NN_nv.env_normal_y * body_y[1] - NN_nv.env_boundary_native) / NN_nv.env_width_native
-                        q = 1.0 / (1.0 + exp(-clamp(qz, -60.0, 60.0)))
-                        b = k == 1 ? 0.0 : integration_prep.environment_adaptation[k-1] + NN_nv.timescale * (integration_prep.environment_q[k-1] - integration_prep.environment_adaptation[k-1]) / NN_nv.env_tau_s
-                        current = NN_nv.env_gain_pA * max(q - NN_nv.env_alpha * b, 0.0)
-                    end
-                    current_l, current_r = current, current
-                end
-                current_l *= NN_nv.env_sensory_current_scale
-                current_r *= NN_nv.env_sensory_current_scale
-                fill!(NN_nv.env_sensory_current, 0.0)
-                NN_nv.env_sensory_current[NN_nv.env_sensory_indices[1]] = current_l
-                NN_nv.env_sensory_current[NN_nv.env_sensory_indices[2]] = current_r
-                if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
-                    # Source-informed AWB sensory-history hypothesis: integrate
-                    # negative d(q)/dt with leak, then inject only at AWBL/R.
-                    # The q-to-current mapping is explicit and uncalibrated.
-                    previous_q = k == 1 ? q : integration_prep.environment_q[k-1]
-                    previous_state = k == 1 ? 0.0 : integration_prep.tanimoto_awb_integrator_state[k-1, 1]
-                    awb_state = TanimotoTemporalOdor.leaky_decrease_step(previous_state,
-                        previous_q, q, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
-                        q_span=NN_nv.tanimoto_q_span)
-                    awb_current = TanimotoTemporalOdor.awb_current(awb_state, NN_nv.tanimoto_awb_gain_pA) * NN_nv.tanimoto_awb_current_scale
-                    integration_prep.tanimoto_q_derivative_per_s[k] = (q - previous_q) / NN_nv.timescale
-                    for j in eachindex(NN_nv.tanimoto_awb_indices)
-                        integration_prep.tanimoto_awb_integrator_state[k, j] = awb_state
-                        integration_prep.tanimoto_awb_current_pA[k, j] = awb_current
-                        i_ext_step[NN_nv.tanimoto_awb_indices[j]] += awb_current
-                        NN_nv.tanimoto_awb_external_current[NN_nv.tanimoto_awb_indices[j]] = awb_current
-                    end
-                end
-                if hasproperty(NN_nv, :cheng_awb_intensity_enabled) && NN_nv.cheng_awb_intensity_enabled
-                    # Cheng et al. reported opposite AWB currents at low vs
-                    # high IAA. Mapping W-N03 q and pA gain are hypotheses.
-                    low_branch, high_branch, awb_current = ChengAWBIntensity.current(q,
-                        NN_nv.cheng_awb_gain_pA, NN_nv.cheng_awb_q_midpoint,
-                        NN_nv.cheng_awb_slope_per_q)
-                    for j in eachindex(NN_nv.cheng_awb_indices)
-                        integration_prep.cheng_awb_low_branch[k, j] = low_branch
-                        integration_prep.cheng_awb_high_branch[k, j] = high_branch
-                        integration_prep.cheng_awb_current_pA[k, j] = awb_current
-                        i_ext_step[NN_nv.cheng_awb_indices[j]] += awb_current
-                        NN_nv.cheng_awb_external_current[NN_nv.cheng_awb_indices[j]] = awb_current
-                    end
-                end
-                integration_prep.environment_ash_current[k, 1] = current_l
-                integration_prep.environment_ash_current[k, 2] = current_r
-                integration_prep.environment_q[k] = q
-                integration_prep.environment_adaptation[k] = b
-                i_ext_base = i_ext_step
-                i_ext_step = i_ext_step + NN_nv.env_sensory_current
-                i_ext_threshold = NN_nv.env_threshold_includes_sensory ? i_ext_step : i_ext_base
-            else
-                i_ext_threshold = i_ext_step
-            end
+            i_ext_step, i_ext_threshold = odor_ppc_sensory_step!(NN_nv, NN_mb, integration_prep, k, i_ext_step)
 
-            integration_prep.vthmat[k, :] = compute_Vth(NN_nv, i_ext_threshold)
+            if NN_nv.solver_backend == "gpu" && NN_nv.gpu_vth_policy == "frozen" && hasproperty(NN_nv, :reversal_modules)
+                integration_prep.vthmat[k, :] = gpu_frozen_reversal_vth(NN_nv, integration_prep, k, i_ext_threshold)
+            else
+                integration_prep.vthmat[k, :] = compute_Vth(NN_nv, i_ext_threshold)
+            end
 
             muscle_force_k = forward_Muscles(NN_mb, integration_prep.v_solution[k, :], integration_prep.vthmat[k, :])
             if hasproperty(NN_nv, :florman_enabled) && NN_nv.florman_enabled
-                muscle_force_k .*= 1.0 + NN_nv.florman_muscle_force_gain * integration_prep.florman_flp18[k]
+                florman_apply_muscle_force!(NN_nv, integration_prep, k, muscle_force_k)
             end
             integration_prep.muscle_force[k, :] = muscle_force_k
             NN_mb.fR[:], NN_mb.fL[:] = muscle_force_k[1:NN_mb.body_SegCount-1], muscle_force_k[NN_mb.body_SegCount+1:end-1]
 
             NN_nv.input_FDB[:] .= proprioceptive_FDB(NN_nv, NN_mb, integration_prep.v_solution, integration_prep.s_solution, integration_prep.vthmat, 
                                                  integration_prep.muscle_force, integration_prep.b_solution, k)
+            integration_prep.feedback_voltage_mV[k, :] .= NN_nv.input_FDB
 
             if hasproperty(NN_nv, :env_pathway_cell_indices) && !isempty(NN_nv.env_pathway_cell_indices)
                 v_step = integration_prep.v_solution[k, :]
@@ -700,6 +628,7 @@ Main.eval("""
                 # the host. Upload that final vector once per coupling step;
                 # neural state integration itself stays resident on CUDA.
                 copyto!(integrator_nv.p.gpu_external_current, i_ext_step)
+                copyto!(integrator_nv.p.gpu_internal_current, reversal_current)
                 copyto!(integrator_nv.p.gpu_threshold, integration_prep.vthmat[k, :])
                 copyto!(integrator_nv.p.input_FDB, NN_nv.input_FDB)
                 if hasproperty(NN_nv, :m1_glr_enabled) && NN_nv.m1_glr_enabled
@@ -726,59 +655,7 @@ Main.eval("""
 
         end
 
-        # Record the final live field sample at t=tf for plotting/exposure
-        # summaries. No neural/body step follows, so this sample is not applied
-        # to the neural RHS.
-        if hasproperty(NN_nv, :env_sensory_enabled) && NN_nv.env_sensory_enabled && !NN_nv.env_sensory_replay
-            body = integration_prep.b_solution[end, :]
-            body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
-            x_head, y_head = body_x[1], body_y[1]
-            integration_prep.environment_head_position_native[end, 1] = x_head
-            integration_prep.environment_head_position_native[end, 2] = y_head
-            if NN_nv.env_use_odor_sensory_components
-                q_final = OdorSensoryComponents.native_field(x_head, y_head;
-                    width_native=NN_nv.env_width_native,
-                    normal=(NN_nv.env_normal_x, NN_nv.env_normal_y),
-                    boundary_native=NN_nv.env_boundary_native)
-                b_final = OdorSensoryComponents.adaptation_step(integration_prep.environment_q[end-1],
-                    integration_prep.environment_adaptation[end-1], NN_nv.timescale; tau=NN_nv.env_tau_s)
-                current_final = OdorSensoryComponents.odor_sense(q_final, b_final,
-                    NN_nv.env_gain_pA; alpha=NN_nv.env_alpha)
-            else
-                qz_final = (NN_nv.env_normal_x*x_head + NN_nv.env_normal_y*y_head - NN_nv.env_boundary_native) / NN_nv.env_width_native
-                q_final = 1.0 / (1.0 + exp(-clamp(qz_final, -60.0, 60.0)))
-                b_final = integration_prep.environment_adaptation[end-1] + NN_nv.timescale *
-                    (integration_prep.environment_q[end-1] - integration_prep.environment_adaptation[end-1]) / NN_nv.env_tau_s
-                current_final = NN_nv.env_gain_pA * max(q_final - NN_nv.env_alpha*b_final, 0.0)
-            end
-            if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
-                previous_q = integration_prep.environment_q[end-1]
-                previous_state = integration_prep.tanimoto_awb_integrator_state[end-1, 1]
-                awb_state_final = TanimotoTemporalOdor.leaky_decrease_step(previous_state,
-                    previous_q, q_final, NN_nv.timescale, NN_nv.tanimoto_awb_tau_s;
-                    q_span=NN_nv.tanimoto_q_span)
-                awb_current_final = TanimotoTemporalOdor.awb_current(awb_state_final,
-                    NN_nv.tanimoto_awb_gain_pA) * NN_nv.tanimoto_awb_current_scale
-                integration_prep.tanimoto_q_derivative_per_s[end] = (q_final - previous_q) / NN_nv.timescale
-                for j in eachindex(NN_nv.tanimoto_awb_indices)
-                    integration_prep.tanimoto_awb_integrator_state[end, j] = awb_state_final
-                    integration_prep.tanimoto_awb_current_pA[end, j] = awb_current_final
-                end
-            end
-            if hasproperty(NN_nv, :cheng_awb_intensity_enabled) && NN_nv.cheng_awb_intensity_enabled
-                low_branch, high_branch, awb_current = ChengAWBIntensity.current(q_final,
-                    NN_nv.cheng_awb_gain_pA, NN_nv.cheng_awb_q_midpoint,
-                    NN_nv.cheng_awb_slope_per_q)
-                for j in eachindex(NN_nv.cheng_awb_indices)
-                    integration_prep.cheng_awb_low_branch[end, j] = low_branch
-                    integration_prep.cheng_awb_high_branch[end, j] = high_branch
-                    integration_prep.cheng_awb_current_pA[end, j] = awb_current
-                end
-            end
-            integration_prep.environment_q[end] = q_final
-            integration_prep.environment_adaptation[end] = b_final
-            integration_prep.environment_ash_current[end, :] .= current_final
-        end
+        odor_ppc_finalize!(NN_nv, NN_mb, integration_prep)
 
         x0, y0 = integration_prep.b_solution[:, 1], integration_prep.b_solution[:, 2]
         phi = integration_prep.b_solution[:, 3:end]
@@ -786,10 +663,20 @@ Main.eval("""
         return Dict([("v_solution", integration_prep.v_solution)
                      ("s_solution", integration_prep.s_solution)
                      ("v_threshold", integration_prep.vthmat)
+                     ("feedback_voltage_mV", integration_prep.feedback_voltage_mV)
                      ("muscle_force", integration_prep.muscle_force)
                      ("environment_q", integration_prep.environment_q)
                      ("environment_adaptation", integration_prep.environment_adaptation)
                      ("environment_ash_current", integration_prep.environment_ash_current)
+                     ("salt_nacl_mM", integration_prep.salt_nacl_mM)
+                     ("salt_context_state", integration_prep.salt_context_state)
+                     ("salt_aser_release", integration_prep.salt_aser_release)
+                     ("salt_aib_current_pA", integration_prep.salt_aib_current_pA)
+                     ("salt_dag_state", integration_prep.salt_dag_state)
+                     ("salt_pkc_state", integration_prep.salt_pkc_state)
+                     ("salt_unc64_state", integration_prep.salt_unc64_state)
+                     ("salt_aiy_current_pA", integration_prep.salt_aiy_current_pA)
+                     ("salt_smbd_current_pA", integration_prep.salt_smbd_current_pA)
                      ("environment_head_position_native", integration_prep.environment_head_position_native)
                      ("sensory_path_cell_chemical_current_pA", integration_prep.sensory_path_cell_chemical_current_pA)
                      ("sensory_path_cell_gap_current_pA", integration_prep.sensory_path_cell_gap_current_pA)
@@ -807,6 +694,12 @@ Main.eval("""
                      ("florman_tyramine", integration_prep.florman_tyramine)
                      ("florman_flp18", integration_prep.florman_flp18)
                      ("florman_avb_current_pA", integration_prep.florman_avb_current_pA)
+                     ("reversal_avr14_state", integration_prep.reversal_avr14_state)
+                     ("reversal_nmr1_state", integration_prep.reversal_nmr1_state)
+                     ("reversal_rim_state", integration_prep.reversal_rim_state)
+                     ("reversal_external_current_pA", integration_prep.reversal_external_current_pA)
+                     ("reversal_avr14_edge_current_pA", integration_prep.reversal_avr14_edge_current_pA)
+                     ("reversal_nmr1_edge_current_pA", integration_prep.reversal_nmr1_edge_current_pA)
                      ("solver_metadata", integrator_nv.p.gpu_solver_enabled ?
                          Dict("backend" => "CUDA.jl GPU neural Tsit5 + CPU body Tsit5",
                               "device" => string(CUDA.device()),

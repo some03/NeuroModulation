@@ -16,7 +16,11 @@
     "I_AWB": "same signed external current to AWBL/AWBR, pA per cell",
     "state_trace": "normalized internal proxy and q derivative for diagnostics"
   },
-  "targets": ["AWBL", "AWBR", "then existing Cook-adjusted chemical/electrical network targets"],
+  "targets": [
+    "AWBL",
+    "AWBR",
+    "then existing Cook-adjusted chemical/electrical network targets"
+  ],
   "units_and_scales": "tau=25 s is within the source's AWB calcium leaky-integrator fitted range (17.7–37.3 s). q is dimensionless and not measured 2-nonanone concentration. gain=5 pA/cell and q normalization=1 are explicit implementation assumptions, borrowed only as a scale from the existing sensory adapter, not source-fitted current values.",
   "time_space": "updated at each live 10 ms PPC coupling step from q(t-1)-q(t); no smoothed coordinates or future path",
   "connection": "positive accumulated odor decreases -> depolarizing external current proxy to AWBL/R -> their existing Cook connectome paths -> neural/muscle/body dynamics; no direct turn/reversal command and no gradient-direction steering",
@@ -37,5 +41,8 @@
     "cook_integration": "see results/08-8_temporal_odor_20261203/manifest.json",
     "behavior": "assessed against reused 08-7 A baseline; not assumed to succeed",
     "biological_validation": "not claimed"
-  }
+  },
+  "ppc_integration_entrypoints": [
+    "src/ppc_step.jl"
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "module_id": "avr14_aib_rim_disinhibition_hypothesis",
+  "version": "0.1.0",
+  "source": "Piggott et al. 2011, Cell 147:922-933, doi:10.1016/j.cell.2011.08.050",
+  "source_scope": "Nose-touch circuit; AIB glutamate activates inhibitory AVR-14 in RIM.",
+  "input": "Cook synaptic gate on an existing AIB-to-RIM chemical edge",
+  "state": "first-order receptor-open proxy",
+  "output": "replacement inhibitory current at RIM",
+  "units": "Cook conductance nS, voltage mV, current pA; ECl=-60 mV and tau=0.15 s are hypotheses",
+  "connection": "Optional PPC adapter. Replaces the native AIB-to-RIM edge current once; does not add a duplicate edge.",
+  "assumptions": [
+    "chloride reversal potential",
+    "receptor kinetics",
+    "AIB gate as glutamate release",
+    "nose-touch findings transferred to the current sensory condition"
+  ],
+  "status": "hypothesis adapter; behavior not validated",
+  "implementation_entrypoint": "src/ppc_current.jl",
+  "integration_note": "PPC adapter applies the existing 10 ms current correction; Vth policy and CPU/GPU hooks remain in the base PPC integrator."
+}

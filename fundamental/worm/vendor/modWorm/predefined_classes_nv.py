@@ -648,7 +648,7 @@ class CelegansWorm_NervousSystem_PPC_Julia:
                     i_Chemical = fwd_i_Chemical(p, v, s)
                     i_Ext = p.gpu_external_current
                     ds = fwd_activity_Chemical(p, v, s, p.gpu_threshold)
-                    du[1:p.network_Size] .= (-(i_Linear + i_Electrical + i_Chemical) + i_Ext) ./ p.neuron_C
+                    du[1:p.network_Size] .= (-(i_Linear + i_Electrical + i_Chemical) + i_Ext + p.gpu_internal_current) ./ p.neuron_C
                     du[p.network_Size+1:end] .= ds
                     return nothing
                 end
@@ -679,13 +679,7 @@ class CelegansWorm_NervousSystem_PPC_Julia:
                     i_Ext_threshold = i_Ext_threshold + p.cheng_awb_external_current
                 end
                 if hasproperty(p, :m3_saa_smd_enabled) && p.m3_saa_smd_enabled
-                    # Source-informed hypothesis adapter: live dorsal/ventral
-                    # SAA imbalance biases the corresponding SMD motor group.
-                    saa_d = clamp.(s[p.m3_saa_dorsal_indices], 0.0, 1.0)
-                    saa_v = clamp.(s[p.m3_saa_ventral_indices], 0.0, 1.0)
-                    saa_drive = mean(saa_d) - mean(saa_v)
-                    i_Ext[p.m3_smd_dorsal_indices] .+= p.m3_gain_pA * saa_drive
-                    i_Ext[p.m3_smd_ventral_indices] .-= p.m3_gain_pA * saa_drive
+                    m3_apply_rhs!(p, s, i_Ext)
                     i_Ext_threshold = i_Ext
                 end
 

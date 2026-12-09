@@ -1,0 +1,32 @@
+{
+  "module_id": "vidal_saez_2024_multiscale_salt",
+  "source": "Vidal-Saez et al. 2024, Biophysical Journal 123:1654–1667, DOI 10.1016/j.bpj.2024.05.008",
+  "implementation": "reduced Cook/PPC proxy; parameter scales are assumptions",
+  "scope": "DAG/PKC-1/UNC-64 molecular-state and ASER→AIB multiscale reference; implementation uses reduced states, not full published model.",
+  "connected_by": "module/worm/Project_2026_Odor_Sensory_Adapter/src/ppc_sensory_step.jl",
+  "source_url": "https://doi.org/10.1016/j.bpj.2024.05.008",
+  "implementation_scope": "Extension proxy: concentration change drives a DAG-like transient, then PKC-like and UNC-64-like states that adjust the ASER release proxy. These reduced states and kinetics are not a reproduction of the published model.",
+  "status": "source-informed reduced hypothesis; not a parameter-fitted reproduction",
+  "condition_sets": [
+    "condition/worm/H_ASER/conditions/all_modules/"
+  ],
+  "result_reference": "results/塩経験多階層機構の入力倍率比較/",
+  "targets": [
+    "ASER",
+    "AIBL",
+    "AIBR"
+  ],
+  "inputs": [
+    "live NaCl concentration",
+    "experienced NaCl concentration"
+  ],
+  "states": [
+    "DAG proxy",
+    "PKC-1 proxy",
+    "UNC-64 proxy"
+  ],
+  "outputs": [
+    "relative ASER release proxy",
+    "AIB current proxy"
+  ]
+}

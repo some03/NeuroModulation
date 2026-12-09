@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "category": "additional_B_observation_component",
   "species": "Caenorhabditis elegans",
-  "source": "Kramer et al. (2026), Nature Neuroscience 29:1408\u20131424, doi:10.1038/s41593-026-02257-5",
+  "source": "Kramer et al. (2026), Nature Neuroscience 29:1408–1424, doi:10.1038/s41593-026-02257-5",
   "source_scope": "During olfactory navigation the authors report activity sequences across SMB/SAA, RMD/SAA, and RMD/SMD/RIV, with sensory/turn-angle-related activity and tyramine coordination.",
   "inputs": {
     "q": "relative concentration proxy",
@@ -44,5 +44,8 @@
     "targets": "SMDD/SMDV population currents",
     "scale": "5 pA per normalized activity imbalance (assumed)",
     "status": "derived direct hypothesis; specific monosynaptic SAA->SMD mapping and gain are not established by source"
-  }
+  },
+  "ppc_integration_entrypoints": [
+    "src/ppc_step.jl"
+  ]
 }
