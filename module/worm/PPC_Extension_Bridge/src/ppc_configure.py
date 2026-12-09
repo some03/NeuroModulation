@@ -2,6 +2,76 @@
 import json
 import numpy as np
 
+def prepare_salt_experience(salt, dt):
+    schedule = salt.get("experience_schedule")
+    if not schedule:
+        return None
+    tau = float(salt.get("tau_s", 30.0))
+    pkc_tau = float(salt.get("pkc_tau_s", 2.0))
+    unc_tau = float(salt.get("unc64_tau_s", 2.0))
+    width = float(salt.get("pkc_width_mM", 20.0))
+    vidal_active = bool(salt.get("vidal_enabled", salt.get("extended_modules", False)))
+    state, dag, pkc, unc, previous_mM = 0.0, 0.0, 0.5, 0.5, 50.0
+    independent = bool(salt.get("experience_independent", False))
+    t, next_sample = 0.0, 0.0
+    trace = {key: [] for key in ("time_s", "nacl_mM", "food_present", "context", "dag", "pkc", "unc64", "release")}
+
+    def sample(concentration, food):
+        trace["time_s"].append(float(t))
+        trace["nacl_mM"].append(float(concentration))
+        trace["food_present"].append(bool(food))
+        trace["context"].append(float(state))
+        trace["dag"].append(float(dag))
+        trace["pkc"].append(float(pkc))
+        trace["unc64"].append(float(unc))
+        trace["release"].append(float(np.clip(0.5 + 0.25 * state + 0.2 * (unc - 0.5), 0.0, 1.0)))
+
+    def advance(duration, concentration, food, transfer=False):
+        nonlocal state, dag, pkc, unc, previous_mM, t, next_sample
+        steps = int(round(float(duration) / dt))
+        for _ in range(steps):
+            effective_experience = 50.0 + 150.0 * state
+            if not independent and not transfer and food:
+                target = float(np.clip((concentration - 50.0) / 150.0, -1.0, 1.0))
+                state += dt / tau * (target - state)
+            elif transfer and not independent:
+                state += dt / tau * (0.0 - state)
+            if vidal_active:
+                dc = (concentration - previous_mM) / dt
+                dag_target = float(np.clip(-dc / float(salt.get("extension_derivative_scale", 5.0)), -1.0, 1.0))
+                dag += dt / float(salt.get("dag_tau_s", 0.5)) * (dag_target - dag)
+                context_signal = float(np.clip((effective_experience - concentration) / width, -40.0, 40.0))
+                pkc_target = 1.0 / (1.0 + np.exp(-np.clip(context_signal + float(salt.get("dag_pkc_gain", 1.0)) * dag, -40.0, 40.0)))
+                pkc += dt / pkc_tau * (pkc_target - pkc)
+                unc += dt / unc_tau * (pkc - unc)
+            previous_mM, t = concentration, t + dt
+            if t + 1e-9 >= next_sample:
+                sample(concentration, food)
+                next_sample += 1.0
+
+    sample(50.0, False)
+    for segment in schedule:
+        start = float(segment["start_s"])
+        if start > t:
+            advance(start - t, 50.0, False, transfer=True)
+        advance(float(segment["stop_s"]) - start, float(segment["nacl_mM"]), bool(segment["food_present"]))
+        if not trace["time_s"] or t > trace["time_s"][-1] + 1e-9:
+            sample(float(segment["nacl_mM"]), bool(segment["food_present"]))
+    advance(float(salt.get("transfer_wait_s", 0.0)), 50.0, False, transfer=True)
+    if not trace["time_s"] or trace["time_s"][-1] < t - 1e-9:
+        last = schedule[-1]
+        sample(50.0 if float(salt.get("transfer_wait_s", 0.0)) > 0 else float(last["nacl_mM"]),
+               False if float(salt.get("transfer_wait_s", 0.0)) > 0 else bool(last["food_present"]))
+    checkpoint = {"context": 0.0 if independent else float(state),
+                  "dag": 0.0 if independent or not vidal_active else float(dag),
+                  "pkc": 0.5 if independent or not vidal_active else float(pkc),
+                  "unc64": 0.5 if independent or not vidal_active else float(unc),
+                  "effective_experienced_mM": 50.0 if independent else float(50.0 + 150.0 * state),
+                  "experience_source": "experience_independent" if independent else "acquired_state"}
+    salt["experience_trace"] = trace
+    salt["experience_checkpoint"] = checkpoint
+    return checkpoint
+
 def configure_ppc_extensions(vars_NN_nv, NN_nv, sensory_field, nsteps, Main):
     if sensory_field is not None:
         if not sensory_field.get("enabled", False):
@@ -55,8 +125,11 @@ def configure_ppc_extensions(vars_NN_nv, NN_nv, sensory_field, nsteps, Main):
             vars_NN_nv["env_field_schedule_scales"] = scales
         salt = sensory_field.get("salt_context")
         if salt:
+            checkpoint = prepare_salt_experience(salt, float(NN_nv.timescale))
+            if checkpoint and salt.get("experience_source") == "acquired":
+                salt["effective_experienced_mM"] = checkpoint["effective_experienced_mM"]
             vars_NN_nv["salt_context_enabled"] = True
-            vars_NN_nv["salt_experienced_mM"] = float(salt["experienced_mM"])
+            vars_NN_nv["salt_experienced_mM"] = float(salt.get("effective_experienced_mM", salt["experienced_mM"]))
             vars_NN_nv["salt_baseline_mM"] = float(salt.get("baseline_mM", 50.0))
             vars_NN_nv["salt_range_mM"] = float(salt.get("range_mM", 150.0))
             vars_NN_nv["salt_concentration_contrast_scale"] = float(salt.get("concentration_contrast_scale", 1.0))
@@ -68,26 +141,33 @@ def configure_ppc_extensions(vars_NN_nv, NN_nv, sensory_field, nsteps, Main):
             vars_NN_nv["salt_history_enabled"] = bool(salt.get("history_enabled", True))
             # Conditioning phase is integrated from the shared naive state with
             # the same update rule used online, then this scalar is carried into test.
-            state = 0.0
+            state = float(checkpoint["context"]) if checkpoint and salt.get("experience_source") == "acquired" else 0.0
             dt = float(NN_nv.timescale)
-            for _ in range(int(float(salt.get("conditioning_duration_s", 300.0)) / dt)):
-                state = float(np.clip(state + dt / float(salt.get("tau_s", 30.0)) *
-                    (np.clip((float(salt["experienced_mM"]) - 50.0) / 150.0, -1.0, 1.0) - state), -1.0, 1.0))
+            if not (checkpoint and salt.get("experience_source") == "acquired"):
+                conditioning_experience = float(salt.get("effective_experienced_mM", salt["experienced_mM"]))
+                for _ in range(int(float(salt.get("conditioning_duration_s", 300.0)) / dt)):
+                    state = float(np.clip(state + dt / float(salt.get("tau_s", 30.0)) *
+                        (np.clip((conditioning_experience - 50.0) / 150.0, -1.0, 1.0) - state), -1.0, 1.0))
             vars_NN_nv["salt_conditioned_state"] = state
-            vars_NN_nv["salt_context_state"] = np.asarray([state if vars_NN_nv["salt_history_enabled"] else 0.0])
-            vars_NN_nv["salt_previous_nacl_mM"] = np.asarray([float(salt.get("initial_test_mM", 50.0))])
+            context_initial = state
+            vars_NN_nv["salt_context_state"] = np.asarray([context_initial if vars_NN_nv["salt_history_enabled"] else 0.0])
+            vars_NN_nv["salt_previous_nacl_mM"] = np.asarray([max(0.0, float(salt.get("initial_test_mM", 50.0)))])
             vars_NN_nv["salt_current_pA"] = np.zeros(NN_nv.network_Size)
             vars_NN_nv["salt_nacl_mM"] = np.zeros(nsteps)
             vars_NN_nv["salt_release"] = np.zeros(nsteps)
             vars_NN_nv["salt_state_trace"] = np.zeros(nsteps)
             vars_NN_nv["salt_aib_current_trace"] = np.zeros(nsteps)
-            vars_NN_nv["salt_extended_enabled"] = bool(salt.get("extended_modules", False))
-            if vars_NN_nv["salt_extended_enabled"]:
-                vars_NN_nv["salt_dag_state"] = np.asarray([0.0])
-                vars_NN_nv["salt_pkc_state"] = np.asarray([0.5])
-                vars_NN_nv["salt_unc64_state"] = np.asarray([0.5])
-                vars_NN_nv["salt_aiy_index"] = int(salt["aiy_index"]) + 1
-                vars_NN_nv["salt_smbd_indices"] = np.asarray(salt["smbd_indices"], dtype=int) + 1
+            legacy_all = bool(salt.get("extended_modules", False))
+            for module in ("vidal", "hironaka", "matsumoto"):
+                vars_NN_nv[f"salt_{module}_enabled"] = bool(salt.get(f"{module}_enabled", legacy_all))
+            if any(vars_NN_nv[f"salt_{module}_enabled"] for module in ("vidal", "hironaka", "matsumoto")):
+                vars_NN_nv["salt_dag_state"] = np.asarray([checkpoint["dag"] if checkpoint and salt.get("experience_source") == "acquired" else 0.0])
+                vars_NN_nv["salt_pkc_state"] = np.asarray([checkpoint["pkc"] if checkpoint and salt.get("experience_source") == "acquired" else 0.5])
+                vars_NN_nv["salt_unc64_state"] = np.asarray([checkpoint["unc64"] if checkpoint and salt.get("experience_source") == "acquired" else 0.5])
+                if vars_NN_nv["salt_hironaka_enabled"]:
+                    vars_NN_nv["salt_aiy_index"] = int(salt["aiy_index"]) + 1
+                if vars_NN_nv["salt_matsumoto_enabled"]:
+                    vars_NN_nv["salt_smbd_indices"] = np.asarray(salt["smbd_indices"], dtype=int) + 1
                 for key, default in (("extension_derivative_scale", 5.0), ("dag_tau_s", 0.5),
                                      ("dag_pkc_gain", 1.0), ("pkc_tau_s", 2.0), ("pkc_width_mM", 20.0),
                                      ("unc64_tau_s", 2.0), ("unc64_gain", 0.2),

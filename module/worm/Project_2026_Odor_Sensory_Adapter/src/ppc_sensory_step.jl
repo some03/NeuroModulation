@@ -80,7 +80,7 @@ function odor_ppc_sensory_step!(NN_nv, NN_mb, integration_prep, k, i_ext_step)
         current_l *= NN_nv.env_sensory_current_scale
         current_r *= NN_nv.env_sensory_current_scale
         if hasproperty(NN_nv, :salt_context_enabled) && NN_nv.salt_context_enabled
-            q_to_mM = NN_nv.salt_baseline_mM + (q - 0.5) * NN_nv.salt_range_mM * NN_nv.salt_concentration_contrast_scale
+            q_to_mM = max(0.0, NN_nv.salt_baseline_mM + (q - 0.5) * NN_nv.salt_range_mM * NN_nv.salt_concentration_contrast_scale)
             delta_c = q_to_mM - NN_nv.salt_previous_nacl_mM[1]
             state = NN_nv.salt_context_state[1]
             if NN_nv.salt_history_enabled
@@ -91,11 +91,11 @@ function odor_ppc_sensory_step!(NN_nv, NN_mb, integration_prep, k, i_ext_step)
                 state = 0.0
             end
             rel = SaltContext.release(state)
+            dc = delta_c / NN_nv.timescale
             integration_prep.salt_nacl_mM[k] = q_to_mM
             integration_prep.salt_context_state[k] = state
-            if hasproperty(NN_nv, :salt_extended_enabled) && NN_nv.salt_extended_enabled
+            if hasproperty(NN_nv, :salt_vidal_enabled) && NN_nv.salt_vidal_enabled
                 # Vidal-Saez multiscale proxy: DAG transient -> PKC-1 -> UNC-64 release state.
-                dc = (q_to_mM - NN_nv.salt_previous_nacl_mM[1]) / NN_nv.timescale
                 dag_target = clamp(-dc / NN_nv.salt_extension_derivative_scale, -1.0, 1.0)
                 dag = NN_nv.salt_dag_state[1] + NN_nv.timescale / NN_nv.salt_dag_tau_s * (dag_target - NN_nv.salt_dag_state[1])
                 context_signal = clamp((NN_nv.salt_experienced_mM - q_to_mM) / NN_nv.salt_pkc_width_mM, -40.0, 40.0)
@@ -106,10 +106,18 @@ function odor_ppc_sensory_step!(NN_nv, NN_mb, integration_prep, k, i_ext_step)
                 integration_prep.salt_dag_state[k] = dag
                 integration_prep.salt_pkc_state[k] = pkc
                 integration_prep.salt_unc64_state[k] = unc
+                # Carry molecular state forward; integration_prep is only the recorded trace.
+                NN_nv.salt_dag_state[1] = dag
+                NN_nv.salt_pkc_state[1] = pkc
+                NN_nv.salt_unc64_state[1] = unc
+            end
+            if hasproperty(NN_nv, :salt_hironaka_enabled) && NN_nv.salt_hironaka_enabled
                 # Hironaka-Sumi: replace the existing ASER->AIYR edge with a signed receptor-decoding proxy.
                 i_aiy = NN_nv.salt_aiy_gain_pA * (rel - NN_nv.salt_aiy_reference)
                 i_ext_step[NN_nv.salt_aiy_index] += i_aiy
                 integration_prep.salt_aiy_current_pA[k] = i_aiy
+            end
+            if hasproperty(NN_nv, :salt_matsumoto_enabled) && NN_nv.salt_matsumoto_enabled
                 # Matsumoto: down-step response gated by the ventral-bend phase; phase proxy and current scale are assumptions.
                 bend = integration_prep.b_solution[k, 3]
                 phase = max(sin(bend), 0.0)

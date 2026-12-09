@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { SVGRenderer } from './vendor/renderers/SVGRenderer.js';
-import { validateRecording, frameAt } from './data.js?v=20261207-j';
+import { validateRecording, frameAt } from './data.js?v=20261209-k';
 import { cellGlyphGeometry, edgeCurve, curveSegments, schematicDepthPosition } from './network-style.js?v=20261205-i';
 import { paperGlyph, makeAnatomyGroup, drawPaperBody } from './paper-anatomy.js?v=20261204-h';
 
@@ -12,12 +12,17 @@ let moleculeStateParticles = [], releaseParticles = [];
 let idIndex, neighbors, moduleTargets = [], limit = [0, 12], pointerDown, hover = -1;
 let reversalConfigs = {}, moduleRecords = new Map(), conditionRecords = new Map(), stimulationRecords = new Map(), chooserLocked = false, manualChooser = { modules: [], conditions: [], stimulation: '' };
 let createPoints = [];
+let experienceSegments = [];
+let trajectorySignature = '';
+let traceLegendSignature = '';
 let svgMode = false;
 let edgePaths = new Map(), edgeFocusRanges = [], edgeFocusKey = '', tickMesh, connectionSelection = -1;
 let cellPositions = [], musclePositions = new Map();
 let anatomyGroup, nmjMesh, muscleLookup = new Map(), nmjPaths = new Map();
 const indexFor = r => frameAt(r, time);
 const currentRun = () => data.runs.find(r => r.id === $('run-select').value) || data.runs[0];
+const compareRunsFor = run => run.comparisonSet ? data.runs.filter(item => item.comparisonSet === run.comparisonSet) : [run];
+const compareColors = ['#82949c', '#ee963f', '#b9cf58', '#a997c9', '#59b8b3', '#d97878', '#9bb2d5', '#d0a267'];
 const currentModule = () => data.modules[0];
 const stimulationIdsForRun = run => run.stimulationIds || run.chooser?.stimulationIds || [run.chooser?.stimulationId].filter(Boolean);
 function resultOptionLabel(run) {
@@ -578,7 +583,7 @@ function renderData() {
   $('scale').hidden = false; $('scale-min').hidden = $('scale-max').hidden = false;
   text('scale-min', '1'); text('scale-max', String(maxEdgeWeight));
   text('body-status', frame < 0 ? '記録範囲外' : run.evaluation || '未判定');
-  drawBody(replay ? highlightedCells : null); drawTraces(); drawMolecularStates(run, frame); drawMuscles(); positionLabel();
+  drawBody(replay ? highlightedCells : null); drawTrajectoryCompare(); drawExperienceTrace(); drawTraces(); drawMolecularStates(run, frame); drawMuscles(); positionLabel();
 }
 
 function positionLabel() {
@@ -596,6 +601,41 @@ function canvasContext(id) {
   const ctx = canvas.getContext('2d'); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, r.width, r.height); ctx.font = '11px ui-monospace, monospace'; return [ctx, r.width, r.height];
 }
 function missing(ctx, w, h, message = '未記録') { ctx.fillStyle = '#afbdc2'; ctx.textAlign = 'center'; ctx.fillText(message, w / 2, h / 2); ctx.textAlign = 'left'; }
+function drawTrajectoryCompare() {
+  const run = currentRun(), runs = compareRunsFor(run).filter(item => item.body?.length && item.saltContext?.nacl_mM);
+  const section = $('trajectory-compare-section'), host = $('trajectory-compare-grid');
+  section.hidden = runs.length < 2 || bodyView !== 'result';
+  if (runs.length < 2) { trajectorySignature = ''; host.replaceChildren(); return; }
+  const signature = runs.map(item => item.id).join('|');
+  if (signature !== trajectorySignature) {
+    trajectorySignature = signature;
+    host.replaceChildren(...runs.map((item, i) => {
+      const card = document.createElement('div'); card.className = 'trajectory-compare-card';
+      const label = document.createElement('span'); label.textContent = item.label || item.id; label.title = item.label || item.id;
+      const canvas = document.createElement('canvas'); canvas.id = `trajectory-compare-${i}`; canvas.setAttribute('aria-label', `${item.label || item.id}の軌跡`);
+      card.append(label, canvas); return card;
+    }));
+  }
+  const concentrations = runs.flatMap(item => item.saltContext.nacl_mM.filter(Number.isFinite));
+  const min = Math.min(...concentrations), max = Math.max(...concentrations), span = max - min || 1;
+  text('trajectory-conc-min', `${min.toPrecision(3)} mM`); text('trajectory-conc-max', `${max.toPrecision(3)} mM`);
+  runs.forEach((item, i) => {
+    const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`), px = x => 4 + (x + 30) / 60 * (w - 8), py = y => 4 + (30 - y) / 60 * (h - 8);
+    ctx.strokeStyle = '#7d858c66'; ctx.lineWidth = .5; ctx.strokeRect(4, 4, w - 8, h - 8);
+    for (let j = 1; j < 4; j++) { const x = 4 + (w - 8) * j / 4; ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, h - 4); ctx.stroke(); }
+    const points = item.body.map(frame => frame?.at(-1) || null), salt = item.saltContext.nacl_mM;
+    for (let j = 1; j < points.length; j += 4) {
+      const next = Math.min(j + 4, points.length - 1);
+      const a = points[j - 1], b = points[next]; if (!a || !b || !Number.isFinite(salt[j])) continue;
+      const level = Math.max(0, Math.min(1, (salt[j] - min) / span));
+      ctx.strokeStyle = `rgba(231,218,72,${0.18 + 0.78 * level})`; ctx.lineWidth = 1.35;
+      ctx.beginPath(); ctx.moveTo(px(a[0]), py(a[1])); ctx.lineTo(px(b[0]), py(b[1])); ctx.stroke();
+    }
+    const frame = indexFor(item), head = frame >= 0 ? points[frame] : null;
+    if (head) { ctx.fillStyle = '#ee963f'; ctx.beginPath(); ctx.arc(px(head[0]), py(head[1]), 2.5, 0, Math.PI * 2); ctx.fill(); }
+  });
+}
+
 function drawBody(highlightedCells = null) {
   const [ctx, w, h] = canvasContext('body-canvas');
   $('body-q-label').hidden = !currentRun().bodyQ || bodyView !== 'result';
@@ -640,17 +680,99 @@ function drawBody(highlightedCells = null) {
   }); ctx.setLineDash([]);
 }
 
+function drawSaltComparison(canvasId, rows, runs, xMin, xMax, bands = null, timesFor = item => item.times, currentTime = time) {
+  const [ctx, w, h] = canvasContext(canvasId), left = 55, top = 19, bottom = 12, rowHeight = (h - top - bottom) / rows.length;
+  ctx.textAlign = 'left';
+  if (bands && xMax > 0) {
+    const xFor = value => left + (w - left - 2) * value / xMax;
+    const expEnd = bands.experience?.[1] || 0, transferEnd = bands.transfer?.[1] || expEnd;
+    ctx.fillStyle = '#ee963f1c'; ctx.fillRect(left, top, Math.max(0, xFor(expEnd) - left), h - top - bottom);
+    ctx.fillStyle = '#b9cf5818'; ctx.fillRect(xFor(expEnd), top, Math.max(0, xFor(transferEnd) - xFor(expEnd)), h - top - bottom);
+    ctx.fillStyle = '#b2bec3'; ctx.fillText('経験', left + 3, top + 10);
+    ctx.fillText('移送', xFor(expEnd) + 3, top + 10);
+    ctx.fillText('試験 →', Math.min(w - 45, xFor(transferEnd) + 3), top + 10);
+    const scheduledRun = currentRun().saltContext?.schedule?.length ? currentRun() : runs.find(item => item.saltContext?.schedule?.length);
+    for (const segment of scheduledRun?.saltContext.schedule || []) {
+      ctx.fillStyle = segment.food_present ? '#e7da4870' : '#7d858c70';
+      ctx.fillRect(xFor(segment.start_s), top - 3, Math.max(1, xFor(segment.stop_s) - xFor(segment.start_s)), 2);
+    }
+  }
+  rows.forEach(([label, seriesFor], row) => {
+    const y0 = top + row * rowHeight, rh = rowHeight;
+    const arrays = runs.map(seriesFor);
+    const nums = arrays.flatMap(values => (values || []).filter(Number.isFinite));
+    if (!nums.length) {
+      ctx.strokeStyle = '#7d858c'; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(left, y0 + rh - 2); ctx.lineTo(w, y0 + rh - 2); ctx.stroke();
+      ctx.fillStyle = '#b2bec3'; ctx.fillText(label, left + 2, y0 + 11); ctx.fillStyle = '#8c9ba0'; ctx.fillText('未記録', left + 82, y0 + 11); return;
+    }
+    const min = Math.min(...nums), max = Math.max(...nums), range = max - min || Math.max(Math.abs(max) * .05, 1);
+    ctx.strokeStyle = '#7d858c'; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(left, y0 + rh - 2); ctx.lineTo(w, y0 + rh - 2); ctx.stroke();
+    ctx.fillStyle = '#8c9ba0'; ctx.font = '8px ui-monospace,monospace';
+    ctx.fillText(max.toPrecision(3), 0, y0 + 19); ctx.fillText(min.toPrecision(3), 0, y0 + rh - 3);
+    ctx.fillStyle = '#b2bec3'; ctx.font = '9px ui-monospace,monospace'; ctx.fillText(label, left + 2, y0 + 10, 66);
+    const baseline = runs.find(item => item.id === currentRun().comparisonBaselineId) || runs[0];
+    const indexAt = item => { const times = timesFor(item); let i = 0; while (i + 1 < times.length && times[i + 1] <= currentTime) i++; return currentTime < times[0] ? -1 : i; };
+    const currentIndex = indexAt(currentRun()), baselineIndex = indexAt(baseline);
+    const currentValues = seriesFor(currentRun()), baselineValues = seriesFor(baseline);
+    const cv = currentIndex >= 0 ? currentValues?.[currentIndex] : null, bv = baselineIndex >= 0 ? baselineValues?.[baselineIndex] : null;
+    if (Number.isFinite(cv) && Number.isFinite(bv) && currentRun().id !== baseline.id) {
+      const delta = cv - bv; ctx.fillStyle = '#b2bec3'; ctx.font = '8px ui-monospace,monospace';
+      ctx.fillText(`Δ${delta >= 0 ? '+' : ''}${delta.toPrecision(2)}`, left + 72, y0 + 10);
+    }
+    runs.forEach((run, runIndex) => {
+      const values = arrays[runIndex]; if (!values?.length) return;
+      ctx.strokeStyle = compareColors[runIndex % compareColors.length]; ctx.lineWidth = run.id === currentRun().id ? 1.4 : 1;
+      ctx.beginPath(); let active = false;
+      timesFor(run).forEach((t, i) => {
+        const value = values[i];
+        if (!Number.isFinite(value) || t < xMin || t > xMax) { active = false; return; }
+        const x = left + (w - left - 2) * (t - xMin) / (xMax - xMin || 1);
+        const y = y0 + rh - 3 - (value - min) / range * Math.max(1, rh - 21);
+        if (active) ctx.lineTo(x, y); else ctx.moveTo(x, y); active = true;
+      }); ctx.stroke();
+    });
+  });
+  if (currentTime >= xMin && currentTime <= xMax) {
+    const cx = left + (w - left - 2) * (currentTime - xMin) / (xMax - xMin || 1);
+    ctx.strokeStyle = '#ab5029'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(cx, h - bottom); ctx.stroke();
+  }
+  ctx.fillStyle = '#8c9ba0'; ctx.font = '8px ui-monospace,monospace'; ctx.fillText(`${xMin}s`, left, h - 2);
+  ctx.textAlign = 'right'; ctx.fillText(`${xMax}s`, w, h - 2); ctx.textAlign = 'left';
+}
+function drawExperienceTrace() {
+  const run = currentRun(), runs = compareRunsFor(run).filter(item => item.saltContext?.experienceTrace);
+  const canvas = $('experience-canvas'); canvas.hidden = !runs.length;
+  if (!runs.length) return;
+  const trace = run.saltContext?.experienceTrace || runs[0].saltContext.experienceTrace;
+  const total = Math.max(1, ...runs.map(item => item.saltContext.experienceTrace.time_s.at(-1) || 0));
+  const phases = run.saltContext?.phaseIntervals || runs[0].saltContext.phaseIntervals;
+  const rows = [
+    ['経験NaCl mM', r => r.saltContext.experienceTrace.nacl_mM],
+    ['経験状態', r => r.saltContext.experienceTrace.context], ['DAG', r => r.saltContext.experienceTrace.dag],
+    ['PKC-1', r => r.saltContext.experienceTrace.pkc], ['UNC-64', r => r.saltContext.experienceTrace.unc64],
+    ['放出 proxy', r => r.saltContext.experienceTrace.release],
+  ];
+  drawSaltComparison('experience-canvas', rows, runs, 0, total, phases,
+    item => item.saltContext.experienceTrace.time_s, total);
+}
 function drawTraces() {
   const run = currentRun(), rich = Boolean(run.qHead || run.saltContext), canvas = $('trace-canvas'), section = canvas.closest('.trace-section');
   section.classList.toggle('rich-traces', rich);
+  drawTraceLegend();
   const cellId = data.cells[selected].id, cell = run.cellSignals?.[cellId] || {};
-  const saltRows = run.saltContext ? [
-    ['salt.nacl', 'NaCl mM', run.saltContext.nacl_mM], ['salt.context', '経験状態', run.saltContext.context],
-    ['salt.dag', 'DAG proxy', run.saltContext.dag], ['salt.pkc', 'PKC-1 proxy', run.saltContext.pkc],
-    ['salt.unc64', 'UNC-64 proxy', run.saltContext.unc64], ['salt.release', 'ASER放出 proxy', run.saltContext.release],
-    ['salt.aib', 'AIB電流 pA', run.saltContext.aibCurrent_pA], ['salt.aiy', 'AIY電流 pA', run.saltContext.aiyCurrent_pA],
-    ['salt.smbd', 'SMBD電流 pA', run.saltContext.smbdCurrent_pA], ['voltage', `V ${cellId}`, cell.voltage],
-  ] : null;
+  if (run.saltContext) {
+    const runs = compareRunsFor(run);
+    const rows = [
+      ['NaCl mM', r => r.saltContext?.nacl_mM], ['経験状態', r => r.saltContext?.context],
+      ['DAG', r => r.saltContext?.dag], ['PKC-1', r => r.saltContext?.pkc], ['UNC-64', r => r.saltContext?.unc64],
+      ['ASER放出', r => r.saltContext?.release], ['AIB pA', r => r.saltContext?.aibCurrent_pA],
+      ['AIY pA', r => r.saltContext?.aiyCurrent_pA], ['SMBD pA', r => r.saltContext?.smbdCurrent_pA],
+      [`V ${cellId}`, r => r.cellSignals?.[cellId]?.voltage], [`Vth ${cellId}`, r => r.cellSignals?.[cellId]?.vth],
+      [`V−Vth ${cellId}`, r => r.cellSignals?.[cellId]?.response], [`gate ${cellId}`, r => r.cellSignals?.[cellId]?.gate],
+      ['筋活動', r => r.muscleActivityMean], ['筋力', r => r.muscleForceMean], ['速度 BL/s', r => r.axisSpeed],
+    ];
+    drawSaltComparison('trace-canvas', rows, runs, limit[0], limit[1]); return;
+  }
   const richRows = [
     ['qHead', 'q 頭', run.qHead], ['adaptation', '適応', run.adaptation],
     ['ashlCurrent', 'ASHL pA', run.ashlCurrent], ['ashrCurrent', 'ASHR pA', run.ashrCurrent],
@@ -658,7 +780,7 @@ function drawTraces() {
     ['muscleForceMean', '筋力 平均', run.muscleForceMean], ['voltage', `V ${cellId}`, cell.voltage],
     ['vth', `Vth ${cellId}`, cell.vth], ['vMinusVth', `V−Vth ${cellId}`, cell.vMinusVth], ['gate', `gate ${cellId}`, cell.gate],
   ];
-  const rows = saltRows || (rich ? richRows : [['inputs', '入力', null], ['voltage', '電位', null], ['muscles', '筋', null]]);
+  const rows = rich ? richRows : [['inputs', '入力', null], ['voltage', '電位', null], ['muscles', '筋', null]];
   const [ctx, w, h] = canvasContext('trace-canvas'), rowHeight = h / rows.length;
   rows.forEach(([key, name, series], row) => {
     const top = row * rowHeight, height = rowHeight; ctx.fillStyle = '#b2bec3'; ctx.fillText(name, 0, top + 11);
@@ -671,6 +793,19 @@ function drawTraces() {
     run.times.forEach((t, i) => { const v = series[i]; if (v == null || t < limit[0] || t > limit[1]) { started = false; return; } const x = (t - limit[0]) / (limit[1] - limit[0] || 1) * w, y = top + height - 5 - (v - min) / range * Math.max(1, height - 20); if (started) ctx.lineTo(x, y); else ctx.moveTo(x, y); started = true; }); ctx.stroke(); ctx.setLineDash([]);
     const x = (time - limit[0]) / (limit[1] - limit[0] || 1) * w; ctx.strokeStyle = '#ab5029'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, top + 13); ctx.lineTo(x, top + height - 3); ctx.stroke();
   });
+}
+function drawTraceLegend() {
+  const host = $('trace-legend'), runs = compareRunsFor(currentRun());
+  host.hidden = runs.length < 2;
+  const signature = runs.map(run => `${run.id}:${run.label || ''}`).join('|');
+  if (signature === traceLegendSignature) return;
+  traceLegendSignature = signature;
+  host.replaceChildren(...runs.map((run, index) => {
+    const item = document.createElement('span'); item.className = 'trace-legend-item';
+    const swatch = document.createElement('i'); swatch.style.backgroundColor = compareColors[index % compareColors.length];
+    const label = document.createElement('span'); label.textContent = run.label || run.id; label.title = label.textContent;
+    item.append(swatch, label); return item;
+  }));
 }
 function drawMolecularStates(run, frame) {
   const panel = $('molecular-state-panel'), available = Boolean(run.saltContext), visible = available && $('molecules').checked;
@@ -688,6 +823,14 @@ function drawMolecularStates(run, frame) {
     } else {
       fill.style.left = '0'; fill.style.width = `${THREE.MathUtils.clamp(value, 0, 1) * 100}%`;
     }
+  }
+  const effectHost = $('molecular-module-effects'); effectHost.replaceChildren();
+  for (const [moduleId, effect] of Object.entries(run.saltContext?.moduleEffects || {})) {
+    const row = document.createElement('div'), seriesKey = effect.series.includes('pA') ? effect.series : effect.series.includes('aiy') ? 'aiyCurrent_pA' : effect.series.includes('smbd') ? 'smbdCurrent_pA' : effect.series.includes('aib') ? 'aibCurrent_pA' : 'release';
+    const value = frame >= 0 ? run.saltContext?.[seriesKey]?.[frame] : null;
+    const current = Number.isFinite(value) ? `${value.toFixed(3)}${seriesKey.endsWith('_pA') ? ' pA' : ' proxy'}` : '未記録';
+    row.textContent = `${moduleId.split('_').slice(0, 2).join('_')} · ${effect.targets.join('→')} · ${effect.mode} · ${current}`;
+    effectHost.append(row);
   }
   const values = available && frame >= 0 ? run.saltContext : null;
   const normalized = key => {
@@ -798,6 +941,8 @@ function setupCreateForm() {
   fillChecks('create-module-options', moduleRecords, 'module-options');
   $('create-stimulus').value = $('stimulus-select').value;
   updateCreateStimulusFields();
+  updateCreateSaltFields();
+  renderExperienceSegments();
   renderFieldSchedules();
   drawPlacement();
 }
@@ -835,6 +980,28 @@ function updateCreateStimulusFields() {
   const environmental = kind === 'environment_to_sensory_current' || kind.startsWith('environmental_');
   $('create-normal-label').hidden = $('placement-row').hidden = $('placement-canvas').hidden = $('placement-coordinates').hidden = $('field-schedule-panel').hidden = !environmental;
 }
+function updateCreateSaltFields() {
+  const selected = checkedValues('create-module-options').map(id => moduleRecords.get(id)?.path?.split('/').at(-1));
+  $('salt-run-options').hidden = !selected.includes('Hiroki_2022_Salt_Context_Decoding');
+}
+function renderExperienceSegments() {
+  const host = $('experience-segments');
+  if (!host) return;
+  $('salt-transfer-wait').disabled = $('salt-experience-source').disabled = $('salt-reverse-experience').disabled = experienceSegments.length === 0;
+  let start = 0;
+  host.replaceChildren(...experienceSegments.map((segment, index) => {
+    const row = document.createElement('div'); row.className = 'experience-segment'; row.dataset.index = index;
+    const interval = document.createElement('span'); interval.textContent = `${start}–`;
+    const stop = document.createElement('input'); stop.type = 'number'; stop.min = String(start + 0.01); stop.max = '21600'; stop.step = '1'; stop.value = segment.stopS; stop.dataset.part = 'stop';
+    const conc = document.createElement('input'); conc.type = 'number'; conc.min = '0'; conc.step = '0.1'; conc.value = segment.naclM; conc.dataset.part = 'nacl';
+    const food = document.createElement('input'); food.type = 'checkbox'; food.checked = segment.foodPresent; food.dataset.part = 'food';
+    const foodLabel = document.createElement('label'); foodLabel.append(food, document.createTextNode('餌あり'));
+    const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.dataset.action = 'remove-experience'; remove.setAttribute('aria-label', '経験区間を削除');
+    row.append(interval, stop, document.createTextNode(' s　'), conc, document.createTextNode(' mM　'), foodLabel, remove);
+    start = Number(segment.stopS);
+    return row;
+  }));
+}
 function drawPlacement() {
   const canvas = $('placement-canvas'), rect = canvas.getBoundingClientRect();
   const dpr = devicePixelRatio || 1, width = Math.max(1, Math.round(rect.width * dpr)), height = Math.max(1, Math.round(rect.height * dpr));
@@ -857,11 +1024,22 @@ function drawPlacement() {
   $('placement-coordinates').textContent = createPoints.map((point, i) => `${i + 1}: x${point.x.toFixed(1)} y${point.y.toFixed(1)}`).join('　');
 }
 async function runNewSimulation() {
+  let experienceAt = 0;
+  const experienceSchedule = experienceSegments.map(segment => {
+    const row = { startS: experienceAt, stopS: Number(segment.stopS), naclM: Number(segment.naclM), foodPresent: Boolean(segment.foodPresent) };
+    experienceAt = row.stopS; return row;
+  });
   const payload = { stimulusId: $('create-stimulus').value,
     conditionIds: checkedValues('create-condition-options'),
     moduleIds: checkedValues('create-module-options'),
     slurmJobId: $('create-slurm-job').value.trim(),
     durationS: $('create-duration').value ? Number($('create-duration').value) : null,
+    saltOptions: { initialHeadM: $('salt-initial-head-mM').value || null,
+      includeAshInput: $('salt-ash-input').checked, experienceIndependent: $('salt-experience-independent').checked,
+      contextOnlyOff: $('salt-context-off').checked,
+      experienceSchedule,
+      transferWaitsS: $('salt-transfer-wait').value.split(/[,、]/).map(value => value.trim()).filter(Boolean).map(Number),
+      reverseExperience: $('salt-reverse-experience').checked, experienceSource: $('salt-experience-source').value },
     stimulusPoints: createPoints.map(point => ({ ...point, schedule: [...point.schedule].sort((a, b) => a.time - b.time) })) };
   if (!payload.stimulusId) { text('run-progress', '刺激を選択してください'); return; }
   if (!/^\d{1,12}$/.test(payload.slurmJobId)) { text('run-progress', 'SlurmジョブIDを入力してください'); return; }
@@ -906,6 +1084,27 @@ function bind() {
   $('condition-config').onclick = event => { if (event.target === $('condition-config')) $('condition-config').hidden = true; };
   $('new-run').onclick = () => { setupCreateForm(); $('create-config').hidden = false; requestAnimationFrame(drawPlacement); };
   $('create-stimulus').onchange = updateCreateStimulusFields;
+  $('create-module-options').addEventListener('change', updateCreateSaltFields);
+  $('add-experience-segment').onclick = () => {
+    const start = Number(experienceSegments.at(-1)?.stopS || 0);
+    const prior = Number(experienceSegments.at(-1)?.naclM || 50);
+    experienceSegments.push({ startS: start, stopS: start + 300, naclM: prior === 25 ? 100 : 25, foodPresent: true });
+    renderExperienceSegments();
+  };
+  $('experience-segments').addEventListener('input', event => {
+    const row = event.target.closest('.experience-segment'); if (!row) return;
+    const segment = experienceSegments[Number(row.dataset.index)];
+    if (event.target.dataset.part === 'stop') segment.stopS = Number(event.target.value);
+    if (event.target.dataset.part === 'nacl') segment.naclM = Number(event.target.value);
+  });
+  $('experience-segments').addEventListener('change', event => {
+    const row = event.target.closest('.experience-segment'); if (!row || event.target.dataset.part !== 'food') return;
+    experienceSegments[Number(row.dataset.index)].foodPresent = event.target.checked;
+  });
+  $('experience-segments').addEventListener('click', event => {
+    if (!event.target.closest('[data-action="remove-experience"]')) return;
+    const row = event.target.closest('.experience-segment'); experienceSegments.splice(Number(row.dataset.index), 1); renderExperienceSegments();
+  });
   $('close-create').onclick = () => { $('create-config').hidden = true; };
   $('create-config').onclick = event => { if (event.target === $('create-config')) $('create-config').hidden = true; };
   $('placement-canvas').addEventListener('click', event => { const rect = event.currentTarget.getBoundingClientRect(), normal = $('create-normal').value.split(',').map(Number); createPoints.push({ x: Number((((event.clientX - rect.left) / rect.width) * 60 - 30).toFixed(2)), y: Number((30 - (event.clientY - rect.top) / rect.height * 60).toFixed(2)), normal, schedule: [{ time: 0, scale: 1 }] }); drawPlacement(); renderFieldSchedules(); });

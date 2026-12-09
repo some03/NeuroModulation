@@ -65,7 +65,7 @@ export function validateRecording(data) {
       for (const [id, signals] of Object.entries(run.cellSignals)) {
         if (!ids.has(id) || !signals || typeof signals !== 'object') fail('cellSignalsの細胞IDが不正です');
         for (const [key, series] of Object.entries(signals)) {
-          if (!['voltage', 'inputs', 'response'].includes(key) || !Array.isArray(series) || series.length !== run.times.length || series.some(v => v !== null && !finite(v))) fail('cellSignalsの時刻または値が不正です');
+          if (!['voltage', 'inputs', 'response', 'vth', 'gate'].includes(key) || !Array.isArray(series) || series.length !== run.times.length || series.some(v => v !== null && !finite(v))) fail('cellSignalsの時刻または値が不正です');
         }
       }
     }
@@ -73,6 +73,18 @@ export function validateRecording(data) {
     matrix(run, 'muscles', data.muscles?.length || 0);
     if (run.body != null && (!Array.isArray(run.body) || run.body.length !== run.times.length || run.body.some(frame => frame !== null && (!Array.isArray(frame) || frame.length < 2 || frame.some(point => !Array.isArray(point) || ![2, 3].includes(point.length) || !point.every(finite)))))) fail('bodyの姿勢座標が不正です');
     if (run.concentration != null && (!Array.isArray(run.concentration) || run.concentration.length !== run.times.length || run.concentration.some(v => v !== null && !finite(v)))) fail('concentrationが不正です');
+    for (const key of ['axisSpeed', 'muscleActivityMean', 'muscleForceMean']) {
+      if (run[key] != null && (!Array.isArray(run[key]) || run[key].length !== run.times.length || run[key].some(v => v !== null && !finite(v)))) fail(`${key}が不正です`);
+    }
+    if (run.saltContext) {
+      for (const [key, series] of Object.entries(run.saltContext)) {
+        if (['experienceTrace', 'checkpoint', 'schedule', 'phaseIntervals', 'moduleEffects', 'experienceSource'].includes(key) || key === 'transferWaitS') continue;
+        if (Array.isArray(series) && (series.length !== run.times.length || series.some(v => v !== null && !finite(v)))) fail(`saltContext.${key}が不正です`);
+      }
+      const exp = run.saltContext.experienceTrace;
+      if (exp && (!Array.isArray(exp.time_s) || exp.time_s.length < 1 || exp.time_s.some((v, i) => !finite(v) || (i > 0 && v <= exp.time_s[i - 1])))) fail('経験状態の時間軸が不正です');
+      if (exp && Object.entries(exp).some(([key, values]) => key !== 'time_s' && (!Array.isArray(values) || values.length !== exp.time_s.length || values.some(v => key === 'food_present' ? typeof v !== 'boolean' : !finite(v))))) fail('経験状態の系列が不正です');
+    }
     for (const key of Object.keys(run.effects || {})) {
       const mod = data.modules.find(m => m.id === key); if (!mod) fail('作用ログのモジュールが未定義です');
       const wrapper = { times: run.times, effect: run.effects[key] }; matrix(wrapper, 'effect', mod.targets.length);

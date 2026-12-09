@@ -165,11 +165,59 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
             x, y = series["x_body_native"], series["y_body_native"]
             body = [[[float(px), float(py)] for px, py in zip(xi, yi)][::-1] for xi, yi in zip(x, y)]
             threshold = series["threshold_mV"]
-            response = np.round(series["voltage_mV"] - threshold, 5).tolist()
+            response_array = series["voltage_mV"] - threshold
+            response = np.round(response_array, 5).tolist()
             q = series["sensory_q"].astype(float).tolist() if "sensory_q" in series else None
+            cell_indices = {row["name"]: i for i, row in enumerate(neurons)}
+            trace_cells = {name for name in ("ASER", "AIBL", "AIBR", "AIYL", "AIYR", "SMBDL", "SMBDR") if name in cell_indices}
+            cell_signals = {name: {"voltage": np.round(series["voltage_mV"][:, cell_indices[name]], 5).tolist(),
+                                   "vth": np.round(threshold[:, cell_indices[name]], 5).tolist(),
+                                   "response": np.round(response_array[:, cell_indices[name]], 5).tolist(),
+                                   "gate": np.round(series["synaptic_gate"][:, cell_indices[name]], 5).tolist()}
+                            for name in trace_cells} if "synaptic_gate" in series else {}
+            salt_context = {}
+            for output_key, npz_key in (("nacl_mM", "salt_nacl_mM"), ("context", "salt_context_state"),
+                ("dag", "salt_dag_state"), ("pkc", "salt_pkc_state"), ("unc64", "salt_unc64_state"),
+                ("release", "salt_aser_release"), ("aibCurrent_pA", "salt_aib_current_pA"),
+                ("aiyCurrent_pA", "salt_aiy_current_pA"), ("smbdCurrent_pA", "salt_smbd_current_pA")):
+                if npz_key in series:
+                    salt_context[output_key] = np.round(series[npz_key].astype(float), 5).tolist()
+            if "salt_experience_time_s" in series:
+                salt_context["experienceTrace"] = {key: series[f"salt_experience_{key}"].tolist()
+                    for key in ("time_s", "nacl_mM", "food_present", "context", "dag", "pkc", "unc64", "release")
+                    if f"salt_experience_{key}" in series}
+            axis_speed = np.round(series["axis_speed_BL_s"], 5).tolist() if "axis_speed_BL_s" in series else None
+            muscle_activity_mean = np.round(series["muscle_activity_mean"], 5).tolist() if "muscle_activity_mean" in series else None
+            muscle_force_mean = np.round(series["muscle_force_mean"], 5).tolist() if "muscle_force_mean" in series else None
         manifest = load_json(manifest_path)
+        salt_manifest = manifest.get("salt_context") or {}
+        if not salt_manifest:
+            salt_context = None
+        elif salt_manifest.get("experience_checkpoint"):
+            salt_context["checkpoint"] = salt_manifest["experience_checkpoint"]
+        if salt_context is not None and salt_manifest.get("experience_schedule"):
+            salt_context["schedule"] = salt_manifest["experience_schedule"]
+            salt_context["transferWaitS"] = salt_manifest.get("transfer_wait_s", 0.0)
+            salt_context["experienceSource"] = salt_manifest.get("experience_source", "configured")
+            experience_end = max(item["stop_s"] for item in salt_context["schedule"])
+            salt_context["phaseIntervals"] = {"experience": [0.0, experience_end],
+                "transfer": [experience_end, experience_end + salt_context["transferWaitS"]],
+                "test": [0.0, times[-1]]}
+        if salt_context is not None:
+            all_module_effects = {
+                "Hiroki_2022_Salt_Context_Decoding": {"targets": ["AIBL", "AIBR"], "mode": "add", "series": "aibCurrent_pA"},
+                "Vidal_Saez_2024_Multiscale_Salt": {"targets": ["ASER", "AIBL", "AIBR"], "mode": "state-mediated release", "series": "dag/pkc/unc64/release"},
+                "Hironaka_Sumi_2025_ASER_AIY": {"targets": ["AIYR"], "mode": "replace ASER→AIYR edge and add current", "series": "aiyCurrent_pA"},
+                "Matsumoto_2024_SMBD_Phase_Integration": {"targets": ["SMBDL", "SMBDR"], "mode": "add", "series": "smbdCurrent_pA"},
+            }
+            selected_folders = {Path(module_catalog[module_id]["path"]).name for module_id in selected_modules}
+            salt_context["moduleEffects"] = {key: value for key, value in all_module_effects.items() if key in selected_folders}
         run = {"id": run_id, "label": label, "times": times, "voltage": voltage,
                "inputs": inputs, "response": response, "muscles": muscles, "body": body, "controller": {"state": "unused"},
+               "cellSignals": cell_signals, "saltContext": salt_context,
+               "axisSpeed": axis_speed, "muscleActivityMean": muscle_activity_mean, "muscleForceMean": muscle_force_mean,
+               "comparisonSet": metadata.get("comparisonSet"),
+               "comparisonBaselineId": metadata.get("comparisonBaselineIds", {}).get(run_id),
                "evaluation": "GPU計算完了", "seed": manifest.get("seed"),
                "initialHash": manifest.get("initial_state_sha256"),
                "config": {"solver_backend": "gpu", "modules": selected_modules,
@@ -223,6 +271,42 @@ def execute(payload):
         condition_ids = [""]
     is_field = stimulus.get("kind") == "environment_to_sensory_current" or str(stimulus.get("kind", "")).startswith("environmental_")
     points = payload.get("stimulusPoints") or []
+    salt_options = payload.get("saltOptions") or {}
+    experience_schedule = salt_options.get("experienceSchedule") or []
+    if len(experience_schedule) > 64:
+        raise ValueError("経験スケジュールは64区間以内にしてください")
+    if any(not isinstance(item.get("foodPresent"), bool) for item in experience_schedule):
+        raise ValueError("経験区間の餌条件を選択してください")
+    experience_schedule = [{"start_s": float(item["startS"]), "stop_s": float(item["stopS"]),
+                            "nacl_mM": float(item["naclM"]), "food_present": item["foodPresent"]}
+                           for item in experience_schedule]
+    previous_stop = 0.0
+    for segment in experience_schedule:
+        if (not all(np.isfinite(segment[key]) for key in ("start_s", "stop_s", "nacl_mM"))
+                or abs(segment["start_s"] - previous_stop) > 1e-8 or segment["stop_s"] <= segment["start_s"]
+                or segment["nacl_mM"] < 0 or segment["stop_s"] > 21600):
+            raise ValueError("経験区間は0秒から隙間なく並べ、終了時刻を開始より後、濃度を0以上にしてください")
+        previous_stop = segment["stop_s"]
+    transfer_waits = salt_options.get("transferWaitsS", [salt_options.get("transferWaitS", 0.0)]) or [0.0]
+    transfer_waits = [float(value) for value in transfer_waits]
+    if len(transfer_waits) > 6 or any(not np.isfinite(value) or not 0 <= value <= 21600 for value in transfer_waits):
+        raise ValueError("移送時間は0〜21600秒、6点以内で指定してください")
+    experience_source = salt_options.get("experienceSource", "acquired")
+    if experience_source not in {"acquired", "configured"}:
+        raise ValueError("経験情報の参照元が不正です")
+    experience_schedules = [("forward", experience_schedule)] if experience_schedule else [("configured", [])]
+    if experience_schedule and salt_options.get("reverseExperience") and len(experience_schedule) > 1:
+        reversed_schedule, at = [], 0.0
+        for segment in reversed(experience_schedule):
+            duration = segment["stop_s"] - segment["start_s"]
+            reversed_schedule.append({**segment, "start_s": at, "stop_s": at + duration})
+            at += duration
+        experience_schedules.append(("reverse", reversed_schedule))
+    experience_variants = [{"label": (f"{'F' if direction == 'forward' else 'R'}{wait:g}s" if schedule else "fixed"),
+                            "schedule": schedule, "wait_s": wait}
+                           for direction, schedule in experience_schedules for wait in transfer_waits]
+    if len(experience_variants) * len(condition_ids) > 20:
+        raise ValueError("条件と経験方向・移送時間の組み合わせは20 run以内にしてください")
     if len(points) > 32:
         raise ValueError("境界場は32個以内にしてください")
     requested_duration = payload.get("durationS")
@@ -253,7 +337,14 @@ def execute(payload):
     result_dir = RESULTS / result_id
     result_dir.mkdir()
     run_items = []
-    for index, condition_id in enumerate(condition_ids):
+    run_specs = [(condition_id, variant) for variant in experience_variants for condition_id in condition_ids]
+    baseline_condition = next((condition_id for condition_id in condition_ids
+                               if "control" in Path(condition_id).name.lower()), condition_ids[0] if condition_ids else "")
+    comparison_baselines = {}
+    for index, (condition_id, experience_variant) in enumerate(run_specs):
+        experience_schedule = experience_variant["schedule"]
+        transfer_wait_s = experience_variant["wait_s"]
+        experience_label = experience_variant["label"]
         condition = selected_condition(condition_catalog[condition_id]) if condition_id else {}
         condition_duration, seed, input_name, salt_experience, test_params, vth_policy = condition_parameters(condition)
         duration = payload.get("durationS") or condition_duration
@@ -286,20 +377,55 @@ def execute(payload):
                 args.extend(["--sensory-current-scale", str(float(multiplier)), "--allow-live-sensory-scale-diagnostic"])
             folders = {Path(module_catalog[module_id]["path"]).name for module_id in module_ids}
             salt_base = "Hiroki_2022_Salt_Context_Decoding" in folders
+            if experience_schedule and not salt_base:
+                raise ValueError("経験スケジュールにはHiroki塩モジュールを選択してください")
             salt_extensions = {"Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"}
             enabled_extensions = folders & salt_extensions
-            if enabled_extensions and (not salt_base or enabled_extensions != salt_extensions):
-                raise ValueError("塩の拡張はHiroki基盤とVidal・Hironaka・Matsumotoの3モジュールを選択してください")
+            if enabled_extensions and not salt_base:
+                raise ValueError("塩の拡張モジュールにはHiroki基盤モジュールも選択してください")
             if salt_base:
-                if salt_experience is None:
+                if salt_experience is None and not experience_schedule:
                     raise ValueError("塩経験モジュールにはNaCl_mMを持つ条件を選択してください")
-                args.extend(["--salt-experience-mM", str(float(salt_experience))])
+                salt_options = payload.get("saltOptions") or {}
+                include_ash = bool(salt_options.get("includeAshInput", False))
+                if not include_ash:
+                    args[args.index("--input") + 1] = "no_input"
+                    args.extend(["--sensory-gain-pA", "0"])
+                configured_experience = salt_experience if salt_experience is not None else experience_schedule[-1]["nacl_mM"]
+                args.extend(["--salt-experience-mM", str(float(configured_experience))])
                 contrast = test_params.get("field_concentration_contrast_scale", (stimulus.get("field") or {}).get("contrast_scale"))
                 if contrast is not None:
                     args.extend(["--salt-concentration-contrast-scale", str(float(contrast))])
-                if enabled_extensions:
-                    args.append("--salt-extended-modules")
-                if condition.get("history_dependent_state_enabled") is False:
+                initial_head = salt_options.get("initialHeadM")
+                q_head = 0.0
+                contrast_value = float(contrast if contrast is not None else 1.0)
+                for boundary in boundaries:
+                    nx, ny = boundary["normal"]
+                    signed = (nx * 0.0 + ny * 0.0 - boundary["boundary"]) / boundary["width"]
+                    spatial_q = 1.0 / (1.0 + math.exp(-max(-60.0, min(60.0, signed))))
+                    scale = float(boundary["schedule"][0]["scale"])
+                    q_head = max(q_head, max(0.0, min(1.0, 0.5 + scale * (spatial_q - 0.5))))
+                if initial_head in (None, ""):
+                    initial_head = max(0.0, 50.0 + (q_head - 0.5) * 150.0 * contrast_value)
+                initial_head = float(initial_head)
+                if not np.isfinite(initial_head) or initial_head < 0:
+                    raise ValueError("初期頭部NaCl濃度は0以上で指定してください")
+                args.extend(["--salt-initial-head-mM", str(initial_head), "--salt-initial-q", str(q_head)])
+                if salt_options.get("experienceIndependent"):
+                    args.append("--salt-experience-independent")
+                if experience_schedule:
+                    schedule_path = result_dir / f"experience-schedule-{index + 1:02d}.json"
+                    schedule_path.write_text(json.dumps(experience_schedule, ensure_ascii=False), encoding="utf-8")
+                    args.extend(["--salt-experience-schedule-json", str(schedule_path),
+                                 "--salt-transfer-wait-s", str(transfer_wait_s),
+                                 "--salt-experience-source", experience_source])
+                if "Vidal_Saez_2024_Multiscale_Salt" in enabled_extensions:
+                    args.append("--salt-vidal-module")
+                if "Hironaka_Sumi_2025_ASER_AIY" in enabled_extensions:
+                    args.append("--salt-hironaka-module")
+                if "Matsumoto_2024_SMBD_Phase_Integration" in enabled_extensions:
+                    args.append("--salt-matsumoto-module")
+                if salt_options.get("contextOnlyOff") or condition.get("history_dependent_state_enabled") is False:
                     args.append("--salt-history-off")
         else:
             if any(Path(module_catalog[module_id]["path"]).name in {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction", "Hiroki_2022_Salt_Context_Decoding", "Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"} for module_id in module_ids):
@@ -326,10 +452,17 @@ def execute(payload):
             raise RuntimeError(f"GPU実行に失敗しました。{detail}")
         output = result_dir / f"condition_{index + 1:02d}"
         manifest = load_json(output / "run_manifest.json")
-        run_items.append((condition_id or "default", Path(condition_id).name if condition_id else stimulus_id,
+        run_id = f"{experience_label}::{condition_id or 'default'}"
+        comparison_baselines[run_id] = f"{experience_label}::{baseline_condition or 'default'}"
+        run_label = f"{experience_label} · {Path(condition_id).name if condition_id else stimulus_id}"
+        run_items.append((run_id, run_label,
                           output / "timeseries.npz", output / "run_manifest.json", condition))
     metadata = {"stimulusId": stimulus_id, "stimulationIds": resolved_stimulus_ids, "conditionIds": condition_ids,
                 "moduleIds": module_ids, "boundaries": boundaries, "slurmJobId": slurm_job_id,
+                "comparisonSet": result_id,
+                "comparisonBaselineIds": comparison_baselines,
+                "experienceVariants": experience_variants,
+                "experienceSource": experience_source if experience_schedule else "configured",
                 "initialBody": "official constructor; zero offset; zero degrees"}
     recording = make_recording(run_items, paper, neurons, stimulus_id, stimulus, module_ids, module_catalog, condition_ids, metadata)
     recording["title"] = result_id

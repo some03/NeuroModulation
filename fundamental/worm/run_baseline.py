@@ -109,6 +109,21 @@ def main() -> None:
                     help="diagnostic multiplier on field concentration deviation around the 50 mM reference")
     ap.add_argument("--salt-history-off", action="store_true",
                     help="diagnostic control: keep live salt sensing but freeze context state to zero")
+    ap.add_argument("--salt-experience-independent", action="store_true",
+                    help="control: remove conditioning experience from context and molecular pathways")
+    ap.add_argument("--salt-experience-schedule-json", default=None,
+                    help="JSON schedule of isolated salt/food experience intervals before the behavioral test")
+    ap.add_argument("--salt-transfer-wait-s", type=float, default=0.0,
+                    help="state-only transfer interval after experience and before the reset behavioral test")
+    ap.add_argument("--salt-experience-source", choices=("acquired", "configured"), default="acquired",
+                    help="use checkpointed experience state or an externally configured experience value during test")
+    ap.add_argument("--salt-initial-head-mM", type=float, default=50.0,
+                    help="initial NaCl concentration at the head, used to initialize the concentration derivative")
+    ap.add_argument("--salt-initial-q", type=float, default=0.5,
+                    help="field q at the initial head position; used to anchor the requested initial head concentration")
+    ap.add_argument("--salt-vidal-module", action="store_true", help="enable Vidal DAG/PKC/UNC64 proxy")
+    ap.add_argument("--salt-hironaka-module", action="store_true", help="enable Hironaka ASER-AIY proxy")
+    ap.add_argument("--salt-matsumoto-module", action="store_true", help="enable Matsumoto SMBD proxy")
     ap.add_argument("--salt-extended-modules", action="store_true",
                     help="enable Vidal-Saez DAG/PKC/UNC64, Hironaka ASER-AIY, and Matsumoto phase-gated SMBD proxies")
     ap.add_argument("--sensory-adapter", choices=("native", "odor_module"), default="native")
@@ -163,6 +178,8 @@ def main() -> None:
         raise ValueError("sensory current scale must be finite and nonnegative")
     if not np.isfinite(args.tanimoto_awb_current_scale) or args.tanimoto_awb_current_scale < 0:
         raise ValueError("AWB current scale must be finite and nonnegative")
+    if not np.isfinite(args.salt_concentration_contrast_scale) or args.salt_concentration_contrast_scale < 0:
+        raise ValueError("salt concentration contrast scale must be finite and nonnegative")
     if args.sensory_current_scale != 1.0 and not args.sensory_replay_npz and not args.allow_live_sensory_scale_diagnostic:
         raise ValueError("sensory current scaling requires saved-wave replay or the explicit live diagnostic flag")
     if args.allow_live_sensory_scale_diagnostic and (args.sensory_current_scale == 1.0 or args.field_mode != "smooth_boundary"):
@@ -531,12 +548,31 @@ def main() -> None:
             sensory_field["boundary_schedules"] = parsed_schedules
             sensory_field["q_schedule_definition"] = "each boundary has an independent concentration contrast scale; each schedule is linearly interpolated and holds its last value"
         if args.salt_experience_mM is not None:
+            if not np.isfinite(args.salt_experience_mM) or args.salt_experience_mM < 0:
+                raise ValueError("salt experience concentration must be finite and nonnegative")
+            if not np.isfinite(args.salt_initial_head_mM) or args.salt_initial_head_mM < 0:
+                raise ValueError("initial head NaCl concentration must be finite and nonnegative")
+            if not np.isfinite(args.salt_initial_q) or not 0.0 <= args.salt_initial_q <= 1.0:
+                raise ValueError("initial head q must be between 0 and 1")
+            salt_vidal = args.salt_extended_modules or args.salt_vidal_module
+            salt_hironaka = args.salt_extended_modules or args.salt_hironaka_module
+            salt_matsumoto = args.salt_extended_modules or args.salt_matsumoto_module
             names.update({n["name"]: int(n["index"]) for n in json.loads((VENDOR_ROOT / "modWorm/neurons.json").read_text())["neurons"]})
             sensory_field["salt_context"] = {
                 "experienced_mM": args.salt_experience_mM,
+                "effective_experienced_mM": 50.0 if args.salt_experience_independent else args.salt_experience_mM,
+                "experience_independent": args.salt_experience_independent,
                 "history_enabled": not args.salt_history_off,
+                "experience_source": "configured",
+                "common_experience_pre_state": {"context": 0.0, "dag": 0.0, "pkc": 0.5, "unc64": 0.5},
+                "test_reset_policy": "carry context/DAG/PKC-1/UNC-64 checkpoint; reset neural voltage/gates, body pose/position and muscle state to the official constructor",
+                "experience_phase_scope": "state-only calculation; no body or neural-network integration during acquisition/transfer",
+                "experience_state_rule": "derived hypothesis: food-present intervals move context toward clamp((NaCl_mM-50)/150,-1,1); no-food intervals do not update context",
+                "transfer_state_rule": "derived hypothesis: context relaxes toward zero with tau_s; selected Vidal states continue toward their baseline with configured time constants",
                 "aib_indices": [names["AIBL"], names["AIBR"]],
-                "initial_test_mM": 50.0, "baseline_mM": 50.0, "range_mM": 150.0,
+                "initial_test_mM": args.salt_initial_head_mM,
+                "baseline_mM": args.salt_initial_head_mM - (args.salt_initial_q - 0.5) * 150.0 * args.salt_concentration_contrast_scale,
+                "range_mM": 150.0, "initial_head_q": args.salt_initial_q,
                 "tau_s": 30.0, "release_gain": 0.25, "receptor_gain_pA": 5.0,
                 "exc_inhib_ratio": 0.5,
                 "concentration_contrast_scale": args.salt_concentration_contrast_scale,
@@ -545,20 +581,44 @@ def main() -> None:
                 "hironaka_step_path": str((PROJECT_ROOT / "module/worm/Hironaka_Sumi_2025_ASER_AIY/src/step.jl").resolve()),
                 "matsumoto_step_path": str((PROJECT_ROOT / "module/worm/Matsumoto_2024_SMBD_Phase_Integration/src/step.jl").resolve()),
                 "extended_modules": args.salt_extended_modules,
+                "vidal_enabled": salt_vidal, "hironaka_enabled": salt_hironaka,
+                "matsumoto_enabled": salt_matsumoto,
+                "active_modules": [name for name, enabled in (("vidal_saez_2024_multiscale_salt", salt_vidal),
+                    ("hironaka_sumi_2025_aser_aiy", salt_hironaka),
+                    ("matsumoto_2024_smbd_phase_integration", salt_matsumoto)) if enabled],
                 "aiy_index": names["AIYR"], "smbd_indices": [names["SMBDL"], names["SMBDR"]],
             }
-            if args.salt_extended_modules:
+            if args.salt_experience_schedule_json:
+                schedule_path = Path(args.salt_experience_schedule_json).resolve()
+                try:
+                    experience_schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    raise ValueError(f"cannot read salt experience schedule: {exc}") from exc
+                if not isinstance(experience_schedule, list) or not experience_schedule:
+                    raise ValueError("salt experience schedule must be a non-empty list")
+                previous_stop = 0.0
+                for segment in experience_schedule:
+                    start, stop, concentration = (float(segment[key]) for key in ("start_s", "stop_s", "nacl_mM"))
+                    if (not all(np.isfinite(v) for v in (start, stop, concentration)) or start < previous_stop
+                            or stop <= start or concentration < 0 or not isinstance(segment.get("food_present"), bool)):
+                        raise ValueError("experience intervals must be ordered, non-overlapping, and have nonnegative NaCl and a food flag")
+                    previous_stop = stop
+                if not np.isfinite(args.salt_transfer_wait_s) or args.salt_transfer_wait_s < 0:
+                    raise ValueError("salt transfer wait must be finite and nonnegative")
+                sensory_field["salt_context"].update({
+                    "experience_schedule": experience_schedule,
+                    "transfer_wait_s": args.salt_transfer_wait_s,
+                    "experience_source": args.salt_experience_source,
+                })
+            if salt_vidal or salt_hironaka or salt_matsumoto:
                 sensory_field["salt_context"].update({
                     "extension_derivative_scale": 5.0, "dag_tau_s": 0.5, "dag_pkc_gain": 1.0,
                     "pkc_tau_s": 2.0, "pkc_width_mM": 20.0, "unc64_tau_s": 2.0,
                     "unc64_gain": 0.2, "aiy_gain_pA": 5.0, "aiy_reference": 0.5,
                     "smbd_gain_pA": 0.05,
-                    "extended_module_ids": [
-                        "vidal_saez_2024_multiscale_salt",
-                        "hironaka_sumi_2025_aser_aiy",
-                        "matsumoto_2024_smbd_phase_integration",
-                    ],
+                    "extended_module_ids": sensory_field["salt_context"]["active_modules"],
                 })
+            if salt_hironaka:
                 # Replace the existing ASER->AIYR Cook chemical edge before applying Hironaka-style decoding.
                 nn.network_Chemical[0, names["AIYR"], names["ASER"]] = 0.0
         if sensory_replay is not None:
@@ -674,10 +734,18 @@ def main() -> None:
                       - np.clip(gate[:, [neuron_names["SAAVL"], neuron_names["SAAVR"]]], 0.0, 1.0).mean(axis=1))
     m3_current_saved = np.column_stack((args.m3_saa_smd_adapter * 5.0 * saa_difference,
                                         -args.m3_saa_smd_adapter * 5.0 * saa_difference))
+    center_delta = np.diff(com, axis=0)
+    axis_mid = current_axis[:-1] + current_axis[1:]
+    axis_mid /= np.maximum(np.linalg.norm(axis_mid, axis=1)[:, None], 1e-12)
+    axis_speed = np.concatenate(([0.0], np.einsum("ij,ij->i", center_delta, axis_mid) / (dt * body_length)))
     environment_field_manifest = dict(sensory_field) if sensory_field is not None else None
     if environment_field_manifest is not None:
+        environment_field_manifest.pop("salt_context", None)
         for replay_key in ("replay_current_pA", "replay_q", "replay_adaptation"):
             environment_field_manifest.pop(replay_key, None)
+    salt_experience_trace = ((sensory_field or {}).get("salt_context") or {}).get("experience_trace") or {}
+    salt_experience_npz = {f"salt_experience_{key}": np.asarray(values)
+                           for key, values in salt_experience_trace.items()}
     np.savez_compressed(
         out_npz, time_s=np.arange(nsteps) * dt, voltage_mV=voltage,
         synaptic_gate=gate, threshold_mV=threshold, input_current_pA=stim,
@@ -686,6 +754,7 @@ def main() -> None:
         chemical_parameters=np.asarray(nn.network_Chemical),
         muscle_input_native=muscle_input, calcium_proxy_native=calcium_proxy,
         muscle_activity_native=activity, muscle_force_native=force,
+        axis_speed_BL_s=axis_speed, muscle_activity_mean=activity.mean(axis=1), muscle_force_mean=force.mean(axis=1),
         phi_rad=phi, curvature_native_inverse_length=curvature,
         x_body_native=x, y_body_native=y,
         x_body_display_smoothed=x_display, y_body_display_smoothed=y_display,
@@ -724,7 +793,8 @@ def main() -> None:
         salt_pkc_state=np.asarray(sol["salt_pkc_state"]),
         salt_unc64_state=np.asarray(sol["salt_unc64_state"]),
         salt_aiy_current_pA=np.asarray(sol["salt_aiy_current_pA"]),
-        salt_smbd_current_pA=np.asarray(sol["salt_smbd_current_pA"]))
+        salt_smbd_current_pA=np.asarray(sol["salt_smbd_current_pA"]),
+        **salt_experience_npz)
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
         "profile_class": "official_components_composed_profile",
@@ -875,14 +945,18 @@ def main() -> None:
         "initial_state_sha256": initial_state_hash.hexdigest(),
         "environment_field": environment_field_manifest,
         "salt_context": (None if not sensory_field or "salt_context" not in sensory_field else {
-            **sensory_field["salt_context"],
+            **{key: value for key, value in sensory_field["salt_context"].items() if key != "experience_trace"},
+            "concentration_mapping": "max(0, initial_head_mM + 150 * contrast_scale * (q - initial_head_q))",
+            "history_control": ("context_state_off; experience still available to extended modules" if args.salt_history_off else "context enabled"),
+            "experience_independent_control": bool(args.salt_experience_independent),
+            "ash_input_enabled": args.sensory_gain_pA > 0.0,
             "conditioned_state_initial": float(nn.salt_conditioned_state),
             "test_state_initial": float(nn.salt_context_state[0]),
             "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
             "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
             "threshold_policy": args.sensory_threshold_mode,
-            "extended_modules_enabled": args.salt_extended_modules,
-            "extended_module_assumptions": ("Vidal DAG/PKC/UNC64 proxy; Hironaka ASER-AIYR replaces native Cook edge with bilateral/AIYR signed current proxy; Matsumoto NaCl-downstep x sin(head angle) SMBD current proxy" if args.salt_extended_modules else None),
+            "extended_modules_enabled": args.salt_extended_modules or args.salt_vidal_module or args.salt_hironaka_module or args.salt_matsumoto_module,
+            "extended_module_assumptions": ("Independently selected Vidal DAG/PKC/UNC64, Hironaka ASER-AIYR, and Matsumoto NaCl-downstep x sin(head angle) SMBD proxies" if (args.salt_extended_modules or args.salt_vidal_module or args.salt_hironaka_module or args.salt_matsumoto_module) else None),
         }),
         "environment_sampling_position": (("fixed saved q/current replay; no online body-to-field feedback" if sensory_replay is not None else "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step") if dynamic_sensory else None),
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,
@@ -919,6 +993,12 @@ def main() -> None:
         "timeseries_sha256": sha256(out_npz),
     }
     (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    salt_manifest = manifest.get("salt_context")
+    if salt_manifest and salt_manifest.get("experience_checkpoint"):
+        checkpoint = {key: salt_manifest[key] for key in (
+            "common_experience_pre_state", "experience_schedule", "transfer_wait_s", "experience_source",
+            "experience_checkpoint", "test_reset_policy", "experience_phase_scope") if key in salt_manifest}
+        (out / "experience_checkpoint.json").write_text(json.dumps(checkpoint, indent=2) + "\n")
     print(json.dumps({"out": str(out), "manifest": manifest}, indent=2))
 
 
