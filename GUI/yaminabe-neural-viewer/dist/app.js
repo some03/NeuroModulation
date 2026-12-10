@@ -700,12 +700,19 @@ function drawSaltComparison(canvasId, rows, runs, xMin, xMax, bands = null, time
   rows.forEach(([label, seriesFor], row) => {
     const y0 = top + row * rowHeight, rh = rowHeight;
     const arrays = runs.map(seriesFor);
-    const nums = arrays.flatMap(values => (values || []).filter(Number.isFinite));
-    if (!nums.length) {
+    let min = Infinity, max = -Infinity;
+    for (const values of arrays) {
+      for (const value of values || []) {
+        if (!Number.isFinite(value)) continue;
+        if (value < min) min = value;
+        if (value > max) max = value;
+      }
+    }
+    if (!Number.isFinite(min)) {
       ctx.strokeStyle = '#7d858c'; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(left, y0 + rh - 2); ctx.lineTo(w, y0 + rh - 2); ctx.stroke();
       ctx.fillStyle = '#b2bec3'; ctx.fillText(label, left + 2, y0 + 11); ctx.fillStyle = '#8c9ba0'; ctx.fillText('未記録', left + 82, y0 + 11); return;
     }
-    const min = Math.min(...nums), max = Math.max(...nums), range = max - min || Math.max(Math.abs(max) * .05, 1);
+    const range = max - min || Math.max(Math.abs(max) * .05, 1);
     ctx.strokeStyle = '#7d858c'; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(left, y0 + rh - 2); ctx.lineTo(w, y0 + rh - 2); ctx.stroke();
     ctx.fillStyle = '#8c9ba0'; ctx.font = '8px ui-monospace,monospace';
     ctx.fillText(max.toPrecision(3), 0, y0 + 19); ctx.fillText(min.toPrecision(3), 0, y0 + rh - 3);

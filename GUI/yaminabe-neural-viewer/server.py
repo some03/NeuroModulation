@@ -52,6 +52,28 @@ def body_fraction(point, centerline):
     return round(best[1], 5)
 
 
+def official_initial_head_native():
+    """Return the head point used by the official default body initialization.
+
+    Mirrors vendor/modWorm/body_simulations.py:init_Initcond and solve_xy_single
+    with the default 24-segment body from muscle_body_params.py.
+    """
+    x_nodes = np.linspace(0.0, 2.0 * math.pi, 25)
+    y_nodes = np.sin(x_nodes)
+    phi_head = math.asin(float(y_nodes[1] - y_nodes[0]))
+    first_segment_length = 1.0
+    return (-0.5 * first_segment_length * math.cos(phi_head),
+            -0.5 * first_segment_length * math.sin(phi_head))
+
+
+def json_numeric(values, digits=5):
+    """Convert numeric arrays to JSON-safe lists, preserving missing values as null."""
+    array = np.asarray(values, dtype=float)
+    rounded = np.round(array, digits).astype(object)
+    rounded[~np.isfinite(array)] = None
+    return rounded.tolist()
+
+
 def selected_condition(item):
     path = (ROOT / item["path"]).resolve()
     if ROOT not in path.parents or not path.is_file():
@@ -181,7 +203,7 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
                 ("release", "salt_aser_release"), ("aibCurrent_pA", "salt_aib_current_pA"),
                 ("aiyCurrent_pA", "salt_aiy_current_pA"), ("smbdCurrent_pA", "salt_smbd_current_pA")):
                 if npz_key in series:
-                    salt_context[output_key] = np.round(series[npz_key].astype(float), 5).tolist()
+                    salt_context[output_key] = json_numeric(series[npz_key])
             if "salt_experience_time_s" in series:
                 salt_context["experienceTrace"] = {key: series[f"salt_experience_{key}"].tolist()
                     for key in ("time_s", "nacl_mM", "food_present", "context", "dag", "pkc", "unc64", "release")
@@ -221,7 +243,9 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
                "evaluation": "GPU計算完了", "seed": manifest.get("seed"),
                "initialHash": manifest.get("initial_state_sha256"),
                "config": {"solver_backend": "gpu", "modules": selected_modules,
-                          "condition": condition_ids, "stimulation": stimulus_id},
+                          "condition": condition_ids, "stimulation": stimulus_id,
+                          **metadata.get("runInputConfigs", {}).get(run_id, {})},
+               "initialSaltCondition": metadata.get("saltInitialConditions", {}).get(run_id),
                "stimulationIds": metadata.get("stimulationIds", [stimulus_id]),
                "moduleStates": {module_id: "ON" for module_id in selected_modules},
                "replayMetadata": metadata}
@@ -341,6 +365,8 @@ def execute(payload):
     baseline_condition = next((condition_id for condition_id in condition_ids
                                if "control" in Path(condition_id).name.lower()), condition_ids[0] if condition_ids else "")
     comparison_baselines = {}
+    run_input_configs = {}
+    salt_initial_conditions = {}
     for index, (condition_id, experience_variant) in enumerate(run_specs):
         experience_schedule = experience_variant["schedule"]
         transfer_wait_s = experience_variant["wait_s"]
@@ -389,8 +415,10 @@ def execute(payload):
                 salt_options = payload.get("saltOptions") or {}
                 include_ash = bool(salt_options.get("includeAshInput", False))
                 if not include_ash:
-                    args[args.index("--input") + 1] = "no_input"
-                    args.extend(["--sensory-gain-pA", "0"])
+                    if "--sensory-gain-pA" in args:
+                        args[args.index("--sensory-gain-pA") + 1] = "0"
+                    else:
+                        args.extend(["--sensory-gain-pA", "0"])
                 configured_experience = salt_experience if salt_experience is not None else experience_schedule[-1]["nacl_mM"]
                 args.extend(["--salt-experience-mM", str(float(configured_experience))])
                 contrast = test_params.get("field_concentration_contrast_scale", (stimulus.get("field") or {}).get("contrast_scale"))
@@ -399,9 +427,10 @@ def execute(payload):
                 initial_head = salt_options.get("initialHeadM")
                 q_head = 0.0
                 contrast_value = float(contrast if contrast is not None else 1.0)
+                head_x, head_y = official_initial_head_native()
                 for boundary in boundaries:
                     nx, ny = boundary["normal"]
-                    signed = (nx * 0.0 + ny * 0.0 - boundary["boundary"]) / boundary["width"]
+                    signed = (nx * head_x + ny * head_y - boundary["boundary"]) / boundary["width"]
                     spatial_q = 1.0 / (1.0 + math.exp(-max(-60.0, min(60.0, signed))))
                     scale = float(boundary["schedule"][0]["scale"])
                     q_head = max(q_head, max(0.0, min(1.0, 0.5 + scale * (spatial_q - 0.5))))
@@ -411,6 +440,10 @@ def execute(payload):
                 if not np.isfinite(initial_head) or initial_head < 0:
                     raise ValueError("初期頭部NaCl濃度は0以上で指定してください")
                 args.extend(["--salt-initial-head-mM", str(initial_head), "--salt-initial-q", str(q_head)])
+                salt_initial_conditions[f"{experience_label}::{condition_id or 'default'}"] = {
+                    "headPositionNative": [head_x, head_y], "q": q_head,
+                    "nacl_mM": initial_head,
+                }
                 if salt_options.get("experienceIndependent"):
                     args.append("--salt-experience-independent")
                 if experience_schedule:
@@ -437,6 +470,11 @@ def execute(payload):
                 direct_path.write_text(json.dumps({"id": stimulus_id, "name": stimulus.get("name"),
                                                    "kind": "direct", "events": direct_events}, ensure_ascii=False), encoding="utf-8")
                 args.extend(["--direct-stimulus-json", str(direct_path)])
+        run_id = f"{experience_label}::{condition_id or 'default'}"
+        run_input_configs[run_id] = {
+            "startingInput": input_name,
+            "environmentAshInputEnabled": bool(salt_options.get("includeAshInput", False)) if is_field and salt_base else None,
+        }
         env = os.environ.copy()
         completed = subprocess.run(args, cwd=ROOT, text=True, capture_output=True, env=env)
         if completed.returncode:
@@ -452,7 +490,6 @@ def execute(payload):
             raise RuntimeError(f"GPU実行に失敗しました。{detail}")
         output = result_dir / f"condition_{index + 1:02d}"
         manifest = load_json(output / "run_manifest.json")
-        run_id = f"{experience_label}::{condition_id or 'default'}"
         comparison_baselines[run_id] = f"{experience_label}::{baseline_condition or 'default'}"
         run_label = f"{experience_label} · {Path(condition_id).name if condition_id else stimulus_id}"
         run_items.append((run_id, run_label,
@@ -461,6 +498,8 @@ def execute(payload):
                 "moduleIds": module_ids, "boundaries": boundaries, "slurmJobId": slurm_job_id,
                 "comparisonSet": result_id,
                 "comparisonBaselineIds": comparison_baselines,
+                "runInputConfigs": run_input_configs,
+                "saltInitialConditions": salt_initial_conditions,
                 "experienceVariants": experience_variants,
                 "experienceSource": experience_source if experience_schedule else "configured",
                 "initialBody": "official constructor; zero offset; zero degrees"}

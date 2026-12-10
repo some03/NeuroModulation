@@ -184,14 +184,11 @@ function odor_ppc_finalize!(NN_nv, NN_mb, integration_prep)
             q_final = odor_scheduled_q(NN_nv, q_final, (length(integration_prep.environment_q) - 1) * NN_nv.timescale)
             b_final = OdorSensoryComponents.adaptation_step(integration_prep.environment_q[end-1],
                 integration_prep.environment_adaptation[end-1], NN_nv.timescale; tau=NN_nv.env_tau_s)
-            current_final = OdorSensoryComponents.odor_sense(q_final, b_final,
-                NN_nv.env_gain_pA; alpha=NN_nv.env_alpha)
         else
             q_final = odor_field_q(NN_nv, x_head, y_head, (length(integration_prep.environment_q) - 1) * NN_nv.timescale)
             q_final = odor_scheduled_q(NN_nv, q_final, (length(integration_prep.environment_q) - 1) * NN_nv.timescale)
             b_final = integration_prep.environment_adaptation[end-1] + NN_nv.timescale *
                 (integration_prep.environment_q[end-1] - integration_prep.environment_adaptation[end-1]) / NN_nv.env_tau_s
-            current_final = NN_nv.env_gain_pA * max(q_final - NN_nv.env_alpha*b_final, 0.0)
         end
         if hasproperty(NN_nv, :tanimoto_temporal_odor_enabled) && NN_nv.tanimoto_temporal_odor_enabled
             tanimoto_ppc_final!(NN_nv, integration_prep, q_final)
@@ -201,7 +198,58 @@ function odor_ppc_finalize!(NN_nv, NN_mb, integration_prep)
         end
         integration_prep.environment_q[end] = q_final
         integration_prep.environment_adaptation[end] = b_final
-        integration_prep.environment_ash_current[end, :] .= current_final
+        # The final sample has no following neural/body step: keep the live
+        # field/adaptation state, but mark the unapplied sensory current missing.
+        integration_prep.environment_ash_current[end, :] .= NaN
+
+        if hasproperty(NN_nv, :salt_context_enabled) && NN_nv.salt_context_enabled
+            q_to_mM = max(0.0, NN_nv.salt_baseline_mM +
+                (q_final - 0.5) * NN_nv.salt_range_mM * NN_nv.salt_concentration_contrast_scale)
+            delta_c = q_to_mM - NN_nv.salt_previous_nacl_mM[1]
+            state = NN_nv.salt_context_state[1]
+            if NN_nv.salt_history_enabled
+                state += NN_nv.timescale / NN_nv.salt_tau_s *
+                    (clamp((NN_nv.salt_experienced_mM - q_to_mM) / NN_nv.salt_range_mM, -1.0, 1.0) - state)
+            else
+                state = 0.0
+            end
+            rel = SaltContext.release(state)
+            integration_prep.salt_nacl_mM[end] = q_to_mM
+            integration_prep.salt_context_state[end] = state
+
+            if hasproperty(NN_nv, :salt_vidal_enabled) && NN_nv.salt_vidal_enabled
+                dc = delta_c / NN_nv.timescale
+                dag_target = clamp(-dc / NN_nv.salt_extension_derivative_scale, -1.0, 1.0)
+                dag = NN_nv.salt_dag_state[1] + NN_nv.timescale / NN_nv.salt_dag_tau_s *
+                    (dag_target - NN_nv.salt_dag_state[1])
+                context_signal = clamp((NN_nv.salt_experienced_mM - q_to_mM) /
+                    NN_nv.salt_pkc_width_mM, -40.0, 40.0)
+                pkc_target = 1.0 / (1.0 + exp(-clamp(context_signal +
+                    NN_nv.salt_dag_pkc_gain * dag, -40.0, 40.0)))
+                pkc = NN_nv.salt_pkc_state[1] + NN_nv.timescale / NN_nv.salt_pkc_tau_s *
+                    (pkc_target - NN_nv.salt_pkc_state[1])
+                unc = NN_nv.salt_unc64_state[1] + NN_nv.timescale / NN_nv.salt_unc64_tau_s *
+                    (pkc - NN_nv.salt_unc64_state[1])
+                rel = clamp(rel + NN_nv.salt_unc64_gain * (unc - 0.5), 0.0, 1.0)
+                integration_prep.salt_dag_state[end] = dag
+                integration_prep.salt_pkc_state[end] = pkc
+                integration_prep.salt_unc64_state[end] = unc
+                NN_nv.salt_dag_state[1] = dag
+                NN_nv.salt_pkc_state[1] = pkc
+                NN_nv.salt_unc64_state[1] = unc
+            end
+
+            integration_prep.salt_aser_release[end] = rel
+            NN_nv.salt_context_state[1] = state
+            NN_nv.salt_previous_nacl_mM[1] = q_to_mM
+            NN_nv.salt_release[end] = rel
+            NN_nv.salt_state_trace[end] = state
+
+            # These are currents for a next update, and there is no such step.
+            integration_prep.salt_aib_current_pA[end] = NaN
+            integration_prep.salt_aiy_current_pA[end] = NaN
+            integration_prep.salt_smbd_current_pA[end] = NaN
+        end
     end
 
     return nothing
