@@ -243,7 +243,10 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
                "evaluation": "GPU計算完了", "seed": manifest.get("seed"),
                "initialHash": manifest.get("initial_state_sha256"),
                "config": {"solver_backend": "gpu", "modules": selected_modules,
-                          "condition": condition_ids, "stimulation": stimulus_id,
+                          "condition": condition_data.get("condition_id") or condition_data.get("id") or run_id.split("::", 1)[-1],
+                          "stimulation": stimulus_id, "enabledModuleIds": selected_modules,
+                          "rawResultDirectory": npz_path.parent.relative_to(ROOT).as_posix(),
+                          "runManifest": manifest_path.relative_to(ROOT).as_posix(),
                           **metadata.get("runInputConfigs", {}).get(run_id, {})},
                "initialSaltCondition": metadata.get("saltInitialConditions", {}).get(run_id),
                "stimulationIds": metadata.get("stimulationIds", [stimulus_id]),
@@ -473,7 +476,7 @@ def execute(payload):
         run_id = f"{experience_label}::{condition_id or 'default'}"
         run_input_configs[run_id] = {
             "startingInput": input_name,
-            "environmentAshInputEnabled": bool(salt_options.get("includeAshInput", False)) if is_field and salt_base else None,
+            "environmentAshInputEnabled": bool(salt_options.get("includeAshInput", False)) if is_field and salt_base else bool(is_field),
         }
         env = os.environ.copy()
         completed = subprocess.run(args, cwd=ROOT, text=True, capture_output=True, env=env)

@@ -1,5 +1,7 @@
 # Verified model foundations
 
+Repository-wide directory, ID, execution and result-reference rules are documented in [`../docs/implementation-rules.md`](../docs/implementation-rules.md); the viewer JSON contract is in [`../GUI/yaminabe-neural-viewer/DATA_FORMAT.md`](../GUI/yaminabe-neural-viewer/DATA_FORMAT.md).
+
 This directory holds model versions with a recorded runnable entry point and an explicit verification boundary. The currently runnable worm profile is **`worm_modworm_cook_1_0_42_ppc_v1`** in [`worm/`](worm/). It uses the official modWorm 1.0.42 Cook/PPC code at commit `10912b4e09c72ba3430573f0b93a48c6e86b5614`, including Cook adjustment arrays, the official neural equations, neural-to-muscle map, body solver and proprioceptive loop.
 
 The Cook path is an **official-components composed profile**. The fixed commit requests a Cook gap sheet title absent from the downloaded workbook; a narrowly scoped adapter maps it to the unique symmetric adult hermaphrodite gap sheet. The adapter, input workbook hash, solver settings and outputs are recorded in run manifests.

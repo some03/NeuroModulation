@@ -2,6 +2,8 @@
 
 `format: "yaminabe-replay/1"` のJSONを読み込みます。ここで定義するのはビューアー向けの正規化形式です。既存の計算結果をこの形へ変換し、各系列の元の保存時刻・単位・欠測を保持してください。
 
+入力刺激・比較条件・機構の正本はそれぞれ`stimulation/`、`condition/`、`module/`です。変換後のJSONでは各runからこれらのIDと元結果・manifestへたどれるようにします。ファイル配置、ID、実行入口の規約は[`../../docs/implementation-rules.md`](../../docs/implementation-rules.md)を参照してください。
+
 ```json
 {
   "format": "yaminabe-replay/1",
@@ -45,7 +47,9 @@
 | runs[].body | `[時刻][身体点][座標]`。2Dまたは3D。身体点は尾から頭の順。最終点を頭として表示 |
 | runs[].concentration | `[時刻]`。保存された取得濃度。現段階では読み込み・保存対象で、独立した濃度波形は未実装 |
 | runs[].effects | `{module_id: [時刻][そのモジュールのtargets順]}`。独立に記録された寄与。接続から生成しない |
-| runs[].moduleStates | `{module_id: "ON" / "OFF" / "GAIN 0" 等}`。単なる表示文字列で、結果を再計算しない |
+| runs[].config | 実効条件の要約。基盤・実行backend・module ID・condition ID・stimulation ID・数値条件を保存し、raw manifestへの参照を併記 |
+| runs[].stimulationIds | 組み合わせ刺激を含む実効刺激ID一覧。存在しない旧結果では省略し、推定で補完しない |
+| runs[].moduleStates | `{module_id: "ON" / "OFF" / "GAIN 0" 等}`。そのrunで記録された有効状態。登録状態や実行経路の対応状態とは別で、キーのないmoduleはOFFと解釈せず未記録とする |
 | runs[].controller | `{state: "used" / "unused" / "unrecorded", name?: "名称"}`。省略は未記録 |
 | runs[].evaluation | 個別実行の評価文字列。省略は未判定 |
 
@@ -54,6 +58,12 @@
 ## 時刻・欠測
 
 1条件内ではtimesに対応した共通の保存点を使います。異なる更新周期の系列をアダプターでまとめる場合は時刻の和集合を取り、未記録点をnullにします。時刻情報を捨てて同じ行番号で合わせないでください。UIは前の有効値を探して欠測を埋めず、選択した記録点に値がなければ未記録とします。条件リストで選んだ記録のtimesが再生範囲になります。
+
+JSONには`NaN`や`Infinity`を出力せず、未記録・非有限の観測値は`null`で表します。実際に適用または測定されたゼロは数値`0`として保存します。内部計算を破綻させる非有限値は観測ログの欠測に置き換えず、計算エラーとして扱います。状態系列は時刻の状態を表し、入力系列はその値が適用される区間（直前または直後）をmanifestまたは項目定義で明示します。
+
+最後の保存状態に後続の積分・結合ステップがない場合は、最終時刻の状態量を保存し、次ステップにだけ適用される電流・入力は`null`にします。最終時刻の未適用入力を0や、終端状態として誤って作った値へ置き換えないでください。
+
+塩・感覚フロントエンド結果は、実装に応じて`runs[].saltContext`へ状態・電流系列を置きます。現在のworm GUI出力では`nacl_mM`、`context`、`dag`、`pkc`、`unc64`、`release`、`aibCurrent_pA`、`aiyCurrent_pA`、`smbdCurrent_pA`と、必要に応じて`experienceTrace`、`schedule`、`moduleEffects`を含みます。各系列は`runs[].times`と添字で対応し、NaClはmM、電流はpAです。出力されたキーだけが記録済みであり、未記録系列を0として補わないでください。
 
 ## 座標・分子
 
@@ -74,6 +84,8 @@ layoutKindと各positionKindはschematic、anatomical、必要な場合のみ混
 ## 条件比較
 
 同じ初期条件であるとの申告には、runs[].comparisonKey、initialHash、seed、config、controllerを保存します。configには基盤版、接続表、他モジュール、外部刺激、環境、数値条件を入れてください。一致表示はこの申告値の一致であり、ファイル内容から実行履歴の同一性を保証するものではありません。
+
+正規化JSONは表示・共有用の変換物です。rawの時系列と`run_manifest.json`を判定根拠の正本として保持し、変換時の間引き・丸め・座標順・単位を記録してください。GUIが新規生成するJSONには少なくともrunごとの`config.condition`、`config.stimulation`、`config.enabledModuleIds`、実際のmodule状態、backend、`config.rawResultDirectory`、`config.runManifest`および条件入力と環境感覚入力の区別を含めます。歴史的結果に情報がない場合は未記録のままにします。
 
 ONとOFF、ゲイン0はそれぞれ独立したrunを保存してください。同一seedだけでは一致表示にしません。30 MBを超えるJSONはこの試作では扱いません。
 

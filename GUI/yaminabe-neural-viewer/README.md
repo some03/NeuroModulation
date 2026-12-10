@@ -35,6 +35,8 @@ python3 server.py
 
 ## 実装
 
+リポジトリ固有の配置・ID・設定解決・実行経路の規約は[`docs/implementation-rules.md`](../../docs/implementation-rules.md)、ビューアーへ渡す保存形式は[`DATA_FORMAT.md`](DATA_FORMAT.md)を参照してください。
+
 - Three.js 0.180.0、OrbitControls、InstancedMesh、Raycaster。
 - 通常はWebGL。WebGLを利用できない環境では、Three.jsのSVGRendererで同じ3Dシーンとカメラを描画します。代替描画は低ポリゴン・低いフレーム頻度になります。上部の配置ラベルで方式を確認できます。
 - 描画方式が変わっても、再生データ・対象ID・時間軸は変わりません。
