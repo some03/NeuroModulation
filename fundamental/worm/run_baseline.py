@@ -8,14 +8,14 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
-import numpy as np
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
-from module.worm.Project_2026_Odor_Sensory_Adapter.src.odor_sensory import adapt_relative_stimulus
+from fundamental.worm.run_config import (ConfigError, expand_experience_variants,
+    resolve_run_config, resolve_run_configs, runner_arguments)
 
 WORM_ROOT = Path(__file__).resolve().parent
 VENDOR_ROOT = WORM_ROOT / "vendor"
@@ -87,11 +87,18 @@ def load_official():
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", choices=("no_input", *PRESET_BY_INPUT),
-                    default="gentle_posterior_touch")
+    ap.add_argument("--condition-id", help="condition/worm/<ID>.jsonを共通resolverで読み込む")
+    ap.add_argument("--condition-file", help="condition/worm以下の条件JSON")
+    ap.add_argument("--compare-condition-ids", nargs="+", help="同じseed一覧で対応比較するcondition ID群")
+    ap.add_argument("--stimulation-id", help="stimulation/worm.jsonの刺激ID")
+    ap.add_argument("--seeds", type=int, nargs="+", help="seed一覧を事前展開する")
+    ap.add_argument("--overrides-json", help="明示上書きJSON object")
+    ap.add_argument("--module-parameters-json", default=None, help="登録済みmodule parameterのJSON object")
+    ap.add_argument("--resolve-config", action="store_true", help="Julia/GPUなしで実効設定を出力")
+    ap.add_argument("--input", choices=("no_input", *PRESET_BY_INPUT), default=None)
     ap.add_argument("--duration-s", type=float, default=None,
                     help="Integration duration; the published preset is zero-padded if extended.")
-    ap.add_argument("--seed", type=int, default=8202026)
+    ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--protocol", choices=("none", "ash_sensory", "anterior_preset_shift",
                                            "timed_touch_avoidance", "timed_touch_avoidance_waveform",
                                            "riv_turn"), default="none")
@@ -102,7 +109,7 @@ def main() -> None:
                     help="apply a JSON direct-current stimulus with targets, intervals_s, and current_pA")
     ap.add_argument("--riv-side", choices=("bilateral", "left", "right"), default="bilateral",
                     help="derived RIV pulse laterality; applies only to protocol=riv_turn")
-    ap.add_argument("--sensory-gain-pA", type=float, default=5.0)
+    ap.add_argument("--sensory-gain-pA", type=float, default=None)
     ap.add_argument("--salt-experience-mM", type=float, default=None,
                     help="enable ASER salt-context hypothesis after conditioning at this NaCl concentration")
     ap.add_argument("--salt-concentration-contrast-scale", type=float, default=1.0,
@@ -127,7 +134,7 @@ def main() -> None:
     ap.add_argument("--salt-extended-modules", action="store_true",
                     help="enable Vidal-Saez DAG/PKC/UNC64, Hironaka ASER-AIY, and Matsumoto phase-gated SMBD proxies")
     ap.add_argument("--sensory-adapter", choices=("native", "odor_module"), default="native")
-    ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default="include")
+    ap.add_argument("--sensory-threshold-mode", choices=("include", "exclude"), default=None)
     ap.add_argument("--m1-glr-adapter", action="store_true",
                     help="replace present ASH->AIB chemical edges with a derived GLR-1/GLR-5 kinetic proxy")
     ap.add_argument("--mellem-ash-ava-adapter", action="store_true",
@@ -144,7 +151,7 @@ def main() -> None:
                     help="enable a source-informed, assumption-bearing intensity/opposite-polarity AWB current mapping")
     ap.add_argument("--sensory-replay-npz", default=None,
                     help="offline diagnostic replay of saved sensory_current_pA (N×2) and optional q/adaptation arrays")
-    ap.add_argument("--sensory-current-scale", type=float, default=1.0,
+    ap.add_argument("--sensory-current-scale", type=float, default=None,
                     help="diagnostic multiplier for a replayed ASH sensory-current waveform")
     ap.add_argument("--allow-live-sensory-scale-diagnostic", action="store_true",
                     help="permit a clearly marked, non-biological scale probe in closed-loop field mode")
@@ -154,26 +161,193 @@ def main() -> None:
                     help="save selected Cook chemical-edge and net chemical/electrical currents")
     ap.add_argument("--allow-truncated-preset", action="store_true",
                     help="explicitly run a short prefix of an official input preset as a derived condition")
-    ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default="none")
-    ap.add_argument("--field-width-native", type=float, default=2.0)
-    ap.add_argument("--field-boundary-native", type=float, default=0.0)
-    ap.add_argument("--field-normal-x", type=float, default=-1.0)
-    ap.add_argument("--field-normal-y", type=float, default=0.0)
+    ap.add_argument("--field-mode", choices=("none", "smooth_boundary"), default=None)
+    ap.add_argument("--field-width-native", type=float, default=None)
+    ap.add_argument("--field-boundary-native", type=float, default=None)
+    ap.add_argument("--field-normal-x", type=float, default=None)
+    ap.add_argument("--field-normal-y", type=float, default=None)
     ap.add_argument("--field-boundaries-json", default=None,
                     help="JSON array of [normal_x, normal_y, boundary_native, width_native] entries; q is the maximum across boundaries")
     ap.add_argument("--field-schedule-json", default=None,
                     help="JSON array of [time_s, concentration_contrast_scale] field keyframes, linearly interpolated")
     ap.add_argument("--field-schedules-json", default=None,
                     help="JSON array of per-boundary keyframe arrays [{time,scale}, ...]")
-    ap.add_argument("--rtol-nv", type=float, default=5e-6)
-    ap.add_argument("--atol-nv", type=float, default=1e-3)
-    ap.add_argument("--rtol-body", type=float, default=2.5e-6)
-    ap.add_argument("--atol-body", type=float, default=1e-3)
-    ap.add_argument("--solver-backend", choices=("cpu", "gpu"), default="cpu",
+    ap.add_argument("--rtol-nv", type=float, default=None)
+    ap.add_argument("--atol-nv", type=float, default=None)
+    ap.add_argument("--rtol-body", type=float, default=None)
+    ap.add_argument("--atol-body", type=float, default=None)
+    ap.add_argument("--solver-backend", choices=("cpu", "gpu"), default=None,
                     help="use the official CPU stiff solver or the experimental CUDA neural solver")
-    ap.add_argument("--gpu-vth-policy", choices=("base", "frozen"), default="base", help="GPU Vth baseline or frozen added mechanism equilibrium")
+    ap.add_argument("--gpu-vth-policy", choices=("base", "frozen"), default=None, help="GPU Vth baseline or frozen added mechanism equilibrium")
     ap.add_argument("--out", default="results/locomotion08_4/official_cook_baseline/cli_run")
+    argv = sys.argv[1:]
     args = ap.parse_args()
+    overrides = json.loads(args.overrides_json) if args.overrides_json else {}
+    flag_fields = {
+        "--input": "input", "--duration-s": "duration_s", "--seed": "seed",
+        "--solver-backend": "solver_backend", "--gpu-vth-policy": "vth_policy",
+        "--sensory-gain-pA": "sensory_gain_pA", "--sensory-current-scale": "sensory_current_scale",
+        "--sensory-threshold-mode": "sensory_threshold_mode", "--field-mode": "field_mode",
+        "--field-width-native": "field_width_native", "--field-boundary-native": "field_boundary_native",
+        "--field-normal-x": "field_normal_x", "--field-normal-y": "field_normal_y",
+        "--protocol": "protocol", "--protocol-start-s": "protocol_start_s",
+        "--salt-experience-mM": "salt_experience_mM", "--salt-concentration-contrast-scale": "salt_concentration_contrast_scale",
+        "--salt-transfer-wait-s": "salt_transfer_wait_s", "--salt-experience-source": "salt_experience_source",
+        "--salt-initial-head-mM": "salt_initial_head_mM", "--salt-initial-q": "salt_initial_q",
+        "--sensory-adapter": "sensory_adapter", "--sensory-replay-npz": "sensory_replay_npz",
+        "--tanimoto-awb-current-scale": "tanimoto_awb_current_scale", "--direct-stimulus-profile": "direct_stimulus_profile",
+        "--riv-side": "riv_side",
+    }
+    for flag, key in flag_fields.items():
+        if flag in argv: overrides[key] = getattr(args, flag[2:].replace("-", "_"))
+    if "--stimulation-id" in argv: overrides["stimulus_id"] = args.stimulation_id
+    if "--module-parameters-json" in argv:
+        overrides["module_parameters"] = json.loads(args.module_parameters_json)
+    json_inputs = (("--field-boundaries-json", "field_boundaries_json", "field_boundaries"),
+                   ("--field-schedule-json", "field_schedule_json", "field_schedule"),
+                   ("--field-schedules-json", "field_schedules_json", "field_schedules"),
+                   ("--salt-experience-schedule-json", "salt_experience_schedule_json", "salt_experience_schedule"))
+    for flag, arg_name, config_key in json_inputs:
+        if flag in argv:
+            raw_value = getattr(args, arg_name)
+            overrides[config_key] = json.loads(raw_value) if raw_value else []
+    if "--direct-stimulus-json" in argv:
+        direct_doc = json.loads(Path(args.direct_stimulus_json).read_text(encoding="utf-8"))
+        overrides["direct_stimulus_events"] = direct_doc.get("events") or [direct_doc]
+    for flag, config_key in (("--salt-history-off", "salt_history_off"),
+                             ("--salt-experience-independent", "salt_experience_independent"),
+                             ("--allow-truncated-preset", "allow_truncated_preset"),
+                             ("--allow-live-sensory-scale-diagnostic", "allow_live_sensory_scale_diagnostic"),
+                             ("--record-sensory-pathway-currents", "record_sensory_pathway_currents")):
+        if flag in argv: overrides[config_key] = True
+    module_cli_map = {
+        "--mellem-ash-ava-adapter": "Mellem_2002_ASH_AVA_Glutamatergic",
+        "--m1-glr-adapter": "Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors",
+        "--florman-escape-adapter": "Florman_2022_Escape_Cotransmission",
+        "--tanimoto-temporal-odor-adapter": "Tanimoto_2017_Temporal_Odor_Avoidance",
+        "--cheng-awb-intensity-adapter": "Cheng_2021_AWB_Intensity_Transduction",
+        "--m3-saa-smd-adapter": "Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning",
+        "--salt-vidal-module": "Vidal_Saez_2024_Multiscale_Salt",
+        "--salt-hironaka-module": "Hironaka_Sumi_2025_ASER_AIY",
+        "--salt-matsumoto-module": "Matsumoto_2024_SMBD_Phase_Integration",
+        "--salt-experience-mM": "Hiroki_2022_Salt_Context_Decoding",
+    }
+    explicit_module_ids = [module_id for flag, module_id in module_cli_map.items() if flag in argv]
+    if "--reversal-module-set" in argv:
+        raw = args.reversal_module_set.split(",")
+        reverse_map = {"avr14": "AVR14_AIB_RIM_Disinhibition", "twk40": "AVA_TWK40_Leak_Hypothesis",
+                       "nmr1": "NMR1_AVA_Slow_Current_Hypothesis", "rim_state": "RIM_State_Dependent_Locomotion_Hypothesis"}
+        explicit_module_ids.extend(reverse_map.get(value, value) for value in raw if value)
+    if explicit_module_ids: overrides["module_ids"] = explicit_module_ids
+    if "--salt-extended-modules" in argv:
+        overrides["module_ids"] = list(dict.fromkeys((overrides.get("module_ids") or []) + [
+            "Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"]))
+    if args.seeds is not None: overrides["seeds"] = args.seeds
+    tolerance_overrides = {name: getattr(args, name) for name, flag in
+        (("rtol_nv", "--rtol-nv"), ("atol_nv", "--atol-nv"),
+         ("rtol_body", "--rtol-body"), ("atol_body", "--atol-body")) if flag in argv}
+    if tolerance_overrides: overrides["tolerances"] = {**overrides.get("tolerances", {}), **tolerance_overrides}
+    if args.condition_id and args.condition_file:
+        raise ConfigError("--condition-idと--condition-fileはどちらか一方だけ指定してください")
+    if args.compare_condition_ids and (args.condition_id or args.condition_file):
+        raise ConfigError("--compare-condition-idsと単一condition指定は同時に使えません")
+    if args.compare_condition_ids:
+        resolved_set = resolve_run_configs(args.compare_condition_ids, overrides)
+        resolved = None
+        configs = resolved_set["conditions"]
+    else:
+        resolved = resolve_run_config(args.condition_file or args.condition_id, overrides)
+        resolved_set = {"conditions": [resolved], "runs": resolved["runs"],
+                        "resolver_version": resolved["resolver_version"]}
+        configs = resolved_set["conditions"]
+    if args.resolve_config:
+        print(json.dumps(resolved_set if args.compare_condition_ids else resolved,
+                         ensure_ascii=False, indent=2, allow_nan=False))
+        return
+    if (len(configs) > 1 or any(len(config["seeds"]) > 1 or config.get("salt_transfer_waits_s")
+                                or config.get("salt_reverse_experience") for config in configs)):
+        child_args, i = [], 0
+        while i < len(argv):
+            value = argv[i]
+            if value in {"--seed", "--out", "--overrides-json", "--condition-id", "--condition-file",
+                         "--field-boundaries-json", "--field-schedule-json", "--field-schedules-json",
+                         "--salt-experience-schedule-json", "--direct-stimulus-json"}:
+                i += 2
+                continue
+            if value in {"--seeds", "--compare-condition-ids"}:
+                i += 1
+                while i < len(argv) and not argv[i].startswith("--"): i += 1
+                continue
+            if value != "--resolve-config": child_args.append(value)
+            i += 1
+        cleaned = {key: value for key, value in overrides.items() if key not in {"seed", "seeds"}}
+        base_out = Path(args.out)
+        for condition_index, config in enumerate(configs, start=1):
+            condition_ref = config.get("condition_path") or config.get("condition_id")
+            variants = expand_experience_variants(config)
+            for variant_index, variant in enumerate(variants, start=1):
+                for seed in config["seeds"]:
+                    command = [sys.executable, str(Path(__file__).resolve()), *child_args]
+                    child_overrides = dict(cleaned)
+                    if config.get("compare_conditions"):
+                        child_overrides["compare_conditions"] = config["compare_conditions"]
+                    if config.get("salt_transfer_waits_s") or config.get("salt_reverse_experience"):
+                        child_overrides["salt_transfer_wait_s"] = variant["wait_s"]
+                        child_overrides["salt_transfer_waits_s"] = []
+                        child_overrides["salt_reverse_experience"] = False
+                        if config.get("salt_experience_schedule"):
+                            child_overrides["salt_experience_schedule"] = variant["schedule"]
+                    if child_overrides:
+                        command.extend(["--overrides-json", json.dumps(child_overrides, separators=(",", ":"))])
+                    if condition_ref:
+                        command.extend(["--condition-file", str(condition_ref)])
+                    command.extend(["--seed", str(seed), "--out",
+                                    str(base_out / f"condition_{condition_index:02d}_variant_{variant_index:02d}_seed_{seed}")])
+                    subprocess.run(command, check=True)
+        return
+    resolved = configs[0]
+    for key in ("seed", "input", "duration_s", "solver_backend", "sensory_gain_pA", "sensory_current_scale",
+                "sensory_threshold_mode", "field_mode", "field_width_native", "field_boundary_native",
+                "field_normal_x", "field_normal_y", "protocol", "protocol_start_s", "salt_experience_mM",
+                "salt_concentration_contrast_scale", "salt_transfer_wait_s", "salt_experience_source",
+                "salt_initial_head_mM", "salt_initial_q", "sensory_adapter", "sensory_replay_npz",
+                "tanimoto_awb_current_scale", "direct_stimulus_profile", "riv_side", "allow_truncated_preset",
+                "allow_live_sensory_scale_diagnostic", "record_sensory_pathway_currents", "salt_history_off",
+                "salt_experience_independent"):
+        if hasattr(args, key): setattr(args, key, resolved.get(key))
+    args.seed, args.gpu_vth_policy = resolved["seeds"][0], resolved["vth_policy"]
+    for key in ("rtol_nv", "atol_nv", "rtol_body", "atol_body"):
+        setattr(args, key, resolved["tolerances"].get(key))
+    if resolved.get("module_ids"):
+        mapped = runner_arguments(resolved)
+        args.mellem_ash_ava_adapter = "--mellem-ash-ava-adapter" in mapped
+        args.m1_glr_adapter = "--m1-glr-adapter" in mapped
+        args.florman_escape_adapter = "--florman-escape-adapter" in mapped
+        args.tanimoto_temporal_odor_adapter = "--tanimoto-temporal-odor-adapter" in mapped
+        if args.tanimoto_temporal_odor_adapter: args.sensory_adapter = "odor_module"
+        args.cheng_awb_intensity_adapter = "--cheng-awb-intensity-adapter" in mapped
+        args.m3_saa_smd_adapter = "--m3-saa-smd-adapter" in mapped
+        args.reversal_module_set = mapped[mapped.index("--reversal-module-set") + 1] if "--reversal-module-set" in mapped else ""
+        args.salt_vidal_module = "--salt-vidal-module" in mapped
+        args.salt_hironaka_module = "--salt-hironaka-module" in mapped
+        args.salt_matsumoto_module = "--salt-matsumoto-module" in mapped
+    if resolved.get("salt_history_off"): args.salt_history_off = True
+    if resolved.get("salt_experience_independent"): args.salt_experience_independent = True
+    if resolved.get("allow_truncated_preset"): args.allow_truncated_preset = True
+    if resolved.get("field_boundaries"): args.field_boundaries_json = json.dumps(resolved["field_boundaries"])
+    if resolved.get("field_schedule"): args.field_schedule_json = json.dumps(resolved["field_schedule"])
+    if resolved.get("field_schedules"): args.field_schedules_json = json.dumps(resolved["field_schedules"])
+    if resolved.get("module_parameters"):
+        args.module_parameters_json = json.dumps(resolved["module_parameters"], separators=(",", ":"))
+    import numpy as np
+    from module.worm.Project_2026_Odor_Sensory_Adapter.src.odor_sensory import adapt_relative_stimulus
+    temporary_condition_input = None
+    if resolved.get("direct_stimulus_events") and not args.direct_stimulus_json:
+        handle = tempfile.NamedTemporaryFile(mode="w", suffix=".json", prefix="resolved-stimulus-", encoding="utf-8", delete=False)
+        with handle:
+            json.dump({"kind": "direct", "events": resolved["direct_stimulus_events"]}, handle, allow_nan=False)
+        temporary_condition_input = Path(handle.name)
+        args.direct_stimulus_json = str(temporary_condition_input)
     if not np.isfinite(args.sensory_current_scale) or args.sensory_current_scale < 0:
         raise ValueError("sensory current scale must be finite and nonnegative")
     if not np.isfinite(args.tanimoto_awb_current_scale) or args.tanimoto_awb_current_scale < 0:
@@ -480,6 +654,13 @@ def main() -> None:
     if out.exists():
         raise FileExistsError(out)
     out.mkdir(parents=True)
+    if resolved.get("salt_experience_schedule") and not args.salt_experience_schedule_json:
+        schedule_path = out / "resolved_experience_schedule.json"
+        schedule_path.write_text(json.dumps(resolved["salt_experience_schedule"], indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        args.salt_experience_schedule_json = str(schedule_path)
+    if temporary_condition_input:
+        shutil.copyfile(temporary_condition_input, out / "resolved_direct_stimulus.json")
+        temporary_condition_input.unlink(missing_ok=True)
     started = time.time()
     sensory_field = None
     if args.field_mode == "smooth_boundary":
@@ -588,6 +769,21 @@ def main() -> None:
                     ("matsumoto_2024_smbd_phase_integration", salt_matsumoto)) if enabled],
                 "aiy_index": names["AIYR"], "smbd_indices": [names["SMBDL"], names["SMBDR"]],
             }
+            module_parameters = json.loads(args.module_parameters_json) if args.module_parameters_json else {}
+            parameter_map = {
+                "context_tau_s": "tau_s", "release_gain": "release_gain", "receptor_gain_pA": "receptor_gain_pA",
+                "field_range_mM": "range_mM", "reference_mM": "baseline_mM",
+                "dag_derivative_scale": "extension_derivative_scale", "dag_tau_s": "dag_tau_s",
+                "dag_pkc_gain": "dag_pkc_gain", "pkc_tau_s": "pkc_tau_s", "pkc_width_mM": "pkc_width_mM",
+                "unc64_tau_s": "unc64_tau_s", "unc64_gain": "unc64_gain",
+                "aiy_gain_pA": "aiy_gain_pA", "aiy_reference_release": "aiy_reference",
+                "smbd_gain_pA": "smbd_gain_pA",
+            }
+            for source_key, target_key in parameter_map.items():
+                if source_key in module_parameters:
+                    sensory_field["salt_context"][target_key] = float(module_parameters[source_key])
+            if "assumption_note" in module_parameters:
+                sensory_field["salt_context"]["module_parameter_assumption_note"] = module_parameters["assumption_note"]
             if args.salt_experience_schedule_json:
                 schedule_path = Path(args.salt_experience_schedule_json).resolve()
                 try:
@@ -618,6 +814,9 @@ def main() -> None:
                     "smbd_gain_pA": 0.05,
                     "extended_module_ids": sensory_field["salt_context"]["active_modules"],
                 })
+                for source_key, target_key in parameter_map.items():
+                    if source_key in module_parameters:
+                        sensory_field["salt_context"][target_key] = float(module_parameters[source_key])
             if salt_hironaka:
                 # Replace the existing ASER->AIYR Cook chemical edge before applying Hironaka-style decoding.
                 nn.network_Chemical[0, names["AIYR"], names["ASER"]] = 0.0
@@ -963,6 +1162,15 @@ def main() -> None:
         "input_original_duration_s": original_duration if args.input != "no_input" else None,
         "duration_s": duration, "zero_padded_after_preset": duration > original_duration,
         "dt_s": dt, "seed": args.seed,
+        "condition_id": resolved.get("condition_id"),
+        "condition_path": resolved.get("condition_path"),
+        "condition_sha256": resolved.get("condition_sha256"),
+        "effective_config": {**{key: value for key, value in resolved.items() if key not in {"runs"}},
+                             "seed": args.seed, "seeds": [args.seed]},
+        "effective_config_sha256": next((run["effective_config_sha256"] for run in resolved["runs"]
+                                          if run["seed"] == args.seed), resolved.get("effective_config_sha256")),
+        "config_resolver_version": resolved.get("resolver_version"),
+        "config_resolver_sha256": resolved.get("resolver_sha256"),
         "solver": ("GPU CUDA Tsit5 neural + CPU Tsit5 body with PPC loop" if args.solver_backend == "gpu"
                    else "official CVODE_BDF neural + official Tsit5 body with PPC loop"),
         "solver_backend_requested": args.solver_backend,

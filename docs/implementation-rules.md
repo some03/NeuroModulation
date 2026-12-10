@@ -41,7 +41,8 @@ For other organisms, follow the same responsibility split using paths such as `m
 - Condition JSON files are heterogeneous and currently do not declare one common `schema_version`. Preserve source-specific keys; add a versioned schema only with an explicit compatibility adapter.
 - `build-catalog.py` discovers JSON files inside `conditions/` directories, includes their contents in `catalog.json`, and uses the JSON filename/path as the catalog ID. Condition folder name is not necessarily an ID stored inside the file.
 - `O_` and `H_` describe input provenance as defined in the common guide. They do not describe module selection or outcome.
-- A condition file is not currently a general-purpose input to `fundamental/worm/run_baseline.py`. The GUI server extracts only selected fields (currently duration, seed, input preset, NaCl experience/test values and Vth policy) and translates them into CLI flags. Other condition keys are not guaranteed to affect execution.
+- `fundamental/worm/run_config.py` is the shared pure-Python source for resolving condition files, stimulus IDs, module IDs, seeds and execution settings. Its preflight path does not import NumPy, Julia, CUDA or Slurm.
+- Legacy condition documents are read through explicit typed adapters. Historical `recorded_run_manifest` and result references are provenance only; they are not used to fill missing run settings. Multi-variant documents require an explicit `variant_id`. Unrecognized prose is not used to infer settings.
 
 ### 2.4 Runs and result JSON
 
@@ -57,29 +58,21 @@ For other organisms, follow the same responsibility split using paths such as `m
 
 | Path | Entry | Current behavior |
 | --- | --- | --- |
-| CPU/CLI | `fundamental/worm/run.sh ...` | `run.sh` resolves Julia and invokes `fundamental/worm/run_baseline.py` using `PYTHON_JL` (default: root `.venv/bin/python-jl`). `--solver-backend` defaults to CPU. |
-| GPU/CLI or batch | Same `run.sh` plus `--solver-backend gpu` | Uses the GPU neural solver when available; PPC/body coupling remains on its existing path. Record the actual backend and tolerances in the run manifest. |
+| CLI | `fundamental/worm/run.sh ...` | `run.sh` resolves Julia and invokes `fundamental/worm/run_baseline.py` using `PYTHON_JL` (default: root `.venv/bin/python-jl`). The shared resolver defaults to GPU and `frozen`; a seed is required from the condition or an explicit option. |
+| GPU/CLI or batch | Same `run.sh`; set `solver_backend` in the condition or explicitly pass `--solver-backend gpu` | Uses the GPU neural solver; PPC/body coupling remains on its existing path. Record the actual backend and tolerances in the run manifest. |
 | GUI GPU | `python3 GUI/yaminabe-neural-viewer/server.py` | Requires a Slurm job ID. The API invokes `srun --jobid=… --gres=gpu:1 …` and passes flags to the same baseline runner. It does not launch a second scientific implementation. |
 
 Julia resolution in `run.sh` is `JULIA_EXECUTABLE` → `PATH` → `~/.juliaup/bin/julia`; it exports the selected absolute executable and uses `fundamental/worm/vendor/julia/` as the Julia project. `PYTHON_JL` overrides the Python bridge path. Record executable, version, project and relevant environment/configuration in the manifest when they affect execution.
 
-### 3.2 Current precedence and known divergence
+### 3.2 Shared precedence and resolved configuration
 
-For the CLI, explicit command-line flags override `argparse` defaults. The runner itself does not load a condition file. Current defaults include `--input gentle_posterior_touch`, seed `8202026`, CPU backend, and Vth policy `base`.
+The CLI (`run_baseline.py --condition-id …`) and GUI `/api/resolve` and `/api/run` call the same `resolve_run_config(s)` implementation. The precedence is common defaults → condition JSON → explicit CLI/GUI overrides. An explicit empty `module_ids` list replaces the condition list. `0` and `false` are values, not missing values. The GUI marks only edited controls as overrides. It supports GPU execution only and rejects a CPU condition instead of silently changing its backend; changing it requires an explicit `solver_backend=gpu` override.
 
-The GUI server resolves a selected condition and stimulus separately. The selected condition's recognized input preset overrides the stimulation's base preset; GUI duration overrides condition duration when supplied; recognized condition seed/Vth values are passed as flags. If absent, the GUI currently supplies seed `8202027`, and its generated GPU command defaults Vth policy to `frozen` (the CLI defaults to `base`). The GUI may also zero only the environmental ASH gain while retaining the starting input. These differences are intentional or historical behavior of the current code and must be reflected in the effective run record.
+No seed is implicit: a condition or explicit override must supply one. `seeds` is a replacement list, is validated for range and duplicates, and expands into one run per seed; paired conditions use the same seed list and record comparison links. The common Vth default is `frozen`; `base` remains an explicit choice. A CPU request with `frozen` is rejected because that execution path does not implement it. No automatic backend or Vth fallback occurs. The shared resolver also normalizes experience schedules, food flags, transfer waits and reversed schedule variants. Environment placement is supplied as `field_anchors`; the resolver derives the boundaries using the effective field width.
 
-Therefore, the same condition ID submitted through GUI and CLI is **not yet guaranteed to produce identical effective settings**. Do not label them an equivalent comparison unless resolved manifests match. The required direction for future changes is a shared normalization/resolution function used by GUI, CLI and batch entry points, followed by an effective-config manifest. Do not silently change scientific defaults while implementing that convergence.
+Use `python3 fundamental/worm/run_baseline.py --resolve-config --condition-id <ID>` to inspect the resolved config without launching Julia, GPU or Slurm. Use `--compare-condition-ids <ID1> <ID2> --seeds 1 2` to preview a paired multi-seed comparison. `--overrides-json` accepts explicit values including `0`, `false` and `"module_ids": []`. The GUI provides the same preflight through `/api/resolve` and displays the returned JSON before starting a run. Unchanged GUI controls are omitted from overrides; select GPU explicitly to replace a CPU condition.
 
-Precedence to use when adding a shared resolver:
-
-1. baseline/profile defaults;
-2. stimulation definition (input identity, waveform and unit);
-3. condition file (comparison-specific model/run settings and explicit module state);
-4. explicit CLI/GUI request overrides;
-5. validated, fully resolved effective configuration passed to the runner and saved in the manifest.
-
-An explicit module OFF changes only that module. It must not remove a separate base stimulus, environmental input or unrelated setting. Reject unsupported keys or record them as ignored with a clear reason; do not silently imply they were applied.
+The shared resolver reads `stimulation/worm.json` and its condition files for the selected `stimulation_id`, including `combine_with`, preset arrays, direct events and environment parameters. If duration is omitted, it is derived from the selected preset and any longer direct-stimulus interval. Per-run manifests include the condition path and content hash, resolved config, override before/after values, resolver/source hash, seed-specific computational hash, active module IDs, and comparison seed/condition. GUI and CLI execution arguments are generated from that resolved config. Settings that this Cook/PPC route cannot represent (including unsupported initial-state payloads or module wiring) fail during preflight.
 
 ## 4. Module connection contract
 

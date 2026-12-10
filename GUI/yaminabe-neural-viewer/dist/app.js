@@ -13,6 +13,7 @@ let idIndex, neighbors, moduleTargets = [], limit = [0, 12], pointerDown, hover 
 let reversalConfigs = {}, moduleRecords = new Map(), conditionRecords = new Map(), stimulationRecords = new Map(), chooserLocked = false, manualChooser = { modules: [], conditions: [], stimulation: '' };
 let createPoints = [];
 let experienceSegments = [];
+let createTouched = {};
 let trajectorySignature = '';
 let traceLegendSignature = '';
 let svgMode = false;
@@ -944,6 +945,7 @@ async function appendSavedResults() {
   } catch {}
 }
 function setupCreateForm() {
+  createTouched = {};
   const items = source => [...source].map(([id, value]) => [id, value]);
   const fillChecks = (containerId, source, currentId) => {
     const container = $(containerId);
@@ -958,7 +960,7 @@ function setupCreateForm() {
   $('create-stimulus').replaceChildren(new Option('選択', ''), ...items(stimulationRecords).map(([id]) => new Option(id, id)));
   fillChecks('create-condition-options', conditionRecords, 'condition-options');
   fillChecks('create-module-options', moduleRecords, 'module-options');
-  $('create-stimulus').value = $('stimulus-select').value;
+  $('create-stimulus').value = '';
   updateCreateStimulusFields();
   updateCreateSaltFields();
   renderExperienceSegments();
@@ -1042,31 +1044,56 @@ function drawPlacement() {
   });
   $('placement-coordinates').textContent = createPoints.map((point, i) => `${i + 1}: x${point.x.toFixed(1)} y${point.y.toFixed(1)}`).join('　');
 }
-async function runNewSimulation() {
+function buildNewRunPayload() {
   let experienceAt = 0;
   const experienceSchedule = experienceSegments.map(segment => {
     const row = { startS: experienceAt, stopS: Number(segment.stopS), naclM: Number(segment.naclM), foodPresent: Boolean(segment.foodPresent) };
     experienceAt = row.stopS; return row;
   });
-  const payload = { stimulusId: $('create-stimulus').value,
-    conditionIds: checkedValues('create-condition-options'),
-    moduleIds: checkedValues('create-module-options'),
+  const payload = { conditionIds: checkedValues('create-condition-options'),
     slurmJobId: $('create-slurm-job').value.trim(),
-    durationS: $('create-duration').value ? Number($('create-duration').value) : null,
-    saltOptions: { initialHeadM: $('salt-initial-head-mM').value || null,
+    stimulusPoints: createPoints.map(point => ({ ...point, schedule: [...point.schedule].sort((a, b) => a.time - b.time) })),
+    overrides: {} };
+  const selectedStimulus = $('create-stimulus').value;
+  if (selectedStimulus && (createTouched.stimulus || payload.conditionIds.length === 0)) payload.stimulusId = selectedStimulus;
+  if (createTouched.modules) payload.moduleIds = checkedValues('create-module-options');
+  if (createTouched.duration && $('create-duration').value) payload.overrides.duration_s = Number($('create-duration').value);
+  if ($('create-backend').value) payload.overrides.solver_backend = $('create-backend').value;
+  const seeds = $('create-seeds').value.trim();
+  if (seeds) payload.seedList = seeds.split(/[,、\s]+/).filter(Boolean).map(Number);
+  const variantId = $('create-variant').value.trim();
+  if (variantId) payload.overrides.variant_id = variantId;
+  if (createTouched.salt) payload.saltOptions = { initialHeadM: $('salt-initial-head-mM').value || null,
       includeAshInput: $('salt-ash-input').checked, experienceIndependent: $('salt-experience-independent').checked,
       contextOnlyOff: $('salt-context-off').checked,
       experienceSchedule,
       transferWaitsS: $('salt-transfer-wait').value.split(/[,、]/).map(value => value.trim()).filter(Boolean).map(Number),
-      reverseExperience: $('salt-reverse-experience').checked, experienceSource: $('salt-experience-source').value },
-    stimulusPoints: createPoints.map(point => ({ ...point, schedule: [...point.schedule].sort((a, b) => a.time - b.time) })) };
-  if (!payload.stimulusId) { text('run-progress', '刺激を選択してください'); return; }
+      reverseExperience: $('salt-reverse-experience').checked, experienceSource: $('salt-experience-source').value };
+  return payload;
+}
+async function previewNewSimulation() {
+  const payload = buildNewRunPayload();
+  const response = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const result = await response.json();
+  $('resolved-config-preview').textContent = JSON.stringify(result, null, 2);
+  $('resolved-config-preview').parentElement.open = true;
+  if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+  return true;
+}
+async function runNewSimulation() {
+  const payload = buildNewRunPayload();
   if (!/^\d{1,12}$/.test(payload.slurmJobId)) { text('run-progress', 'SlurmジョブIDを入力してください'); return; }
-  const stimulus = stimulationRecords.get(payload.stimulusId)?.data || {};
+  const stimulus = payload.stimulusId ? stimulationRecords.get(payload.stimulusId)?.data || {} : {};
   const isField = stimulus.kind === 'environment_to_sensory_current' || stimulus.kind?.startsWith('environmental_');
   if (isField && !payload.stimulusPoints.length) { text('run-progress', '刺激位置を1つ以上指定してください'); return; }
-  $('run-gpu').disabled = true; text('run-progress', 'GPUシミュレーションを実行中…');
+  $('run-gpu').disabled = true; text('run-progress', '実効設定を解決中…');
   try {
+    const resolvedResponse = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const resolved = await resolvedResponse.json();
+    $('resolved-config-preview').textContent = JSON.stringify(resolved, null, 2);
+    $('resolved-config-preview').parentElement.open = true;
+    if (!resolvedResponse.ok) throw new Error(resolved.error || `HTTP ${resolvedResponse.status}`);
+    text('run-progress', 'GPUシミュレーションを実行中…');
     const response = await fetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const contentType = response.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) throw new Error('GPU実行APIではなくHTMLサーバーが応答しました。server.pyを起動し、起動ログに表示されたURL（5173が使用中なら5174）を開いてください。');
@@ -1103,7 +1130,15 @@ function bind() {
   $('condition-config').onclick = event => { if (event.target === $('condition-config')) $('condition-config').hidden = true; };
   $('new-run').onclick = () => { setupCreateForm(); $('create-config').hidden = false; requestAnimationFrame(drawPlacement); };
   $('create-stimulus').onchange = updateCreateStimulusFields;
-  $('create-module-options').addEventListener('change', updateCreateSaltFields);
+  $('create-stimulus').addEventListener('change', () => { createTouched.stimulus = true; });
+  $('create-duration').addEventListener('input', () => { createTouched.duration = true; });
+  $('create-seeds').addEventListener('input', () => { createTouched.seeds = true; });
+  $('create-variant').addEventListener('input', () => { createTouched.variant = true; });
+  $('create-condition-options').addEventListener('change', () => { createTouched.conditions = true; });
+  $('create-module-options').addEventListener('change', () => { createTouched.modules = true; updateCreateSaltFields(); });
+  $('salt-run-options').addEventListener('change', () => { createTouched.salt = true; });
+  $('salt-run-options').addEventListener('input', () => { createTouched.salt = true; });
+  $('preview-config').onclick = async () => { try { await previewNewSimulation(); text('run-progress', '実効設定を表示しました'); } catch (error) { text('run-progress', error.message); } };
   $('add-experience-segment').onclick = () => {
     const start = Number(experienceSegments.at(-1)?.stopS || 0);
     const prior = Number(experienceSegments.at(-1)?.naclM || 50);

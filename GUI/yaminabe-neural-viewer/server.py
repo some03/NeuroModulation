@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,6 +18,9 @@ from urllib.parse import unquote
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from fundamental.worm.run_config import (effective_config_fingerprint, expand_experience_variants,
+    resolve_run_configs, runner_arguments)
 VIEWER = Path(__file__).resolve().parent
 DIST = VIEWER / "dist"
 RESULTS = ROOT / "results" / "gui_created"
@@ -74,101 +78,91 @@ def json_numeric(values, digits=5):
     return rounded.tolist()
 
 
-def selected_condition(item):
-    path = (ROOT / item["path"]).resolve()
-    if ROOT not in path.parents or not path.is_file():
-        raise ValueError(f"条件ファイルを読み込めません: {item.get('id')}")
-    return load_json(path)
-
-
-def module_args(ids, module_catalog):
-    args, unsupported = [], []
-    flags = {
-        "Mellem_2002_ASH_AVA_Glutamatergic": ["--mellem-ash-ava-adapter"],
-        "Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors": ["--m1-glr-adapter"],
-        "Florman_2022_Escape_Cotransmission": ["--florman-escape-adapter"],
-        "Tanimoto_2017_Temporal_Odor_Avoidance": ["--tanimoto-temporal-odor-adapter", "--sensory-adapter", "odor_module"],
-        "Cheng_2021_AWB_Intensity_Transduction": ["--cheng-awb-intensity-adapter"],
-        "Kramer_2026_Neural_Sequences_Directed_Olfactory_Turning": ["--m3-saa-smd-adapter"],
-    }
-    reversal = {"AVR14_AIB_RIM_Disinhibition": "avr14", "AVA_TWK40_Leak_Hypothesis": "twk40",
-                "NMR1_AVA_Slow_Current_Hypothesis": "nmr1", "RIM_State_Dependent_Locomotion_Hypothesis": "rim_state"}
-    for module_id in ids:
-        item = module_catalog.get(module_id)
-        folder = Path(item["path"]).name if item else module_id
-        if folder in flags:
-            args.extend(flags[folder])
-        elif folder in reversal:
-            args.extend(["--reversal-module-set", reversal[folder]])
-        elif folder in {"CUDA_Neural_ODE_Solver", "CUDA_Body_Axis_Kinematics", "ModWorm_Official_Neural_Stimuli",
-                        "PPC_Extension_Bridge", "Project_2026_Odor_Sensory_Adapter",
-                        "Hiroki_2022_Salt_Context_Decoding", "Vidal_Saez_2024_Multiscale_Salt",
-                        "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"}:
-            continue
-        else:
-            unsupported.append(folder)
-    if unsupported:
-        raise ValueError("この実行経路に未接続のモジュール: " + ", ".join(unsupported))
-    rev = [args[i + 1] for i, value in enumerate(args[:-1]) if value == "--reversal-module-set"]
-    if rev:
-        args = [value for i, value in enumerate(args) if value != "--reversal-module-set" and not (i and args[i - 1] == "--reversal-module-set")]
-        args.extend(["--reversal-module-set", ",".join(rev)])
-    return args
-
-
-def condition_parameters(condition):
-    duration = condition.get("duration_s")
-    seed = condition.get("seed")
-    for key in ("solver", "settings", "simulation", "numerical", "test", "run_settings"):
-        block = condition.get(key)
-        if isinstance(block, dict):
-            duration = duration or block.get("duration_s")
-            seed = seed or block.get("seed")
-    inp = condition.get("input")
-    input_name = inp if isinstance(inp, str) else None
-    if isinstance(inp, dict):
-        for key in ("preset", "base_preset", "base_input", "input_id"):
-            candidate = inp.get(key)
-            if isinstance(candidate, str) and candidate in {"gentle_posterior_touch", "gentle_anterior_touch", "harsh_anterior_touch", "harsh_posterior_touch", "no_input"}:
-                input_name = candidate
-                break
-        if not input_name:
-            file = str(inp.get("preset_file", ""))
-            input_name = next((name for name in ("gentle_posterior_touch", "gentle_anterior_touch", "harsh_anterior_touch", "harsh_posterior_touch") if name in file), None)
-    experience = condition.get("experience", {})
-    salt_experience = experience.get("NaCl_mM") if isinstance(experience, dict) else None
-    test = condition.get("test", {}) if isinstance(condition.get("test"), dict) else {}
-    if input_name not in {"gentle_posterior_touch", "gentle_anterior_touch", "harsh_anterior_touch", "harsh_posterior_touch", "no_input"}:
-        input_name = None
-    vth = condition.get("gpu_vth_policy") or (condition.get("solver", {}).get("vth") if isinstance(condition.get("solver"), dict) else None)
-    return float(duration) if duration else None, int(seed) if seed else 8202027, input_name, salt_experience, test, vth
-
-
-def resolve_stimulation(stimulus_id, stimulus_catalog):
-    presets, events, visited, resolved_ids = [], [], set(), []
-    preset_ids = {"gentle_posterior_touch", "gentle_anterior_touch", "harsh_anterior_touch", "harsh_posterior_touch", "no_input"}
-
-    def visit(item_id):
-        if item_id in visited:
-            return
-        visited.add(item_id)
-        resolved_ids.append(item_id)
-        item = stimulus_catalog.get(item_id)
-        if not item:
-            raise ValueError(f"刺激の組み合わせ先がありません: {item_id}")
-        data = item.get("data") or {}
-        for child in data.get("combine_with", []):
-            visit(child)
-        if item_id in preset_ids:
-            presets.append(item_id)
-        elif data.get("origin") == "official_preset" and item_id in preset_ids:
-            presets.append(item_id)
-        elif data.get("kind") == "direct" and data.get("targets") and data.get("intervals_s"):
-            events.append({"id": item_id, "targets": data["targets"],
-                           "intervals_s": data["intervals_s"], "source": data.get("source", data.get("origin"))})
-
-    visit(stimulus_id)
-    return (presets[0] if presets else "no_input"), events, resolved_ids
+def resolve_gui_configs(payload, module_catalog, condition_catalog, stim_catalog):
+    """GUI preflight and execution share this same pure resolver path."""
+    condition_ids = payload.get("conditionIds") or []
+    if len(condition_ids) > 20 or any(value not in condition_catalog for value in condition_ids):
+        raise ValueError("選択した条件がカタログにありません（最大20件）")
+    selected_stimulus_id = payload.get("stimulusId")
+    if selected_stimulus_id is not None and selected_stimulus_id not in stim_catalog:
+        raise ValueError("選択した刺激がカタログにありません")
+    overrides = dict(payload.get("overrides") or {})
+    # An untouched selector is only a displayed default; the condition's stimulation remains authoritative.
+    if selected_stimulus_id is not None:
+        overrides["stimulus_id"] = selected_stimulus_id
+    if payload.get("seedList") is not None:
+        overrides["seeds"] = payload["seedList"]
+    if payload.get("durationS") is not None:
+        overrides["duration_s"] = float(payload["durationS"])
+    if "moduleIds" in payload:
+        overrides["module_ids"] = [Path(module_catalog[item]["path"]).name for item in payload["moduleIds"]]
+    salt = payload.get("saltOptions") or {}
+    if salt:
+        if "includeAshInput" in salt:
+            overrides["environment_ash_enabled"] = bool(salt["includeAshInput"])
+        if salt.get("initialHeadM") not in (None, ""):
+            overrides["salt_initial_head_mM"] = float(salt["initialHeadM"])
+        if "experienceIndependent" in salt:
+            overrides["salt_experience_independent"] = bool(salt["experienceIndependent"])
+        if "contextOnlyOff" in salt:
+            overrides["salt_history_off"] = bool(salt["contextOnlyOff"])
+        if "experienceSource" in salt:
+            overrides["salt_experience_source"] = salt["experienceSource"]
+        if "experienceSchedule" in salt:
+            overrides["salt_experience_schedule"] = [
+                {"start_s": item.get("startS"), "stop_s": item.get("stopS"),
+                 "nacl_mM": item.get("naclM"), "food_present": item.get("foodPresent")}
+                for item in salt["experienceSchedule"]]
+        if "transferWaitsS" in salt:
+            overrides["salt_transfer_waits_s"] = salt["transferWaitsS"]
+        elif "transferWaitS" in salt:
+            overrides["salt_transfer_waits_s"] = [salt["transferWaitS"]]
+        if "reverseExperience" in salt:
+            overrides["salt_reverse_experience"] = bool(salt["reverseExperience"])
+    ids = [condition_catalog[item]["path"] for item in condition_ids]
+    if not ids: ids = [None]
+    resolved = resolve_run_configs(ids, overrides, project_root=ROOT)
+    resolved_stimuli = {config.get("stimulus_id") for config in resolved["conditions"] if config.get("stimulus_id")}
+    if selected_stimulus_id is not None:
+        resolved_stimuli = {selected_stimulus_id}
+    if not resolved_stimuli:
+        raise ValueError("刺激を条件JSONで指定するか、GUIで選択してください")
+    if len(resolved_stimuli) != 1:
+        raise ValueError("比較する条件でstimulation_idが異なります。共通の刺激を明示してください")
+    stimulus_id = next(iter(resolved_stimuli))
+    if stimulus_id not in stim_catalog:
+        raise ValueError(f"刺激IDがGUIカタログにありません: {stimulus_id}")
+    stimulus = stim_catalog[stimulus_id].get("data") or {}
+    is_field = stimulus.get("kind") == "environment_to_sensory_current" or str(stimulus.get("kind", "")).startswith("environmental_")
+    points = payload.get("stimulusPoints") or []
+    if is_field:
+        if not points:
+            raise ValueError("環境刺激には刺激境界を1つ以上配置してください")
+        overrides["field_anchors"] = points
+        if "sensoryGainPA" in salt:
+            overrides["sensory_gain_pA"] = float(salt["sensoryGainPA"])
+        resolved = resolve_run_configs(ids, overrides, project_root=ROOT)
+    for gui_id, config in zip(condition_ids or [None], resolved["conditions"]):
+        if config["solver_backend"] != "gpu":
+            raise ValueError("GUIはGPU実行のみ対応です。条件のCPU指定を保ったため実行できません。GPUへ変更する場合は明示的にsolver_backend=gpuを上書きしてください")
+        if config.get("duration_s") is not None and not 0.01 <= float(config["duration_s"]) <= 120:
+            raise ValueError("GUIの実行時間は0.01〜120秒で指定してください")
+        folders = {Path(module_catalog[module_id]["path"]).name for module_id in config.get("module_ids", [])}
+        salt_base = "Hiroki_2022_Salt_Context_Decoding" in folders
+        salt_extensions = {"Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY",
+                           "Matsumoto_2024_SMBD_Phase_Integration"}
+        if (config.get("salt_experience_schedule") or config.get("salt_experience_mM") is not None) and not salt_base:
+            raise ValueError("塩経験条件にはHiroki塩モジュールを選択してください")
+        if folders & salt_extensions and not salt_base:
+            raise ValueError("塩の拡張モジュールにはHiroki基盤モジュールも選択してください")
+        if not is_field and folders & (salt_extensions | {"Hiroki_2022_Salt_Context_Decoding",
+                "Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction"}):
+            raise ValueError("選択したモジュールは環境場刺激が必要です")
+        # Resolve every runner-facing option during preflight, before Slurm/GPU use.
+        runner_arguments(dict(config, seed=config["seeds"][0]))
+        config["gui_condition_id"] = gui_id or ""
+    resolved["condition_ids"] = condition_ids
+    return resolved
 
 
 def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_modules, module_catalog, condition_ids, metadata):
@@ -254,8 +248,10 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
                "replayMetadata": metadata}
         if q is not None:
             run["concentration"] = [round(float(value), 6) for value in q]
-        if metadata.get("boundaries"):
-            run["field"] = {"boundaries": metadata["boundaries"], "schedule": metadata.get("schedule", [])}
+        run_input = metadata.get("runInputConfigs", {}).get(run_id, {})
+        field_data = run_input.get("field") or metadata.get("boundaries")
+        if field_data:
+            run["field"] = {"boundaries": field_data, "schedule": metadata.get("schedule", [])}
         runs.append(run)
     anatomy = dict(paper["anatomy"], nuclei=[{**row, "bodyFraction": body_fraction(row["position"], paper["anatomy"]["centerline"])}
                                                for row in paper["anatomy"]["nuclei"] if row["id"] in cell_ids])
@@ -278,16 +274,19 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
 
 def execute(payload):
     module_catalog, condition_catalog, stim_catalog, paper, neurons = load_catalogs()
+    resolved_set = resolve_gui_configs(payload, module_catalog, condition_catalog, stim_catalog)
+    module_ids = list(dict.fromkeys(module_id for config in resolved_set["conditions"]
+                                   for module_id in config.get("module_ids", [])))
     slurm_job_id = str(payload.get("slurmJobId") or "").strip()
     if not re.fullmatch(r"[0-9]{1,12}", slurm_job_id):
         raise ValueError("GPUジョブIDを入力してください")
-    stimulus_id = payload.get("stimulusId")
+    stimulus_id = payload.get("stimulusId") or next((config.get("stimulus_id") for config in resolved_set["conditions"]
+                                                       if config.get("stimulus_id")), None)
     if stimulus_id not in stim_catalog:
         raise ValueError("刺激を選択してください")
     stimulus = stim_catalog[stimulus_id].get("data") or {}
-    base_input, direct_events, resolved_stimulus_ids = resolve_stimulation(stimulus_id, stim_catalog)
+    resolved_stimulus_ids = resolved_set["conditions"][0].get("stimulation_ids") or [stimulus_id]
     condition_ids = payload.get("conditionIds") or []
-    module_ids = payload.get("moduleIds") or []
     if len(condition_ids) > 20:
         raise ValueError("条件は20件以内で選択してください")
     if any(value not in condition_catalog for value in condition_ids):
@@ -298,42 +297,14 @@ def execute(payload):
         condition_ids = [""]
     is_field = stimulus.get("kind") == "environment_to_sensory_current" or str(stimulus.get("kind", "")).startswith("environmental_")
     points = payload.get("stimulusPoints") or []
-    salt_options = payload.get("saltOptions") or {}
-    experience_schedule = salt_options.get("experienceSchedule") or []
-    if len(experience_schedule) > 64:
-        raise ValueError("経験スケジュールは64区間以内にしてください")
-    if any(not isinstance(item.get("foodPresent"), bool) for item in experience_schedule):
-        raise ValueError("経験区間の餌条件を選択してください")
-    experience_schedule = [{"start_s": float(item["startS"]), "stop_s": float(item["stopS"]),
-                            "nacl_mM": float(item["naclM"]), "food_present": item["foodPresent"]}
-                           for item in experience_schedule]
-    previous_stop = 0.0
-    for segment in experience_schedule:
-        if (not all(np.isfinite(segment[key]) for key in ("start_s", "stop_s", "nacl_mM"))
-                or abs(segment["start_s"] - previous_stop) > 1e-8 or segment["stop_s"] <= segment["start_s"]
-                or segment["nacl_mM"] < 0 or segment["stop_s"] > 21600):
-            raise ValueError("経験区間は0秒から隙間なく並べ、終了時刻を開始より後、濃度を0以上にしてください")
-        previous_stop = segment["stop_s"]
-    transfer_waits = salt_options.get("transferWaitsS", [salt_options.get("transferWaitS", 0.0)]) or [0.0]
-    transfer_waits = [float(value) for value in transfer_waits]
-    if len(transfer_waits) > 6 or any(not np.isfinite(value) or not 0 <= value <= 21600 for value in transfer_waits):
-        raise ValueError("移送時間は0〜21600秒、6点以内で指定してください")
-    experience_source = salt_options.get("experienceSource", "acquired")
-    if experience_source not in {"acquired", "configured"}:
-        raise ValueError("経験情報の参照元が不正です")
-    experience_schedules = [("forward", experience_schedule)] if experience_schedule else [("configured", [])]
-    if experience_schedule and salt_options.get("reverseExperience") and len(experience_schedule) > 1:
-        reversed_schedule, at = [], 0.0
-        for segment in reversed(experience_schedule):
-            duration = segment["stop_s"] - segment["start_s"]
-            reversed_schedule.append({**segment, "start_s": at, "stop_s": at + duration})
-            at += duration
-        experience_schedules.append(("reverse", reversed_schedule))
-    experience_variants = [{"label": (f"{'F' if direction == 'forward' else 'R'}{wait:g}s" if schedule else "fixed"),
-                            "schedule": schedule, "wait_s": wait}
-                           for direction, schedule in experience_schedules for wait in transfer_waits]
-    if len(experience_variants) * len(condition_ids) > 20:
+    variants_by_condition = {config.get("gui_condition_id") or "": expand_experience_variants(config)
+                             for config in resolved_set["conditions"]}
+    experience_variants = [variant for variants in variants_by_condition.values() for variant in variants]
+    if sum(len(variants) for variants in variants_by_condition.values()) > 20:
         raise ValueError("条件と経験方向・移送時間の組み合わせは20 run以内にしてください")
+    if sum(len(variants_by_condition[config.get("gui_condition_id") or ""]) * len(config["seeds"])
+           for config in resolved_set["conditions"]) > 20:
+        raise ValueError("条件×seed×経験比較は20 run以内にしてください")
     if len(points) > 32:
         raise ValueError("境界場は32個以内にしてください")
     requested_duration = payload.get("durationS")
@@ -353,58 +324,63 @@ def execute(payload):
             raise ValueError("各境界の濃度倍率は時刻順に指定してください")
         boundaries.append({"normal": [nx, ny], "boundary": nx * x + ny * y,
                            "width": width, "anchor": [x, y], "schedule": schedule})
+    if resolved_set["conditions"][0].get("field_boundaries"):
+        config = resolved_set["conditions"][0]
+        schedules = config.get("field_schedules") or []
+        anchors = config.get("field_anchors") or []
+        boundaries = [{"normal": [row[0], row[1]], "boundary": row[2], "width": row[3],
+                       "anchor": ([anchors[index]["x"], anchors[index]["y"]] if index < len(anchors) else None),
+                       "schedule": schedules[index] if index < len(schedules) else [{"time": 0.0, "scale": 1.0}]}
+                      for index, row in enumerate(config["field_boundaries"])]
     if is_field and not boundaries:
         raise ValueError("環境刺激には刺激境界を1つ以上配置してください")
     if not is_field and stimulus.get("kind") != "direct":
         raise ValueError("この刺激種別は現在GPU経路に未接続です")
-    mod_args = module_args(module_ids, module_catalog)
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M%S")
     result_id = f"new_{stamp}_{os.urandom(3).hex()}"
     result_dir = RESULTS / result_id
     result_dir.mkdir()
     run_items = []
-    run_specs = [(condition_id, variant) for variant in experience_variants for condition_id in condition_ids]
+    run_specs = [(config.get("gui_condition_id") or "", variant, seed, config)
+                 for config in resolved_set["conditions"]
+                 for variant in variants_by_condition[config.get("gui_condition_id") or ""]
+                 for seed in config["seeds"]]
     baseline_condition = next((condition_id for condition_id in condition_ids
                                if "control" in Path(condition_id).name.lower()), condition_ids[0] if condition_ids else "")
     comparison_baselines = {}
     run_input_configs = {}
     salt_initial_conditions = {}
-    for index, (condition_id, experience_variant) in enumerate(run_specs):
+    for index, (condition_id, experience_variant, resolved_seed, config) in enumerate(run_specs):
         experience_schedule = experience_variant["schedule"]
         transfer_wait_s = experience_variant["wait_s"]
         experience_label = experience_variant["label"]
-        condition = selected_condition(condition_catalog[condition_id]) if condition_id else {}
-        condition_duration, seed, input_name, salt_experience, test_params, vth_policy = condition_parameters(condition)
-        duration = payload.get("durationS") or condition_duration
-        if not duration and direct_events:
-            duration = max(stop for event in direct_events for _, stop in event["intervals_s"])
-        input_name = input_name or base_input
+        experience_source = config.get("salt_experience_source", "acquired")
+        exp_config = config.get("experience", {})
+        test_params = exp_config.get("test", {}) if isinstance(exp_config, dict) else {}
+        salt_experience = exp_config.get("NaCl_mM") if isinstance(exp_config, dict) else None
+        duration, seed = config.get("duration_s"), resolved_seed
+        input_name, vth_policy = config["input"], config["vth_policy"]
+        run_modules = config.get("module_ids", [])
+        run_direct_events = config.get("direct_stimulus_events", [])
+        if not duration and run_direct_events:
+            duration = max(stop for event in run_direct_events for _, stop in event["intervals_s"])
         if is_field and duration and any(float(item["time"]) > float(duration) for boundary in boundaries for item in boundary["schedule"]):
             raise ValueError("濃度倍率の時刻は実行時間以内に指定してください")
         srun = shutil.which("srun")
         if not srun:
             raise RuntimeError("Slurmのsrunが見つかりません。GPU runnerを計算ノードへ送れないため実行を中止しました")
+        effective_run_config = dict(config, seed=seed, seeds=[seed],
+                                    salt_experience_schedule=experience_schedule,
+                                    salt_transfer_wait_s=transfer_wait_s,
+                                    salt_transfer_waits_s=[], salt_reverse_experience=False,
+                                    experience_variant_label=experience_label)
         args = [srun, f"--jobid={slurm_job_id}", "--overlap", "--gres=gpu:1",
                 "--ntasks=1", "--export=ALL", "--kill-on-bad-exit=1",
-                "bash", str(RUN_SCRIPT), "--solver-backend", "gpu", "--gpu-vth-policy", vth_policy if vth_policy in {"base", "frozen"} else "frozen",
-                "--input", input_name, "--seed", str(seed), "--out", str(result_dir / f"condition_{index + 1:02d}"),
-                *mod_args]
-        if duration:
-            args.extend(["--duration-s", str(float(duration)), "--allow-truncated-preset"])
+                "bash", str(RUN_SCRIPT), *runner_arguments(effective_run_config), "--out", str(result_dir / f"condition_{index + 1:02d}")]
+        if duration: args.append("--allow-truncated-preset")
         if is_field:
-            field_rows = [[*item["normal"], item["boundary"], item["width"]] for item in boundaries]
-            args.extend(["--field-mode", "smooth_boundary", "--field-normal-x", str(boundaries[0]["normal"][0]),
-                         "--field-normal-y", str(boundaries[0]["normal"][1]), "--field-boundary-native", str(boundaries[0]["boundary"]),
-                         "--field-width-native", str(width), "--field-boundaries-json", json.dumps(field_rows),
-                         "--field-schedules-json", json.dumps([item["schedule"] for item in boundaries])])
-            gain = test_params.get("sensory_gain_pA", stimulus.get("gain_pA"))
-            multiplier = stimulus.get("multiplier")
-            if gain is not None:
-                args.extend(["--sensory-gain-pA", str(float(gain))])
-            if multiplier is not None and float(multiplier) != 1.0:
-                args.extend(["--sensory-current-scale", str(float(multiplier)), "--allow-live-sensory-scale-diagnostic"])
-            folders = {Path(module_catalog[module_id]["path"]).name for module_id in module_ids}
+            folders = {Path(module_catalog[module_id]["path"]).name for module_id in run_modules}
             salt_base = "Hiroki_2022_Salt_Context_Decoding" in folders
             if experience_schedule and not salt_base:
                 raise ValueError("経験スケジュールにはHiroki塩モジュールを選択してください")
@@ -415,39 +391,35 @@ def execute(payload):
             if salt_base:
                 if salt_experience is None and not experience_schedule:
                     raise ValueError("塩経験モジュールにはNaCl_mMを持つ条件を選択してください")
-                salt_options = payload.get("saltOptions") or {}
-                include_ash = bool(salt_options.get("includeAshInput", False))
+                include_ash = bool(config.get("environment_ash_enabled", True))
                 if not include_ash:
                     if "--sensory-gain-pA" in args:
                         args[args.index("--sensory-gain-pA") + 1] = "0"
                     else:
                         args.extend(["--sensory-gain-pA", "0"])
                 configured_experience = salt_experience if salt_experience is not None else experience_schedule[-1]["nacl_mM"]
-                args.extend(["--salt-experience-mM", str(float(configured_experience))])
-                contrast = test_params.get("field_concentration_contrast_scale", (stimulus.get("field") or {}).get("contrast_scale"))
-                if contrast is not None:
+                if "--salt-experience-mM" not in args:
+                    args.extend(["--salt-experience-mM", str(float(configured_experience))])
+                contrast = config.get("salt_concentration_contrast_scale")
+                if contrast is not None and "--salt-concentration-contrast-scale" not in args:
                     args.extend(["--salt-concentration-contrast-scale", str(float(contrast))])
-                initial_head = salt_options.get("initialHeadM")
-                q_head = 0.0
+                initial_head = config.get("salt_initial_head_mM")
+                q_head = float(config.get("salt_initial_q", 0.5))
                 contrast_value = float(contrast if contrast is not None else 1.0)
                 head_x, head_y = official_initial_head_native()
-                for boundary in boundaries:
-                    nx, ny = boundary["normal"]
-                    signed = (nx * head_x + ny * head_y - boundary["boundary"]) / boundary["width"]
-                    spatial_q = 1.0 / (1.0 + math.exp(-max(-60.0, min(60.0, signed))))
-                    scale = float(boundary["schedule"][0]["scale"])
-                    q_head = max(q_head, max(0.0, min(1.0, 0.5 + scale * (spatial_q - 0.5))))
-                if initial_head in (None, ""):
+                if config.get("sources", {}).get("salt_initial_head_mM") == "common_default":
                     initial_head = max(0.0, 50.0 + (q_head - 0.5) * 150.0 * contrast_value)
                 initial_head = float(initial_head)
                 if not np.isfinite(initial_head) or initial_head < 0:
                     raise ValueError("初期頭部NaCl濃度は0以上で指定してください")
-                args.extend(["--salt-initial-head-mM", str(initial_head), "--salt-initial-q", str(q_head)])
+                for flag, value in (("--salt-initial-head-mM", initial_head), ("--salt-initial-q", q_head)):
+                    if flag in args: args[args.index(flag) + 1] = str(value)
+                    else: args.extend([flag, str(value)])
                 salt_initial_conditions[f"{experience_label}::{condition_id or 'default'}"] = {
                     "headPositionNative": [head_x, head_y], "q": q_head,
                     "nacl_mM": initial_head,
                 }
-                if salt_options.get("experienceIndependent"):
+                if config.get("salt_experience_independent") and "--salt-experience-independent" not in args:
                     args.append("--salt-experience-independent")
                 if experience_schedule:
                     schedule_path = result_dir / f"experience-schedule-{index + 1:02d}.json"
@@ -455,28 +427,38 @@ def execute(payload):
                     args.extend(["--salt-experience-schedule-json", str(schedule_path),
                                  "--salt-transfer-wait-s", str(transfer_wait_s),
                                  "--salt-experience-source", experience_source])
-                if "Vidal_Saez_2024_Multiscale_Salt" in enabled_extensions:
+                if "Vidal_Saez_2024_Multiscale_Salt" in enabled_extensions and "--salt-vidal-module" not in args:
                     args.append("--salt-vidal-module")
-                if "Hironaka_Sumi_2025_ASER_AIY" in enabled_extensions:
+                if "Hironaka_Sumi_2025_ASER_AIY" in enabled_extensions and "--salt-hironaka-module" not in args:
                     args.append("--salt-hironaka-module")
-                if "Matsumoto_2024_SMBD_Phase_Integration" in enabled_extensions:
+                if "Matsumoto_2024_SMBD_Phase_Integration" in enabled_extensions and "--salt-matsumoto-module" not in args:
                     args.append("--salt-matsumoto-module")
-                if salt_options.get("contextOnlyOff") or condition.get("history_dependent_state_enabled") is False:
+                if config.get("salt_history_off"):
                     args.append("--salt-history-off")
         else:
-            if any(Path(module_catalog[module_id]["path"]).name in {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction", "Hiroki_2022_Salt_Context_Decoding", "Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"} for module_id in module_ids):
+            if any(Path(module_catalog[module_id]["path"]).name in {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction", "Hiroki_2022_Salt_Context_Decoding", "Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"} for module_id in run_modules):
                 raise ValueError("選択したモジュールは環境場刺激が必要です")
-            if any(Path(module_catalog[module_id]["path"]).name in {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction"} for module_id in module_ids):
+            if any(Path(module_catalog[module_id]["path"]).name in {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction"} for module_id in run_modules):
                 raise ValueError("選択したモジュールは環境場刺激が必要です")
-            if direct_events:
-                direct_path = result_dir / "direct-stimulus.json"
-                direct_path.write_text(json.dumps({"id": stimulus_id, "name": stimulus.get("name"),
-                                                   "kind": "direct", "events": direct_events}, ensure_ascii=False), encoding="utf-8")
-                args.extend(["--direct-stimulus-json", str(direct_path)])
+        if run_direct_events:
+            direct_path = result_dir / f"direct-stimulus-{index + 1:02d}.json"
+            direct_path.write_text(json.dumps({"id": stimulus_id, "name": stimulus.get("name"),
+                                               "kind": "direct", "events": run_direct_events}, ensure_ascii=False), encoding="utf-8")
+            args.extend(["--direct-stimulus-json", str(direct_path)])
         run_id = f"{experience_label}::{condition_id or 'default'}"
         run_input_configs[run_id] = {
             "startingInput": input_name,
-            "environmentAshInputEnabled": bool(salt_options.get("includeAshInput", False)) if is_field and salt_base else bool(is_field),
+            "environmentAshInputEnabled": (config.get("sensory_gain_pA", 0.0) > 0) if is_field else False,
+            "experienceVariant": experience_label,
+            "transferWaitS": transfer_wait_s,
+            "experienceSchedule": experience_schedule,
+            "experienceSource": experience_source,
+            "field": [{"normal": [row[0], row[1]], "boundary": row[2], "width": row[3],
+                       "anchor": ([config["field_anchors"][index]["x"], config["field_anchors"][index]["y"]]
+                                  if index < len(config.get("field_anchors", [])) else None),
+                       "schedule": (config.get("field_schedules", [])[index]
+                                    if index < len(config.get("field_schedules", [])) else [{"time": 0.0, "scale": 1.0}])}
+                      for index, row in enumerate(config.get("field_boundaries", []))],
         }
         env = os.environ.copy()
         completed = subprocess.run(args, cwd=ROOT, text=True, capture_output=True, env=env)
@@ -493,6 +475,16 @@ def execute(payload):
             raise RuntimeError(f"GPU実行に失敗しました。{detail}")
         output = result_dir / f"condition_{index + 1:02d}"
         manifest = load_json(output / "run_manifest.json")
+        manifest["condition_id"] = condition_id or None
+        manifest["condition_path"] = config.get("condition_path")
+        manifest["condition_sha256"] = config.get("condition_sha256")
+        manifest["effective_config"] = {key: value for key, value in effective_run_config.items() if key != "runs"}
+        manifest["effective_config_sha256"] = effective_config_fingerprint(effective_run_config, seed)
+        manifest["config_resolver_version"] = resolved_set.get("resolver_version")
+        manifest["config_resolver_sha256"] = config.get("resolver_sha256")
+        manifest["comparison_seed"] = seed
+        manifest["compare_with"] = [f"{experience_label}::{other or 'default'}" for other in condition_ids if other != condition_id]
+        (output / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         comparison_baselines[run_id] = f"{experience_label}::{baseline_condition or 'default'}"
         run_label = f"{experience_label} · {Path(condition_id).name if condition_id else stimulus_id}"
         run_items.append((run_id, run_label,
@@ -534,19 +526,23 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if self.path != "/api/run":
+        if self.path not in {"/api/run", "/api/resolve"}:
             self.send_error(404); return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 1_000_000:
                 raise ValueError("設定データが大きすぎます")
             payload = json.loads(self.rfile.read(length))
-            if not GPU_LOCK.acquire(blocking=False):
-                raise RuntimeError("GPU実行中です。完了後にもう一度実行してください")
-            try:
-                result = execute(payload)
-            finally:
-                GPU_LOCK.release()
+            if self.path == "/api/resolve":
+                catalogs = load_catalogs()
+                result = resolve_gui_configs(payload, catalogs[0], catalogs[1], catalogs[2])
+            else:
+                if not GPU_LOCK.acquire(blocking=False):
+                    raise RuntimeError("GPU実行中です。完了後にもう一度実行してください")
+                try:
+                    result = execute(payload)
+                finally:
+                    GPU_LOCK.release()
             body, status = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode(), 200
         except Exception as error:
             body, status = json.dumps({"error": str(error)}, ensure_ascii=False).encode(), 400
