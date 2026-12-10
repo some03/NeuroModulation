@@ -616,8 +616,20 @@ function drawTrajectoryCompare() {
       card.append(label, canvas); return card;
     }));
   }
-  const concentrations = runs.flatMap(item => item.saltContext.nacl_mM.filter(Number.isFinite));
-  const min = Math.min(...concentrations), max = Math.max(...concentrations), span = max - min || 1;
+  let min = Infinity, max = -Infinity;
+  for (const item of runs) {
+    for (const value of item.saltContext.nacl_mM || []) {
+      if (!Number.isFinite(value)) continue;
+      if (value < min) min = value;
+      if (value > max) max = value;
+    }
+  }
+  if (!Number.isFinite(min)) {
+    text('trajectory-conc-min', '未記録'); text('trajectory-conc-max', '未記録');
+    runs.forEach((_, i) => { const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`); missing(ctx, w, h, '濃度：未記録'); });
+    return;
+  }
+  const span = max - min || 1;
   text('trajectory-conc-min', `${min.toPrecision(3)} mM`); text('trajectory-conc-max', `${max.toPrecision(3)} mM`);
   runs.forEach((item, i) => {
     const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`), px = x => 4 + (x + 30) / 60 * (w - 8), py = y => 4 + (30 - y) / 60 * (h - 8);

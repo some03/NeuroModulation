@@ -10,6 +10,21 @@ VIEWER = ROOT / 'GUI/yaminabe-neural-viewer'
 REGISTRY = json.loads((ROOT / 'fundamental/worm/vendor/modWorm/neurons.json').read_text())['neurons']
 ids = [n['name'] for n in REGISTRY]
 module_ids = ['Hiroki_2022_Salt_Context_Decoding','Vidal_Saez_2024_Multiscale_Salt','Hironaka_Sumi_2025_ASER_AIY','Matsumoto_2024_SMBD_Phase_Integration','Project_2026_Odor_Sensory_Adapter']
+
+def json_safe(value):
+    if isinstance(value, dict):
+        return {key: json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return json_safe(value.tolist())
+    if isinstance(value, (np.floating, float)):
+        number = float(value)
+        return number if np.isfinite(number) else None
+    if isinstance(value, np.integer):
+        return int(value)
+    return value
+
 conditions = [
     ('A_low_salt_history',25,True,'A 25 mM / 記憶'),
     ('B_high_salt_history',100,True,'B 100 mM / 記憶'),
@@ -75,7 +90,7 @@ payload={'comparisonSet':'salt_all_modules','runs':runs,'comparisons':summaries,
  'scope':'Cook 2019 network plus four source-informed reduced proxies; both scales are completed GPU runs.'}}
 result_dir=ROOT/'results/塩経験多階層機構の入力倍率比較'
 result_dir.mkdir(parents=True,exist_ok=True)
-(result_dir/'summary.json').write_text(json.dumps(summaries,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(result_dir/'summary.json').write_text(json.dumps(json_safe(summaries),ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 with (result_dir/'summary.csv').open('w',newline='',encoding='utf-8-sig') as f:
     writer=csv.DictWriter(f,fieldnames=list(summaries[0])); writer.writeheader(); writer.writerows(summaries)
 with (result_dir/'summary_1x.csv').open('w',newline='',encoding='utf-8-sig') as f:
@@ -100,5 +115,5 @@ report='''# 全モジュールON・塩濃度コントラスト比較
 '''
 (result_dir/'report.md').write_text(report,encoding='utf-8')
 out=VIEWER/'dist/data/demo-salt-context-all-modules.json'
-out.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+out.write_text(json.dumps(json_safe(payload),ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n',encoding='utf-8')
 print(f'wrote {len(runs)} runs, {len(ids)} neuron traces each to {out} ({out.stat().st_size/1e6:.1f} MB)')

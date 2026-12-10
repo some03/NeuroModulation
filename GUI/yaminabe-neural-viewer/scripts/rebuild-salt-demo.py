@@ -23,6 +23,16 @@ RESULTS = {1: ROOT / 'results/塩経験多階層統合比較_通常',
 SAMPLE_STEP = 5
 
 
+def json_safe(value):
+    if isinstance(value, dict):
+        return {key: json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    return value
+
+
 def read_npy(archive, name):
     payload = archive.read(name + '.npy')
     major = payload[6]
@@ -112,7 +122,7 @@ def main():
                               'sampling': '50 ms display samples derived from 10 ms saved series',
                               'scope': 'Current Cook 2019 result directories with all five configured modules enabled.'}}
     output = VIEWER / 'dist/data/demo-salt-context-all-modules.json'
-    output.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    output.write_text(json.dumps(json_safe(payload), ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n', encoding='utf-8')
     print(f'Wrote {len(runs)} current salt result runs to {output} ({output.stat().st_size / 1e6:.1f} MB)')
 
 
