@@ -1,0 +1,65 @@
+[
+  {
+    "order": 1,
+    "title": "プロジェクトの概要",
+    "description": "READMEから、Cook 2019の接続表をmodWormの279細胞に合わせて抽出する目的と実行手順を確認します。入力の出典、検査結果、可視化方法も全体の道案内になります。",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "取込み処理の入口",
+    "description": "概要を踏まえ、中心となるJuliaスクリプトを見ます。コマンドライン引数の検証から、接続表の抽出と検証済み成果物の保存までを担います。",
+    "nodeIds": [
+      "file:scripts/import_cook279.jl"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "入力と細胞順",
+    "description": "取込み処理はCookのExcel接続表とmodWormの神経細胞一覧を読みます。後者の細胞名と索引が、抽出する行列の順序を定めます。",
+    "nodeIds": [
+      "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "config:data/neurons.json"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "行列と細胞一覧",
+    "description": "入力から生成される化学シナプスとギャップ接合の重み行列は、いずれもmodWormの細胞順です。細胞一覧は各行と列のIDや元のインデックスを読み解くために使います。",
+    "nodeIds": [
+      "file:output/cook279/chemical_raw_279.csv",
+      "file:output/cook279/gap_raw_279.csv",
+      "file:output/cook279/neurons_modworm279.csv"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "監査と由来",
+    "description": "抽出結果とともに監査情報と由来情報を確認します。前者は検査結果、警告、統計を記録し、後者は入力のハッシュ、参照コミット、行列の向きと変換方針を記録します。",
+    "nodeIds": [
+      "config:output/cook279/audit.json",
+      "config:output/cook279/provenance.json"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "テストと実行環境",
+    "description": "テストは細胞名の対応、欠損、重複、不正値の扱いを検証します。Juliaの依存定義と固定されたバージョンは、同じ処理環境の再現に役立ちます。",
+    "nodeIds": [
+      "file:test/runtests.jl",
+      "config:Project.toml",
+      "config:Manifest.toml"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "要件と設計の確認",
+    "description": "最後に作業仕様で入力、抽出、検査、出力の完了条件を確認します。初期経路の文書も参照すると、接続表の抽出がより広いモデル設計や実験計画の中でどこに位置づくかを把握できます。",
+    "nodeIds": [
+      "document:docs/tasks/01-import-cook279.md",
+      "document:docs/initial-pathways-v0.1.md"
+    ]
+  }
+]

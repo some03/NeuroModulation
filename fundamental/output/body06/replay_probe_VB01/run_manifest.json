@@ -1,0 +1,24 @@
+{
+    "feedback_model": "curvature_to_B_effective_v0",
+    "force_physically_calibrated": false,
+    "julia_version": "1.13.1",
+    "body_backend": "modworm_uniform_rod_research_v0",
+    "details": {
+        "record_dt_s": 0.01,
+        "input_rule": "left-hold [t_k,t_k+1)",
+        "duration_s": 3,
+        "dt_s": 0.0001
+    },
+    "feedback_enabled": false,
+    "input_sha256": {
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/muscle05/probe_VB01/channel_activity_48.csv": "66bf225851f4a0086a748125df618a7e063a3c75108985b81c19b13807426fd8"
+    },
+    "unmodeled_vc06_channels": [
+        "V17",
+        "V20"
+    ],
+    "reference_reproduction": false,
+    "mode": "replay",
+    "time_s": "simulation time",
+    "body_length_mm_assumed": 1
+}

@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "3fde2dcf12ed2efe7a41771062f3934c72023480",
+  "generatedAt": "2026-11-28T07:39:09.384Z",
+  "files": {
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "0bdd7d2462c85eac1191fed60569a5352edc2eeb0195433e4d9e2110ddfde078",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "Manifest.toml": {
+      "filePath": "Manifest.toml",
+      "contentHash": "259b009d5c230c33788bc8c2227e9f492c42471a089377e50fa48025e2431020",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": false
+    },
+    "Project.toml": {
+      "filePath": "Project.toml",
+      "contentHash": "f7cd2b30e0cc77dd88fbf5705226b140e73a35e5b4cb3947d811bd4293f74f5a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8d6b79f115a9339a1ae3ebea29a76dc78c274941a48beef183ed661af175ddbb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "data/41586_2019_1352_MOESM9_ESM.xlsx": {
+      "filePath": "data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "contentHash": "4091c226c3f6440c995a3189e1c0a78a0e3be6a364214f1aabbe836739672155",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16003,
+      "hasStructuralAnalysis": false
+    },
+    "data/neurons.json": {
+      "filePath": "data/neurons.json",
+      "contentHash": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1399,
+      "hasStructuralAnalysis": false
+    },
+    "docs/CODEX_START.md": {
+      "filePath": "docs/CODEX_START.md",
+      "contentHash": "6de6908f4a0efa96d9e4dd5897e62554aac0731bd394128fb6ad6f1309697233",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "docs/initial-pathways-v0.1.md": {
+      "filePath": "docs/initial-pathways-v0.1.md",
+      "contentHash": "f5c2dee19695c8a6614a2b343c26cc5c323225e087d8f6f59784120c18468081",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 762,
+      "hasStructuralAnalysis": false
+    },
+    "docs/tasks/01-import-cook279.md": {
+      "filePath": "docs/tasks/01-import-cook279.md",
+      "contentHash": "1c7fa64114a056cf9fd658814df98fb21cf33aec87e65b205321932d8fe01a1a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 214,
+      "hasStructuralAnalysis": false
+    },
+    "output/cook279/audit.json": {
+      "filePath": "output/cook279/audit.json",
+      "contentHash": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 232,
+      "hasStructuralAnalysis": false
+    },
+    "output/cook279/chemical_raw_279.csv": {
+      "filePath": "output/cook279/chemical_raw_279.csv",
+      "contentHash": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 281,
+      "hasStructuralAnalysis": false
+    },
+    "output/cook279/gap_raw_279.csv": {
+      "filePath": "output/cook279/gap_raw_279.csv",
+      "contentHash": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 281,
+      "hasStructuralAnalysis": false
+    },
+    "output/cook279/neurons_modworm279.csv": {
+      "filePath": "output/cook279/neurons_modworm279.csv",
+      "contentHash": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 281,
+      "hasStructuralAnalysis": false
+    },
+    "output/cook279/provenance.json": {
+      "filePath": "output/cook279/provenance.json",
+      "contentHash": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/import_cook279.jl": {
+      "filePath": "scripts/import_cook279.jl",
+      "contentHash": "fe0efafc58a940cc19f069257ea6df5be9e7d121cf255e888de005c27390e26b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 134,
+      "hasStructuralAnalysis": false
+    },
+    "test/runtests.jl": {
+      "filePath": "test/runtests.jl",
+      "contentHash": "d8d7507352f924bd66c8a332f521a22cc741d5edbcc6cf054f26f377cc8d0d82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    }
+  }
+}

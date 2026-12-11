@@ -1,0 +1,22 @@
+{
+  "experiment_id": "H_ASH_AIB_AVA_RIM_reversal_all_1x_cpu",
+  "input_origin": "H",
+  "base_profile": "worm_modworm_1_0_42_ppc_v1",
+  "source_input": "official gentle posterior touch preset, unchanged, used as forward-start input",
+  "seed": 8202027,
+  "duration_s": 22.0,
+  "dt_s": 0.01,
+  "solver": "CPU CVODE_BDF neural; CPU Tsit5 body and PPC coupling",
+  "sensory_frontend": {"module": "W-N02/W-N03", "enabled": true, "current_scale": 1.0, "threshold_includes_sensory": true, "status": "baseline scale; current conversion uncalibrated"},
+  "existing_module": {"M1_Zou2018_ASH_AIB": true},
+  "additional_modules": {
+    "avr14": {"module_id": "avr14_aib_rim_disinhibition_hypothesis", "enabled": true},
+    "twk40": {"module_id": "ava_twk40_leak_hypothesis", "enabled": true},
+    "nmr1": {"module_id": "nmr1_ava_slow_current_hypothesis", "enabled": true},
+    "rim_state": {"module_id": "rim_state_dependent_locomotion_hypothesis", "enabled": true}
+  },
+  "conditions": [{"id": "F_all", "reversal_modules": ["avr14", "twk40", "nmr1", "rim_state"]}],
+  "fixed": {"initialization": "official Cook notebook sine body constructor", "field": "smooth boundary", "Mellem": false, "M3": false, "direct_behavior_controller": false, "native_neural_muscle_body_equations": "unchanged"},
+  "classification": "derived hypothesis experiment; not an official modWorm reproduction",
+  "comparison_scope": "single all-modules-on CPU run only; no same-scale off control"
+}

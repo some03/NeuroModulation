@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "harsh_anterior_touch",
+  "id": "harsh_anterior_touch",
+  "name": "強い前方接触（公式preset）",
+  "kind": "direct",
+  "origin": "official_preset",
+  "targets": [
+    {
+      "cell": "FLPL",
+      "index_zero_based": 143,
+      "peak_pA": 1699.9993648293428,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "FLPR",
+      "index_zero_based": 144,
+      "peak_pA": 1699.9993648293428,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "ADEL",
+      "index_zero_based": 149,
+      "peak_pA": 1699.9993648293428,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "ADER",
+      "index_zero_based": 151,
+      "peak_pA": 1699.9993648293428,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "BDUR",
+      "index_zero_based": 175,
+      "peak_pA": 3999.998505480806,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "BDUL",
+      "index_zero_based": 176,
+      "peak_pA": 3999.998505480806,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    },
+    {
+      "cell": "SDQR",
+      "index_zero_based": 178,
+      "peak_pA": 3999.998505480806,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 13.23
+    }
+  ],
+  "current_units": "pA per cell",
+  "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+  "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_harsh_ant_touch.npy",
+  "input_array_sha256": "95b502df36f0e3e28f0232b940226333aa15690ac446b0faee89d532c334a987",
+  "dt_s": 0.01,
+  "array_samples": 1400,
+  "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+  "condition_file": "condition/worm/O_FLP_ADE_BDU_SDQR/conditions/preset_vs_no_input.json"
+}

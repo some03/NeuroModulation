@@ -1,0 +1,73 @@
+{
+    "feedback_off_vs_task04": {
+        "rest": {
+            "voltage_mV": 0,
+            "gate": 0
+        },
+        "pulse": {
+            "voltage_mV": 0,
+            "gate": 0
+        }
+    },
+    "initial_bend_adopted_dt_s": 5.0e-5,
+    "feedback_comparisons": {
+        "initial_bend": {
+            "body_velocity": 0.0029746663854444133,
+            "max_feedback_pA": 0.0376864300827883,
+            "body_position_native": 0.00023195493831415503,
+            "voltage_max_mV": 0.1833988788809826,
+            "body_angle_rad": 0.00012908152376847615,
+            "force_max_native": 1.1744194956109775
+        },
+        "rest": {
+            "body_velocity": 0,
+            "max_feedback_pA": 0,
+            "body_position_native": 0,
+            "voltage_max_mV": 0,
+            "body_angle_rad": 0,
+            "force_max_native": 0
+        },
+        "pulse": {
+            "body_velocity": 3.532268297104388e-8,
+            "max_feedback_pA": 1.030356904609527e-6,
+            "body_position_native": 4.482012520232274e-9,
+            "voltage_max_mV": 5.084075416661449e-6,
+            "body_angle_rad": 1.7584420738952836e-9,
+            "force_max_native": 1.0068626094306837e-5
+        }
+    },
+    "other_conditions_dt_s": 0.0001,
+    "status": "success",
+    "comparisons": {
+        "dorsal": {
+            "angle": 7.588646751017104e-8,
+            "velocity": 7.02776784960793e-5,
+            "reference": "dorsal_half",
+            "position": 2.7127749577943172e-9
+        },
+        "closed_initial_bend_on_half": {
+            "angle": 1.4556453187264395e-7,
+            "voltage_mV": 8.66658478315685e-9,
+            "velocity": 0.00014079365842611935,
+            "reference": "closed_initial_bend_on_quarter",
+            "position": 6.686713016623713e-9,
+            "gate": 1.88468685102805e-12,
+            "feedback_state": 6.0449397879802635e-6
+        },
+        "replay_both_pulse": {
+            "angle": 1.6755729675265906e-11,
+            "velocity": 1.146239928919091e-8,
+            "reference": "replay_both_pulse_half",
+            "position": 1.8174675157326022e-13
+        },
+        "closed_initial_bend_off_half": {
+            "angle": 1.4554134569744193e-7,
+            "voltage_mV": 0,
+            "velocity": 0.00014077103983853312,
+            "reference": "closed_initial_bend_off_quarter",
+            "position": 5.7405381559405555e-9,
+            "gate": 0,
+            "feedback_state": 6.044084482570433e-6
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "time_count": 301,
+  "min_drive_mV": -1.2936080577049018,
+  "saturation_fraction": 0,
+  "max_activity": 0,
+  "csv_round_trip": true,
+  "inputs_unchanged": true,
+  "slot_count": 96,
+  "max_positive_drive_mV": 0,
+  "channel_count": 48,
+  "active_slots": [
+    "MVL07",
+    "MVL08"
+  ],
+  "status": "success",
+  "independent_validation": {
+    "test_command": "julia --project=. test/muscle.jl",
+    "test_assertions_passed": 36,
+    "probe_mapping_max_error_mV": 0.0,
+    "reordered_nonzero_VB01_csv_identical": true,
+    "persisted_mapping_checks": 26604
+  }
+}

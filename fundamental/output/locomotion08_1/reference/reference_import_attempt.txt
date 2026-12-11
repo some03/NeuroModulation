@@ -1,0 +1,7 @@
+entry: python3 -c import os, numpy as np, matplotlib.pyplot as plt; from modWorm import body_simulations as b_sim; from modWorm import muscle_body_params as mb_params; from modWorm import predefined_classes_mb; from modWorm import utils; from modWorm import proprioception_simulation as p_sim
+exit_code: 1
+stdout:
+stderr:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'numpy'

@@ -1,0 +1,61 @@
+{
+  "task": "08-2",
+  "execution_status": "completed",
+  "diagnosis_status": "completed",
+  "root_cause_identified": false,
+  "functional_locomotion_goal_achieved": false,
+  "scope": "neural-only matched stimulus, three single-group diagnostics, 60s persistence, numerical precision, separate readout replay",
+  "reference": {
+    "source": "official modWorm 1.2",
+    "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "solver": "CVODE_BDF",
+    "tolerances": {
+      "rtol": 5e-06,
+      "atol": 0.001
+    },
+    "sample_dt_s": 0.001,
+    "duration_s": 15,
+    "stimulus": "PLML/R each 2000pA constant"
+  },
+  "current": {
+    "profile": "08A current network",
+    "solver": "explicit coupled RK4",
+    "dt_s": 5e-05,
+    "sample_dt_s": 0.001,
+    "duration_s": 15,
+    "stimulus": "PLML/R each 2000pA constant; AVB/PVC 5pA remains a separate earlier condition",
+    "feedback_body_food_odor": "off"
+  },
+  "conditions": [
+    "no_input",
+    "PLM_2000pA"
+  ],
+  "initialization": "each model native: reference random 1e-4 initialization with identical seed between reference arms; current 08A constructed no-input fixed point. Initial-state mismatch is retained and reported.",
+  "analysis_floor": "V p2p > 0.002 mV (2 × reference solver atol); gates summarized separately; p2p does not establish oscillation",
+  "mechanism_comparisons": {
+    "completed": [
+      "threshold policy only",
+      "connection data tables only",
+      "chemical current voltage operand only"
+    ],
+    "not_run": [
+      "coupling magnitude/normalization group; existing current dt violates required explicit stability bound under direct 0.1nS-per-raw-count scaling"
+    ]
+  },
+  "persistence": {
+    "reference_s": 60,
+    "current_threshold_candidate_s": 60,
+    "evaluated_last20_s": true
+  },
+  "readout_replay": "separate replay of saved reference V/Vth through current mapping; 10ms input record; does not mix with neural comparisons",
+  "dp5": "not used by neural runs; 08-1 compatibility remains separate",
+  "hash_audit_status": "passed",
+  "julia_version": "1.13.1",
+  "execution_commands": [
+    "python-jl output/locomotion08_2/run_reference_neural_08_2.py",
+    "julia --project=. scripts/run_locomotion08_2_current.jl ...",
+    "julia --project=. scripts/run_locomotion08_2_threshold_candidate.jl ...",
+    "julia --project=. scripts/run_locomotion08_2_connection_candidate.jl ...",
+    "julia --project=. scripts/run_locomotion08_2_chemical_operand_candidate.jl ..."
+  ]
+}

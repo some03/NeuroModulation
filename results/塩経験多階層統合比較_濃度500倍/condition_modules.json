@@ -1,0 +1,418 @@
+{
+  "experiment_id": "H_ASER_AIB_all_additional_modules",
+  "scale": 500,
+  "scale_scope": "q-to-concentration deviation around 50 mM",
+  "concentration_mapping": "C=50+(q-0.5)*150*500 mM",
+  "warning": "500x setting is a diagnostic and nonphysiological; q=0.560 corresponds to ~4556 mM under that mapping",
+  "modules": [
+    "module/worm/Hiroki_2022_Salt_Context_Decoding",
+    "module/worm/Vidal_Saez_2024_Multiscale_Salt",
+    "module/worm/Matsumoto_2024_SMBD_Phase_Integration",
+    "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+  ],
+  "all_modules_on": true,
+  "comparison_conditions": [
+    {
+      "condition_id": "A_low_salt_history",
+      "manifest": "raw/A_low_salt_history/run_manifest.json",
+      "timeseries": "raw/A_low_salt_history/timeseries.npz",
+      "seed": 8202027,
+      "backend": "gpu",
+      "vth": "base",
+      "wall_s": 119.48843622207642,
+      "experience_mM": 25.0,
+      "history_enabled": true,
+      "extended_modules": true,
+      "input_field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 25.0,
+          "history_enabled": true,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "concentration_contrast_scale": 500.0,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+          "extended_modules": true,
+          "aiy_index": 133,
+          "smbd_indices": [
+            111,
+            127
+          ],
+          "extension_derivative_scale": 5.0,
+          "dag_tau_s": 0.5,
+          "dag_pkc_gain": 1.0,
+          "pkc_tau_s": 2.0,
+          "pkc_width_mM": 20.0,
+          "unc64_tau_s": 2.0,
+          "unc64_gain": 0.2,
+          "aiy_gain_pA": 5.0,
+          "aiy_reference": 0.5,
+          "smbd_gain_pA": 0.05,
+          "extended_module_ids": [
+            "vidal_saez_2024_multiscale_salt",
+            "hironaka_sumi_2025_aser_aiy",
+            "matsumoto_2024_smbd_phase_integration"
+          ]
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      }
+    },
+    {
+      "condition_id": "B_high_salt_history",
+      "manifest": "raw/B_high_salt_history/run_manifest.json",
+      "timeseries": "raw/B_high_salt_history/timeseries.npz",
+      "seed": 8202027,
+      "backend": "gpu",
+      "vth": "base",
+      "wall_s": 121.92523741722107,
+      "experience_mM": 100.0,
+      "history_enabled": true,
+      "extended_modules": true,
+      "input_field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 100.0,
+          "history_enabled": true,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "concentration_contrast_scale": 500.0,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+          "extended_modules": true,
+          "aiy_index": 133,
+          "smbd_indices": [
+            111,
+            127
+          ],
+          "extension_derivative_scale": 5.0,
+          "dag_tau_s": 0.5,
+          "dag_pkc_gain": 1.0,
+          "pkc_tau_s": 2.0,
+          "pkc_width_mM": 20.0,
+          "unc64_tau_s": 2.0,
+          "unc64_gain": 0.2,
+          "aiy_gain_pA": 5.0,
+          "aiy_reference": 0.5,
+          "smbd_gain_pA": 0.05,
+          "extended_module_ids": [
+            "vidal_saez_2024_multiscale_salt",
+            "hironaka_sumi_2025_aser_aiy",
+            "matsumoto_2024_smbd_phase_integration"
+          ]
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      }
+    },
+    {
+      "condition_id": "C_low_salt_control",
+      "manifest": "raw/C_low_salt_control/run_manifest.json",
+      "timeseries": "raw/C_low_salt_control/timeseries.npz",
+      "seed": 8202027,
+      "backend": "gpu",
+      "vth": "base",
+      "wall_s": 120.8819191455841,
+      "experience_mM": 25.0,
+      "history_enabled": false,
+      "extended_modules": true,
+      "input_field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 25.0,
+          "history_enabled": false,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "concentration_contrast_scale": 500.0,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+          "extended_modules": true,
+          "aiy_index": 133,
+          "smbd_indices": [
+            111,
+            127
+          ],
+          "extension_derivative_scale": 5.0,
+          "dag_tau_s": 0.5,
+          "dag_pkc_gain": 1.0,
+          "pkc_tau_s": 2.0,
+          "pkc_width_mM": 20.0,
+          "unc64_tau_s": 2.0,
+          "unc64_gain": 0.2,
+          "aiy_gain_pA": 5.0,
+          "aiy_reference": 0.5,
+          "smbd_gain_pA": 0.05,
+          "extended_module_ids": [
+            "vidal_saez_2024_multiscale_salt",
+            "hironaka_sumi_2025_aser_aiy",
+            "matsumoto_2024_smbd_phase_integration"
+          ]
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      }
+    },
+    {
+      "condition_id": "D_high_salt_control",
+      "manifest": "raw/D_high_salt_control/run_manifest.json",
+      "timeseries": "raw/D_high_salt_control/timeseries.npz",
+      "seed": 8202027,
+      "backend": "gpu",
+      "vth": "base",
+      "wall_s": 120.70276045799255,
+      "experience_mM": 100.0,
+      "history_enabled": false,
+      "extended_modules": true,
+      "input_field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 100.0,
+          "history_enabled": false,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "concentration_contrast_scale": 500.0,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+          "extended_modules": true,
+          "aiy_index": 133,
+          "smbd_indices": [
+            111,
+            127
+          ],
+          "extension_derivative_scale": 5.0,
+          "dag_tau_s": 0.5,
+          "dag_pkc_gain": 1.0,
+          "pkc_tau_s": 2.0,
+          "pkc_width_mM": 20.0,
+          "unc64_tau_s": 2.0,
+          "unc64_gain": 0.2,
+          "aiy_gain_pA": 5.0,
+          "aiy_reference": 0.5,
+          "smbd_gain_pA": 0.05,
+          "extended_module_ids": [
+            "vidal_saez_2024_multiscale_salt",
+            "hironaka_sumi_2025_aser_aiy",
+            "matsumoto_2024_smbd_phase_integration"
+          ]
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      }
+    }
+  ],
+  "common": {
+    "seed": 8202027,
+    "duration_s": 20,
+    "conditioning_duration_s": 300,
+    "experience_mM": [
+      25,
+      100
+    ],
+    "controls": "same experienced concentration but context state held at zero",
+    "solver": "GPU CUDA Tsit5 neural; current PPC/body path",
+    "Vth": "base",
+    "ASH_odor_gain_pA": 0,
+    "direct_controller": "off"
+  },
+  "sources": [
+    "https://doi.org/10.1038/s41467-022-30279-7",
+    "https://doi.org/10.1016/j.bpj.2024.05.008",
+    "https://doi.org/10.1073/pnas.2310735121",
+    "https://doi.org/10.7554/eLife.104456"
+  ],
+  "outputs": [
+    "report.md",
+    "data.csv",
+    "result.gif",
+    "raw/<condition>/run_manifest.json",
+    "raw/<condition>/timeseries.npz"
+  ],
+  "result_directory": "results/塩経験多階層統合比較_濃度500倍",
+  "experiment_refs": {
+    "purpose": "塩経験・多階層機構の統合比較",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "A_low_salt_history",
+        "path": "condition/worm/H_ASER/conditions/all_modules/A_low_salt_history_all_modules_500x.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "vidal_saez_2024_multiscale_salt",
+          "matsumoto_2024_smbd_phase_integration",
+          "hironaka_sumi_2025_aser_aiy",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "B_high_salt_history",
+        "path": "condition/worm/H_ASER/conditions/all_modules/B_high_salt_history_all_modules_500x.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "vidal_saez_2024_multiscale_salt",
+          "matsumoto_2024_smbd_phase_integration",
+          "hironaka_sumi_2025_aser_aiy",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "C_low_salt_control",
+        "path": "condition/worm/H_ASER/conditions/all_modules/C_low_salt_control_all_modules_500x.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "vidal_saez_2024_multiscale_salt",
+          "matsumoto_2024_smbd_phase_integration",
+          "hironaka_sumi_2025_aser_aiy",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "D_high_salt_control",
+        "path": "condition/worm/H_ASER/conditions/all_modules/D_high_salt_control_all_modules_500x.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "vidal_saez_2024_multiscale_salt",
+          "matsumoto_2024_smbd_phase_integration",
+          "hironaka_sumi_2025_aser_aiy",
+          "project_2026_odor_sensory_adapter"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "nacl_context_experience_500x",
+        "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "hiroki_2022_salt_context_decoding",
+        "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+      },
+      {
+        "id": "vidal_saez_2024_multiscale_salt",
+        "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+      },
+      {
+        "id": "matsumoto_2024_smbd_phase_integration",
+        "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+      },
+      {
+        "id": "hironaka_sumi_2025_aser_aiy",
+        "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+      },
+      {
+        "id": "project_2026_odor_sensory_adapter",
+        "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+      }
+    ]
+  }
+}

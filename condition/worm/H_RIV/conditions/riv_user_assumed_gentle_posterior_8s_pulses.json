@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_RIV",
+  "condition_id": "user_assumed_riv_pulse_train",
+  "classification": "H",
+  "purpose": "RIV入力から生じる運動・進路変化の確認",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "gpu",
+    "solver_detail": {
+      "neural": "CUDA Tsit5",
+      "body": "CPU Tsit5",
+      "PPC": "CPU"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 25,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "user_assumed_bilateral_pulse_train",
+    "targets": [
+      "RIVL",
+      "RIVR"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "bilateral_RIV_pulse_1",
+        "type": "constant_current",
+        "start_s": 8,
+        "stop_s": 11,
+        "currents_nA": {
+          "RIVL": 2.7,
+          "RIVR": 2.7
+        },
+        "targets": [
+          "RIVL",
+          "RIVR"
+        ]
+      },
+      {
+        "name": "bilateral_RIV_pulse_2",
+        "type": "constant_current",
+        "start_s": 14,
+        "stop_s": 17,
+        "currents_nA": {
+          "RIVL": 2.7,
+          "RIVR": 2.7
+        },
+        "targets": [
+          "RIVL",
+          "RIVR"
+        ]
+      },
+      {
+        "name": "bilateral_RIV_pulse_3",
+        "type": "constant_current",
+        "start_s": 20,
+        "stop_s": 23,
+        "currents_nA": {
+          "RIVL": 2.7,
+          "RIVR": 2.7
+        },
+        "targets": [
+          "RIVL",
+          "RIVR"
+        ]
+      }
+    ],
+    "base_input": "unmodified gentle posterior preset; samplewise additive",
+    "composition": "samplewise additive"
+  },
+  "comparison": {
+    "control_condition_id": "gentle_posterior_preset_control",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "gentle posterior preset only (same base input without the added stimulus)"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "First pulse phase and gentle posterior startup condition are assumptions; published parameters are amplitude, 3 s, 6 s recurrence."
+    ],
+    "reported_or_documented_parts": "User-provided 8/14/20 s start times; bilateral RIVL/R each 2.7 nA, 3 s each."
+  },
+  "runner": {
+    "script": "experiments/worm/_historical/run_official_notebook_cook.py",
+    "scenario": "derived_turning",
+    "profile_id": "riv_user_assumed_gentle_posterior_start",
+    "reference": "Derived-turning scenario condition pair in the runner; the condition/profile ID identifies the corresponding event recipe in this directory.",
+    "aliases": [
+      "riv_touch_forward_start_derived"
+    ],
+    "command": [
+      "experiments/worm/_historical/run_official_notebook_cook.py",
+      "--solver-backend",
+      "gpu",
+      "--scenario",
+      "derived_turning"
+    ]
+  },
+  "existing_results": [
+    "results/仮定刺激の運動確認/"
+  ],
+  "rerun_for_reorganization": false
+}

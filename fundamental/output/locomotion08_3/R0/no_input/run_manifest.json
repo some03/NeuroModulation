@@ -1,0 +1,172 @@
+{
+  "profile_id": "R0",
+  "description": "Varshney/Haspel; official reference transforms",
+  "parent": "fixed official modWorm neural model",
+  "condition": "no_input",
+  "amplitude_pA": 0.0,
+  "stimulated_cells": [
+    "PLML",
+    "PLMR"
+  ],
+  "duration_s": 15.0,
+  "saved_dt_s": 0.001,
+  "solver": "official OrdinaryDiffEq CVODE_BDF",
+  "rtol": 1e-07,
+  "atol": 1e-06,
+  "initialization": "same numeric reference init; NumPy seed 8202026 reset per run",
+  "n_saved": 15001,
+  "cell_count": 279,
+  "wall_s": 28.266175508499146,
+  "status": "completed",
+  "conductance_sha256": "adb9bf0a6263da3b0b03e16d43e94bbc03e80361ae2c79a32948cd4c46227a82",
+  "matrix_orientation": "post_rows_pre_columns",
+  "chemical_voltage_operand": "V_post",
+  "threshold_recomputed_for_profile": true,
+  "input_interpolation": "linear at 1ms constant grid",
+  "saved_time_includes_both_endpoints": true,
+  "gate_range_all_including_noisy_initial_state": [
+    -0.00022686245306877177,
+    0.09893174682509703
+  ],
+  "gate_range_after_initial_sample": [
+    0.00013397979735667003,
+    0.09893174682509703
+  ],
+  "theoretical_gate_interval_smax_min_max": [
+    0.16666666666666666,
+    0.16666666666666666
+  ],
+  "initial_gate_noise_preserved_without_clipping": true,
+  "metrics": {
+    "windows": [
+      {
+        "window_s": [
+          0,
+          5
+        ],
+        "cells_p2p_gt_0_002mV": 279,
+        "median_p2p_mV": 8.158607401222783,
+        "p95_p2p_mV": 11.384689866393073,
+        "max_p2p_mV": 35.00017329575859,
+        "max_cell": "PLNR"
+      },
+      {
+        "window_s": [
+          5,
+          10
+        ],
+        "cells_p2p_gt_0_002mV": 0,
+        "median_p2p_mV": 5.889509440137886e-07,
+        "p95_p2p_mV": 1.7393525201470055e-06,
+        "max_p2p_mV": 9.115971458584227e-06,
+        "max_cell": "ASJR"
+      },
+      {
+        "window_s": [
+          10,
+          15
+        ],
+        "cells_p2p_gt_0_002mV": 0,
+        "median_p2p_mV": 4.7021379412370834e-07,
+        "p95_p2p_mV": 9.906137337534204e-07,
+        "max_p2p_mV": 4.759575558566098e-06,
+        "max_cell": "ASJR"
+      }
+    ],
+    "terminal_10_15": {
+      "PLML": {
+        "p2p_mV": 3.353653381665822e-07,
+        "mean_mV": -5.23803467949436,
+        "slope_mV_s": 6.372934463273855e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 1.860182088919693e-08
+      },
+      "PLMR": {
+        "p2p_mV": 5.32696929678167e-07,
+        "mean_mV": -3.8848188919169475,
+        "slope_mV_s": 9.97870534720561e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.423464098844086e-08
+      },
+      "AVBL": {
+        "p2p_mV": 4.3784412140368545e-07,
+        "mean_mV": -3.410276215782997,
+        "slope_mV_s": 8.295093521799902e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.0841965306384047e-08
+      },
+      "AVBR": {
+        "p2p_mV": 4.5810931093015483e-07,
+        "mean_mV": -3.1220644613072137,
+        "slope_mV_s": 8.67789120971033e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.1386988360849735e-08
+      },
+      "PVCL": {
+        "p2p_mV": 3.7856386292389743e-07,
+        "mean_mV": -2.308626527439381,
+        "slope_mV_s": 7.157300857198089e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 1.968226513715532e-08
+      },
+      "PVCR": {
+        "p2p_mV": 4.0122833722122664e-07,
+        "mean_mV": -2.8624065634874394,
+        "slope_mV_s": 7.583104254754041e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.015536515465044e-08
+      },
+      "VB01": {
+        "p2p_mV": 3.514726927278389e-07,
+        "mean_mV": -4.048537098185323,
+        "slope_mV_s": 6.71070349342992e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 1.8805773147057003e-08
+      },
+      "DB01": {
+        "p2p_mV": 4.097333112795809e-07,
+        "mean_mV": -3.6712237243792374,
+        "slope_mV_s": 7.771377904029771e-08,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.031560471238425e-08
+      },
+      "LUAR": {
+        "p2p_mV": 5.914722711608533e-07,
+        "mean_mV": -3.980552063071778,
+        "slope_mV_s": 1.1037592235904827e-07,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.6155446308795405e-08
+      },
+      "PVR": {
+        "p2p_mV": 5.501320763379169e-07,
+        "mean_mV": -3.1455684900501057,
+        "slope_mV_s": 1.0289173082423948e-07,
+        "detrended_peak_hz": 0.1999600079984003,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 2.4822154165438093e-08
+      }
+    },
+    "gate_p2p_gt_1e-6_cells_10_15": 0,
+    "gate_range": [
+      -0.00022686245306877177,
+      0.09893174682509703
+    ]
+  },
+  "max_abs_Vth_voltage_rhs_residual_mV_s": 1.4802973661668755e-11,
+  "current_balance_identity_max_abs_pA": 0.0,
+  "gate_out_of_theoretical_range_samples_0_5s": 139,
+  "gate_range_5s_to_end": [
+    0.09090862975565628,
+    0.0909141837354007
+  ],
+  "current_component_evaluated_from_same_saved_state": true
+}

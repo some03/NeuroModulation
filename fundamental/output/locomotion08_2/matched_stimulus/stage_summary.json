@@ -1,0 +1,1472 @@
+{
+  "reference_no_input": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -4.333548855507719,
+          "cell_mean_range_median": -3.6103447543698715,
+          "cell_std_median": 0.7282299682688772,
+          "cell_p2p_median": 8.158662354273753,
+          "cell_p2p_p95": 11.38462487807167,
+          "max_cell_p2p": 35.0001741761921,
+          "max_p2p_cell": "PLNR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.2032652834692354,
+          "cell_mean_range_median": -0.21534928206740592,
+          "cell_std_median": 0.7282299682688772,
+          "cell_p2p_median": 8.158662354273753,
+          "cell_p2p_p95": 11.38462487807167,
+          "max_cell_p2p": 35.0001741761921,
+          "max_p2p_cell": "PLNR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08482549911189374,
+          "cell_mean_range_median": 0.08478146477246651,
+          "cell_std_median": 0.01571821732601351,
+          "cell_p2p_median": 0.09091233086595982,
+          "cell_p2p_p95": 0.09107836880229982,
+          "max_cell_p2p": 0.09894666744852575,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 279
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": 0.2312871983713855,
+        "terminal_slope_p95_abs_mV_s": 0.3694597396380978,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -4.130068355318364,
+          "cell_mean_range_median": -3.3984642442242152,
+          "cell_std_median": 5.064456846392609e-06,
+          "cell_p2p_median": 1.626037008506387e-05,
+          "cell_p2p_p95": 4.4728112343284086e-05,
+          "max_cell_p2p": 0.00034675845032694497,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.00021521672012022152,
+          "cell_mean_range_median": 0.00019887800380415522,
+          "cell_std_median": 5.064456846392615e-06,
+          "cell_p2p_median": 1.626037008506387e-05,
+          "cell_p2p_p95": 4.4728112343284086e-05,
+          "max_cell_p2p": 0.00034675845032694497,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09091036328862225,
+          "cell_mean_range_median": 0.09091025996262582,
+          "cell_std_median": 1.652009609520414e-07,
+          "cell_p2p_median": 6.934318766554926e-07,
+          "cell_p2p_p95": 1.294400121111538e-06,
+          "max_cell_p2p": 5.243239191141114e-06,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -2.771758140509374e-06,
+        "terminal_slope_p95_abs_mV_s": 7.1567340421719825e-06,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -4.130073894484478,
+          "cell_mean_range_median": -3.3984683630457537,
+          "cell_std_median": 1.7656410928705837e-06,
+          "cell_p2p_median": 5.609956361229962e-06,
+          "cell_p2p_p95": 2.29882578159035e-05,
+          "max_cell_p2p": 0.00013130865892740928,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0002096775540062625,
+          "cell_mean_range_median": 0.00019481027956848467,
+          "cell_std_median": 1.7656410928705837e-06,
+          "cell_p2p_median": 5.609956361229962e-06,
+          "cell_p2p_p95": 2.29882578159035e-05,
+          "max_cell_p2p": 0.00013130865892740928,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09091018538494527,
+          "cell_mean_range_median": 0.09091010519997052,
+          "cell_std_median": 1.4561388331580722e-08,
+          "cell_p2p_median": 5.0957871255974396e-08,
+          "cell_p2p_p95": 1.328291426044844e-07,
+          "max_cell_p2p": 9.037505959291758e-07,
+          "max_p2p_cell": "ASJR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -1.1205763272344387e-06,
+        "terminal_slope_p95_abs_mV_s": 4.034555763654825e-06,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "model-specific; reference dynamically computed from external input; current fixed unforced V_star. V-Vth is summarized within model and is not treated as same calibrated variable across models."
+  },
+  "reference_PLM_2000pA": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": 134.50272064316573,
+          "cell_mean_range_median": 4.569351538794415,
+          "cell_std_median": 7.329712881259839,
+          "cell_p2p_median": 75.43731958437196,
+          "cell_p2p_p95": 714.3903911996076,
+          "max_cell_p2p": 9056.835927147837,
+          "max_p2p_cell": "PLML",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 2.2712963021258994,
+          "cell_mean_range_median": 1.1902701285563584,
+          "cell_std_median": 7.329712881259841,
+          "cell_p2p_median": 75.43731958437198,
+          "cell_p2p_p95": 714.3903911996076,
+          "max_cell_p2p": 9056.835927147837,
+          "max_p2p_cell": "PLML",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08805218195642668,
+          "cell_mean_range_median": 0.08857037149116594,
+          "cell_std_median": 0.010754890267222973,
+          "cell_p2p_median": 0.09142882761660921,
+          "cell_p2p_p95": 0.10554184879963262,
+          "max_cell_p2p": 0.16113754292733554,
+          "max_p2p_cell": "LUAR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -1.379536843288132,
+        "terminal_slope_p95_abs_mV_s": 6.9706646825047,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": 132.24427962446453,
+          "cell_mean_range_median": 3.446960362768981,
+          "cell_std_median": 0.06177284214865237,
+          "cell_p2p_median": 0.17762987485940585,
+          "cell_p2p_p95": 7.586822252550099,
+          "max_cell_p2p": 132.5889800166742,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 274
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.012855283424678766,
+          "cell_mean_range_median": 0.003014020807725605,
+          "cell_std_median": 0.06177284214865233,
+          "cell_p2p_median": 0.17762987485940585,
+          "cell_p2p_p95": 7.586822252550099,
+          "max_cell_p2p": 132.5889800166742,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 274
+        },
+        "gate": {
+          "mean_of_cell_means": 0.0907871720592816,
+          "cell_mean_range_median": 0.09092157174279007,
+          "cell_std_median": 0.00023131108516040628,
+          "cell_p2p_median": 0.0006698037658068312,
+          "cell_p2p_p95": 0.028132468519724004,
+          "max_cell_p2p": 0.15001498677008102,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 88
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 274,
+        "terminal_slope_median_mV_s": 0.0005192249033393024,
+        "terminal_slope_p95_abs_mV_s": 0.08331698732070325,
+        "main_frequency_evaluable_cells": 272
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": 132.17613669607434,
+          "cell_mean_range_median": 3.436931949943171,
+          "cell_std_median": 0.06217068794651719,
+          "cell_p2p_median": 0.17755550208861814,
+          "cell_p2p_p95": 7.5783588893288885,
+          "max_cell_p2p": 132.50446421606375,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 273
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.05528764496550556,
+          "cell_mean_range_median": 0.000714530066033764,
+          "cell_std_median": 0.062170687946517235,
+          "cell_p2p_median": 0.17755550208861814,
+          "cell_p2p_p95": 7.5783588893288885,
+          "max_cell_p2p": 132.50446421606375,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 273
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09074771867555076,
+          "cell_mean_range_median": 0.09091730195829878,
+          "cell_std_median": 0.0002346921105872718,
+          "cell_p2p_median": 0.0006681334470060585,
+          "cell_p2p_p95": 0.028085488914147055,
+          "max_cell_p2p": 0.150322404423108,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 87
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 273,
+        "terminal_slope_median_mV_s": -0.0010549902714973244,
+        "terminal_slope_p95_abs_mV_s": 0.07964461536594622,
+        "main_frequency_evaluable_cells": 272
+      }
+    },
+    "threshold_semantics": "model-specific; reference dynamically computed from external input; current fixed unforced V_star. V-Vth is summarized within model and is not treated as same calibrated variable across models."
+  },
+  "current_no_input": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 3.7830007802194976e-17,
+        "terminal_slope_p95_abs_mV_s": 1.2010786151111415e-15,
+        "main_frequency_evaluable_cells": 0
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -3.114331676631179e-16,
+        "terminal_slope_p95_abs_mV_s": 8.661889755474577e-16,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.882100262641838e-17,
+        "terminal_slope_p95_abs_mV_s": 3.0306855930027596e-16,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "model-specific; reference dynamically computed from external input; current fixed unforced V_star. V-Vth is summarized within model and is not treated as same calibrated variable across models."
+  },
+  "current_PLM_2000pA": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": 132.40394694796922,
+          "cell_mean_range_median": 8.000651419440485,
+          "cell_std_median": 1.7962823691421517,
+          "cell_p2p_median": 23.809771835907114,
+          "cell_p2p_p95": 479.89349029820744,
+          "max_cell_p2p": 8238.197767777543,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 137.61677316173007,
+          "cell_mean_range_median": 12.862665243532282,
+          "cell_std_median": 1.7962823691421532,
+          "cell_p2p_median": 23.809771835907114,
+          "cell_p2p_p95": 479.89349029820744,
+          "max_cell_p2p": 8238.197767777543,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.13647826900736273,
+          "cell_mean_range_median": 0.13984642163833175,
+          "cell_std_median": 0.007217234385937718,
+          "cell_p2p_median": 0.05114682574345507,
+          "cell_p2p_p95": 0.07575757559973531,
+          "max_cell_p2p": 0.07575757560142148,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 277
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -0.44850720160188823,
+        "terminal_slope_p95_abs_mV_s": 7.351991494060499,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": 130.65293253795468,
+          "cell_mean_range_median": 7.593705123416049,
+          "cell_std_median": 9.242790481021237e-10,
+          "cell_p2p_median": 5.834555505401795e-09,
+          "cell_p2p_p95": 1.3509801419786518e-07,
+          "max_cell_p2p": 1.7476586435805075e-06,
+          "max_p2p_cell": "BDUL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 135.8657587517155,
+          "cell_mean_range_median": 12.302185620650999,
+          "cell_std_median": 9.242790484007704e-10,
+          "cell_p2p_median": 5.834555505401795e-09,
+          "cell_p2p_p95": 1.3509801419786518e-07,
+          "max_cell_p2p": 1.7476586435805075e-06,
+          "max_p2p_cell": "BDUL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.13852544183596485,
+          "cell_mean_range_median": 0.14135684030620804,
+          "cell_std_median": 2.3799085934099878e-11,
+          "cell_p2p_median": 1.5832340993782168e-10,
+          "cell_p2p_p95": 7.556370376637921e-10,
+          "max_cell_p2p": 3.3490104439648505e-09,
+          "max_p2p_cell": "URYVR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.515861394631347e-11,
+        "terminal_slope_p95_abs_mV_s": 7.048834594611455e-09,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": 130.65293253664063,
+          "cell_mean_range_median": 7.593705124421136,
+          "cell_std_median": 3.2107649872159527e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 135.86575875040148,
+          "cell_mean_range_median": 12.30218562008716,
+          "cell_std_median": 5.710987238671805e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.138525441828044,
+          "cell_mean_range_median": 0.141356840256319,
+          "cell_std_median": 7.632783294297951e-15,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.3340507525735,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 2000.0,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 2
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -2.272257692348056e-17,
+        "terminal_slope_p95_abs_mV_s": 3.692018263390254e-15,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "model-specific; reference dynamically computed from external input; current fixed unforced V_star. V-Vth is summarized within model and is not treated as same calibrated variable across models."
+  },
+  "current_dynamic_threshold_no_input": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 3.7830007802194976e-17,
+        "terminal_slope_p95_abs_mV_s": 1.2010786151111415e-15,
+        "main_frequency_evaluable_cells": 0
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -3.114331676631179e-16,
+        "terminal_slope_p95_abs_mV_s": 8.661889755474577e-16,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -5.212826213760848,
+          "cell_mean_range_median": -4.441487775383234,
+          "cell_std_median": 2.291500322826323e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09090909090909091,
+          "cell_mean_range_median": 0.09090909090908086,
+          "cell_std_median": 1.0033640585049852e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.882100262641838e-17,
+        "terminal_slope_p95_abs_mV_s": 3.0306855930027596e-16,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "instantaneous input-conditioned algebraic threshold computed under current Cook matrices; not the official reference Vth."
+  },
+  "current_dynamic_threshold_PLM_2000pA": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": 199.10465682925314,
+          "cell_mean_range_median": 24.185222326004318,
+          "cell_std_median": 2.154797949780428,
+          "cell_p2p_median": 33.26730169283922,
+          "cell_p2p_p95": 584.1990738380398,
+          "max_cell_p2p": 9162.55044711085,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 9.336739353304727,
+          "cell_mean_range_median": -0.09666303723031855,
+          "cell_std_median": 2.1547979497804275,
+          "cell_p2p_median": 33.26730169283922,
+          "cell_p2p_p95": 584.1990738380397,
+          "max_cell_p2p": 9162.55044711085,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09010411665341612,
+          "cell_mean_range_median": 0.09056243722874072,
+          "cell_std_median": 0.0014966989940034627,
+          "cell_p2p_median": 0.010642610463086732,
+          "cell_p2p_p95": 0.08705253347702122,
+          "max_cell_p2p": 0.13859270463750847,
+          "max_p2p_cell": "PVWL",
+          "cells_p2p_gt_0_002": 269
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": 0.08798785645179605,
+        "terminal_slope_p95_abs_mV_s": 3.508269264785155,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": 201.12361033436662,
+          "cell_mean_range_median": 24.32510926035088,
+          "cell_std_median": 2.2319665879917744e-05,
+          "cell_p2p_median": 9.9424663421388e-05,
+          "cell_p2p_p95": 0.003171718319902083,
+          "max_cell_p2p": 0.023201922220323468,
+          "max_p2p_cell": "LUAR",
+          "cells_p2p_gt_0_002": 27
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 11.355692858418212,
+          "cell_mean_range_median": -0.017370156868050504,
+          "cell_std_median": 2.23196658799178e-05,
+          "cell_p2p_median": 9.9424663421388e-05,
+          "cell_p2p_p95": 0.003171718319902083,
+          "max_cell_p2p": 0.023201922220323468,
+          "max_p2p_cell": "LUAR",
+          "cells_p2p_gt_0_002": 27
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09025804235718447,
+          "cell_mean_range_median": 0.09081936112757687,
+          "cell_std_median": 1.2738695297626343e-07,
+          "cell_p2p_median": 5.674108492226271e-07,
+          "cell_p2p_p95": 1.5486125074495866e-05,
+          "max_cell_p2p": 9.170639617332721e-05,
+          "max_p2p_cell": "VB10",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 27,
+        "terminal_slope_median_mV_s": -5.139996725617359e-08,
+        "terminal_slope_p95_abs_mV_s": 0.00039825317629586397,
+        "main_frequency_evaluable_cells": 8
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": 201.1235667135916,
+          "cell_mean_range_median": 24.325111869964047,
+          "cell_std_median": 2.0518051911517677e-08,
+          "cell_p2p_median": 8.638861359600014e-08,
+          "cell_p2p_p95": 3.730765246245934e-06,
+          "max_cell_p2p": 8.957039062806871e-05,
+          "max_p2p_cell": "BDUL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 11.355649237643172,
+          "cell_mean_range_median": -0.017370449914575207,
+          "cell_std_median": 2.0518051911503495e-08,
+          "cell_p2p_median": 8.638861359600014e-08,
+          "cell_p2p_p95": 3.730765246245934e-06,
+          "max_cell_p2p": 8.957039062806871e-05,
+          "max_p2p_cell": "BDUL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.09025803636829766,
+          "cell_mean_range_median": 0.09081935869054746,
+          "cell_std_median": 1.0505887444350027e-10,
+          "cell_p2p_median": 4.504915468439563e-10,
+          "cell_p2p_p95": 1.9691408603694753e-08,
+          "max_cell_p2p": 9.860839662867438e-08,
+          "max_p2p_cell": "PDA",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.3340507525735,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 2000.0,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 2
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -4.716661614481509e-10,
+        "terminal_slope_p95_abs_mV_s": 4.447240783752977e-07,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "instantaneous input-conditioned algebraic threshold computed under current Cook matrices; not the official reference Vth."
+  },
+  "current_reference_connection_data_no_input": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -5.958710044764708,
+          "cell_mean_range_median": -4.534441948095083,
+          "cell_std_median": 0.042977155655733644,
+          "cell_p2p_median": 0.6915337507256902,
+          "cell_p2p_p95": 3.9334086104409947,
+          "max_cell_p2p": 31.531531531520876,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.7458838310038602,
+          "cell_mean_range_median": -0.06617043365461792,
+          "cell_std_median": 0.04297715565573367,
+          "cell_p2p_median": 0.6915337507256902,
+          "cell_p2p_p95": 3.9334086104409947,
+          "max_cell_p2p": 31.531531531520876,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08822558056969701,
+          "cell_mean_range_median": 0.09058763376661935,
+          "cell_std_median": 0.000479847584521935,
+          "cell_p2p_median": 0.0029744070261766425,
+          "cell_p2p_p95": 0.019803284015646853,
+          "max_cell_p2p": 0.08711349741316557,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 180
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -0.012065643909521232,
+        "terminal_slope_p95_abs_mV_s": 0.08059706155092347,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -5.991904841553917,
+          "cell_mean_range_median": -4.569437946114844,
+          "cell_std_median": 2.1139617447944057e-08,
+          "cell_p2p_median": 1.2322102982409433e-07,
+          "cell_p2p_p95": 4.4335453157628986e-07,
+          "max_cell_p2p": 1.0634154099520288e-06,
+          "max_p2p_cell": "PVDL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.7790786277930685,
+          "cell_mean_range_median": -0.07494722845734772,
+          "cell_std_median": 2.113961744584073e-08,
+          "cell_p2p_median": 1.2322102982409433e-07,
+          "cell_p2p_p95": 4.4335453157628986e-07,
+          "max_cell_p2p": 1.0634154099520288e-06,
+          "max_p2p_cell": "PVDL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08793194432051704,
+          "cell_mean_range_median": 0.09052180486572764,
+          "cell_std_median": 5.351010736182265e-10,
+          "cell_p2p_median": 3.1096525354712412e-09,
+          "cell_p2p_p95": 1.0581955761645969e-08,
+          "max_cell_p2p": 3.757648008029246e-08,
+          "max_p2p_cell": "PVDL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -8.756118065902684e-09,
+        "terminal_slope_p95_abs_mV_s": 3.095905252467055e-08,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -5.9919048530547885,
+          "cell_mean_range_median": -4.5694379618361625,
+          "cell_std_median": 2.753353101070388e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.7790786392939398,
+          "cell_mean_range_median": -0.07494723654211154,
+          "cell_std_median": 2.986499936241671e-14,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08793194401462094,
+          "cell_mean_range_median": 0.09052180466535818,
+          "cell_std_median": 5.7592819402429996e-15,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.652861346837924e-17,
+        "terminal_slope_p95_abs_mV_s": 3.3717835244256934e-16,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "fixed current Cook no-input V_star held at the identical numeric value used by the parent profile."
+  },
+  "current_reference_connection_data_PLM_2000pA": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": 120.71572413868022,
+          "cell_mean_range_median": -1.9764946311429845,
+          "cell_std_median": 0.39469439999411055,
+          "cell_p2p_median": 5.213187418336579,
+          "cell_p2p_p95": 298.4493054726868,
+          "max_cell_p2p": 9980.445945845397,
+          "max_p2p_cell": "PLML",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 125.92855035244109,
+          "cell_mean_range_median": 2.795901594049911,
+          "cell_std_median": 0.3946943999941102,
+          "cell_p2p_median": 5.21318741833658,
+          "cell_p2p_p95": 298.4493054726868,
+          "max_cell_p2p": 9980.445945845397,
+          "max_p2p_cell": "PLML",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.11458725242160284,
+          "cell_mean_range_median": 0.10423270493229936,
+          "cell_std_median": 0.002394430851517923,
+          "cell_p2p_median": 0.016859023410145946,
+          "cell_p2p_p95": 0.07575757560116032,
+          "max_cell_p2p": 0.08711349741316557,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 272
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -0.08930589924666975,
+        "terminal_slope_p95_abs_mV_s": 5.091351507519443,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": 118.83019938944861,
+          "cell_mean_range_median": -2.0430040770922897,
+          "cell_std_median": 3.0539020499017196e-09,
+          "cell_p2p_median": 1.8301406612408755e-08,
+          "cell_p2p_p95": 3.144685802869406e-07,
+          "max_cell_p2p": 2.3188540581031702e-06,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 124.04302560320946,
+          "cell_mean_range_median": 2.675660645248391,
+          "cell_std_median": 3.0539020488336015e-09,
+          "cell_p2p_median": 1.8301406612408755e-08,
+          "cell_p2p_p95": 3.144685802425317e-07,
+          "max_cell_p2p": 2.3188540581031702e-06,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.11554796260321387,
+          "cell_mean_range_median": 0.10439905221484061,
+          "cell_std_median": 7.879399731333271e-11,
+          "cell_p2p_median": 4.912312778770911e-10,
+          "cell_p2p_p95": 4.869331227119728e-09,
+          "max_cell_p2p": 3.501888390378127e-08,
+          "max_p2p_cell": "URADR",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -7.810940961712194e-11,
+        "terminal_slope_p95_abs_mV_s": 2.2762342577594353e-08,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": 118.83019938826624,
+          "cell_mean_range_median": -2.0430040772570943,
+          "cell_std_median": 1.9628743075372768e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": 124.0430256020271,
+          "cell_mean_range_median": 2.675660644612016,
+          "cell_std_median": 1.6253665080512292e-13,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.11554796254504923,
+          "cell_mean_range_median": 0.10439905216669648,
+          "cell_std_median": 6.439293542825908e-15,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.3340507525735,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 2000.0,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 2
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.5504073584787005e-18,
+        "terminal_slope_p95_abs_mV_s": 3.721731393207557e-15,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "fixed current Cook no-input V_star held at the identical numeric value used by the parent profile."
+  },
+  "current_chemical_voltage_operand_no_input": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -5.334635182784315,
+          "cell_mean_range_median": -4.608550134519218,
+          "cell_std_median": 0.12094713833199207,
+          "cell_p2p_median": 1.0935435516354506,
+          "cell_p2p_p95": 12.921111740337484,
+          "max_cell_p2p": 56.860863883509005,
+          "max_p2p_cell": "URYVR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.12180896902346677,
+          "cell_mean_range_median": -0.15770958466000756,
+          "cell_std_median": 0.12094713833199229,
+          "cell_p2p_median": 1.0935435516354506,
+          "cell_p2p_p95": 12.921111740337484,
+          "max_cell_p2p": 56.860863883509005,
+          "max_p2p_cell": "URYVR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08963695167081548,
+          "cell_mean_range_median": 0.0901422775139687,
+          "cell_std_median": 0.0008010705459649256,
+          "cell_p2p_median": 0.004466310536069537,
+          "cell_p2p_p95": 0.03878750329006153,
+          "max_cell_p2p": 0.09070177304367509,
+          "max_p2p_cell": "URYVR",
+          "cells_p2p_gt_0_002": 208
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -0.019173452045312855,
+        "terminal_slope_p95_abs_mV_s": 0.7383502361577334,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -5.346660297502584,
+          "cell_mean_range_median": -4.678779505503698,
+          "cell_std_median": 1.497682483296024e-07,
+          "cell_p2p_median": 8.127036084104589e-07,
+          "cell_p2p_p95": 1.827841097341576e-05,
+          "max_cell_p2p": 0.00010891581865024591,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.1338340837417359,
+          "cell_mean_range_median": -0.1239082607072634,
+          "cell_std_median": 1.4976824833000657e-07,
+          "cell_p2p_median": 8.127036084104589e-07,
+          "cell_p2p_p95": 1.8278410979810646e-05,
+          "max_cell_p2p": 0.00010891581865024591,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08947299025685079,
+          "cell_mean_range_median": 0.09026863042914139,
+          "cell_std_median": 2.035935487393329e-09,
+          "cell_p2p_median": 1.1167895677677286e-08,
+          "cell_p2p_p95": 2.619747552917717e-07,
+          "max_cell_p2p": 1.7255275999578101e-06,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 4.169584987753409e-08,
+        "terminal_slope_p95_abs_mV_s": 1.5146268447281299e-06,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -5.346660195026601,
+          "cell_mean_range_median": -4.678779414894872,
+          "cell_std_median": 7.116925200126037e-13,
+          "cell_p2p_median": 3.5642599982566026e-12,
+          "cell_p2p_p95": 6.779945493917684e-11,
+          "max_cell_p2p": 4.4009240696141205e-10,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -0.13383398126575316,
+          "cell_mean_range_median": -0.12390820473364429,
+          "cell_std_median": 5.716890508016827e-13,
+          "cell_p2p_median": 3.5642599982566026e-12,
+          "cell_p2p_p95": 6.779945493917684e-11,
+          "max_cell_p2p": 4.4009240696141205e-10,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.08947299145085677,
+          "cell_mean_range_median": 0.09026863109488611,
+          "cell_std_median": 1.0388033258323924e-14,
+          "cell_p2p_median": 2.914335439641036e-14,
+          "cell_p2p_p95": 1.1010206635297945e-12,
+          "max_cell_p2p": 7.38514804865531e-12,
+          "max_p2p_cell": "AS03",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 0.0,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": 1.2160910769884308e-13,
+        "terminal_slope_p95_abs_mV_s": 4.4959163374651825e-12,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "same fixed current V_star as parent; only chemical-current driving voltage changed from V_post to V_pre."
+  },
+  "current_chemical_voltage_operand_PLM_2000pA": {
+    "n_cells": 279,
+    "time_start_s": 0.0,
+    "time_end_s": 15.0,
+    "dt_s": 0.001,
+    "windows": {
+      "0_5s": {
+        "V": {
+          "mean_of_cell_means": -685.3110660030343,
+          "cell_mean_range_median": -648.2173383066661,
+          "cell_std_median": 232.3357429267826,
+          "cell_p2p_median": 880.3006412307525,
+          "cell_p2p_p95": 2802.5711989482043,
+          "max_cell_p2p": 10383.430845059162,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -680.0982397892734,
+          "cell_mean_range_median": -643.5336254794269,
+          "cell_std_median": 232.33574292678256,
+          "cell_p2p_median": 880.3006412307525,
+          "cell_p2p_p95": 2802.5711989482043,
+          "max_cell_p2p": 10383.430845059162,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "gate": {
+          "mean_of_cell_means": 0.015473421866653325,
+          "cell_mean_range_median": 0.0072826017671198135,
+          "cell_std_median": 0.017959896301569616,
+          "cell_p2p_median": 0.0911150048494512,
+          "cell_p2p_p95": 0.1595646338984447,
+          "max_cell_p2p": 0.16595370136522208,
+          "max_p2p_cell": "PVR",
+          "cells_p2p_gt_0_002": 279
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 279,
+        "terminal_slope_median_mV_s": -127.83099157755159,
+        "terminal_slope_p95_abs_mV_s": 158.54948384573203,
+        "main_frequency_evaluable_cells": 279
+      },
+      "5_10s": {
+        "V": {
+          "mean_of_cell_means": -830.5054795493896,
+          "cell_mean_range_median": -787.8333282484284,
+          "cell_std_median": 0.00031296099399132825,
+          "cell_p2p_median": 0.0019179408602667536,
+          "cell_p2p_p95": 0.00328187897670203,
+          "max_cell_p2p": 0.005945190589955018,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 103
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -825.292653335629,
+          "cell_mean_range_median": -784.0021745436321,
+          "cell_std_median": 0.00031296099399132847,
+          "cell_p2p_median": 0.0019179408602667536,
+          "cell_p2p_p95": 0.00328187897670203,
+          "max_cell_p2p": 0.005945190589955018,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 103
+        },
+        "gate": {
+          "mean_of_cell_means": 0.004237469750800353,
+          "cell_mean_range_median": 4.4024277399158854e-10,
+          "cell_std_median": 1.1038418589164554e-09,
+          "cell_p2p_median": 6.782955636668679e-09,
+          "cell_p2p_p95": 1.0095411445806034e-07,
+          "max_cell_p2p": 2.4586425292311836e-05,
+          "max_p2p_cell": "AS07",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.336917562724015,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 0.0,
+          "max_p2p_cell": "IL2DL",
+          "cells_p2p_gt_0_002": 0
+        },
+        "voltage_cells_with_nontrivial_variation": 103,
+        "terminal_slope_median_mV_s": -0.0001223339121024223,
+        "terminal_slope_p95_abs_mV_s": 0.0002114240882997671,
+        "main_frequency_evaluable_cells": 0
+      },
+      "10_15s": {
+        "V": {
+          "mean_of_cell_means": -830.5056078727564,
+          "cell_mean_range_median": -787.8334443731144,
+          "cell_std_median": 5.2353198151272596e-11,
+          "cell_p2p_median": 7.37827576813288e-11,
+          "cell_p2p_p95": 1.6029844118747845e-10,
+          "max_cell_p2p": 3.7402969610411674e-10,
+          "max_p2p_cell": "VD08",
+          "cells_p2p_gt_0_002": 0
+        },
+        "V_minus_Vth": {
+          "mean_of_cell_means": -825.2927816589956,
+          "cell_mean_range_median": -784.0022906683284,
+          "cell_std_median": 5.013066470625477e-11,
+          "cell_p2p_median": 7.37827576813288e-11,
+          "cell_p2p_p95": 1.6029844118747845e-10,
+          "max_cell_p2p": 3.7402969610411674e-10,
+          "max_p2p_cell": "VD08",
+          "cells_p2p_gt_0_002": 0
+        },
+        "gate": {
+          "mean_of_cell_means": 0.004237448734918423,
+          "cell_mean_range_median": 2.5436120356148588e-17,
+          "cell_std_median": 6.888913479300677e-17,
+          "cell_p2p_median": 3.919021188704869e-16,
+          "cell_p2p_p95": 5.832874853393269e-15,
+          "max_cell_p2p": 2.417396578052733e-12,
+          "max_p2p_cell": "AS07",
+          "cells_p2p_gt_0_002": 0
+        },
+        "external_current_pA": {
+          "mean_of_cell_means": 14.3340507525735,
+          "cell_mean_range_median": 0.0,
+          "cell_std_median": 0.0,
+          "cell_p2p_median": 0.0,
+          "cell_p2p_p95": 0.0,
+          "max_cell_p2p": 2000.0,
+          "max_p2p_cell": "PLMR",
+          "cells_p2p_gt_0_002": 2
+        },
+        "voltage_cells_with_nontrivial_variation": 0,
+        "terminal_slope_median_mV_s": -4.656276900861908e-12,
+        "terminal_slope_p95_abs_mV_s": 1.0166160880505572e-11,
+        "main_frequency_evaluable_cells": 0
+      }
+    },
+    "threshold_semantics": "same fixed current V_star as parent; only chemical-current driving voltage changed from V_post to V_pre."
+  }
+}

@@ -1,0 +1,46 @@
+{
+    "no_odor_off_gate_drift": 0,
+    "no_odor_off_body_drift": 0,
+    "free_vs_fixed_q_max_difference": 0.5,
+    "position_sampling_effective": true,
+    "no_odor_off_neural_drift_mV": 0,
+    "head_turn_5deg_reached": true,
+    "same_seed_repeat_max_difference": 0,
+    "biological_validation_passed": false,
+    "remaining_validation": [
+        "biological validation and published-data fitting not performed",
+        "progress direction and odor avoidance not evaluated for this main run (displacement threshold not met)"
+    ],
+    "path_controls_passed": true,
+    "convergence": {
+        "forced_V": {
+            "observation_proxy": 9.84356859912161e-8,
+            "voltage_mV": 8.227277232819574e-7,
+            "odor_fields_all": 1.5024739781210883e-6,
+            "gate": 9.151076424407378e-10,
+            "all_nodes_native": 3.932519719862526e-7,
+            "events_equal_within_tick": true,
+            "angle_rad": 1.399406415192317e-7
+        },
+        "main": {
+            "observation_proxy": 9.84356859912161e-8,
+            "voltage_mV": 8.227277232819574e-7,
+            "odor_fields_all": 1.5024739781210883e-6,
+            "gate": 9.151076424407378e-10,
+            "all_nodes_native": 3.932519719862526e-7,
+            "events_equal_within_tick": true,
+            "angle_rad": 1.399406415192317e-7
+        },
+        "forced_D": {
+            "observation_proxy": 9.413416088809023e-8,
+            "voltage_mV": 8.001872409124644e-8,
+            "odor_fields_all": 3.943114109339341e-6,
+            "gate": 4.0716416349617646e-11,
+            "all_nodes_native": 1.7308739641563875e-7,
+            "events_equal_within_tick": true,
+            "angle_rad": 2.6332839230674976e-7
+        }
+    },
+    "status": "success",
+    "progress_direction_status": "not_evaluable"
+}

@@ -1,0 +1,733 @@
+{
+  "status": "completed",
+  "solver": "CVODE_BDF",
+  "baseline_rtol_atol": [
+    1e-07,
+    1e-06
+  ],
+  "tight_rtol_atol": [
+    1e-08,
+    1e-08
+  ],
+  "profile_pair": "R0 versus R1 separately each baseline vs its tight-tolerance run",
+  "results": [
+    {
+      "profile_id": "R0",
+      "signal": "voltage_mV",
+      "max_abs_diff": 0.018552332408944494,
+      "rms_diff": 0.00024601591163505156,
+      "p95_abs_diff": 0.00011486282806174549,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.17733622753709133,
+      "baseline_p95_p2p": 7.577396728222084,
+      "tight_median_p2p": 0.17733538307263785,
+      "tight_p95_p2p": 7.5774169893934955,
+      "median_p2p_relative_difference": 4.761939876604725e-06,
+      "p95_p2p_relative_difference": 2.673896080467403e-06,
+      "cells_above_voltage_floor_baseline": 273,
+      "cells_above_voltage_floor_tight": 273
+    },
+    {
+      "profile_id": "R0",
+      "signal": "synaptic_gate",
+      "max_abs_diff": 3.300609620635823e-05,
+      "rms_diff": 4.721069566080371e-07,
+      "p95_abs_diff": 3.7770757225982756e-07,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.0006677484896417257,
+      "baseline_p95_p2p": 0.02807667590840796,
+      "tight_median_p2p": 0.0006677366106967314,
+      "tight_p95_p2p": 0.028076864985505313,
+      "median_p2p_relative_difference": 1.7789549775993165e-05,
+      "p95_p2p_relative_difference": 6.73431206638384e-06,
+      "cells_above_voltage_floor_baseline": 87,
+      "cells_above_voltage_floor_tight": 87
+    },
+    {
+      "profile_id": "R0",
+      "signal": "threshold_mV",
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0,
+      "p95_abs_diff": 0.0,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.0,
+      "baseline_p95_p2p": 0.0,
+      "tight_median_p2p": 0.0,
+      "tight_p95_p2p": 0.0,
+      "median_p2p_relative_difference": 0.0,
+      "p95_p2p_relative_difference": 0.0,
+      "cells_above_voltage_floor_baseline": 0,
+      "cells_above_voltage_floor_tight": 0
+    },
+    {
+      "profile_id": "R1",
+      "signal": "voltage_mV",
+      "max_abs_diff": 0.664655972136643,
+      "rms_diff": 0.014595347187535107,
+      "p95_abs_diff": 0.0022830869058594718,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.29799040653177,
+      "baseline_p95_p2p": 28.777840558620742,
+      "tight_median_p2p": 0.29803351486355467,
+      "tight_p95_p2p": 28.776481090745488,
+      "median_p2p_relative_difference": 0.00014466348862164882,
+      "p95_p2p_relative_difference": 4.72400933796521e-05,
+      "cells_above_voltage_floor_baseline": 274,
+      "cells_above_voltage_floor_tight": 274
+    },
+    {
+      "profile_id": "R1",
+      "signal": "synaptic_gate",
+      "max_abs_diff": 0.00016659896904531036,
+      "rms_diff": 5.330713584382066e-06,
+      "p95_abs_diff": 5.82392149793831e-06,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.0011772187838421516,
+      "baseline_p95_p2p": 0.09287436505595274,
+      "tight_median_p2p": 0.0011771765382736082,
+      "tight_p95_p2p": 0.09287301072691456,
+      "median_p2p_relative_difference": 3.5885911033033504e-05,
+      "p95_p2p_relative_difference": 1.4582377358539617e-05,
+      "cells_above_voltage_floor_baseline": 111,
+      "cells_above_voltage_floor_tight": 111
+    },
+    {
+      "profile_id": "R1",
+      "signal": "threshold_mV",
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0,
+      "p95_abs_diff": 0.0,
+      "same_grid_samples": 15001,
+      "feature": "10-15 s per-cell p2p",
+      "baseline_median_p2p": 0.0,
+      "baseline_p95_p2p": 0.0,
+      "tight_median_p2p": 0.0,
+      "tight_p95_p2p": 0.0,
+      "median_p2p_relative_difference": 0.0,
+      "p95_p2p_relative_difference": 0.0,
+      "cells_above_voltage_floor_baseline": 0,
+      "cells_above_voltage_floor_tight": 0
+    }
+  ],
+  "feature_tolerance_5_percent": "see per-cell feature values and max/RMS; not inferred from phase agreement",
+  "feature_interpretation": {
+    "R0:voltage_mV": {
+      "diagnostic_floor": 0.002,
+      "diagnostic_unit": "mV",
+      "median_p2p_relative_difference": 4.761939876604725e-06,
+      "p95_p2p_relative_difference": 2.673896080467403e-06,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        273,
+        273
+      ]
+    },
+    "R0:synaptic_gate": {
+      "diagnostic_floor": 1e-06,
+      "diagnostic_unit": "dimensionless",
+      "median_p2p_relative_difference": 1.7789549775993165e-05,
+      "p95_p2p_relative_difference": 6.73431206638384e-06,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        275,
+        275
+      ]
+    },
+    "R0:threshold_mV": {
+      "diagnostic_floor": 1e-06,
+      "diagnostic_unit": "mV",
+      "median_p2p_relative_difference": 0.0,
+      "p95_p2p_relative_difference": 0.0,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        0,
+        0
+      ]
+    },
+    "R1:voltage_mV": {
+      "diagnostic_floor": 0.002,
+      "diagnostic_unit": "mV",
+      "median_p2p_relative_difference": 0.00014466348862164882,
+      "p95_p2p_relative_difference": 4.72400933796521e-05,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        274,
+        274
+      ]
+    },
+    "R1:synaptic_gate": {
+      "diagnostic_floor": 1e-06,
+      "diagnostic_unit": "dimensionless",
+      "median_p2p_relative_difference": 3.5885911033033504e-05,
+      "p95_p2p_relative_difference": 1.4582377358539617e-05,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        275,
+        275
+      ]
+    },
+    "R1:threshold_mV": {
+      "diagnostic_floor": 1e-06,
+      "diagnostic_unit": "mV",
+      "median_p2p_relative_difference": 0.0,
+      "p95_p2p_relative_difference": 0.0,
+      "cells_above_diagnostic_floor_baseline_tight": [
+        0,
+        0
+      ]
+    }
+  },
+  "spectral_metrics_file": "spectral_metrics.csv",
+  "selected_frequency_10s_comparison": {
+    "R0": {
+      "PLMR": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "LUAR": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "PVR": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "AVBL": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "VB01": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "DB01": {
+        "baseline": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      }
+    },
+    "R1": {
+      "PLMR": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "LUAR": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "PVR": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "AVBL": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "VB01": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      },
+      "DB01": {
+        "baseline": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "tight": {
+          "frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "resolution_hz": 0.09999000099990002
+        },
+        "absolute_difference_hz": 0.0,
+        "relative_difference": 0.0
+      }
+    }
+  },
+  "current_C0_bridge_comparison": {
+    "no_input": {
+      "V_mV": {
+        "max_abs_diff": 1.0658141036401503e-14,
+        "rms_diff": 1.856242599543046e-15,
+        "p95_abs_diff": 3.552713678800501e-15
+      },
+      "s": {
+        "max_abs_diff": 6.938893903907228e-17,
+        "rms_diff": 1.3773840980253563e-17,
+        "p95_abs_diff": 2.7755575615628914e-17
+      },
+      "window_0_5s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 0,
+        "BDF_cells_V_p2p_gt_0_002mV": 0,
+        "RK4_median_p2p_mV": 0.0,
+        "BDF_median_p2p_mV": 8.881784197001252e-16,
+        "max_cell_p2p_diff_mV": 1.0658141036401503e-14
+      },
+      "window_5_10s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 0,
+        "BDF_cells_V_p2p_gt_0_002mV": 0,
+        "RK4_median_p2p_mV": 0.0,
+        "BDF_median_p2p_mV": 0.0,
+        "max_cell_p2p_diff_mV": 3.552713678800501e-15
+      },
+      "window_10_15s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 0,
+        "BDF_cells_V_p2p_gt_0_002mV": 0,
+        "RK4_median_p2p_mV": 0.0,
+        "BDF_median_p2p_mV": 0.0,
+        "max_cell_p2p_diff_mV": 1.7763568394002505e-15
+      }
+    },
+    "PLM_2000pA": {
+      "V_mV": {
+        "max_abs_diff": 0.0353003756090402,
+        "rms_diff": 3.9450778420566066e-05,
+        "p95_abs_diff": 1.6796771491200876e-05
+      },
+      "s": {
+        "max_abs_diff": 4.576614922036093e-06,
+        "rms_diff": 3.026408314195443e-08,
+        "p95_abs_diff": 1.795988691932758e-08
+      },
+      "window_0_5s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 279,
+        "BDF_cells_V_p2p_gt_0_002mV": 279,
+        "RK4_median_p2p_mV": 23.809771835907114,
+        "BDF_median_p2p_mV": 23.80974977942634,
+        "max_cell_p2p_diff_mV": 0.003449823842515798
+      },
+      "window_5_10s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 0,
+        "BDF_cells_V_p2p_gt_0_002mV": 0,
+        "RK4_median_p2p_mV": 5.834555505401795e-09,
+        "BDF_median_p2p_mV": 4.021825876776575e-06,
+        "max_cell_p2p_diff_mV": 0.0006723769811287639
+      },
+      "window_10_15s": {
+        "RK4_cells_V_p2p_gt_0_002mV": 0,
+        "BDF_cells_V_p2p_gt_0_002mV": 2,
+        "RK4_median_p2p_mV": 0.0,
+        "BDF_median_p2p_mV": 7.280210532201181e-07,
+        "max_cell_p2p_diff_mV": 0.03531213782662235
+      }
+    }
+  },
+  "current_C0_tight_floor_check": {
+    "rtol_atol": [
+      1e-08,
+      1e-08
+    ],
+    "windows": {
+      "0-5s": {
+        "RK4_cells_above_floor": 279,
+        "tight_BDF_cells_above_floor": 279,
+        "median_p2p_mV": 23.809766367232275,
+        "max_p2p_mV": 8238.197587239776,
+        "above_floor_cells": [
+          "IL2DL",
+          "IL2VL",
+          "IL2L",
+          "URADL",
+          "IL1VL",
+          "IL2DR",
+          "IL1DL",
+          "OLLL",
+          "IL1L",
+          "URYDL",
+          "OLQDL",
+          "URYDR",
+          "IL2R",
+          "URYVL",
+          "RIPL",
+          "OLLR",
+          "URBL",
+          "IL2VR",
+          "IL1DR",
+          "URADR",
+          "IL1R",
+          "URAVL",
+          "OLQVL",
+          "RMED",
+          "URBR",
+          "OLQDR",
+          "URYVR",
+          "RIPR",
+          "RMEL",
+          "BAGL",
+          "CEPVL",
+          "BAGR",
+          "OLQVR",
+          "URAVR",
+          "RMER",
+          "IL1VR",
+          "RID",
+          "CEPVR",
+          "RMEV",
+          "CEPDL",
+          "RMDVL",
+          "SAAVL",
+          "SMDVL",
+          "URXL",
+          "ALA",
+          "RMDVR",
+          "CEPDR",
+          "AVAL",
+          "RIAL",
+          "ASKL",
+          "SAAVR",
+          "RMDL",
+          "URXR",
+          "SMDVR",
+          "AFDL",
+          "AVAR",
+          "RIAR",
+          "ASKR",
+          "AVEL",
+          "ADLL",
+          "ADFL",
+          "RMDR",
+          "AFDR",
+          "SIBDL",
+          "RIH",
+          "AWBL",
+          "AVER",
+          "RMDDL",
+          "AWCL",
+          "ADFR",
+          "ASGL",
+          "SAADL",
+          "ADLR",
+          "AWAL",
+          "AWBR",
+          "ASIL",
+          "ASHL",
+          "SIBDR",
+          "ASGR",
+          "AIBL",
+          "ASHR",
+          "AWCR",
+          "AWAR",
+          "SIBVL",
+          "RIVL",
+          "SMDDL",
+          "SAADR",
+          "RMHL",
+          "RMDDR",
+          "ASIR",
+          "AVHL",
+          "AVHR",
+          "RIVR",
+          "AIBR",
+          "RIBL",
+          "RMFL",
+          "AVBL",
+          "SIBVR",
+          "ASEL",
+          "AVJR",
+          "AUAL",
+          "SIADL",
+          "RMHR",
+          "AVJL",
+          "ASER",
+          "AVBR",
+          "RIBR",
+          "RMFR",
+          "SMDDR",
+          "AIAL",
+          "RIR",
+          "SMBDL",
+          "RIML",
+          "ASJL",
+          "RIMR",
+          "AUAR",
+          "AVDR",
+          "SMBVR",
+          "AVDL",
+          "AINL",
+          "SMBVL",
+          "ASJR",
+          "AINR",
+          "SIADR",
+          "AVL",
+          "RICL",
+          "AIAR",
+          "SMBDR",
+          "AIZR",
+          "SIAVL",
+          "SIAVR",
+          "RICR",
+          "AIZL",
+          "AIYR",
+          "AIMR",
+          "AIML",
+          "RIS",
+          "AIYL",
+          "VB02",
+          "AVKR",
+          "AVKL",
+          "AVFR",
+          "SABVL",
+          "FLPL",
+          "FLPR",
+          "SABVR",
+          "AVFL",
+          "AQR",
+          "RIFR",
+          "ADEL",
+          "VB01",
+          "ADER",
+          "DB02",
+          "ADAR",
+          "ADAL",
+          "RIGR",
+          "RMGL",
+          "RMGR",
+          "RIFL",
+          "AVG",
+          "VA01",
+          "SABD",
+          "RIGL",
+          "DD01",
+          "DB01",
+          "AS01",
+          "VD01",
+          "DA01",
+          "VD02",
+          "VA02",
+          "VB03",
+          "AS02",
+          "DB03",
+          "DA02",
+          "VD03",
+          "BDUR",
+          "BDUL",
+          "VA03",
+          "SDQR",
+          "VB04",
+          "VC01",
+          "DD02",
+          "AS03",
+          "VD04",
+          "DA03",
+          "VA04",
+          "VB05",
+          "VC02",
+          "DB04",
+          "AS04",
+          "VD05",
+          "VA05",
+          "AVM",
+          "VB06",
+          "DA04",
+          "DD03",
+          "ALML",
+          "ALMR",
+          "VC03",
+          "AS05",
+          "VD06",
+          "VA06",
+          "VB07",
+          "DB05",
+          "AS06",
+          "VD07",
+          "VC04",
+          "DA05",
+          "VC05",
+          "HSNR",
+          "HSNL",
+          "VA07",
+          "VB08",
+          "AS07",
+          "DD04",
+          "VD08",
+          "VA08",
+          "VB09",
+          "DB06",
+          "AS08",
+          "PDEL",
+          "VD09",
+          "PDER",
+          "SDQL",
+          "DA06",
+          "PVDL",
+          "PVDR",
+          "PVM",
+          "VA09",
+          "VB10",
+          "AS09",
+          "DD05",
+          "VD10",
+          "VA10",
+          "VB11",
+          "DB07",
+          "AS10",
+          "DA07",
+          "VD11",
+          "VA11",
+          "AS11",
+          "VD12",
+          "PVPR",
+          "PVT",
+          "VA12",
+          "DD06",
+          "PVPL",
+          "DA08",
+          "DA09",
+          "PDB",
+          "VD13",
+          "PDA",
+          "DVB",
+          "DVA",
+          "DVC",
+          "PVQR",
+          "PHAL",
+          "PHAR",
+          "PVQL",
+          "PLNR",
+          "LUAL",
+          "PVCL",
+          "PHBR",
+          "ALNL",
+          "PHBL",
+          "LUAR",
+          "ALNR",
+          "PVCR",
+          "PQR",
+          "PVR",
+          "PVWL",
+          "PVWR",
+          "PLNL",
+          "PHCR",
+          "PHCL",
+          "PVNR",
+          "PLMR",
+          "PVNL",
+          "PLML"
+        ]
+      },
+      "5-10s": {
+        "RK4_cells_above_floor": 0,
+        "tight_BDF_cells_above_floor": 0,
+        "median_p2p_mV": 3.1726759885941647e-08,
+        "max_p2p_mV": 1.095496600100887e-05,
+        "above_floor_cells": []
+      },
+      "10-15s": {
+        "RK4_cells_above_floor": 0,
+        "tight_BDF_cells_above_floor": 0,
+        "median_p2p_mV": 1.3815069088707332e-09,
+        "max_p2p_mV": 7.021035344223492e-07,
+        "above_floor_cells": []
+      }
+    },
+    "result": "the two common-tolerance cells above floor resolved below floor if tight count is zero"
+  }
+}

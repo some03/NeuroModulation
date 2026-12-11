@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "result_directory": "results/モジュール分離の短時間確認",
+  "created_on": "2026-12-07",
+  "condition_root": "condition/worm",
+  "seed": 8202028,
+  "duration_s": 0.1,
+  "base_model": "modWorm Cook/PPC",
+  "module_catalog": {
+    "project_2026_odor_sensory_adapter": {
+      "directory": "module/worm/Project_2026_Odor_Sensory_Adapter"
+    },
+    "zou_2018_glr1_glr5_aib_quinine": {
+      "directory": "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors"
+    },
+    "cuda_cook_neural_ode_solver": {
+      "directory": "module/worm/CUDA_Neural_ODE_Solver"
+    },
+    "modworm_official_neural_stimuli": {
+      "directory": "module/worm/ModWorm_Official_Neural_Stimuli"
+    },
+    "avr14_aib_rim_disinhibition_hypothesis": {
+      "directory": "module/worm/AVR14_AIB_RIM_Disinhibition"
+    },
+    "ava_twk40_leak_hypothesis": {
+      "directory": "module/worm/AVA_TWK40_Leak_Hypothesis"
+    },
+    "nmr1_ava_slow_current_hypothesis": {
+      "directory": "module/worm/NMR1_AVA_Slow_Current_Hypothesis"
+    },
+    "rim_state_dependent_locomotion_hypothesis": {
+      "directory": "module/worm/RIM_State_Dependent_Locomotion_Hypothesis"
+    }
+  },
+  "conditions": [
+    {
+      "condition_name": "base",
+      "condition_file_reference": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "stimulus": {
+        "start_input": "official gentle posterior preset (PLML/PLMR), unmodified",
+        "sensory_field": "OFF"
+      },
+      "enabled_reversal_modules": []
+    },
+    {
+      "condition_name": "sensory",
+      "condition_file_reference": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "project_2026_odor_sensory_adapter"
+      ],
+      "stimulus": {
+        "field": "q=1/(1+exp(x_head/2)); width=2, boundary=0, normal=(-1,0)",
+        "sensory_targets": [
+          "ASHL",
+          "ASHR"
+        ],
+        "sensory_current": "gain_pA * max(q - 0.5*b, 0) * multiplier",
+        "adaptation_tau_s": 2.0,
+        "start_input": "official gentle posterior preset (PLML/PLMR), unmodified",
+        "threshold_includes_sensory": true,
+        "gain_pA": 5.0,
+        "multiplier": 1.0
+      },
+      "enabled_reversal_modules": []
+    },
+    {
+      "condition_name": "sensory_m1",
+      "condition_file_reference": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "project_2026_odor_sensory_adapter",
+        "zou_2018_glr1_glr5_aib_quinine"
+      ],
+      "stimulus": {
+        "field": "q=1/(1+exp(x_head/2)); width=2, boundary=0, normal=(-1,0)",
+        "sensory_targets": [
+          "ASHL",
+          "ASHR"
+        ],
+        "sensory_current": "gain_pA * max(q - 0.5*b, 0) * multiplier",
+        "adaptation_tau_s": 2.0,
+        "start_input": "official gentle posterior preset (PLML/PLMR), unmodified",
+        "threshold_includes_sensory": true,
+        "gain_pA": 5.0,
+        "multiplier": 1.0
+      },
+      "enabled_reversal_modules": []
+    },
+    {
+      "condition_name": "sensory_m1_four",
+      "condition_file_reference": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "project_2026_odor_sensory_adapter",
+        "zou_2018_glr1_glr5_aib_quinine",
+        "avr14_aib_rim_disinhibition_hypothesis",
+        "ava_twk40_leak_hypothesis",
+        "nmr1_ava_slow_current_hypothesis",
+        "rim_state_dependent_locomotion_hypothesis"
+      ],
+      "stimulus": {
+        "field": "q=1/(1+exp(x_head/2)); width=2, boundary=0, normal=(-1,0)",
+        "sensory_targets": [
+          "ASHL",
+          "ASHR"
+        ],
+        "sensory_current": "gain_pA * max(q - 0.5*b, 0) * multiplier",
+        "adaptation_tau_s": 2.0,
+        "start_input": "official gentle posterior preset (PLML/PLMR), unmodified",
+        "threshold_includes_sensory": true,
+        "gain_pA": 5.0,
+        "multiplier": 1.0
+      },
+      "enabled_reversal_modules": [
+        "avr14_aib_rim_disinhibition_hypothesis",
+        "ava_twk40_leak_hypothesis",
+        "nmr1_ava_slow_current_hypothesis",
+        "rim_state_dependent_locomotion_hypothesis"
+      ]
+    }
+  ],
+  "provenance_note": "同条件ファイルとreport.mdの実行記録から取得。0.1秒の起動確認。",
+  "gpu_vth_policy": "frozen",
+  "experiment_refs": {
+    "purpose": "モジュール分離後の短時間動作確認",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "base",
+        "path": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      },
+      {
+        "id": "sensory",
+        "path": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "ash_environment_gain5_scale1",
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "sensory_m1",
+        "path": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "ash_environment_gain5_scale1",
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "project_2026_odor_sensory_adapter",
+          "zou_2018_glr1_glr5_aib_quinine"
+        ]
+      },
+      {
+        "id": "sensory_m1_four",
+        "path": "condition/worm/H_ASH/conditions/refactor_smoke_4.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "ash_environment_gain5_scale1",
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "project_2026_odor_sensory_adapter",
+          "zou_2018_glr1_glr5_aib_quinine",
+          "avr14_aib_rim_disinhibition_hypothesis",
+          "ava_twk40_leak_hypothesis",
+          "nmr1_ava_slow_current_hypothesis",
+          "rim_state_dependent_locomotion_hypothesis"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "gentle_posterior_touch",
+        "path": "stimulation/worm/gentle_posterior_touch/condition.json"
+      },
+      {
+        "id": "ash_environment_gain5_scale1",
+        "path": "stimulation/worm/ash_environment_gain5_scale1/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "cuda_cook_neural_ode_solver",
+        "path": "module/worm/CUDA_Neural_ODE_Solver"
+      },
+      {
+        "id": "project_2026_odor_sensory_adapter",
+        "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+      },
+      {
+        "id": "zou_2018_glr1_glr5_aib_quinine",
+        "path": "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors"
+      },
+      {
+        "id": "avr14_aib_rim_disinhibition_hypothesis",
+        "path": "module/worm/AVR14_AIB_RIM_Disinhibition"
+      },
+      {
+        "id": "ava_twk40_leak_hypothesis",
+        "path": "module/worm/AVA_TWK40_Leak_Hypothesis"
+      },
+      {
+        "id": "nmr1_ava_slow_current_hypothesis",
+        "path": "module/worm/NMR1_AVA_Slow_Current_Hypothesis"
+      },
+      {
+        "id": "rim_state_dependent_locomotion_hypothesis",
+        "path": "module/worm/RIM_State_Dependent_Locomotion_Hypothesis"
+      }
+    ]
+  }
+}

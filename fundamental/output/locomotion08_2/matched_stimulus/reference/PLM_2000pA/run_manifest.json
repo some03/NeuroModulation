@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "model": "official modWorm nervous system",
+  "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "PLM_2000pA",
+  "stimulated_cells": [
+    "PLML",
+    "PLMR"
+  ],
+  "amplitude_pA": 2000.0,
+  "input_interval_s": [
+    0.0,
+    15.0
+  ],
+  "input_semantics": "constant through saved t=15 endpoint; no integration beyond 15 s",
+  "neuron_count": 279,
+  "timescale_s": 0.001,
+  "saved_interval_s": 0.001,
+  "saved_end_s": 15.0,
+  "saved_rows": 15001,
+  "integrator": "official OrdinaryDiffEq CVODE_BDF from run_network_julia",
+  "rtol": 5e-06,
+  "atol": 0.001,
+  "initialization": "official init_Initcond; NumPy seed reset identically per condition",
+  "input_interpolation": "linear on a constant 1ms sample grid",
+  "body_feedback_food_modulation": "disabled / absent in neural-only tutorial model",
+  "duration_wall_s": 4.394510507583618,
+  "input_sha256": {
+    "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+    "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0"
+  },
+  "dp5_note": "not used by neural solver; DP5 compatibility only applies to separate body solver",
+  "command": "Python run_reference_neural_08_2.py; official package run_network_julia"
+}

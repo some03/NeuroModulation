@@ -1,0 +1,121 @@
+{
+  "experiment_id": "H_ASER_AIB_concentration_scale_diagnostic",
+  "scale": 500,
+  "mapping": "C=50+(q-0.5)*150*500 mM",
+  "scale_scope": "field concentration deviation only; experience concentrations remain 25/100 mM, deliberately diagnostic and not physiological",
+  "seed": 8202027,
+  "conditions": [
+    {
+      "condition_id": "A_low_salt_history",
+      "seed": 8202027,
+      "backend": "gpu",
+      "duration_s": 20.0,
+      "manifest": "raw/A_low_salt_history/run_manifest.json",
+      "timeseries": "raw/A_low_salt_history/timeseries.npz",
+      "experience_mM": 25.0,
+      "history_enabled": true
+    },
+    {
+      "condition_id": "B_high_salt_history",
+      "seed": 8202027,
+      "backend": "gpu",
+      "duration_s": 20.0,
+      "manifest": "raw/B_high_salt_history/run_manifest.json",
+      "timeseries": "raw/B_high_salt_history/timeseries.npz",
+      "experience_mM": 100.0,
+      "history_enabled": true
+    },
+    {
+      "condition_id": "C_low_salt_control",
+      "seed": 8202027,
+      "backend": "gpu",
+      "duration_s": 20.0,
+      "manifest": "raw/C_low_salt_control/run_manifest.json",
+      "timeseries": "raw/C_low_salt_control/timeseries.npz",
+      "experience_mM": 25.0,
+      "history_enabled": false
+    },
+    {
+      "condition_id": "D_high_salt_control",
+      "seed": 8202027,
+      "backend": "gpu",
+      "duration_s": 20.0,
+      "manifest": "raw/D_high_salt_control/run_manifest.json",
+      "timeseries": "raw/D_high_salt_control/timeseries.npz",
+      "experience_mM": 100.0,
+      "history_enabled": false
+    }
+  ],
+  "solver": "GPU CUDA Tsit5",
+  "outputs": [
+    "report.md",
+    "data.csv",
+    "result.gif",
+    "raw/*/run_manifest.json",
+    "raw/*/timeseries.npz"
+  ],
+  "module_path": "module/worm/Hiroki_2022_Salt_Context_Decoding",
+  "result_directory": "results/塩経験状態評価_濃度500倍",
+  "experiment_refs": {
+    "purpose": "塩経験状態が応答へ与える作用の比較",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "A_low_salt_history",
+        "path": "condition/worm/H_ASER/conditions/A_low_salt_history.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding"
+        ]
+      },
+      {
+        "id": "B_high_salt_history",
+        "path": "condition/worm/H_ASER/conditions/B_high_salt_history.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding"
+        ]
+      },
+      {
+        "id": "C_low_salt_control",
+        "path": "condition/worm/H_ASER/conditions/C_low_salt_control.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding"
+        ]
+      },
+      {
+        "id": "D_high_salt_control",
+        "path": "condition/worm/H_ASER/conditions/D_high_salt_control.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_500x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "nacl_context_experience_500x",
+        "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "hiroki_2022_salt_context_decoding",
+        "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+      }
+    ]
+  }
+}

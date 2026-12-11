@@ -1,0 +1,187 @@
+{
+  "experiment_id": "H01_tone_in_noise",
+  "condition_path": "../../../../condition/human/H_tone_in_noise/condition.json",
+  "carfac_commit": "80765d9732ba2752bdc1774bd4fe996523a47ad0",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "runtime": "CARFAC NumPy discrete recursive update; FS=48000 Hz",
+  "input_units": "CARFAC model units, not Pa/dB SPL",
+  "n_channels": 84,
+  "channel_cf_hz": [
+    20400.0,
+    19290.1015625,
+    18240.103515625,
+    17246.771484375,
+    16307.0517578125,
+    15418.046875,
+    14577.021484375,
+    13781.3857421875,
+    13028.6904296875,
+    12316.6171875,
+    11642.974609375,
+    11005.6875,
+    10402.794921875,
+    9832.4404296875,
+    9292.8671875,
+    8782.4150390625,
+    8299.5107421875,
+    7842.66943359375,
+    7410.4833984375,
+    7001.6220703125,
+    6614.82666015625,
+    6248.90673828125,
+    5902.7353515625,
+    5575.24658203125,
+    5265.43212890625,
+    4972.337890625,
+    4695.0625,
+    4432.7509765625,
+    4184.5966796875,
+    3949.834716796875,
+    3727.742919921875,
+    3517.637451171875,
+    3318.87109375,
+    3130.83203125,
+    2952.94140625,
+    2784.651611328125,
+    2625.444091796875,
+    2474.8291015625,
+    2332.3427734375,
+    2197.546142578125,
+    2070.0244140625,
+    1949.3851318359375,
+    1835.2567138671875,
+    1727.28759765625,
+    1625.1456298828125,
+    1528.51611328125,
+    1437.101806640625,
+    1350.6209716796875,
+    1268.807373046875,
+    1191.409423828125,
+    1118.1884765625,
+    1048.919189453125,
+    983.388427734375,
+    921.394287109375,
+    862.7459106445312,
+    807.2628173828125,
+    754.7740478515625,
+    705.1181640625,
+    658.14208984375,
+    613.7013549804688,
+    571.6590576171875,
+    531.8857421875,
+    494.2589416503906,
+    458.66290283203125,
+    424.9879150390625,
+    393.13037109375,
+    362.9921569824219,
+    334.4804992675781,
+    307.5075988769531,
+    281.99041748046875,
+    257.8503723144531,
+    235.01315307617188,
+    213.40846252441406,
+    192.96975708007812,
+    173.6341094970703,
+    155.34201049804688,
+    138.03712463378906,
+    121.66616821289062,
+    106.17874908447266,
+    91.52717590332031,
+    77.66633605957031,
+    64.5535659790039,
+    52.14848709106445,
+    40.412899017333984
+  ],
+  "ihc_style_off": "two_cap",
+  "ihc_style_on": "two_cap_with_syn (upstream IhcSynParams do_syn=True)",
+  "other_parameters": "CARFAC source defaults; no retuning",
+  "tone": {
+    "frequency_hz": 1000.0,
+    "amplitude_peak": 0.1,
+    "interval_s": [
+      0.1,
+      0.2
+    ],
+    "raised_cosine_ramp_s": 0.005
+  },
+  "noise": "zero-mean Gaussian, finite segment RMS normalized to requested target-window SNR; same background within each pair; mixture not normalized",
+  "snr_db": [
+    10,
+    0,
+    -10,
+    -20
+  ],
+  "state_reset": "new carfac_init per trial",
+  "feature": "per channel: 100-200 ms mean NAP minus 50-100 ms mean NAP; NAP quantity only, not firing rate/spikes",
+  "observer": "0dB template set means difference, L2 normalized; threshold maximizes balanced accuracy once on independent 0dB threshold partition; ties select median threshold",
+  "seed_partitions": {
+    "template": [
+      10000,
+      10001
+    ],
+    "threshold": [
+      20000,
+      20001
+    ],
+    "evaluation": [
+      30000,
+      30001
+    ]
+  },
+  "pilot": true,
+  "created_unix_s": 1796886316.9236174,
+  "elapsed_s": 49.41831064224243,
+  "files": {
+    "summary.json": "ed50e146aaec5fb69d5489731b70f21f2cbd8448241ae9df0f69a16e0555959e",
+    "observer_on.npz": "cd277c890068d30f2bb6b2e4fe1a53419b1f0ff021646335744155776adf35b6",
+    "representative_responses_1khz.npz": "8ce9a4d8134c13c30e6f09e54124151b84d8ae585ae72515d224fb7cc2d21050",
+    "trial_scores.csv": "c29ed23b87d58f81f84f6bcbf71cb2a8f4851bffb5f834df0749036c14eb7059",
+    "observer_off.npz": "885430e351c484c1f084b140d5ab49b0c3c4fd270f929f38198a6f72461e53d5",
+    "condition_controls.json": "7508294df04e989285683a8aff131d4680b49b881c54f6ac9b1e1692d40f3630",
+    "observer_scores.npz": "d756902355db49a0c6f31d009618e6dcd40813df01144aa1fe11301dfc6f4162",
+    "run_inputs.csv": "c1e1c75b340332288985f6c2cd48e9d11cdd6ee04ec4765e57b870ab4898ec12"
+  },
+  "condition_group_id": "H_tone_in_noise",
+  "conditions": {
+    "off": {
+      "id": "H_tone_in_noise/conditions/carfac_synapse_off",
+      "path": "../../../../condition/human/H_tone_in_noise/conditions/carfac_synapse_off.json",
+      "module_ids": []
+    },
+    "on": {
+      "id": "H_tone_in_noise/conditions/carfac_synapse_on",
+      "path": "../../../../condition/human/H_tone_in_noise/conditions/carfac_synapse_on.json",
+      "module_ids": [
+        "CARFAC_IHC_AN_Synapse"
+      ]
+    }
+  },
+  "stimulation_registry": "../../../../stimulation/human.json",
+  "stimulation_refs": [
+    {
+      "id": "pure_tone_1khz_100ms",
+      "path": "../../../../stimulation/human/pure_tone_1khz_100ms/condition.json"
+    },
+    {
+      "id": "white_noise_300ms",
+      "path": "../../../../stimulation/human/white_noise_300ms/condition.json"
+    }
+  ],
+  "module_catalog": [
+    {
+      "id": "CARFAC_IHC_AN_Synapse",
+      "path": "../../../../module/human/CARFAC_IHC_AN_Synapse/"
+    }
+  ],
+  "result_files_sha256": {
+    "summary.json": "ed50e146aaec5fb69d5489731b70f21f2cbd8448241ae9df0f69a16e0555959e",
+    "observer_on.npz": "cd277c890068d30f2bb6b2e4fe1a53419b1f0ff021646335744155776adf35b6",
+    "representative_responses_1khz.npz": "8ce9a4d8134c13c30e6f09e54124151b84d8ae585ae72515d224fb7cc2d21050",
+    "trial_scores.csv": "9193bd301bac8bba24ff806e6aa662199d51be8e8b5c8e6e79f39d9e0d3ba8b9",
+    "observer_off.npz": "885430e351c484c1f084b140d5ab49b0c3c4fd270f929f38198a6f72461e53d5",
+    "condition_controls.json": "7508294df04e989285683a8aff131d4680b49b881c54f6ac9b1e1692d40f3630",
+    "observer_scores.npz": "d756902355db49a0c6f31d009618e6dcd40813df01144aa1fe11301dfc6f4162",
+    "run_inputs.csv": "8318962b3e940db9de94789cce7cb65dc95bed3f4dfb86711d8d71ebf4a0f5a5"
+  }
+}

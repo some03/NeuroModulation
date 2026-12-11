@@ -1,0 +1,8 @@
+{
+  "id": "H_tone_in_noise/conditions/carfac_synapse_off",
+  "condition_id": "H_tone_in_noise/conditions/carfac_synapse_off",
+  "baseline": "official CARFAC two_cap; syn_params absent",
+  "active_modules": [],
+  "comparison_role": "OFF",
+  "module_ids": []
+}

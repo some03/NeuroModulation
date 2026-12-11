@@ -1,0 +1,187 @@
+{
+  "legacy_flags": [
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_0_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_0_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_0.2_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 7.418710970592902e-05,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_0.2_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_2_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.006321734387680807,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_2_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_5_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.03118077423086182,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "baseline_drive_5_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_0_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.0046432340885966,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_0_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_0.2_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.004629912771959,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_0.2_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_2_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.00898888397310095,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_2_feedback_0.1",
+      "Imax_pA": 0.1
+    },
+    {
+      "feedback_current_max_abs_pA": 0,
+      "feedback_nonzero_observed": false,
+      "configured_enabled_derived_from_saved_Imax": false,
+      "flag_mismatch": false,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_5_feedback_0",
+      "Imax_pA": 0
+    },
+    {
+      "feedback_current_max_abs_pA": 0.03222150948656113,
+      "feedback_nonzero_observed": true,
+      "configured_enabled_derived_from_saved_Imax": true,
+      "flag_mismatch": true,
+      "legacy_run_manifest_feedback_enabled": false,
+      "case": "perturbed_drive_5_feedback_0.1",
+      "Imax_pA": 0.1
+    }
+  ],
+  "note": "The old run_manifest files say feedback_enabled=false because save_body's generic default was left at the top level; the exact Imax is present in each companion 08a_manifest/details and saved feedback current is nonzero when appropriate. All eight ON settings are audited. Old output files remain untouched.",
+  "legacy_outputs_modified": false,
+  "on_with_zero_bound_semantics": {
+    "meaning": "switch is enabled but bound is zero, so current is identically zero",
+    "feedback_nonzero_observed": false,
+    "feedback_enabled": true,
+    "feedback_configured_enabled": true,
+    "feedback_Imax_pA": 0,
+    "feedback_current_max_abs_pA": 0
+  },
+  "status": "audit_complete",
+  "new_manifest_definition": {
+    "feedback_nonzero_observed": "true iff any recorded current is nonzero",
+    "feedback_enabled": "alias of configured_enabled; remains true when configured with Imax=0",
+    "feedback_configured_enabled": "explicit switch configured for the RHS",
+    "feedback_Imax_pA": "same upper bound used by feedback()",
+    "feedback_current_max_abs_pA": "max absolute value of saved feedback current"
+  },
+  "status_schema_for_new_runs": {
+    "biological_validation_passed": false,
+    "verification_status": "passed|failed",
+    "body_traveling_wave_diagnostic_status": "not_run",
+    "reference_execution_status": "not_run",
+    "baseline_locomotion_status": "not_run",
+    "baseline_locomotion_verified": null,
+    "execution_status": "completed",
+    "functional_goal_achieved": false,
+    "food_body_experiment_status": "not_run"
+  },
+  "legacy_flag_mismatch_count": 8,
+  "future_08A_writer_fixed": true,
+  "manifest_semantics_test_conditions": [
+    "off_zero",
+    "on_zero_cap",
+    "on_no_stimulus",
+    "on_bend"
+  ],
+  "manifest_semantics_test_passed": true,
+  "future_08A_writer_source": "scripts/run_worm_food08a.jl::store_locomotion"
+}

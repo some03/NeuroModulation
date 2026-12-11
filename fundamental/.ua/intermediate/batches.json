@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 16,
+  "totalBatches": 3,
+  "exportsByPath": {
+    "data/41586_2019_1352_MOESM9_ESM.xlsx": [],
+    "scripts/import_cook279.jl": [],
+    "test/runtests.jl": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "Manifest.toml",
+          "language": "toml",
+          "sizeLines": 344,
+          "fileCategory": "config"
+        },
+        {
+          "path": "Project.toml",
+          "language": "toml",
+          "sizeLines": 4,
+          "fileCategory": "config"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 29,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "Manifest.toml": [],
+        "Project.toml": [],
+        "README.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "output/cook279/audit.json",
+          "language": "json",
+          "sizeLines": 231,
+          "fileCategory": "config"
+        },
+        {
+          "path": "output/cook279/chemical_raw_279.csv",
+          "language": "csv",
+          "sizeLines": 280,
+          "fileCategory": "data"
+        },
+        {
+          "path": "output/cook279/gap_raw_279.csv",
+          "language": "csv",
+          "sizeLines": 280,
+          "fileCategory": "data"
+        },
+        {
+          "path": "output/cook279/neurons_modworm279.csv",
+          "language": "csv",
+          "sizeLines": 280,
+          "fileCategory": "data"
+        },
+        {
+          "path": "output/cook279/provenance.json",
+          "language": "json",
+          "sizeLines": 36,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "output/cook279/audit.json": [],
+        "output/cook279/chemical_raw_279.csv": [],
+        "output/cook279/gap_raw_279.csv": [],
+        "output/cook279/neurons_modworm279.csv": [],
+        "output/cook279/provenance.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": ".ua/config.json",
+          "language": "json",
+          "sizeLines": 1,
+          "fileCategory": "config"
+        },
+        {
+          "path": "data/41586_2019_1352_MOESM9_ESM.xlsx",
+          "language": "xlsx",
+          "sizeLines": 16002,
+          "fileCategory": "code"
+        },
+        {
+          "path": "data/neurons.json",
+          "language": "json",
+          "sizeLines": 1398,
+          "fileCategory": "config"
+        },
+        {
+          "path": "docs/CODEX_START.md",
+          "language": "markdown",
+          "sizeLines": 39,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/initial-pathways-v0.1.md",
+          "language": "markdown",
+          "sizeLines": 761,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/tasks/01-import-cook279.md",
+          "language": "markdown",
+          "sizeLines": 213,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "scripts/import_cook279.jl",
+          "language": "jl",
+          "sizeLines": 133,
+          "fileCategory": "code"
+        },
+        {
+          "path": "test/runtests.jl",
+          "language": "jl",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".ua/config.json": [],
+        "data/41586_2019_1352_MOESM9_ESM.xlsx": [],
+        "data/neurons.json": [],
+        "docs/CODEX_START.md": [],
+        "docs/initial-pathways-v0.1.md": [],
+        "docs/tasks/01-import-cook279.md": [],
+        "scripts/import_cook279.jl": [],
+        "test/runtests.jl": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

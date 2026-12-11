@@ -1,0 +1,504 @@
+{
+  "schema_version": "1.0",
+  "result_directory": "results/仮定刺激の運動確認",
+  "created_on": "2026-12-07",
+  "condition_root": "condition/worm",
+  "seed": 8202027,
+  "duration_s": null,
+  "base_model": "modWorm Cook/PPC",
+  "module_catalog": {
+    "project_2026_odor_sensory_adapter": {
+      "directory": "module/worm/Project_2026_Odor_Sensory_Adapter"
+    },
+    "zou_2018_glr1_glr5_aib_quinine": {
+      "directory": "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors"
+    },
+    "cuda_cook_neural_ode_solver": {
+      "directory": "module/worm/CUDA_Neural_ODE_Solver"
+    },
+    "modworm_official_neural_stimuli": {
+      "directory": "module/worm/ModWorm_Official_Neural_Stimuli"
+    },
+    "avr14_aib_rim_disinhibition_hypothesis": {
+      "directory": "module/worm/AVR14_AIB_RIM_Disinhibition"
+    },
+    "ava_twk40_leak_hypothesis": {
+      "directory": "module/worm/AVA_TWK40_Leak_Hypothesis"
+    },
+    "nmr1_ava_slow_current_hypothesis": {
+      "directory": "module/worm/NMR1_AVA_Slow_Current_Hypothesis"
+    },
+    "rim_state_dependent_locomotion_hypothesis": {
+      "directory": "module/worm/RIM_State_Dependent_Locomotion_Hypothesis"
+    }
+  },
+  "conditions": [
+    {
+      "condition_name": "avoidance_preset_control",
+      "condition_file_reference": null,
+      "input": {
+        "base_input": "official gentle posterior preset, loaded unmodified and zero-padded to run duration",
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "shape": [
+          1400,
+          279
+        ],
+        "additive": true,
+        "profile": {
+          "profile_id": "matched_gentle_posterior_control",
+          "events": []
+        }
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "avoidance_alm_avm_assumed",
+      "condition_file_reference": "condition/worm/H_ALM_AVM/conditions/avoidance_rectangular_user_assumption.json",
+      "input": {
+        "base_input": "official gentle posterior preset, loaded unmodified and zero-padded to run duration",
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "shape": [
+          1400,
+          279
+        ],
+        "additive": true,
+        "profile": {
+          "module_id": "modworm_official_neural_stimuli",
+          "source": "Kim et al. (2025), arXiv:2504.18073",
+          "profile_id": "avoidance_alm_avm_user_assumption",
+          "published_schedule_match": false,
+          "complete_source_condition_reproduction": false,
+          "official_condition_reproduction": false,
+          "reported_vs_derived": "User-specified derived assumption: rectangular ALML/ALMR 6.8 nA each and AVM 3.0 nA from 6-8 s. The source only fixes the 6 s onset and 2 s duration; these amplitudes and rectangular waveform are not official values.",
+          "dt_s": 0.01,
+          "events": [
+            {
+              "profile_event": "user_assumed_rectangular_ALM_AVM_pulse",
+              "start_s": 6.0,
+              "stop_s": 8.0,
+              "targets": [
+                "ALML",
+                "ALMR",
+                "AVM"
+              ],
+              "currents_pA": {
+                "ALML": 6800.0,
+                "ALMR": 6800.0,
+                "AVM": 3000.0
+              },
+              "source_amplitude_nA": {
+                "ALML": 6.8,
+                "ALMR": 6.8,
+                "AVM": 3.0
+              }
+            }
+          ],
+          "current_units": "pA per target cell",
+          "baseline_input": "combined samplewise additive into standard Cook/PPC external input array"
+        },
+        "composition": "samplewise addition to the official gentle posterior preset",
+        "base_nonzero_cells": [
+          "PLMR",
+          "PLML"
+        ],
+        "added_targets": [
+          "ALML",
+          "ALMR",
+          "AVM"
+        ],
+        "overlap_cells_with_base": [],
+        "overlap_with_base_preset_s": 0.75,
+        "overlap_interval_s": [
+          6.0,
+          6.75
+        ]
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "riv_preset_control",
+      "condition_file_reference": null,
+      "input": {
+        "base_input": "official gentle posterior preset, loaded unmodified and zero-padded to run duration",
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "shape": [
+          1400,
+          279
+        ],
+        "additive": true,
+        "profile": {
+          "profile_id": "matched_gentle_posterior_control",
+          "events": []
+        }
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "riv_turn_assumed",
+      "condition_file_reference": "condition/worm/H_RIV/conditions/riv_user_assumed_gentle_posterior_8s_pulses.json",
+      "input": {
+        "base_input": "official gentle posterior preset, loaded unmodified and zero-padded to run duration",
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "shape": [
+          1400,
+          279
+        ],
+        "additive": true,
+        "profile": {
+          "module_id": "modworm_official_neural_stimuli",
+          "source": "Kim et al. (2025), arXiv:2504.18073",
+          "profile_id": "riv_user_assumed_gentle_posterior_start",
+          "published_schedule_match": false,
+          "complete_source_condition_reproduction": false,
+          "official_condition_reproduction": false,
+          "reported_vs_derived": "User-specified derived condition: official gentle-posterior-touch preset starts movement; bilateral RIV pulses are 2.7 nA for 3 s at 8-11, 14-17 and 20-23 s. The source supports amplitude/duration/6 s recurrence, but this startup preset and first-pulse phase are assumptions.",
+          "dt_s": 0.01,
+          "events": [
+            {
+              "profile_event": "RIV_2p7nA_repeat_6s_derived_phase",
+              "start_s": 8.0,
+              "stop_s": 11.0,
+              "targets": [
+                "RIVL",
+                "RIVR"
+              ],
+              "currents_pA": {
+                "RIVL": 2700.0,
+                "RIVR": 2700.0
+              },
+              "source_amplitude_nA": {
+                "RIVL": 2.7,
+                "RIVR": 2.7
+              }
+            },
+            {
+              "profile_event": "RIV_2p7nA_repeat_6s_derived_phase",
+              "start_s": 14.0,
+              "stop_s": 17.0,
+              "targets": [
+                "RIVL",
+                "RIVR"
+              ],
+              "currents_pA": {
+                "RIVL": 2700.0,
+                "RIVR": 2700.0
+              },
+              "source_amplitude_nA": {
+                "RIVL": 2.7,
+                "RIVR": 2.7
+              }
+            },
+            {
+              "profile_event": "RIV_2p7nA_repeat_6s_derived_phase",
+              "start_s": 20.0,
+              "stop_s": 23.0,
+              "targets": [
+                "RIVL",
+                "RIVR"
+              ],
+              "currents_pA": {
+                "RIVL": 2700.0,
+                "RIVR": 2700.0
+              },
+              "source_amplitude_nA": {
+                "RIVL": 2.7,
+                "RIVR": 2.7
+              }
+            }
+          ],
+          "current_units": "pA per target cell",
+          "baseline_input": "combined samplewise additive into standard Cook/PPC external input array"
+        },
+        "composition": "samplewise addition to the official gentle posterior preset",
+        "base_nonzero_cells": [
+          "PLMR",
+          "PLML"
+        ],
+        "added_targets": [
+          "RIVL",
+          "RIVR"
+        ],
+        "overlap_cells_with_base": [],
+        "overlap_with_base_preset_s": 0.0,
+        "events": [
+          [
+            8.0,
+            11.0
+          ],
+          [
+            14.0,
+            17.0
+          ],
+          [
+            20.0,
+            23.0
+          ]
+        ]
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "ask_awc_aib_forward_control",
+      "condition_file_reference": null,
+      "input": {
+        "profile": {
+          "module_id": "modworm_official_neural_stimuli",
+          "source": "Kim et al. (2025), arXiv:2504.18073",
+          "profile_id": "forward_start_control",
+          "published_schedule_match": true,
+          "complete_source_condition_reproduction": false,
+          "official_condition_reproduction": false,
+          "reported_vs_derived": "Fig. 3E 0.7 nA PLM + 1.3 nA AVB forward-start segment, 0-10 s; no added stimulus.",
+          "dt_s": 0.01,
+          "events": [
+            {
+              "profile_event": "figure3_forward",
+              "start_s": 0.0,
+              "stop_s": 10.0,
+              "targets": [
+                "PLML",
+                "PLMR",
+                "AVBL",
+                "AVBR"
+              ],
+              "currents_pA": {
+                "PLML": 700.0,
+                "PLMR": 700.0,
+                "AVBL": 1300.0,
+                "AVBR": 1300.0
+              },
+              "source_amplitude_nA": {
+                "PLML": 0.7,
+                "PLMR": 0.7,
+                "AVBL": 1.3,
+                "AVBR": 1.3
+              }
+            }
+          ],
+          "current_units": "pA per target cell",
+          "baseline_input": "combined samplewise additive into standard Cook/PPC external input array"
+        },
+        "composition": "all step currents active over 0-10 s"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "ask_awc_aib_turn_assumed",
+      "condition_file_reference": "condition/worm/H_ASK_AWC_AIB/conditions/ask_awc_aib_added_to_forward_start.json",
+      "input": {
+        "profile": {
+          "module_id": "modworm_official_neural_stimuli",
+          "source": "Kim et al. (2025), arXiv:2504.18073",
+          "profile_id": "figure3_turn_forward_combined_derived",
+          "published_schedule_match": false,
+          "complete_source_condition_reproduction": false,
+          "official_condition_reproduction": false,
+          "reported_vs_derived": "Adds the reported ASK/AWC/AIB currents to the reported 0-10 s PLM/AVB forward recipe; bilateral targets and 0-10 s turn-group timing are explicit derived assumptions.",
+          "dt_s": 0.01,
+          "events": [
+            {
+              "profile_event": "figure3_forward",
+              "start_s": 0.0,
+              "stop_s": 10.0,
+              "targets": [
+                "PLML",
+                "PLMR",
+                "AVBL",
+                "AVBR"
+              ],
+              "currents_pA": {
+                "PLML": 700.0,
+                "PLMR": 700.0,
+                "AVBL": 1300.0,
+                "AVBR": 1300.0
+              },
+              "source_amplitude_nA": {
+                "PLML": 0.7,
+                "PLMR": 0.7,
+                "AVBL": 1.3,
+                "AVBR": 1.3
+              }
+            },
+            {
+              "profile_event": "figure3_turn_group_derived_bilateral",
+              "start_s": 0.0,
+              "stop_s": 10.0,
+              "targets": [
+                "ASKL",
+                "ASKR",
+                "AWCL",
+                "AWCR",
+                "AIBL",
+                "AIBR"
+              ],
+              "currents_pA": {
+                "ASKL": 300.0,
+                "ASKR": 300.0,
+                "AWCL": 600.0,
+                "AWCR": 600.0,
+                "AIBL": 500.0,
+                "AIBR": 500.0
+              },
+              "source_amplitude_nA": {
+                "ASKL": 0.3,
+                "ASKR": 0.3,
+                "AWCL": 0.6,
+                "AWCR": 0.6,
+                "AIBL": 0.5,
+                "AIBR": 0.5
+              }
+            }
+          ],
+          "current_units": "pA per target cell",
+          "baseline_input": "combined samplewise additive into standard Cook/PPC external input array"
+        },
+        "composition": "all step currents active over 0-10 s"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    }
+  ],
+  "provenance_note": "元のCSV run_manifestとreport.mdから取得。時刻・振幅等にユーザー指定仮定を含む派生条件。",
+  "experiment_refs": {
+    "purpose": "仮定した直接刺激の運動応答比較",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "avoidance_preset_control",
+        "path": null,
+        "reference_role": "inline_manifest",
+        "stimulation_ids": [
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "avoidance_alm_avm_assumed",
+        "path": "condition/worm/H_ALM_AVM/conditions/avoidance_rectangular_user_assumption.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "gentle_posterior_touch",
+          "alm_avm_6_8_assumed"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "riv_preset_control",
+        "path": null,
+        "reference_role": "inline_manifest",
+        "stimulation_ids": [
+          "gentle_posterior_touch",
+          "riv_pulse_train_assumed"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "riv_turn_assumed",
+        "path": "condition/worm/H_RIV/conditions/riv_user_assumed_gentle_posterior_8s_pulses.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "gentle_posterior_touch",
+          "riv_pulse_train_assumed"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "ask_awc_aib_forward_control",
+        "path": null,
+        "reference_role": "inline_manifest",
+        "stimulation_ids": [
+          "figure3_forward_step",
+          "ask_awc_aib_added_0_10"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "ask_awc_aib_turn_assumed",
+        "path": "condition/worm/H_ASK_AWC_AIB/conditions/ask_awc_aib_added_to_forward_start.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "figure3_forward_step",
+          "ask_awc_aib_added_0_10"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "gentle_posterior_touch",
+        "path": "stimulation/worm/gentle_posterior_touch/condition.json"
+      },
+      {
+        "id": "alm_avm_6_8_assumed",
+        "path": "stimulation/worm/alm_avm_6_8_assumed/condition.json"
+      },
+      {
+        "id": "riv_pulse_train_assumed",
+        "path": "stimulation/worm/riv_pulse_train_assumed/condition.json"
+      },
+      {
+        "id": "figure3_forward_step",
+        "path": "stimulation/worm/figure3_forward_step/condition.json"
+      },
+      {
+        "id": "ask_awc_aib_added_0_10",
+        "path": "stimulation/worm/ask_awc_aib_added_0_10/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "cuda_cook_neural_ode_solver",
+        "path": "module/worm/CUDA_Neural_ODE_Solver"
+      },
+      {
+        "id": "modworm_official_neural_stimuli",
+        "path": "module/worm/ModWorm_Official_Neural_Stimuli"
+      }
+    ]
+  }
+}

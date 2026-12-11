@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_ASK_AWC_AIB",
+  "condition_id": "ask_awc_aib_with_forward_start",
+  "classification": "H",
+  "purpose": "ASK/AWC/AIB群刺激による運動・進路応答",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "gpu",
+    "solver_detail": {
+      "neural": "CUDA Tsit5",
+      "body": "CPU Tsit5",
+      "PPC": "CPU"
+    }
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 13.99,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "derived_bilateral_steps_added_to_forward_input",
+    "targets": [
+      "PLML",
+      "PLMR",
+      "AVBL",
+      "AVBR",
+      "ASKL",
+      "ASKR",
+      "AWCL",
+      "AWCR",
+      "AIBL",
+      "AIBR"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "PLM_AVB_forward",
+        "type": "constant_current",
+        "start_s": 0,
+        "stop_s": 10,
+        "currents_nA": {
+          "PLML": 0.7,
+          "PLMR": 0.7,
+          "AVBL": 1.3,
+          "AVBR": 1.3
+        },
+        "targets": [
+          "PLML",
+          "PLMR",
+          "AVBL",
+          "AVBR"
+        ]
+      },
+      {
+        "name": "ASK_AWC_AIB_addition",
+        "type": "constant_current",
+        "start_s": 0,
+        "stop_s": 10,
+        "currents_nA": {
+          "ASKL": 0.3,
+          "ASKR": 0.3,
+          "AWCL": 0.6,
+          "AWCR": 0.6,
+          "AIBL": 0.5,
+          "AIBR": 0.5
+        },
+        "targets": [
+          "ASKL",
+          "ASKR",
+          "AWCL",
+          "AWCR",
+          "AIBL",
+          "AIBR"
+        ]
+      }
+    ],
+    "base_input": null,
+    "composition": "direct external-current array"
+  },
+  "comparison": {
+    "control_condition_id": "ask_awc_aib_forward_control",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "ask awc aib forward control (same base input without the added stimulus)"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "Added group bilateral step window 0–10 s is assumed.",
+      "Combined condition is not complete Fig. 3 official input reproduction."
+    ],
+    "reported_or_documented_parts": "Officially reported amplitudes for PLM/AVB forward and ASK/AWC/AIB group; added group at 0–10 s as user assumption."
+  },
+  "runner": {
+    "script": "experiments/worm/_historical/run_official_notebook_cook.py",
+    "scenario": "derived_turning",
+    "profile_id": "figure3_turn_forward_combined_derived",
+    "reference": "Derived-turning scenario condition pair in the runner; the condition/profile ID identifies the corresponding event recipe in this directory.",
+    "command": [
+      "experiments/worm/_historical/run_official_notebook_cook.py",
+      "--solver-backend",
+      "gpu",
+      "--scenario",
+      "derived_turning"
+    ]
+  },
+  "existing_results": [
+    "results/仮定刺激の運動確認/",
+    "results/official_stimulus_table_20261204/"
+  ],
+  "rerun_for_reorganization": false
+}

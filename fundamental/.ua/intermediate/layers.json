@@ -1,0 +1,53 @@
+[
+  {
+    "id": "layer:processing",
+    "name": "抽出と検証",
+    "description": "Cook接続表の抽出処理と、その入力検査を確かめるテスト。",
+    "nodeIds": [
+      "file:scripts/import_cook279.jl",
+      "file:test/runtests.jl"
+    ]
+  },
+  {
+    "id": "layer:inputs",
+    "name": "入力データ",
+    "description": "Cook原本とmodWormの神経細胞一覧を保持する。",
+    "nodeIds": [
+      "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "config:data/neurons.json"
+    ]
+  },
+  {
+    "id": "layer:outputs",
+    "name": "抽出結果",
+    "description": "279細胞の接続行列と細胞一覧、監査情報および由来を保持する。",
+    "nodeIds": [
+      "config:output/cook279/audit.json",
+      "file:output/cook279/chemical_raw_279.csv",
+      "file:output/cook279/gap_raw_279.csv",
+      "file:output/cook279/neurons_modworm279.csv",
+      "config:output/cook279/provenance.json"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "仕様と手順",
+    "description": "実行手順、作業要件、モデルの初期経路と根拠を記述する。",
+    "nodeIds": [
+      "document:README.md",
+      "document:docs/CODEX_START.md",
+      "document:docs/initial-pathways-v0.1.md",
+      "document:docs/tasks/01-import-cook279.md"
+    ]
+  },
+  {
+    "id": "layer:configuration",
+    "name": "実行環境",
+    "description": "Julia依存のバージョンと可視化の言語設定を保持する。",
+    "nodeIds": [
+      "config:Manifest.toml",
+      "config:Project.toml",
+      "config:.ua/config.json"
+    ]
+  }
+]

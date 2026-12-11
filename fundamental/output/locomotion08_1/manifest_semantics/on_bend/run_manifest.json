@@ -1,0 +1,63 @@
+{
+    "feedback_model": "curvature_to_B_effective_v0",
+    "force_physically_calibrated": false,
+    "feedback_current_max_abs_pA": 0.0020923564325094584,
+    "julia_version": "1.13.1",
+    "food_body_experiment_status": "not_run",
+    "body_backend": "modworm_uniform_rod_research_v0",
+    "details": {
+        "record_dt_s": 0.02,
+        "food_input_enabled": false,
+        "odor_controller_enabled": false,
+        "duration_s": 0.02,
+        "curvature_diagnostic_dt_s": 0.001,
+        "initial_bend_externally_specified": true,
+        "feedback_Imax_pA": 0.1,
+        "drive_cells": [
+            "AVBL",
+            "AVBR",
+            "PVCL",
+            "PVCR"
+        ],
+        "drive_each_pA": 0,
+        "dt_s": 5.0e-5
+    },
+    "feedback_enabled": true,
+    "unmodeled_vc06_channels": [
+        "V17",
+        "V20"
+    ],
+    "feedback_configured_enabled": true,
+    "reference_reproduction": false,
+    "mode": "08A_fixed_neural_drive",
+    "execution_status": "completed",
+    "body_length_mm_assumed": 1,
+    "biological_validation_passed": false,
+    "baseline_locomotion_status": "not_run",
+    "reference_execution_status": "not_run",
+    "baseline_locomotion_verified": null,
+    "body_traveling_wave_diagnostic_status": "not_run",
+    "verification_status": "pending_verification",
+    "input_sha256": {
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+        "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+        "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+        "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088"
+    },
+    "feedback_Imax_pA": 0.1,
+    "functional_goal_achieved": false,
+    "time_s": "simulation time",
+    "feedback_nonzero_observed": true
+}

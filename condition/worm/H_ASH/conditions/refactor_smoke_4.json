@@ -1,0 +1,16 @@
+{
+  "experiment_id": "module_refactor_smoke_4",
+  "seed": 8202028,
+  "duration_s": 0.1,
+  "dt_s": 0.01,
+  "input": "gentle_posterior_touch",
+  "solver": "gpu",
+  "gpu_vth_policy": "frozen",
+  "conditions": [
+    {"id": "base", "field": false, "m1": false, "reversal_modules": []},
+    {"id": "sensory", "field": true, "m1": false, "reversal_modules": []},
+    {"id": "sensory_m1", "field": true, "m1": true, "reversal_modules": []},
+    {"id": "sensory_m1_four", "field": true, "m1": true, "reversal_modules": ["avr14", "twk40", "nmr1", "rim_state"]}
+  ],
+  "purpose": "short execution and recording checks after module relocation; no behavioral validation"
+}

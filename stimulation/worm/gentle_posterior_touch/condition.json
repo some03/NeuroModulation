@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "gentle_posterior_touch",
+  "id": "gentle_posterior_touch",
+  "name": "弱い後方接触（公式preset）",
+  "kind": "direct",
+  "origin": "official_preset",
+  "targets": [
+    {
+      "cell": "PLMR",
+      "index_zero_based": 276,
+      "peak_pA": 2999.3791079461444,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.75
+    },
+    {
+      "cell": "PLML",
+      "index_zero_based": 278,
+      "peak_pA": 2999.3791079461444,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.75
+    }
+  ],
+  "current_units": "pA per cell",
+  "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+  "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "input_array_sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+  "dt_s": 0.01,
+  "array_samples": 1400,
+  "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+  "condition_file": "condition/worm/O_PLM/conditions/preset_vs_no_input.json"
+}

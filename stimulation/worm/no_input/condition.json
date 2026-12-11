@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "no_input",
+  "id": "no_input",
+  "name": "無入力",
+  "kind": "direct",
+  "origin": "control",
+  "targets": [],
+  "current_pA_per_cell": 0.0,
+  "waveform": "全細胞で0",
+  "duration_s": "実行時間全体",
+  "note": "開始入力・感覚入力を含めない無入力対照。"
+}

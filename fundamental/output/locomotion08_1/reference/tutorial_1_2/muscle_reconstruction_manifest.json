@@ -1,0 +1,29 @@
+{
+  "source": "replayed official modWorm forward_Muscles using saved official tutorial 1.2 neural V and Vth outputs",
+  "equations": "V-Vth -> muscle_Map multiply -> positive dorsal/ventral L/R sums -> calcium -> (15c)^2/(1+(15c)^2) -> body_ForceScaling * activity",
+  "force_scale_native": 6000.0,
+  "muscle_map_shape": [
+    96,
+    279
+  ],
+  "stages": {
+    "input": [
+      1500,
+      96
+    ],
+    "calcium": [
+      1500,
+      48
+    ],
+    "activity": [
+      1500,
+      48
+    ],
+    "force": [
+      1500,
+      48
+    ]
+  },
+  "timescale_s": 0.01,
+  "neural_inputs_reused": true
+}

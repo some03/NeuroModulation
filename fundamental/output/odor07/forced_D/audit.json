@@ -1,0 +1,23 @@
+{
+    "max_force_native": 4676.99941252777,
+    "max_abs_sensory_pA": 3.546668879700703,
+    "cross_condition_verification": "/work/a-uchida/research/NeuroModulation/fundamental/output/odor07/verification.json",
+    "csv_round_trip": true,
+    "max_abs_gamma": 1.097013289414929,
+    "initial_q": 0.5,
+    "max_abs_controller_pA": 10,
+    "remaining_validation": [
+        "biological validation and published-data fitting not performed",
+        "progress direction is not evaluable unless both displacement windows reach 0.02 body length"
+    ],
+    "continuous_states": 654,
+    "input_unchanged": true,
+    "q_range": [
+        0.010787017493258408,
+        0.9999995195404808
+    ],
+    "status": "success",
+    "event_count": 1,
+    "finite": true,
+    "rows": 501
+}

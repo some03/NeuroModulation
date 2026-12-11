@@ -1,0 +1,1252 @@
+{
+    "selected_condition": "wave_A0.20_f0.5_n1.0",
+    "task": "08-1B",
+    "wave_condition_count": 12,
+    "results": [
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 0.41771267756502295,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 0.9767822628504492
+                },
+                "mid_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 0.4182885351127084,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 0.9767822628504492
+                },
+                "tail_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 0.42317596513308625,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 0.9838192335849021
+                },
+                "head_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 0.3684701801254963,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 0.8568140490710201
+                },
+                "head_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 0.3679801739941083,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 0.8569691873981635
+                }
+            },
+            "condition": "wave_A0.05_f0.5_n1.0",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0.47528993654761215,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.48394623280723026,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0.09516771481794428
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0.5505280456948225,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.5580791607986235,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0.1102342167957486
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0.5650305747870468,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.5724095916098318,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0.1131383033848302
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 0.5,
+            "A": 0.05,
+            "force_max_native": 299.99794383711406,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 0.40736095232136327,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 0.9620197932002366
+                },
+                "mid_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 0.4086892613430711,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 0.9620197932002366
+                },
+                "tail_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 0.34976126689369014,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 0.8277852103784421
+                },
+                "head_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 0.36082415964525905,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 0.8569176988928332
+                },
+                "head_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 0.36082365810957934,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 0.856993431459169
+                }
+            },
+            "condition": "wave_A0.05_f0.5_n1.5",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0.15841400130119623,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.16451614318166166,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0.03164712460406257
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0.19626596210426664,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.20133014179554026,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0.03922124195294059
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0.2072615042071259,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.21206732946735846,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0.041421587424978985
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 0.5,
+            "A": 0.05,
+            "force_max_native": 299.99537364671846,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.1603446881726277,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.3145805120811971
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 0.16034952332584643,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.3145805120811971
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.5733135766061375,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 1.1785605065736628
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 0.46051097846715616,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.9160724757992336
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.4605096382489186,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.9160724757992336
+                }
+            },
+            "condition": "wave_A0.05_f1.0_n1.0",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0.3308487819643564,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.3397352580265974,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0.06649962351998029
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0.3508208125943297,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.3592092489360867,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0.07049767064803025
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0.35389853739025895,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.3622167733161192,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0.07111377764253118
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 1,
+            "A": 0.05,
+            "force_max_native": 299.99794383711406,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.3766109678586237,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.7070602852156416
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 0.37661067325477,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.7067901809569772
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.4495898045789067,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.8949392591229723
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 0.3908897468472284,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.7971445150171956
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 0.39088659068941917,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 0.7971445150171956
+                }
+            },
+            "condition": "wave_A0.05_f1.0_n1.5",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0.40133636138960055,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.40244741822180086,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0.08030650699921627
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0.4368347974544218,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.43786185326506416,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0.08741222139333102
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0.44340293156344074,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.44441627218650986,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0.08872695941289317
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 1,
+            "A": 0.05,
+            "force_max_native": 299.99537364671846,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 1.0949771161976452,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 2.5747650851366064
+                },
+                "mid_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 1.0962740568361065,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 2.5747650851366064
+                },
+                "tail_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 1.780088252437183,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 4.183017981998829
+                },
+                "head_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 1.5534452442880426,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 3.6427400904113756
+                },
+                "head_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 1.5517357828370284,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 3.643946061258911
+                }
+            },
+            "condition": "wave_A0.20_f0.5_n1.0",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 7.428410034588368,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 7.438001697916909,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 1.4867530272525642
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 7.7262358833165115,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 7.7364197092289455,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 1.546549965924308
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 7.748581538129845,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 7.75881009309844,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 1.5510365158614294
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 0.5,
+            "A": 0.2,
+            "force_max_native": 1199.9917753484563,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 1.4004731725955926,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 3.314659382206024
+                },
+                "mid_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 1.406149017679324,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 3.314659382206024
+                },
+                "tail_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 1.5219175133736136,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 3.6076114240599946
+                },
+                "head_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 1.490643551634427,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 3.504954934994756
+                },
+                "head_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 1.4905371509962948,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 3.504954934994756
+                }
+            },
+            "condition": "wave_A0.20_f0.5_n1.5",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 3.788960627118049,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 3.795316623143695,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0.7577497945831332
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 4.004075338219003,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 4.0103331386620304,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0.8008280157276143
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 4.02835085698414,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 4.034599167792674,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0.8056892217809375
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 0.5,
+            "A": 0.2,
+            "force_max_native": 1199.9814945868739,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.207958909121119,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 2.4920721570919415
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 1.2081254341987981,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 2.4920721570919415
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 2.411926499074307,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 4.790790224913495
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 1.6489976933707962,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.255846185588056
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.6489500287351093,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.255846185588056
+                }
+            },
+            "condition": "wave_A0.20_f1.0_n1.0",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 14.337801942222226,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.385448284104749,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 2.876785571250583
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 14.544280097743796,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.592234051170685,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 2.918285000357856
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 14.550342465491426,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.598305618734237,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 2.919503459262307
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 1,
+            "A": 0.2,
+            "force_max_native": 1199.9917753484563,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.8050642123922465,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.7275681799891824
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 1.805072882521422,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.726833421120358
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 2.1088974813911587,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 4.178515245645608
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 1.651078069550225,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.2884771547816536
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.6510707709148496,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.2884771547816536
+                }
+            },
+            "condition": "wave_A0.20_f1.0_n1.5",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 12.078101565410073,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 12.097635904171081,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 2.4186979833797233
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 12.248191679202288,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 12.26771561224019,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 2.452834487899412
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 12.253445988122264,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 12.272969674693877,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 2.45388899422893
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 1,
+            "A": 0.2,
+            "force_max_native": 1199.9814945868739,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 3.978773769695147,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 9.210742965847574
+                },
+                "mid_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 3.985820921127912,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 9.210740773288194
+                },
+                "tail_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 4.688553164989905,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 11.210497268428039
+                },
+                "head_15to20": {
+                    "complete_cycles": 3,
+                    "amplitude_peak": 4.212157873371203,
+                    "frequency_hz": 0.6,
+                    "peak_to_peak": 9.866531799125397
+                },
+                "head_5to20": {
+                    "complete_cycles": 8,
+                    "amplitude_peak": 4.207643742831799,
+                    "frequency_hz": 0.5333333333333333,
+                    "peak_to_peak": 9.866532669749322
+                }
+            },
+            "condition": "wave_A0.50_f0.5_n1.0",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 28.486942987532167,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 29.240000879675645,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 5.825280281281419
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 28.5009351144277,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 29.254704280156957,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 5.8282064102608
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 28.500955684619314,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 29.254725894365926,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 5.828210712006111
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 0.5,
+            "A": 0.5,
+            "force_max_native": 2999.9794383711405,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 4.058401916304934,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 9.446785852421332
+                },
+                "mid_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 4.074764754159936,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 9.446785852421332
+                },
+                "tail_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 4.139109528153665,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 9.795270943889888
+                },
+                "head_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 4.075074693183079,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 9.597361003146148
+                },
+                "head_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 4.074745044072422,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 9.597361003146148
+                }
+            },
+            "condition": "wave_A0.50_f0.5_n1.5",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 18.615220210323233,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 18.689970054270653,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 3.733651448671082
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 18.65613169035692,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 18.730836539536053,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 3.741846535970172
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 18.656535876775735,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 18.731240314351002,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 3.7419275074580636
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 0.5,
+            "A": 0.5,
+            "force_max_native": 2999.9537364671846,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 4.748431737158607,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.868713605151804
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 4.74843416505468,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.868711331468527
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 6.167967898730458,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 11.835368733770695
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 4.789956720891449,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.53214353761632
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 4.789956725951875,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.53254704507586
+                }
+            },
+            "condition": "wave_A0.50_f1.0_n1.0",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 51.27078434637094,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 52.46875142256935,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 10.453624580756829
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 51.27479545545399,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 52.47306935783497,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 10.454485023426795
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 51.274795969576466,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 52.473069911603396,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 10.454485133873892
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 1,
+            "A": 0.5,
+            "force_max_native": 2999.9794383711405,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 5.605595824595525,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 11.474153527950513
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 5.605596237489058,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 11.47415200806096
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 5.604553369021165,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 11.600373348851491
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 4.737380969132873,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.574883893236938
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 4.737381650823919,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 9.575124215247385
+                }
+            },
+            "condition": "wave_A0.50_f1.0_n1.5",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 46.336134887600764,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 46.827901856100596,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 9.337546993828354
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 46.34406130157698,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 46.835903900746004,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 9.33916372482302
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 46.34406515462654,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": true,
+                    "distance_criteria_pass": true,
+                    "path_native": 46.83590779027656,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 9.33916451075754
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": true,
+            "f_Hz": 1,
+            "A": 0.5,
+            "force_max_native": 2999.9537364671846,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "traveling_wave",
+            "waves_per_body_length": 1.5,
+            "forward_candidate": true
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                },
+                "mid_15to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.2,
+                    "peak_to_peak": 0
+                },
+                "tail_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                },
+                "head_15to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.2,
+                    "peak_to_peak": 0
+                },
+                "head_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                }
+            },
+            "condition": "control_zero",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 0,
+            "A": 0,
+            "force_max_native": 0,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "zero",
+            "waves_per_body_length": 0,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                },
+                "mid_15to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.2,
+                    "peak_to_peak": 0
+                },
+                "tail_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                },
+                "head_15to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.2,
+                    "peak_to_peak": 0
+                },
+                "head_5to20": {
+                    "complete_cycles": 1,
+                    "amplitude_peak": 0,
+                    "frequency_hz": 0.06666666666666667,
+                    "peak_to_peak": 0
+                }
+            },
+            "condition": "control_equal_dorsal_ventral",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": 0
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": 0
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": 0
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 0,
+            "A": 0,
+            "force_max_native": 600,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "equal",
+            "waves_per_body_length": 0,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 0.0210312512530341,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 0.12072193601065617
+                },
+                "mid_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 0.012704423202681225,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 0.033746342261673945
+                },
+                "tail_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 0.0019177416007131293,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 0.011210977069525896
+                },
+                "head_15to20": {
+                    "complete_cycles": 2,
+                    "amplitude_peak": 0.0011600486440604847,
+                    "frequency_hz": 0.4,
+                    "peak_to_peak": 0.0031038793147866173
+                },
+                "head_5to20": {
+                    "complete_cycles": 7,
+                    "amplitude_peak": 0.0019177416007130938,
+                    "frequency_hz": 0.4666666666666667,
+                    "peak_to_peak": 0.01121097706943619
+                }
+            },
+            "condition": "control_static_dorsal_bend",
+            "all_distance_criteria": false,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 0.054051375137603885,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.054051375137603885,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": -3.672513525279437e-15
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 0.020373715491416866,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.020373715491416866,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": -2.7211956357558393e-15
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 0.010426860773218527,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": false,
+                    "path_native": 0.010426860773218527,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": -2.3022789136813025e-15
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 0,
+            "A": 0,
+            "force_max_native": 1200,
+            "body_traveling_wave_mobility_observed": false,
+            "kind": "static_dorsal_difference",
+            "waves_per_body_length": 0,
+            "forward_candidate": false
+        },
+        {
+            "oscillation": {
+                "mid_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.2079589091213694,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 2.4920721570920015
+                },
+                "mid_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 1.2081254341988068,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 2.4920721570920015
+                },
+                "tail_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 1.6489500287351304,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 3.2558461855881093
+                },
+                "head_15to20": {
+                    "complete_cycles": 5,
+                    "amplitude_peak": 2.411948290398707,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 4.790790224913542
+                },
+                "head_5to20": {
+                    "complete_cycles": 15,
+                    "amplitude_peak": 2.411926499074382,
+                    "frequency_hz": 1,
+                    "peak_to_peak": 4.790790224913542
+                }
+            },
+            "condition": "control_reverse_wave",
+            "all_distance_criteria": true,
+            "windows": [
+                {
+                    "end_s": 10,
+                    "net_displacement_native": 14.337801942232195,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.38544828411471,
+                    "start_s": 5,
+                    "mean_v_ax_native_s": -2.8767855712525265
+                },
+                {
+                    "end_s": 15,
+                    "net_displacement_native": 14.544280097772447,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.592234051199489,
+                    "start_s": 10,
+                    "mean_v_ax_native_s": -2.9182850003635594
+                },
+                {
+                    "end_s": 20,
+                    "net_displacement_native": 14.550342465492136,
+                    "direction_valid": true,
+                    "forward_velocity_criteria_pass": false,
+                    "distance_criteria_pass": true,
+                    "path_native": 14.598305618734944,
+                    "start_s": 15,
+                    "mean_v_ax_native_s": -2.9195034592625495
+                }
+            ],
+            "finite": true,
+            "body_forward_velocity_only": false,
+            "f_Hz": 1,
+            "A": 0.2,
+            "force_max_native": 1199.9917753484563,
+            "body_traveling_wave_mobility_observed": true,
+            "kind": "reversed_spatial_phase",
+            "waves_per_body_length": 1,
+            "forward_candidate": false
+        }
+    ],
+    "selection_rule": "smallest A, then f, then n",
+    "criteria_frozen_before_run": true,
+    "force_physically_calibrated": false,
+    "conditions_complete": true,
+    "external_input_may_not_count_as_neural_baseline": true,
+    "functional_goal_achieved": false,
+    "body_traveling_wave_candidate_count": 8,
+    "body_traveling_wave_mobility_observed": true,
+    "control_condition_count": 4,
+    "fallback_dt_half_condition": "wave_A0.20_f0.5_n1.0",
+    "status": "success",
+    "baseline_locomotion_verified": false,
+    "reference_force_scale_verified_from_code": 6000
+}

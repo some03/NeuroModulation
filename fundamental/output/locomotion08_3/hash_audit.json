@@ -1,0 +1,50 @@
+{
+  "fundamental/data/41586_2019_1352_MOESM9_ESM.xlsx": "86d3f24c77752b1f7df4b26cdf9583461fe7e8fc76f86d2d81b3879cdaa0e389",
+  "fundamental/output/cook279/chemical_raw_279.csv": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+  "fundamental/output/cook279/gap_raw_279.csv": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+  "fundamental/output/cook279/provenance.json": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+  "fundamental/output/locomotion08_1/reference/tutorial_1_2/connectomes_and_muscle_map.npz": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+  "fundamental/output/locomotion08_2/persistence_and_numerics.json": "ea57f87c9f08ce5f23032760db6a6928cd9ac484f071ed49dc6e9059160757b3",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+  "fundamental/output/locomotion08_1/reference/modWorm/modWorm/neurons.json": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+  "fundamental/scripts/worm_coupling.jl": "116998fddbb703fafb8e168c0985f3a977e443cb6af535340ab6fabd551207bc",
+  "fundamental/scripts/worm_membrane_core.jl": "3a4b734544fa7fd381480834421d842aa1626161a13f738fb69c96f0e8990d40",
+  "fundamental/scripts/run_worm_closed_loop.jl": "6f72c0d99011c7eb72f5b54852de66812cb820f8f9009f1cef43b673bc407559",
+  "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "preservation_sentinels_sha256": {
+    "output/locomotion08_2/persistence_and_numerics.json": "ea57f87c9f08ce5f23032760db6a6928cd9ac484f071ed49dc6e9059160757b3",
+    "output/locomotion08_2/run_manifest.json": "38dc33b4eab0d3a08447582a130c95aeebb23e8f6007bf2b1f73ec9b69b0c770",
+    "output/locomotion08_2/neural_model_audit.md": "f9231ce78bc8b2f435f8c930c46b5368e242eec9e8c38ee095c040fe3439cb19",
+    "output/locomotion08_2/matched_stimulus/current/PLM_2000pA/voltage_mV.csv": "9b31bbbedbed356f00bb18ba9909cbdbb13970c7d694131d6139e4a677460651",
+    "output/locomotion08_2/matched_stimulus/current/PLM_2000pA/synaptic_activity.csv": "df6617078485034d5837a51285d31f3b49c3fc396a741064c95303c9d0349e24",
+    "output/locomotion08_1/reference/tutorial_1_2/manifest.json": "0ce789f1fd83a6d3d27b71631b32f04c129eaa1ebee07668e9081c7a8b69bd82",
+    "output/locomotion08_1/reference/tutorial_1_2/connectomes_and_muscle_map.npz": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+    "output/locomotion08_1/reference/modWorm/modWorm/neurons.json": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+    "output/worm_registry/worm_baseline279.json": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+    "output/cook279/provenance.json": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+    "Project.toml": "6832e18a90506f43562a1b042ca69f414ead5beccc7aa1af80de90d0234de21e",
+    "Manifest.toml": "fde4087154b6ecc4ea96231578ffa363ca77549760ee60b7706d4a8391a873eb"
+  },
+  "08_3_runner_sha256": {
+    "output/locomotion08_3/run_comparisons.py": "14be55367e1762a888fe2a3142c7830a3c0b36ff1b4146cac240dca1a55ad541",
+    "output/locomotion08_3/finalize_audit.py": "7ab1f94b7e15514bc0e10a5d150a09699a9f073b30e77d02dfe3d29184339483",
+    "output/locomotion08_3/complete_metrics.py": "6153f58663efcb27b286e2cb9c684231cc3f6a3bc9083eaa1d5f0ac874fc43ab",
+    "output/locomotion08_3/extend_summaries.py": "b4d84920ccb0f570cc30351b5ac8b760311293acff0ea6ee2157783c4b382b74",
+    "output/locomotion08_3/save_matrices.py": "cf57904de8890b56d6ae727089fd543a8ed2bac5ae862941c1c995d0049cb737",
+    "output/locomotion08_3/make_plots.py": "17a3a5391cbe24d4471595d2b1265bd083beb6fa33f57218594f6a5563c957e1",
+    "output/locomotion08_3/final_checks.py": "f73b674b167e14602501d31bfccf258d55a0b688f594d81e87a30cc48ed54cc8",
+    "scripts/run_current_bdf08_3.jl": "3fb34ad573dd794549a5f476fd179e15f43d1b41f34810152fe1ae975e86efd2"
+  },
+  "cell_order_sha256": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+  "cell_order_match_checks": {
+    "all_profiles_279_cells": true,
+    "all_15s_runs_15001_rows": true,
+    "R0_60s_run_60001_rows": true,
+    "npz_readback_and_shapes_checked": true
+  },
+  "scope_note": "The initial 08-3 input audit recorded pre-run hashes for source/data files and persistence_and_numerics.json. Selected old reports and RK4 arrays are hash-recorded in this final inventory. All 08-3 writers targeted the new output folder; the temporary bridge-smoke folder inside the reference checkout was removed. A complete pre-run hash of every legacy output file was not captured."
+}

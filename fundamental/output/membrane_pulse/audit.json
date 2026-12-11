@@ -1,0 +1,33 @@
+{
+  "stimulus_semantics": "half-open interval; fixed during RK4 stages",
+  "chemical_coupling_enabled": false,
+  "dimensions": [
+    301,
+    279
+  ],
+  "input_unchanged": true,
+  "finite": true,
+  "csv_column_order": true,
+  "parameters_round_trip": true,
+  "gap_coupling_enabled": false,
+  "warnings": [],
+  "input_sha256_after": {
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+    "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+    "/work/a-uchida/research/NeuroModulation/fundamental/configs/worm_membrane_pulse.json": "f8c8975f8859007e36d52d0d9d547c722a0476a026743db90b737e9f6f094eae"
+  },
+  "status": "success",
+  "times_and_values_round_trip": true,
+  "errors": [],
+  "independent_validation": {
+    "test_command": "julia --project=. test/membrane.jl",
+    "rest_max_abs_error_mV": 0.0,
+    "constant_current_analytic_max_error_mV": 6.090772330935579e-11,
+    "pulse_analytic_max_error_mV": 6.091127602303459e-11,
+    "all_cell_half_step_max_difference_mV": 5.709566153200285e-11,
+    "pulse_target_max_change_mV": 9.643260066507793,
+    "nontarget_max_change_mV": 0.0,
+    "tests_passed": 37
+  }
+}

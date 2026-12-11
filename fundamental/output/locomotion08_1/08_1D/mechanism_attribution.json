@@ -1,0 +1,61 @@
+{
+  "scope": "official modWorm tutorial 1.2 and current 08A descriptive comparison; stimuli and maps differ",
+  "reference_sequence": [
+    {
+      "stage": "external input",
+      "role": "constant 2000 pA to PLML/R. It initiates the response; input itself is not time-varying."
+    },
+    {
+      "stage": "neural network",
+      "role": "279-cell voltage and synaptic dynamics under supplied connectivity; V(t)-Vth(t) varies and distributes the touch response."
+    },
+    {
+      "stage": "muscle readout",
+      "role": "NeuronFixedPoints map V-Vth to 96 muscle inputs; calcium is rectified; activity is calculated with the tutorial muscle relation; force=6000×activity. Time-varying neural drive becomes time-varying muscle force here."
+    },
+    {
+      "stage": "body and feedback",
+      "role": "body integrates force with DP5. Tutorial 1.2 does not feed body state back into neural activity; it is an open-loop neural-to-body chain."
+    }
+  ],
+  "current_sequence": [
+    {
+      "stage": "external input",
+      "role": "constant AVBL/R and PVCL/R at 5 pA each; different intervention from PLM 2000 pA."
+    },
+    {
+      "stage": "neural network",
+      "role": "terminal voltage becomes constant in feedback-off (max channel p2p=0 over 15–20s); restricted feedback-on recovers only 0.00302mV maximum channel p2p."
+    },
+    {
+      "stage": "muscle readout",
+      "role": "instantaneous Cook SI5 assumed NMJ signed-Vstar readout with rectification/saturation; no calcium or muscle membrane state."
+    },
+    {
+      "stage": "body and feedback",
+      "role": "force-to-body chain moves only ~0.00034 native COM path over terminal 5s; restricted body return changes activity minimally."
+    }
+  ],
+  "localization": "Under current AVB/PVC stimulus, the first observed loss of sustained variation is at the neural state (constant input, settled network); no evidence here that body feedback is the original cause. Readout replay shows a second structural divergence (28.46% saturation under reference voltage), so it is a plausible additional contributor, not the first disappearance in current trajectory.",
+  "single_mechanism_comparison": {
+    "group": "muscle readout only",
+    "method": "replay identical official reference voltage rows into current Cook/SI5 NMJ readout; no neural or body state changed",
+    "finding": {
+      "time_window_s": [
+        9.99,
+        14.99
+      ],
+      "input_voltage_source": "official reference 279-neuron voltage history, reordered by neuron name",
+      "current_readout": "Cook SI5 selected-279 NMJ, Vstar baseline, rectified channel sum, instantaneous saturation",
+      "saturation_fraction": 0.2845972222222222,
+      "max_activity": 0.9985149026598384,
+      "mean_channel_p2p": 0.00157864750844693,
+      "max_channel_p2p": 0.012005388333861444,
+      "interpretation": "This isolates the current readout mapping under a common voltage history. It is a diagnostic replay, not a matched biological replication: the reference V includes PLM 2000pA drive, while current Vstar normalization and assumed Cook NMJ masks remain current-specific."
+    },
+    "decision": "No biological mechanism repair applied. The diagnostic exposes a readout divergence but does not establish which readout is correct under matched calibration."
+  },
+  "dependency_compatibility_separate": {
+    "DP5": "OrdinaryDiffEqLowOrderRK 2.2.6; qualified call sites use OrdinaryDiffEqLowOrderRK.DP5(); solver, equations, input, tolerance and saving unchanged. See reference/dp5_compatibility.md and patch."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "alm_avm_6_8_assumed",
+  "id": "alm_avm_6_8_assumed",
+  "name": "ALM・AVM追加刺激（仮定）",
+  "kind": "direct",
+  "origin": "user_assumed_derived",
+  "targets": [
+    {
+      "cell": "ALML",
+      "current_pA": 6800
+    },
+    {
+      "cell": "ALMR",
+      "current_pA": 6800
+    },
+    {
+      "cell": "AVM",
+      "current_pA": 3000
+    }
+  ],
+  "waveform": "rectangular_step",
+  "intervals_s": [
+    [
+      6,
+      8
+    ]
+  ],
+  "interval_convention": "start inclusive, stop exclusive",
+  "combine_with": [
+    "gentle_posterior_touch"
+  ],
+  "composition": "対象別に加算。PLM presetは6.75秒まで非ゼロで0.75秒重なる。",
+  "source": "results/仮定刺激の運動確認/condition_modules.json",
+  "note": "公式Fig.6Aの完全再現ではなく振幅・波形等を仮定。"
+}

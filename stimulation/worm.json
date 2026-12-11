@@ -1,0 +1,383 @@
+{
+  "schema_version": "2.0",
+  "description": "刺激条件ごとのディレクトリindex。刺激ごとの強度・倍率・波形・対象・根拠は各directory/condition.jsonを参照。",
+  "current_unit": "pA per target cell unless condition declares another unit",
+  "time_unit": "s",
+  "neuron_ledger": "fundamental/worm/vendor/modWorm/neurons.json",
+  "stimulations": [
+    {
+      "id": "no_input",
+      "directory": "stimulation/worm/no_input",
+      "kind": "direct",
+      "origin": "control",
+      "targets": [],
+      "scale": null,
+      "condition_file": "stimulation/worm/no_input/condition.json"
+    },
+    {
+      "id": "gentle_posterior_touch",
+      "directory": "stimulation/worm/gentle_posterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "PLMR",
+          "peak_pA": 2999.3791079461444
+        },
+        {
+          "cell": "PLML",
+          "peak_pA": 2999.3791079461444
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/gentle_posterior_touch/condition.json"
+    },
+    {
+      "id": "gentle_anterior_touch",
+      "directory": "stimulation/worm/gentle_anterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "AVM",
+          "peak_pA": 2998.9939496086004
+        },
+        {
+          "cell": "ALML",
+          "peak_pA": 6797.719619112828
+        },
+        {
+          "cell": "ALMR",
+          "peak_pA": 6797.719619112828
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/gentle_anterior_touch/condition.json"
+    },
+    {
+      "id": "harsh_posterior_touch",
+      "directory": "stimulation/worm/harsh_posterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "PDEL",
+          "peak_pA": 3999.9995498593516
+        },
+        {
+          "cell": "PDER",
+          "peak_pA": 3999.9995498593516
+        },
+        {
+          "cell": "PVDL",
+          "peak_pA": 3999.9995498593516
+        },
+        {
+          "cell": "PVDR",
+          "peak_pA": 3999.9995498593516
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/harsh_posterior_touch/condition.json"
+    },
+    {
+      "id": "harsh_anterior_touch",
+      "directory": "stimulation/worm/harsh_anterior_touch",
+      "kind": "direct",
+      "origin": "official_preset",
+      "targets": [
+        {
+          "cell": "FLPL",
+          "peak_pA": 1699.9993648293428
+        },
+        {
+          "cell": "FLPR",
+          "peak_pA": 1699.9993648293428
+        },
+        {
+          "cell": "ADEL",
+          "peak_pA": 1699.9993648293428
+        },
+        {
+          "cell": "ADER",
+          "peak_pA": 1699.9993648293428
+        },
+        {
+          "cell": "BDUR",
+          "peak_pA": 3999.998505480806
+        },
+        {
+          "cell": "BDUL",
+          "peak_pA": 3999.998505480806
+        },
+        {
+          "cell": "SDQR",
+          "peak_pA": 3999.998505480806
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/harsh_anterior_touch/condition.json"
+    },
+    {
+      "id": "figure3_forward_step",
+      "directory": "stimulation/worm/figure3_forward_step",
+      "kind": "direct",
+      "origin": "reported_amplitude_and_window_derived_waveform",
+      "targets": [
+        {
+          "cell": "PLML",
+          "peak_pA": null
+        },
+        {
+          "cell": "PLMR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVBL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVBR",
+          "peak_pA": null
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/figure3_forward_step/condition.json"
+    },
+    {
+      "id": "figure3_backward_step",
+      "directory": "stimulation/worm/figure3_backward_step",
+      "kind": "direct",
+      "origin": "reported_amplitude_and_window_derived_waveform",
+      "targets": [
+        {
+          "cell": "ALML",
+          "peak_pA": null
+        },
+        {
+          "cell": "ALMR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVAL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVAR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVDL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVDR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVEL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVER",
+          "peak_pA": null
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/figure3_backward_step/condition.json"
+    },
+    {
+      "id": "alm_avm_6_8_assumed",
+      "directory": "stimulation/worm/alm_avm_6_8_assumed",
+      "kind": "direct",
+      "origin": "user_assumed_derived",
+      "targets": [
+        {
+          "cell": "ALML",
+          "peak_pA": null
+        },
+        {
+          "cell": "ALMR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AVM",
+          "peak_pA": null
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/alm_avm_6_8_assumed/condition.json"
+    },
+    {
+      "id": "riv_pulse_train_assumed",
+      "directory": "stimulation/worm/riv_pulse_train_assumed",
+      "kind": "direct",
+      "origin": "user_assumed_derived",
+      "targets": [
+        {
+          "cell": "RIVL",
+          "peak_pA": null
+        },
+        {
+          "cell": "RIVR",
+          "peak_pA": null
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/riv_pulse_train_assumed/condition.json"
+    },
+    {
+      "id": "ask_awc_aib_added_0_10",
+      "directory": "stimulation/worm/ask_awc_aib_added_0_10",
+      "kind": "direct",
+      "origin": "reported_amplitudes_derived_window",
+      "targets": [
+        {
+          "cell": "ASKL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASKR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AWCL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AWCR",
+          "peak_pA": null
+        },
+        {
+          "cell": "AIBL",
+          "peak_pA": null
+        },
+        {
+          "cell": "AIBR",
+          "peak_pA": null
+        }
+      ],
+      "scale": null,
+      "condition_file": "stimulation/worm/ask_awc_aib_added_0_10/condition.json"
+    },
+    {
+      "id": "ash_environment_gain5_scale1",
+      "directory": "stimulation/worm/ash_environment_gain5_scale1",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASHR",
+          "peak_pA": null
+        }
+      ],
+      "scale": 1,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale1/condition.json"
+    },
+    {
+      "id": "ash_environment_gain5_scale3",
+      "directory": "stimulation/worm/ash_environment_gain5_scale3",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASHR",
+          "peak_pA": null
+        }
+      ],
+      "scale": 3,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale3/condition.json"
+    },
+    {
+      "id": "ash_environment_gain5_scale100",
+      "directory": "stimulation/worm/ash_environment_gain5_scale100",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASHR",
+          "peak_pA": null
+        }
+      ],
+      "scale": 100,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale100/condition.json"
+    },
+    {
+      "id": "ash_environment_gain5_scale200",
+      "directory": "stimulation/worm/ash_environment_gain5_scale200",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASHR",
+          "peak_pA": null
+        }
+      ],
+      "scale": 200,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale200/condition.json"
+    },
+    {
+      "id": "ash_environment_gain5_scale500",
+      "directory": "stimulation/worm/ash_environment_gain5_scale500",
+      "kind": "environment_to_sensory_current",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        {
+          "cell": "ASHL",
+          "peak_pA": null
+        },
+        {
+          "cell": "ASHR",
+          "peak_pA": null
+        }
+      ],
+      "scale": 500,
+      "condition_file": "stimulation/worm/ash_environment_gain5_scale500/condition.json"
+    },
+    {
+      "id": "nacl_context_experience_1x",
+      "directory": "stimulation/worm/nacl_context_experience_1x",
+      "kind": "environmental_NaCl_experience_and_test",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        "ASER",
+        "AIB",
+        "AIYR",
+        "SMBD"
+      ],
+      "scale": 1,
+      "condition_file": "stimulation/worm/nacl_context_experience_1x/condition.json"
+    },
+    {
+      "id": "nacl_context_experience_500x",
+      "directory": "stimulation/worm/nacl_context_experience_500x",
+      "kind": "environmental_NaCl_experience_and_test",
+      "origin": "derived_uncalibrated",
+      "targets": [
+        "ASER",
+        "AIB",
+        "AIYR",
+        "SMBD"
+      ],
+      "scale": 500,
+      "condition_file": "stimulation/worm/nacl_context_experience_500x/condition.json"
+    }
+  ],
+  "organization_rule": "各刺激種・倍率・強度条件を独立ディレクトリへ分離。接触・直接電流、環境感覚入力、NaCl経験条件を混在させない。"
+}

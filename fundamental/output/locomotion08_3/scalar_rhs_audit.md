@@ -1,0 +1,9 @@
+# Scalar RHS and broadcast audit (08-3)
+
+Source files and hashes are in `hash_audit.json`. The pinned modWorm checkout is `10912b4e09c72ba3430573f0b93a48c6e86b5614`. Relevant source: `modWorm/network_interactions.py` (`fwd_i_Chemical`, `fwd_i_Electrical` and Julia `Main.eval` formulas), `modWorm/predefined_classes_nv.py` (membrane derivative), and current `scripts/worm_coupling.jl` (`convert_coupling`, `currents!`, `rhs_coupled!`).
+
+Use `i` for receiver/post and `j` for sender/pre. Matrices in the RHS are post-row/pre-column. Official Julia chemical current is `sum_j G[i,j] s[j] (V[i]-E[i,j])`; `hcat(v)` is n×1, and broadcasting across the matrix uses the row's receiver voltage. Official Python constructs `Vrep=tile(v,(n,1))`; `Vrep.T[i,j]=v[i]`, also receiver/post voltage. Current 08A uses `W[j,i] s[j] (V[i]-E[j,i])`. All subtract that outward-positive current in `dV/dt`. Therefore the 08-2 audit's claim that official code uses presynaptic voltage is incorrect and must be amended in this new record; the 08-2 output remains immutable.
+
+For the required directed-edge example, 3 cells with only 1→0, g=0.1 nS, s1=0.2, V0=−30 mV, V1=−10 mV, E=0: post-voltage current is −0.6 pA and its outward-positive current contributes +0.6 pA to the membrane numerator; the pre-voltage counterfactual is −0.2 pA. Swapping V0/V1 yields −0.2 pA. The exact single-edge results and outstanding runtime limitation are in `rhs_microcircuit_results.json`.
+
+**Runtime result:** official Python and Julia RHS functions were called with the asymmetric single edge. Both return −0.6pA for the post operand and −0.2pA after exchanging receiver/sender voltages. The membrane RHS subtracts the outward-positive current. Per-profile Vth/right-side residual and same-state current balance are saved. The fixed reference uses CVODE_BDF without an analytic Jacobian; its numerical Jacobian path was retained rather than replaced.

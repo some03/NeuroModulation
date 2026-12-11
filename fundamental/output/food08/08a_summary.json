@@ -1,0 +1,1024 @@
+{
+    "selected_condition": null,
+    "note": "All straight and initial-perturbation conditions failed; do not run 08C or infer biological inability. Diagnose the movement foundation.",
+    "task": "08A",
+    "initial_perturbation_conditions_complete": true,
+    "results": [
+        {
+            "condition": "baseline_drive_0_feedback_0",
+            "drive": 0,
+            "feedback": 0,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "head_5to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "head_15to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0,
+                "max_voltage_span_mV": 0,
+                "native_energy_final": 0,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0,
+                "native_energy_peak": 0,
+                "muscle_force_max_native": 0
+            }
+        },
+        {
+            "condition": "baseline_drive_0_feedback_0.1",
+            "drive": 0,
+            "feedback": 0.1,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "head_5to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                },
+                "head_15to20s": {
+                    "complete_cycles": 0,
+                    "frequency_hz": null,
+                    "peak_to_peak": 0
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0,
+                    "path_native": 0,
+                    "mean_v_ax_native_s": 0,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0,
+                "max_voltage_span_mV": 0,
+                "native_energy_final": 0,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0,
+                "native_energy_peak": 0,
+                "muscle_force_max_native": 0
+            }
+        },
+        {
+            "condition": "baseline_drive_0.2_feedback_0",
+            "drive": 0.2,
+            "feedback": 0,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 148,
+                    "frequency_hz": 9.900186475653047,
+                    "peak_to_peak": 2.985091343571395e-5
+                },
+                "head_5to20s": {
+                    "complete_cycles": 188,
+                    "frequency_hz": 12.619146561380836,
+                    "peak_to_peak": 3.922321947162665e-5
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 49,
+                    "frequency_hz": 9.922299602302058,
+                    "peak_to_peak": 2.9281533774938373e-5
+                },
+                "head_15to20s": {
+                    "complete_cycles": 64,
+                    "frequency_hz": 12.958050198902109,
+                    "peak_to_peak": 3.643115666811753e-5
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 3.2984217903012897e-7,
+                    "path_native": 3.298421848581441e-7,
+                    "mean_v_ax_native_s": -1.5375465279755552e-11,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 4.391505843629356e-7,
+                    "path_native": 4.3915058458467213e-7,
+                    "mean_v_ax_native_s": -9.509989718263318e-12,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 4.872735553367602e-7,
+                    "path_native": 4.872735555526263e-7,
+                    "mean_v_ax_native_s": -1.487363008699629e-11,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.003094114381229085,
+                "max_voltage_span_mV": 0.6013492806439897,
+                "native_energy_final": 2.1280421566419115e-5,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.00017883320146757004,
+                "native_energy_peak": 3.906040318819546e-5,
+                "muscle_force_max_native": 1.6298702442665236
+            }
+        },
+        {
+            "condition": "baseline_drive_0.2_feedback_0.1",
+            "drive": 0.2,
+            "feedback": 0.1,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 166,
+                    "frequency_hz": 11.102979317239733,
+                    "peak_to_peak": 2.7138797681692614e-5
+                },
+                "head_5to20s": {
+                    "complete_cycles": 201,
+                    "frequency_hz": 13.492928938198459,
+                    "peak_to_peak": 3.6512482526426224e-5
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 60,
+                    "frequency_hz": 12.143042392320437,
+                    "peak_to_peak": 2.460670782766388e-5
+                },
+                "head_15to20s": {
+                    "complete_cycles": 69,
+                    "frequency_hz": 13.969958876786,
+                    "peak_to_peak": 2.9956797956123045e-5
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.896609041817679e-7,
+                    "path_native": 2.896609071649878e-7,
+                    "mean_v_ax_native_s": -1.7280646274611613e-11,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 3.8651858016786333e-7,
+                    "path_native": 3.8651858051084544e-7,
+                    "mean_v_ax_native_s": -2.2969965708686588e-11,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 3.7326830821613487e-7,
+                    "path_native": 3.7326830844633703e-7,
+                    "mean_v_ax_native_s": -2.1765039261288188e-11,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.003094131836206687,
+                "max_voltage_span_mV": 0.6013543947286593,
+                "native_energy_final": 2.0023683075424502e-5,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.00017687148367498905,
+                "native_energy_peak": 3.7641846997621495e-5,
+                "muscle_force_max_native": 1.6305957966301412
+            }
+        },
+        {
+            "condition": "baseline_drive_2_feedback_0",
+            "drive": 2,
+            "feedback": 0,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 156,
+                    "frequency_hz": 10.434625190443372,
+                    "peak_to_peak": 0.0015602461559820026
+                },
+                "head_5to20s": {
+                    "complete_cycles": 192,
+                    "frequency_hz": 12.887664231642313,
+                    "peak_to_peak": 0.002042673762162419
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 55,
+                    "frequency_hz": 11.135577875278019,
+                    "peak_to_peak": 0.0008040063032182395
+                },
+                "head_15to20s": {
+                    "complete_cycles": 66,
+                    "frequency_hz": 13.363033820563555,
+                    "peak_to_peak": 0.0010315129385220457
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0001808464495690495,
+                    "path_native": 0.00018125260546852058,
+                    "mean_v_ax_native_s": -1.7238147880605614e-6,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 8.458703392188563e-5,
+                    "path_native": 8.459280909936444e-5,
+                    "mean_v_ax_native_s": -9.781001256459293e-7,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.00014519311607502262,
+                    "path_native": 0.00014519595546153209,
+                    "mean_v_ax_native_s": -1.356717376115741e-6,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.028378729859597024,
+                "max_voltage_span_mV": 5.92833470378564,
+                "native_energy_final": 0.1314985910265115,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.014775011840781194,
+                "native_energy_peak": 0.28992352807954547,
+                "muscle_force_max_native": 137.71789681781684
+            }
+        },
+        {
+            "condition": "baseline_drive_2_feedback_0.1",
+            "drive": 2,
+            "feedback": 0.1,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 205,
+                    "frequency_hz": 13.70712875588204,
+                    "peak_to_peak": 0.0010533419098598428
+                },
+                "head_5to20s": {
+                    "complete_cycles": 256,
+                    "frequency_hz": 17.18632386541281,
+                    "peak_to_peak": 0.0012562799966634919
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 71,
+                    "frequency_hz": 14.342058792608661,
+                    "peak_to_peak": 0.00037685317423188995
+                },
+                "head_15to20s": {
+                    "complete_cycles": 90,
+                    "frequency_hz": 18.198431152611338,
+                    "peak_to_peak": 0.00047401490921171235
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0001247692714919216,
+                    "path_native": 0.0001247804081891158,
+                    "mean_v_ax_native_s": -1.6486378236279272e-6,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.9074218600260523e-5,
+                    "path_native": 2.9098567477878776e-5,
+                    "mean_v_ax_native_s": -1.059429449786664e-6,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 5.860577642503675e-5,
+                    "path_native": 5.861093383792897e-5,
+                    "mean_v_ax_native_s": -1.3027274529178636e-6,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.028379404921413554,
+                "max_voltage_span_mV": 5.928607247035178,
+                "native_energy_final": 0.13832329532037718,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.014245132514149224,
+                "native_energy_peak": 0.2813339740145108,
+                "muscle_force_max_native": 138.06466316656554
+            }
+        },
+        {
+            "condition": "baseline_drive_5_feedback_0",
+            "drive": 5,
+            "feedback": 0,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 165,
+                    "frequency_hz": 11.034205171850676,
+                    "peak_to_peak": 0.0032267495390153403
+                },
+                "head_5to20s": {
+                    "complete_cycles": 196,
+                    "frequency_hz": 13.151897147812944,
+                    "peak_to_peak": 0.004138328373218779
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 55,
+                    "frequency_hz": 11.13155643935411,
+                    "peak_to_peak": 0.0011016939999305372
+                },
+                "head_15to20s": {
+                    "complete_cycles": 67,
+                    "frequency_hz": 13.560014035462414,
+                    "peak_to_peak": 0.0014904787653107951
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0007682980092016459,
+                    "path_native": 0.000781369138725301,
+                    "mean_v_ax_native_s": -0.00012510988086373022,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0003350141748885896,
+                    "path_native": 0.000335677266361799,
+                    "mean_v_ax_native_s": -6.13124673353771e-5,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0004866479555893277,
+                    "path_native": 0.00048800135819155644,
+                    "mean_v_ax_native_s": -8.48752223630921e-5,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.05587841839598047,
+                "max_voltage_span_mV": 14.544824748414047,
+                "native_energy_final": 3.213158220324399,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.06076631912398463,
+                "native_energy_peak": 7.247593041806832,
+                "muscle_force_max_native": 645.5764304320162
+            }
+        },
+        {
+            "condition": "baseline_drive_5_feedback_0.1",
+            "drive": 5,
+            "feedback": 0.1,
+            "initial_bend": false,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 240,
+                    "frequency_hz": 16.05078671023154,
+                    "peak_to_peak": 0.001994218577403364
+                },
+                "head_5to20s": {
+                    "complete_cycles": 305,
+                    "frequency_hz": 20.399417530516743,
+                    "peak_to_peak": 0.002273043967749047
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 92,
+                    "frequency_hz": 18.420632469543797,
+                    "peak_to_peak": 0.000485857877211495
+                },
+                "head_15to20s": {
+                    "complete_cycles": 115,
+                    "frequency_hz": 23.166091688714296,
+                    "peak_to_peak": 0.0006645135744935039
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0006252585646085246,
+                    "path_native": 0.0006288032655455509,
+                    "mean_v_ax_native_s": -0.00011278838163257137,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.000343149423751692,
+                    "path_native": 0.0003433075581473785,
+                    "mean_v_ax_native_s": -6.708177777089924e-5,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.000447810164027836,
+                    "path_native": 0.0004482790721934716,
+                    "mean_v_ax_native_s": -8.402878115301646e-5,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.05587861395863812,
+                "max_voltage_span_mV": 14.544502517647533,
+                "native_energy_final": 3.484804803049599,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.059228332976734736,
+                "native_energy_peak": 7.532693958038241,
+                "muscle_force_max_native": 662.3095464740052
+            }
+        },
+        {
+            "condition": "perturbed_drive_0_feedback_0",
+            "drive": 0,
+            "feedback": 0,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 1592,
+                    "frequency_hz": 106.27986228182762,
+                    "peak_to_peak": 4.464021744846983e-16
+                },
+                "head_5to20s": {
+                    "complete_cycles": 564,
+                    "frequency_hz": 37.73985220959275,
+                    "peak_to_peak": 0.001632486822169024
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 562,
+                    "frequency_hz": 112.63534682471143,
+                    "peak_to_peak": 4.464021744846983e-16
+                },
+                "head_15to20s": {
+                    "complete_cycles": 232,
+                    "frequency_hz": 46.75514839608097,
+                    "peak_to_peak": 0.0007954951933624502
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 8.121210968731059e-13,
+                    "path_native": 1.0246958847932355e-12,
+                    "mean_v_ax_native_s": -9.06497593153892e-14,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 1.2902637497246124e-12,
+                    "path_native": 1.3409797836428088e-12,
+                    "mean_v_ax_native_s": -2.032480149803579e-13,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 1.1036665509393297e-12,
+                    "path_native": 1.1859633438589453e-12,
+                    "mean_v_ax_native_s": -1.442367158950653e-13,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0,
+                "max_voltage_span_mV": 0,
+                "native_energy_final": 0.0057721768200846915,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.026110948859384905,
+                "native_energy_peak": 0.2252532973933949,
+                "muscle_force_max_native": 0
+            }
+        },
+        {
+            "condition": "perturbed_drive_0_feedback_0.1",
+            "drive": 0,
+            "feedback": 0.1,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 45,
+                    "frequency_hz": 3.0064105424478593,
+                    "peak_to_peak": 1.1189940359631009e-6
+                },
+                "head_5to20s": {
+                    "complete_cycles": 564,
+                    "frequency_hz": 37.73987132021217,
+                    "peak_to_peak": 0.0016310880916410395
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 14,
+                    "frequency_hz": 2.9870423258735914,
+                    "peak_to_peak": 3.698689679688255e-7
+                },
+                "head_15to20s": {
+                    "complete_cycles": 231,
+                    "frequency_hz": 46.553663708409715,
+                    "peak_to_peak": 0.0007950575346383066
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 4.061085901674412e-7,
+                    "path_native": 4.0627081154659097e-7,
+                    "mean_v_ax_native_s": 4.874883660807461e-9,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.7716893144204413e-7,
+                    "path_native": 2.771819166290713e-7,
+                    "mean_v_ax_native_s": 2.7226354077673548e-9,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 4.147097784688835e-7,
+                    "path_native": 4.147221023751806e-7,
+                    "mean_v_ax_native_s": 3.5983757173680115e-9,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 7.764962186899982e-5,
+                "max_voltage_span_mV": 0.04295874882781092,
+                "native_energy_final": 0.005765504257329259,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.026110536048186035,
+                "native_energy_peak": 0.2252532973933949,
+                "muscle_force_max_native": 0.015350909062120744
+            }
+        },
+        {
+            "condition": "perturbed_drive_0.2_feedback_0",
+            "drive": 0.2,
+            "feedback": 0,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 157,
+                    "frequency_hz": 10.501638055902088,
+                    "peak_to_peak": 1.1918383509737507e-5
+                },
+                "head_5to20s": {
+                    "complete_cycles": 564,
+                    "frequency_hz": 37.740061239526675,
+                    "peak_to_peak": 0.0016321267852591863
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 58,
+                    "frequency_hz": 11.742882227934405,
+                    "peak_to_peak": 5.1608155580048125e-6
+                },
+                "head_15to20s": {
+                    "complete_cycles": 233,
+                    "frequency_hz": 46.9566773442379,
+                    "peak_to_peak": 0.0007951097199306468
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.582876465566364e-7,
+                    "path_native": 1.1376187171302683e-6,
+                    "mean_v_ax_native_s": 1.6078830258417976e-8,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.0409964647920896e-7,
+                    "path_native": 2.9483598226453627e-7,
+                    "mean_v_ax_native_s": 1.1415534738702608e-8,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 2.358778864055459e-7,
+                    "path_native": 4.056182421386212e-7,
+                    "mean_v_ax_native_s": 1.4083676819969027e-8,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.003094114381229085,
+                "max_voltage_span_mV": 0.6013492806439897,
+                "native_energy_final": 0.005910381984495169,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.026127571470475446,
+                "native_energy_peak": 0.2252532973933949,
+                "muscle_force_max_native": 1.6298702442665236
+            }
+        },
+        {
+            "condition": "perturbed_drive_0.2_feedback_0.1",
+            "drive": 0.2,
+            "feedback": 0.1,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 103,
+                    "frequency_hz": 6.99024576329778,
+                    "peak_to_peak": 2.140042108331533e-5
+                },
+                "head_5to20s": {
+                    "complete_cycles": 621,
+                    "frequency_hz": 41.53315413594993,
+                    "peak_to_peak": 0.0015537342214786182
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 28,
+                    "frequency_hz": 5.832404802525108,
+                    "peak_to_peak": 7.579474303309625e-6
+                },
+                "head_15to20s": {
+                    "complete_cycles": 269,
+                    "frequency_hz": 53.8857315558212,
+                    "peak_to_peak": 0.0007323747583032972
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 3.774982287885373e-6,
+                    "path_native": 3.944655379812649e-6,
+                    "mean_v_ax_native_s": 3.619963902791936e-7,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 1.278086570856136e-6,
+                    "path_native": 1.302478028070811e-6,
+                    "mean_v_ax_native_s": 2.2625978324924704e-7,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 1.9139400747248267e-6,
+                    "path_native": 1.946238845040501e-6,
+                    "mean_v_ax_native_s": 2.870752397429094e-7,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.0030945875977353293,
+                "max_voltage_span_mV": 0.6017391022078291,
+                "native_energy_final": 0.004914532842259602,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.026077197136301827,
+                "native_energy_peak": 0.2252532973933949,
+                "muscle_force_max_native": 1.765966059225302
+            }
+        },
+        {
+            "condition": "perturbed_drive_2_feedback_0",
+            "drive": 2,
+            "feedback": 0,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 156,
+                    "frequency_hz": 10.434312188682577,
+                    "peak_to_peak": 0.0010539829082830976
+                },
+                "head_5to20s": {
+                    "complete_cycles": 515,
+                    "frequency_hz": 34.34812360043897,
+                    "peak_to_peak": 0.0018085425325268423
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 57,
+                    "frequency_hz": 11.539490951482533,
+                    "peak_to_peak": 0.0004319839698189506
+                },
+                "head_15to20s": {
+                    "complete_cycles": 216,
+                    "frequency_hz": 43.478416186722114,
+                    "peak_to_peak": 0.0008167400082240313
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.00018773108568807424,
+                    "path_native": 0.00019094481127317689,
+                    "mean_v_ax_native_s": 2.657889023874524e-6,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 1.017455950026657e-5,
+                    "path_native": 2.156660343362055e-5,
+                    "mean_v_ax_native_s": 1.504235373885415e-6,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 5.9352195498411795e-5,
+                    "path_native": 6.191622564912758e-5,
+                    "mean_v_ax_native_s": 2.0920473225511245e-6,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.028378729859597024,
+                "max_voltage_span_mV": 5.92833470378564,
+                "native_energy_final": 0.14583121917110714,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.029408760382787055,
+                "native_energy_peak": 0.4950471300939988,
+                "muscle_force_max_native": 137.71789681781684
+            }
+        },
+        {
+            "condition": "perturbed_drive_2_feedback_0.1",
+            "drive": 2,
+            "feedback": 0.1,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 212,
+                    "frequency_hz": 14.177953183956708,
+                    "peak_to_peak": 0.0007590943830531252
+                },
+                "head_5to20s": {
+                    "complete_cycles": 824,
+                    "frequency_hz": 54.960021770075045,
+                    "peak_to_peak": 0.001325256129472646
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 73,
+                    "frequency_hz": 14.748551007317289,
+                    "peak_to_peak": 0.00023467670722865554
+                },
+                "head_15to20s": {
+                    "complete_cycles": 354,
+                    "frequency_hz": 71.28019042636039,
+                    "peak_to_peak": 0.0005756531117003168
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 8.787662194502437e-5,
+                    "path_native": 8.818478929617574e-5,
+                    "mean_v_ax_native_s": 3.4132818144385927e-6,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 3.8366884934570905e-5,
+                    "path_native": 3.8396776971779e-5,
+                    "mean_v_ax_native_s": 2.126026176920533e-6,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 4.8040313197182125e-5,
+                    "path_native": 4.806813569980782e-5,
+                    "mean_v_ax_native_s": 2.637899186080824e-6,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.028379611520805217,
+                "max_voltage_span_mV": 5.9287499193810325,
+                "native_energy_final": 0.14505586767063103,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.028925792730404066,
+                "native_energy_peak": 0.4909173371113671,
+                "muscle_force_max_native": 138.78988861400478
+            }
+        },
+        {
+            "condition": "perturbed_drive_5_feedback_0",
+            "drive": 5,
+            "feedback": 0,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 166,
+                    "frequency_hz": 11.100916230022023,
+                    "peak_to_peak": 0.003027446860566457
+                },
+                "head_5to20s": {
+                    "complete_cycles": 285,
+                    "frequency_hz": 19.121609417674424,
+                    "peak_to_peak": 0.003586587317663808
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 57,
+                    "frequency_hz": 11.535809002724557,
+                    "peak_to_peak": 0.0010215993526824108
+                },
+                "head_15to20s": {
+                    "complete_cycles": 120,
+                    "frequency_hz": 24.274327412946562,
+                    "peak_to_peak": 0.00140073185420841
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0005890172578365068,
+                    "path_native": 0.0006054115493771081,
+                    "mean_v_ax_native_s": -9.289558950295346e-5,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0002290678362885214,
+                    "path_native": 0.00023028701752351034,
+                    "mean_v_ax_native_s": -4.5812560800279256e-5,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.00031701541105446805,
+                    "path_native": 0.0003216759470756675,
+                    "mean_v_ax_native_s": -6.340351961537888e-5,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.05587841839598047,
+                "max_voltage_span_mV": 14.544824748414047,
+                "native_energy_final": 3.2246151282368514,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.053111498243229485,
+                "native_energy_peak": 7.500315796452845,
+                "muscle_force_max_native": 645.5764304320162
+            }
+        },
+        {
+            "condition": "perturbed_drive_5_feedback_0.1",
+            "drive": 5,
+            "feedback": 0.1,
+            "initial_bend": true,
+            "windows": false,
+            "oscillation": {
+                "mid_5to20s": {
+                    "complete_cycles": 240,
+                    "frequency_hz": 16.050985146984928,
+                    "peak_to_peak": 0.0018895915406731026
+                },
+                "head_5to20s": {
+                    "complete_cycles": 555,
+                    "frequency_hz": 37.07190714240262,
+                    "peak_to_peak": 0.002148183423412212
+                },
+                "mid_15to20s": {
+                    "complete_cycles": 92,
+                    "frequency_hz": 18.422014400369267,
+                    "peak_to_peak": 0.0004471239650602047
+                },
+                "head_15to20s": {
+                    "complete_cycles": 259,
+                    "frequency_hz": 51.97311950403528,
+                    "peak_to_peak": 0.0007499415601572417
+                }
+            },
+            "baseline_forward_locomotion_valid": false,
+            "window_metrics": {
+                "5.0-10.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.0003881946750343952,
+                    "path_native": 0.00038910982816079006,
+                    "mean_v_ax_native_s": -7.68380387599983e-5,
+                    "all_axis_valid": true
+                },
+                "15.0-20.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.00022445965831699395,
+                    "path_native": 0.00022474055192603734,
+                    "mean_v_ax_native_s": -4.482638821603902e-5,
+                    "all_axis_valid": true
+                },
+                "10.0-15.0s": {
+                    "criterion_pass": false,
+                    "net_native": 0.00028491000166111383,
+                    "path_native": 0.0002854321205795893,
+                    "mean_v_ax_native_s": -5.68122891366027e-5,
+                    "all_axis_valid": true
+                }
+            },
+            "diagnostics": {
+                "max_gate_span": 0.05587864891957321,
+                "max_voltage_span_mV": 14.544201692400666,
+                "native_energy_final": 3.481004308657017,
+                "muscle_force_saturation_fraction_at_0.99": 0,
+                "classification_scope": "numeric diagnostics only; no food or behavior-state inference",
+                "max_abs_body_angle_rad": 0.05559933902735644,
+                "native_energy_peak": 7.813069183449305,
+                "muscle_force_max_native": 663.0581429757686
+            }
+        }
+    ],
+    "all_straight_conditions_complete": true,
+    "food08D_status": "not_evaluated_baseline_gate_closed",
+    "initial_perturbation_candidate_count": 0,
+    "body_length_native": 24,
+    "straight_candidate_count": 0,
+    "status": "success",
+    "food08C_gate_open": false,
+    "criteria_frozen_before_runs": true
+}

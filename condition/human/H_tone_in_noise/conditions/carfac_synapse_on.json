@@ -1,0 +1,12 @@
+{
+  "id": "H_tone_in_noise/conditions/carfac_synapse_on",
+  "condition_id": "H_tone_in_noise/conditions/carfac_synapse_on",
+  "baseline": "official CARFAC two_cap_with_syn; upstream IhcSynParams(do_syn=True)",
+  "active_modules": [
+    "CARFAC_IHC_AN_Synapse"
+  ],
+  "comparison_role": "ON",
+  "module_ids": [
+    "CARFAC_IHC_AN_Synapse"
+  ]
+}

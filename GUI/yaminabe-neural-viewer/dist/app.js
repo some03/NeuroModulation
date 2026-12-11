@@ -6,9 +6,10 @@ import { cellGlyphGeometry, edgeCurve, curveSegments, schematicDepthPosition } f
 import { paperGlyph, makeAnatomyGroup, drawPaperBody } from './paper-anatomy.js?v=20261204-h';
 
 const $ = id => document.getElementById(id);
-let data, selected = 0, view = 'network', playing = false, time = 0, dirty = true, bodyView = 'result';
+let data, primaryData = null, selected = 0, view = 'network', playing = false, time = 0, dirty = true, bodyView = 'result';
 let scene, camera, renderer, controls, cellMesh, edgeMesh, gapMesh, edgeDimMesh, gapDimMesh, highlightMesh, marker, targetMarkers, molecules, stimulus, muscleGroup, bodyLine, networkGroup;
 let moleculeStateParticles = [], releaseParticles = [];
+let bodyPan = { x: 0, y: 0 }, bodyPanPointer = null;
 let idIndex, neighbors, moduleTargets = [], limit = [0, 12], pointerDown, hover = -1;
 let reversalConfigs = {}, moduleRecords = new Map(), conditionRecords = new Map(), stimulationRecords = new Map(), chooserLocked = false, manualChooser = { modules: [], conditions: [], stimulation: '' };
 let createPoints = [];
@@ -38,8 +39,11 @@ function resultOptionLabel(run) {
   if (directory) return `${directory.split('/').at(-1)} / ${condition || run.id}`;
   return run.label || run.id;
 }
-function populateRunOptions() {
-  $('run-select').replaceChildren(...data.runs.map(run => new Option(resultOptionLabel(run), run.id)));
+function populateRunOptions(preferredValue = $('run-select').value) {
+  const select = $('run-select'), savedGroup = select.querySelector('optgroup[data-saved="true"]');
+  const runOptions = (primaryData?.runs || data.runs).map(run => new Option(resultOptionLabel(run), run.id));
+  select.replaceChildren(...runOptions, ...(savedGroup ? [savedGroup] : []));
+  if (preferredValue && [...select.options].some(option => option.value === preferredValue)) select.value = preferredValue;
 }
 const checkedValues = id => [...$(id).querySelectorAll('input[type="checkbox"]:checked')].map(input => input.value);
 function setCheckedValues(id, values, disabled = false) {
@@ -421,14 +425,13 @@ function updateModule() {
 }
 
 function install(next) {
-  data = next; bodyView='result'; for (const id of ['structure','goal']) { $(id).classList.remove('active'); $(id).setAttribute('aria-pressed','false'); } $('result').classList.add('active'); $('result').setAttribute('aria-pressed','true'); selected = 0; time = next.runs[0].times[0]; playing = false; text('play', '▶ 再生');
+  data = next; bodyPan = { x: 0, y: 0 }; bodyView='result'; for (const id of ['structure','goal']) { $(id).classList.remove('active'); $(id).setAttribute('aria-pressed','false'); } $('result').classList.add('active'); $('result').setAttribute('aria-pressed','true'); selected = 0; time = next.runs[0].times[0]; playing = false; text('play', '▶ 再生');
   cellPositions = data.cells.map(cell => schematicDepthPosition(cell, isCookNetwork()));
   musclePositions = new Map((data.muscles || []).filter(m => m.position).map(m => [m.id, schematicDepthPosition(m, isCookNetwork())]));
   idIndex = new Map(data.cells.map((c, i) => [c.id, i])); neighbors = new Map(data.cells.map((c, i) => [i, new Set([i])]));
   for (const edge of data.edges || []) { const a = idIndex.get(edge.source), b = idIndex.get(edge.target); if (a != null && b != null) { neighbors.get(a).add(b); neighbors.get(b).add(a); } }
   selected=idIndex.get('ASHL')??0;
   populateRunOptions();
-  $('run-select').selectedIndex = 0;
   $('neuron-select').replaceChildren(...data.cells.map(c => new Option(c.id, c.id))); $('neuron-select').value = data.cells[selected].id;
   $('cell-list').replaceChildren(...data.cells.map(c => new Option(c.id, c.id)));
   text('model-label', `${data.networkReference || (data.paperReference ? 'COOK 2019' : 'C. ELEGANS')} / ${data.cells.length}`); text('data-badge', data.paperReference?'STRUCTURE':'RECORDING');
@@ -451,7 +454,7 @@ function environmentalStimuli(run) {
   return stimulationIdsForRun(run).map(id => stimulationRecords.get(id)?.data).filter(record =>
     record && (record.kind === 'environment_to_sensory_current' || record.kind?.startsWith('environmental_')));
 }
-function drawEnvironmentalField(ctx, run, centerX, centerY, scale, canvasWidth, canvasHeight) {
+function drawEnvironmentalField(ctx, run, centerX, centerY, scale, canvasWidth, canvasHeight, panX = 0, panY = 0) {
   if (bodyView !== 'result') return;
   const records = environmentalStimuli(run);
   if (!records.length) return;
@@ -462,8 +465,8 @@ function drawEnvironmentalField(ctx, run, centerX, centerY, scale, canvasWidth, 
   const cellWidth = canvasWidth / columns, cellHeight = canvasHeight / rows;
   for (let column = 0; column < columns; column++) for (let row = 0; row < rows; row++) {
     const pixelX = (column + .5) * cellWidth, pixelY = (row + .5) * cellHeight;
-    const x = centerX + (pixelX - canvasWidth / 2) / scale;
-    const y = centerY + (canvasHeight / 2 - pixelY) / scale;
+    const x = centerX + (pixelX - canvasWidth / 2 - panX) / scale;
+    const y = centerY + (canvasHeight / 2 + panY - pixelY) / scale;
     const q = Math.max(...boundaries.map(item => {
       const n = item.normal || normal, width = Number(item.width) || Number(field.width_native) || 2;
       const boundary = Number(item.boundary) || 0;
@@ -472,7 +475,7 @@ function drawEnvironmentalField(ctx, run, centerX, centerY, scale, canvasWidth, 
       const schedule = item.schedule || run.field?.schedule || [];
       return THREE.MathUtils.clamp(.5 + scheduleScaleAt(schedule, time) * (spatialQ - .5), 0, 1);
     }));
-    ctx.fillStyle = `rgba(231, 218, 72, ${.08 + .38 * q})`;
+    ctx.fillStyle = `rgba(231, 218, 72, ${.04 + .76 * q})`;
     ctx.fillRect(column * cellWidth, row * cellHeight, cellWidth + .5, cellHeight + .5);
   }
 }
@@ -551,7 +554,6 @@ function renderData() {
       const show = replay ? activeEdge || (!playing && selectedEdge) : selectedEdge;
       if (show) highlights.push(...edgePaths.get(edge.id));
     }
-    if (!replay || !playing) for (const edge of data.neuromuscularEdges || []) if(edge.source===data.cells[selected].id) highlights.push(...(nmjPaths.get(edge.id)||[]));
     highlightMesh.geometry.dispose(); highlightMesh.geometry = new THREE.BufferGeometry(); highlightMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(highlights, 3)); connectionSelection = activeKey;
   }
   highlightMesh.visible = $('edges').checked && (!replay || activeCells.size > 0 || !playing);
@@ -560,8 +562,10 @@ function renderData() {
   targetMarkers.children.forEach(ring => { const v = valueAt(run, 'inputs', frame, ring.userData.target); ring.visible = v != null && Math.abs(v) > 1e-6; });
   molecules.visible = $('molecules').checked && (Boolean(data.molecularDisplay) || Boolean(run.saltContext));
   stimulus.visible = $('stimuli').checked;
-  muscleGroup.visible = $('muscles').checked && view === 'network';
-  nmjMesh.visible=$('edges').checked&&$('muscles').checked;
+  // Muscle activity is shown in its dedicated panel; keep the circuit view
+  // focused on neurons and neuron-to-neuron connections.
+  muscleGroup.visible = false;
+  nmjMesh.visible = false;
   const connectedMuscles=new Set((data.neuromuscularEdges||[]).filter(e=>e.source===data.cells[selected].id).map(e=>e.target));
   muscleGroup.children.forEach((m, i) => { const v = valueAt(run, 'muscles', frame, i); rampColor(v, 0, 1, color); m.material.color.copy(color);if(connectedMuscles.has(m.userData.muscleId))m.material.color.setHex(0xef963f); });
   anatomyGroup.visible=!!data.anatomy&&isCookNetwork();
@@ -631,9 +635,24 @@ function drawTrajectoryCompare() {
     return;
   }
   const span = max - min || 1;
+  // Use one shared, data-driven viewport so every condition stays in-frame
+  // and remains directly comparable. The old fixed [-30, 30] range clipped
+  // runs whose coordinates extended beyond that assumed field.
+  const headPoints = runs.flatMap(item => (item.body || []).map(frame => frame?.at(-1) || null))
+    .filter(point => point && Number.isFinite(point[0]) && Number.isFinite(point[1]));
+  if (!headPoints.length) {
+    runs.forEach((_, i) => { const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`); missing(ctx, w, h, '軌跡：未記録'); });
+    return;
+  }
+  const bounds = headPoints.reduce((b, p) => ({ minX: Math.min(b.minX, p[0]), maxX: Math.max(b.maxX, p[0]), minY: Math.min(b.minY, p[1]), maxY: Math.max(b.maxY, p[1]) }),
+    { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity });
+  const rangeX = Math.max(bounds.maxX - bounds.minX, .2), rangeY = Math.max(bounds.maxY - bounds.minY, .2);
+  const centerX = (bounds.minX + bounds.maxX) / 2, centerY = (bounds.minY + bounds.maxY) / 2;
   text('trajectory-conc-min', `${min.toPrecision(3)} mM`); text('trajectory-conc-max', `${max.toPrecision(3)} mM`);
   runs.forEach((item, i) => {
-    const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`), px = x => 4 + (x + 30) / 60 * (w - 8), py = y => 4 + (30 - y) / 60 * (h - 8);
+    const [ctx, w, h] = canvasContext(`trajectory-compare-${i}`);
+    const pad = 8, scale = Math.min((w - 2 * pad) / rangeX, (h - 2 * pad) / rangeY) * .92;
+    const px = x => w / 2 + (x - centerX) * scale, py = y => h / 2 - (y - centerY) * scale;
     ctx.strokeStyle = '#7d858c66'; ctx.lineWidth = .5; ctx.strokeRect(4, 4, w - 8, h - 8);
     for (let j = 1; j < 4; j++) { const x = 4 + (w - 8) * j / 4; ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, h - 4); ctx.stroke(); }
     const points = item.body.map(frame => frame?.at(-1) || null), salt = item.saltContext.nacl_mM;
@@ -665,8 +684,8 @@ function drawBody(highlightedCells = null) {
   const xs = all.map(p => p[0]), ys = all.map(p => p[1]); const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
   const worldField = Boolean(run.field?.boundaries?.length);
   const scale = worldField ? Math.min((w - 24) / 60, (h - 24) / 60) : Math.min((w - 32) / Math.max(maxX - minX, .2), (h - 30) / Math.max(maxY - minY, .2));
-  const centerX = worldField ? 0 : (minX + maxX) / 2, centerY = worldField ? 0 : (minY + maxY) / 2; const proj = p => [w / 2 + (p[0] - centerX) * scale, h / 2 - (p[1] - centerY) * scale];
-  drawEnvironmentalField(ctx, run, centerX, centerY, scale, w, h);
+  const centerX = worldField ? 0 : (minX + maxX) / 2, centerY = worldField ? 0 : (minY + maxY) / 2; const proj = p => [w / 2 + (p[0] - centerX) * scale + bodyPan.x, h / 2 - (p[1] - centerY) * scale + bodyPan.y];
+  drawEnvironmentalField(ctx, run, centerX, centerY, scale, w, h, bodyPan.x, bodyPan.y);
   ctx.strokeStyle = '#748395'; ctx.lineWidth = .5; for (let x = 12; x < w; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); } for (let y = 10; y < h; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
   if (source && $('field').checked) { const [x, y] = proj(source); ctx.strokeStyle = '#586f7d'; for (const radius of [18, 35, 52]) { ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.stroke(); } ctx.fillStyle = '#ef963f'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); }
   shown.forEach(([r, shade, dash]) => {
@@ -694,16 +713,17 @@ function drawBody(highlightedCells = null) {
 }
 
 function drawSaltComparison(canvasId, rows, runs, xMin, xMax, bands = null, timesFor = item => item.times, currentTime = time) {
-  const [ctx, w, h] = canvasContext(canvasId), left = 55, top = 19, bottom = 12, rowHeight = (h - top - bottom) / rows.length;
+  const [ctx, w, h] = canvasContext(canvasId), left = 55, top = bands ? 34 : 19, bottom = 12, rowHeight = (h - top - bottom) / rows.length;
   ctx.textAlign = 'left';
   if (bands && xMax > 0) {
     const xFor = value => left + (w - left - 2) * value / xMax;
     const expEnd = bands.experience?.[1] || 0, transferEnd = bands.transfer?.[1] || expEnd;
     ctx.fillStyle = '#ee963f1c'; ctx.fillRect(left, top, Math.max(0, xFor(expEnd) - left), h - top - bottom);
     ctx.fillStyle = '#b9cf5818'; ctx.fillRect(xFor(expEnd), top, Math.max(0, xFor(transferEnd) - xFor(expEnd)), h - top - bottom);
-    ctx.fillStyle = '#b2bec3'; ctx.fillText('経験', left + 3, top + 10);
-    ctx.fillText('移送', xFor(expEnd) + 3, top + 10);
-    ctx.fillText('試験 →', Math.min(w - 45, xFor(transferEnd) + 3), top + 10);
+    const phaseLabelY = top - 6;
+    ctx.fillStyle = '#b2bec3'; ctx.fillText('経験', left + 3, phaseLabelY);
+    ctx.fillText('移送', xFor(expEnd) + 3, phaseLabelY);
+    ctx.fillText('試験 →', Math.min(w - 45, xFor(transferEnd) + 3), phaseLabelY);
     const scheduledRun = currentRun().saltContext?.schedule?.length ? currentRun() : runs.find(item => item.saltContext?.schedule?.length);
     for (const segment of scheduledRun?.saltContext.schedule || []) {
       ctx.fillStyle = segment.food_present ? '#e7da4870' : '#7d858c70';
@@ -935,17 +955,24 @@ function bindPanelResizers() {
 function togglePlay() { if(currentRun().times.length===1)return;playing = !playing; if (playing && time >= limit[1]) time = limit[0]; text('play', playing ? 'Ⅱ 停止' : '▶ 再生'); $('play').setAttribute('aria-label', playing ? '一時停止' : '再生'); dirty = true; }
 async function loadPaper(){const response=await fetch('./data/cook2019-herm.json');if(!response.ok)throw new Error('Cookデータを読み込めません');install(validateRecording(await response.json()));}
 async function loadResult(path){const response=await fetch(path);if(!response.ok)throw new Error('記録を読み込めません');install(validateRecording(await response.json()));}
-async function appendSavedResults() {
+async function appendSavedResults(selectedResultId = '') {
   try {
     const response = await fetch('/api/results'); if (!response.ok) return;
     const saved = await response.json(); if (!saved.length) return;
     let group = $('run-select').querySelector('optgroup[data-saved="true"]');
     if (!group) { group = document.createElement('optgroup'); group.label = '新規作成'; group.dataset.saved = 'true'; $('run-select').append(group); }
     for (const item of saved) if (!group.querySelector(`option[value="saved:${CSS.escape(item.id)}"]`)) group.append(new Option(item.label, `saved:${item.id}`));
+    if (selectedResultId) $('run-select').value = `saved:${selectedResultId}`;
   } catch {}
+}
+function syncCreatePanelSurface() {
+  const sidePanelColor = getComputedStyle(document.querySelector('.right')).backgroundColor;
+  document.querySelector('#create-config .create-card').style.backgroundColor = sidePanelColor;
 }
 function setupCreateForm() {
   createTouched = {};
+  syncCreatePanelSurface();
+  $('create-condition-options').closest('.multi-select-row').style.display = 'none';
   const items = source => [...source].map(([id, value]) => [id, value]);
   const fillChecks = (containerId, source, currentId) => {
     const container = $(containerId);
@@ -958,7 +985,6 @@ function setupCreateForm() {
     }));
   };
   $('create-stimulus').replaceChildren(new Option('選択', ''), ...items(stimulationRecords).map(([id]) => new Option(id, id)));
-  fillChecks('create-condition-options', conditionRecords, 'condition-options');
   fillChecks('create-module-options', moduleRecords, 'module-options');
   $('create-stimulus').value = '';
   updateCreateStimulusFields();
@@ -997,13 +1023,24 @@ function renderFieldSchedules() {
   }));
 }
 function updateCreateStimulusFields() {
-  const kind = stimulationRecords.get($('create-stimulus').value)?.data?.kind || '';
+  const stimulus = stimulationRecords.get($('create-stimulus').value)?.data || {};
+  const kind = stimulus.kind || '';
   const environmental = kind === 'environment_to_sensory_current' || kind.startsWith('environmental_');
   $('create-normal-label').hidden = $('placement-row').hidden = $('placement-canvas').hidden = $('placement-coordinates').hidden = $('field-schedule-panel').hidden = !environmental;
+  if (environmental) {
+    const field = stimulus.field || {};
+    let note = '×1＝q差の基準（qは無次元、0〜1）';
+    if (field.mapping_mM) note += ` · NaCl換算 ${field.mapping_mM} mM`;
+    else if (stimulus.gain_pA != null) note += ` · ASH電流 ${stimulus.gain_pA} pA × max(q−0.5b, 0) × ${stimulus.multiplier ?? 1}`;
+    $('field-schedule-unit').textContent = note;
+  } else $('field-schedule-unit').textContent = '';
 }
 function updateCreateSaltFields() {
   const selected = checkedValues('create-module-options').map(id => moduleRecords.get(id)?.path?.split('/').at(-1));
-  $('salt-run-options').hidden = !selected.includes('Hiroki_2022_Salt_Context_Decoding');
+  const enabled = selected.includes('Hiroki_2022_Salt_Context_Decoding');
+  $('salt-run-options').hidden = !enabled;
+  document.querySelector('.experience-editor').hidden = !enabled;
+  document.querySelector('.experience-editor .placement-row small').textContent = enabled ? '塩モジュールに必須' : '塩モジュール選択時に設定';
 }
 function renderExperienceSegments() {
   const host = $('experience-segments');
@@ -1050,20 +1087,21 @@ function buildNewRunPayload() {
     const row = { startS: experienceAt, stopS: Number(segment.stopS), naclM: Number(segment.naclM), foodPresent: Boolean(segment.foodPresent) };
     experienceAt = row.stopS; return row;
   });
-  const payload = { conditionIds: checkedValues('create-condition-options'),
+  const payload = { conditionIds: [],
     slurmJobId: $('create-slurm-job').value.trim(),
     stimulusPoints: createPoints.map(point => ({ ...point, schedule: [...point.schedule].sort((a, b) => a.time - b.time) })),
     overrides: {} };
   const selectedStimulus = $('create-stimulus').value;
   if (selectedStimulus && (createTouched.stimulus || payload.conditionIds.length === 0)) payload.stimulusId = selectedStimulus;
-  if (createTouched.modules) payload.moduleIds = checkedValues('create-module-options');
+  payload.moduleIds = checkedValues('create-module-options');
+  const saltModuleSelected = payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding');
   if (createTouched.duration && $('create-duration').value) payload.overrides.duration_s = Number($('create-duration').value);
   if ($('create-backend').value) payload.overrides.solver_backend = $('create-backend').value;
   const seeds = $('create-seeds').value.trim();
   if (seeds) payload.seedList = seeds.split(/[,、\s]+/).filter(Boolean).map(Number);
   const variantId = $('create-variant').value.trim();
   if (variantId) payload.overrides.variant_id = variantId;
-  if (createTouched.salt) payload.saltOptions = { initialHeadM: $('salt-initial-head-mM').value || null,
+  if (createTouched.salt || saltModuleSelected) payload.saltOptions = { initialHeadM: $('salt-initial-head-mM').value || null,
       includeAshInput: $('salt-ash-input').checked, experienceIndependent: $('salt-experience-independent').checked,
       contextOnlyOff: $('salt-context-off').checked,
       experienceSchedule,
@@ -1073,6 +1111,10 @@ function buildNewRunPayload() {
 }
 async function previewNewSimulation() {
   const payload = buildNewRunPayload();
+  if (payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
+      && !payload.saltOptions?.experienceSchedule?.length) {
+    throw new Error('塩モジュールには経験scheduleを1区間以上追加してください');
+  }
   const response = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const result = await response.json();
   $('resolved-config-preview').textContent = JSON.stringify(result, null, 2);
@@ -1082,6 +1124,10 @@ async function previewNewSimulation() {
 }
 async function runNewSimulation() {
   const payload = buildNewRunPayload();
+  if (payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
+      && !payload.saltOptions?.experienceSchedule?.length) {
+    text('run-progress', '塩モジュールには経験scheduleを1区間以上追加してください'); return;
+  }
   if (!/^\d{1,12}$/.test(payload.slurmJobId)) { text('run-progress', 'SlurmジョブIDを入力してください'); return; }
   const stimulus = payload.stimulusId ? stimulationRecords.get(payload.stimulusId)?.data || {} : {};
   const isField = stimulus.kind === 'environment_to_sensory_current' || stimulus.kind?.startsWith('environmental_');
@@ -1098,16 +1144,36 @@ async function runNewSimulation() {
     const contentType = response.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) throw new Error('GPU実行APIではなくHTMLサーバーが応答しました。server.pyを起動し、起動ログに表示されたURL（5173が使用中なら5174）を開いてください。');
     const result = await response.json(); if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
-    install(validateRecording(result.recording)); text('run-progress', result.resultId || '完了'); $('create-config').hidden = true; await appendSavedResults();
+    install(validateRecording(result.recording)); text('run-progress', result.resultId || '完了'); $('create-config').hidden = true; await appendSavedResults(result.resultId || '');
   } catch (error) { text('run-progress', error.message); }
   finally { $('run-gpu').disabled = false; }
 }
 function step(dir) { playing = false; text('play', '▶ 再生'); const run = currentRun(), i = Math.max(0, indexFor(run)); time = THREE.MathUtils.clamp(run.times[THREE.MathUtils.clamp(i + dir, 0, run.times.length - 1)], ...limit); dirty = true; }
 function bind() {
   bindPanelResizers();
+  window.addEventListener('resize', () => { if (!$('create-config').hidden) syncCreatePanelSurface(); });
+  const bodyCanvas = $('body-canvas');
+  bodyCanvas.style.cursor = 'grab'; bodyCanvas.style.touchAction = 'none';
+  bodyCanvas.addEventListener('pointerdown', event => {
+    if (bodyView !== 'result' || !currentRun().body?.length || event.button !== 0) return;
+    bodyPanPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, panX: bodyPan.x, panY: bodyPan.y };
+    bodyCanvas.setPointerCapture(event.pointerId); bodyCanvas.style.cursor = 'grabbing'; event.preventDefault();
+  });
+  bodyCanvas.addEventListener('pointermove', event => {
+    if (!bodyPanPointer || event.pointerId !== bodyPanPointer.id) return;
+    bodyPan.x = bodyPanPointer.panX + event.clientX - bodyPanPointer.x;
+    bodyPan.y = bodyPanPointer.panY + event.clientY - bodyPanPointer.y; dirty = true;
+  });
+  const finishBodyPan = event => {
+    if (!bodyPanPointer || event.pointerId !== bodyPanPointer.id) return;
+    bodyPanPointer = null; bodyCanvas.style.cursor = 'grab';
+  };
+  bodyCanvas.addEventListener('pointerup', finishBodyPan);
+  bodyCanvas.addEventListener('pointercancel', finishBodyPan);
+  bodyCanvas.addEventListener('dblclick', () => { bodyPan = { x: 0, y: 0 }; dirty = true; });
   $('play').onclick = togglePlay; $('rewind').onclick = () => { time = limit[0]; dirty = true; }; $('step-back').onclick = () => step(-1); $('step-forward').onclick = () => step(1);
   $('timeline').oninput = e => { time = Number(e.target.value); dirty = true; };
-  $('run-select').onchange = () => { const value = $('run-select').value; if (value.startsWith('saved:')) { loadResult(`/api/result/${encodeURIComponent(value.slice(6))}`).then(appendSavedResults).catch(error => setStatus(error.message)); return; } playing = false; text('play', '▶ 再生'); time = currentRun().times[0]; setRunRange(); applyRunChooser(currentRun()); };
+  $('run-select').onchange = () => { const value = $('run-select').value; playing = false; text('play', '▶ 再生'); if (value.startsWith('saved:')) { const resultId = value.slice(6); loadResult(`/api/result/${encodeURIComponent(resultId)}`).then(() => appendSavedResults(resultId)).catch(error => setStatus(error.message)); return; } if (primaryData && data !== primaryData) install(primaryData); time = currentRun().times[0]; setRunRange(); applyRunChooser(currentRun()); };
   $('module-options').addEventListener('change', rememberChooser);
   $('module-options').addEventListener('click', event => {
     const option = event.target.closest('.choice-option');
@@ -1134,7 +1200,6 @@ function bind() {
   $('create-duration').addEventListener('input', () => { createTouched.duration = true; });
   $('create-seeds').addEventListener('input', () => { createTouched.seeds = true; });
   $('create-variant').addEventListener('input', () => { createTouched.variant = true; });
-  $('create-condition-options').addEventListener('change', () => { createTouched.conditions = true; });
   $('create-module-options').addEventListener('change', () => { createTouched.modules = true; updateCreateSaltFields(); });
   $('salt-run-options').addEventListener('change', () => { createTouched.salt = true; });
   $('salt-run-options').addEventListener('input', () => { createTouched.salt = true; });
@@ -1184,7 +1249,7 @@ function bind() {
 }
 
 try {
-  initThree(); bind(); await loadResult('./data/result-cook.json?v=20261209-e'); await Promise.all([loadCatalog(), loadStimulations()]); await loadAdditionalDemos(); await appendSavedResults();
+  initThree(); bind(); await loadResult('./data/result-cook.json?v=20261209-e'); await Promise.all([loadCatalog(), loadStimulations()]); await loadAdditionalDemos(); primaryData = data; await appendSavedResults();
   let previous = performance.now(), lastFrame = -1, previousDraw = 0;
   function animate(now) {
     requestAnimationFrame(animate); const dt = Math.min((now - previous) / 1000, .1); previous = now;

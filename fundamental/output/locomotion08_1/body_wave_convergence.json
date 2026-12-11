@@ -1,0 +1,243 @@
+{
+    "selection_was_passing_candidate": true,
+    "oscillation": {
+        "mid_5to20": {
+            "normal": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.0949771161976452,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 2.5747650851366064
+            },
+            "frequency_delta": {
+                "absolute_difference": 0,
+                "relative_difference": 0,
+                "within_5_percent": true
+            },
+            "dt_half": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.0949771156058778,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 2.574765080426349
+            }
+        },
+        "mid_15to20": {
+            "normal": {
+                "complete_cycles": 3,
+                "amplitude_peak": 1.0962740568361065,
+                "frequency_hz": 0.6,
+                "peak_to_peak": 2.5747650851366064
+            },
+            "frequency_delta": {
+                "absolute_difference": 0,
+                "relative_difference": 0,
+                "within_5_percent": true
+            },
+            "dt_half": {
+                "complete_cycles": 3,
+                "amplitude_peak": 1.0962740547276018,
+                "frequency_hz": 0.6,
+                "peak_to_peak": 2.574765080426349
+            }
+        },
+        "tail_5to20": {
+            "normal": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.780088252437183,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 4.183017981998829
+            },
+            "frequency_delta": {
+                "absolute_difference": 0,
+                "relative_difference": 0,
+                "within_5_percent": true
+            },
+            "dt_half": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.7800882523825003,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 4.1830179815880335
+            }
+        },
+        "head_15to20": {
+            "normal": {
+                "complete_cycles": 3,
+                "amplitude_peak": 1.5534452442880426,
+                "frequency_hz": 0.6,
+                "peak_to_peak": 3.6427400904113756
+            },
+            "frequency_delta": {
+                "absolute_difference": 0,
+                "relative_difference": 0,
+                "within_5_percent": true
+            },
+            "dt_half": {
+                "complete_cycles": 3,
+                "amplitude_peak": 1.5534452443627451,
+                "frequency_hz": 0.6,
+                "peak_to_peak": 3.6427400897641284
+            }
+        },
+        "head_5to20": {
+            "normal": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.5517357828370284,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 3.643946061258911
+            },
+            "frequency_delta": {
+                "absolute_difference": 0,
+                "relative_difference": 0,
+                "within_5_percent": true
+            },
+            "dt_half": {
+                "complete_cycles": 8,
+                "amplitude_peak": 1.551735782870217,
+                "frequency_hz": 0.5333333333333333,
+                "peak_to_peak": 3.643946061430154
+            }
+        }
+    },
+    "task": "08-1B dt/2",
+    "normal_dt_s": 5.0e-5,
+    "max_abs_state_difference": 1.112395011659828e-7,
+    "half_dt_mobility": true,
+    "mobility_status_agrees": true,
+    "condition": "wave_A0.20_f0.5_n1.0",
+    "convergence_verified": true,
+    "boundary_crossing": false,
+    "windows": [
+        {
+            "normal": {
+                "end_s": 10,
+                "net_displacement_native": 7.428410034588368,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.438001697916909,
+                "start_s": 5,
+                "mean_v_ax_native_s": 1.4867530272525642
+            },
+            "distance_pass_agrees": true,
+            "velocity_pass_agrees": true,
+            "window_end_s": 10,
+            "dt_half": {
+                "end_s": 10,
+                "net_displacement_native": 7.428410038586607,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.438001701934789,
+                "start_s": 5,
+                "mean_v_ax_native_s": 1.4867530280848076
+            },
+            "window_start_s": 5,
+            "deltas": {
+                "net_displacement_native": {
+                    "absolute_difference": 3.998239073155219e-9,
+                    "relative_difference": 5.382361841075695e-10,
+                    "within_5_percent": true
+                },
+                "path_native": {
+                    "absolute_difference": 4.017880250728467e-9,
+                    "relative_difference": 5.401827549573332e-10,
+                    "within_5_percent": true
+                },
+                "mean_v_ax_native_s": {
+                    "absolute_difference": 8.322433853180655e-10,
+                    "relative_difference": 5.597724501628474e-10,
+                    "within_5_percent": true
+                }
+            }
+        },
+        {
+            "normal": {
+                "end_s": 15,
+                "net_displacement_native": 7.7262358833165115,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.7364197092289455,
+                "start_s": 10,
+                "mean_v_ax_native_s": 1.546549965924308
+            },
+            "distance_pass_agrees": true,
+            "velocity_pass_agrees": true,
+            "window_end_s": 15,
+            "dt_half": {
+                "end_s": 15,
+                "net_displacement_native": 7.726235866436563,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.736419692269022,
+                "start_s": 10,
+                "mean_v_ax_native_s": 1.5465499625202268
+            },
+            "window_start_s": 10,
+            "deltas": {
+                "net_displacement_native": {
+                    "absolute_difference": 1.687994810595228e-8,
+                    "relative_difference": 2.184757022808694e-9,
+                    "within_5_percent": true
+                },
+                "path_native": {
+                    "absolute_difference": 1.695992324357576e-8,
+                    "relative_difference": 2.192218607703495e-9,
+                    "within_5_percent": true
+                },
+                "mean_v_ax_native_s": {
+                    "absolute_difference": 3.4040812391111785e-9,
+                    "relative_difference": 2.20108067253857e-9,
+                    "within_5_percent": true
+                }
+            }
+        },
+        {
+            "normal": {
+                "end_s": 20,
+                "net_displacement_native": 7.748581538129845,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.75881009309844,
+                "start_s": 15,
+                "mean_v_ax_native_s": 1.5510365158614294
+            },
+            "distance_pass_agrees": true,
+            "velocity_pass_agrees": true,
+            "window_end_s": 20,
+            "dt_half": {
+                "end_s": 20,
+                "net_displacement_native": 7.748581425945284,
+                "direction_valid": true,
+                "forward_velocity_criteria_pass": true,
+                "distance_criteria_pass": true,
+                "path_native": 7.758809980182089,
+                "start_s": 15,
+                "mean_v_ax_native_s": 1.5510364932990592
+            },
+            "window_start_s": 15,
+            "deltas": {
+                "net_displacement_native": {
+                    "absolute_difference": 1.1218456119621578e-7,
+                    "relative_difference": 1.4478077135043226e-8,
+                    "within_5_percent": true
+                },
+                "path_native": {
+                    "absolute_difference": 1.1291635093613195e-7,
+                    "relative_difference": 1.4553307734206883e-8,
+                    "within_5_percent": true
+                },
+                "mean_v_ax_native_s": {
+                    "absolute_difference": 2.25623701943789e-8,
+                    "relative_difference": 1.4546640239380822e-8,
+                    "within_5_percent": true
+                }
+            }
+        }
+    ],
+    "normal_mobility": true,
+    "all_windows_5_percent_or_absolute_near_zero": true,
+    "half_dt_s": 2.5e-5,
+    "max_abs_K_difference": 7.372712440556484e-9
+}

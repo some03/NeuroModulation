@@ -119,7 +119,7 @@ def main() -> None:
     ap.add_argument("--salt-experience-independent", action="store_true",
                     help="control: remove conditioning experience from context and molecular pathways")
     ap.add_argument("--salt-experience-schedule-json", default=None,
-                    help="JSON schedule of isolated salt/food experience intervals before the behavioral test")
+                    help="path to a JSON schedule of isolated salt/food experience intervals before the behavioral test")
     ap.add_argument("--salt-transfer-wait-s", type=float, default=0.0,
                     help="state-only transfer interval after experience and before the reset behavioral test")
     ap.add_argument("--salt-experience-source", choices=("acquired", "configured"), default="acquired",
@@ -205,8 +205,7 @@ def main() -> None:
         overrides["module_parameters"] = json.loads(args.module_parameters_json)
     json_inputs = (("--field-boundaries-json", "field_boundaries_json", "field_boundaries"),
                    ("--field-schedule-json", "field_schedule_json", "field_schedule"),
-                   ("--field-schedules-json", "field_schedules_json", "field_schedules"),
-                   ("--salt-experience-schedule-json", "salt_experience_schedule_json", "salt_experience_schedule"))
+                   ("--field-schedules-json", "field_schedules_json", "field_schedules"))
     for flag, arg_name, config_key in json_inputs:
         if flag in argv:
             raw_value = getattr(args, arg_name)
@@ -446,13 +445,13 @@ def main() -> None:
             intervals = event.get("intervals_s", [])
             if not targets or not intervals:
                 raise ValueError("each direct stimulus event needs targets and intervals_s")
-            resolved = {}
+            resolved_currents = {}
             for target in targets:
                 name = target.get("cell")
                 if name not in neuron_indices:
                     raise ValueError(f"unknown direct-stimulation cell: {name}")
-                resolved[name] = float(target.get("current_pA", target.get("peak_pA", 0.0)))
-                if not np.isfinite(resolved[name]):
+                resolved_currents[name] = float(target.get("current_pA", target.get("peak_pA", 0.0)))
+                if not np.isfinite(resolved_currents[name]):
                     raise ValueError(f"invalid direct-stimulation current: {name}")
             applied_intervals = []
             for interval in intervals:
@@ -462,11 +461,11 @@ def main() -> None:
                 start_i, stop_i = round(start_s / dt), round(stop_s / dt)
                 if start_i < 0 or stop_i > nsteps or stop_i <= start_i:
                     raise ValueError(f"direct stimulus interval outside run: {interval}")
-                for name, current in resolved.items():
+                for name, current in resolved_currents.items():
                     stim[start_i:stop_i, neuron_indices[name]] += current
                 applied_intervals.append([start_i * dt, stop_i * dt])
-            applied_events.append({"id": event.get("id"), "targets": sorted(resolved),
-                                   "currents_pA": resolved, "intervals_s": applied_intervals,
+            applied_events.append({"id": event.get("id"), "targets": sorted(resolved_currents),
+                                   "currents_pA": resolved_currents, "intervals_s": applied_intervals,
                                    "source": event.get("source")})
         direct_stimulus_manifest = {"id": direct.get("id"), "name": direct.get("name"),
                                     "kind": direct.get("kind"), "events": applied_events,
@@ -605,8 +604,8 @@ def main() -> None:
     import pandas as pd  # noqa: PLC0415
     sheets = pd.ExcelFile(workbook).sheet_names
     requested = "hermaphrodite gap jn symmetric"
-    resolved = "herm gap jn symmetric"
-    if resolved not in sheets or requested in sheets:
+    resolved_sheet = "herm gap jn symmetric"
+    if resolved_sheet not in sheets or requested in sheets:
         raise RuntimeError("Cook gap sheet adapter is no longer a unique mapping")
     original_read_excel = pd.read_excel
     sheet_adapter_calls: list[dict[str, str]] = []
@@ -614,8 +613,8 @@ def main() -> None:
     def read_excel_adapter(*pargs, **kwargs):
         if kwargs.get("sheet_name") == requested:
             kwargs = dict(kwargs)
-            kwargs["sheet_name"] = resolved
-            sheet_adapter_calls.append({"requested": requested, "resolved": resolved})
+            kwargs["sheet_name"] = resolved_sheet
+            sheet_adapter_calls.append({"requested": requested, "resolved": resolved_sheet})
         return original_read_excel(*pargs, **kwargs)
 
     pd.read_excel = read_excel_adapter

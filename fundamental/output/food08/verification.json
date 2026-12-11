@@ -1,0 +1,17 @@
+{
+    "task": "08",
+    "public_data_fit_performed": false,
+    "reason_to_stop": "All 16 specified 08A drive/body-feedback conditions fail the frozen movement criteria; no candidate exists to extend to 60 s or compare at dt/2. The design calls for movement-foundation review before 08C.",
+    "08A_summary": "/work/a-uchida/research/NeuroModulation/fundamental/output/food08/08a_summary.json",
+    "movement_candidate": null,
+    "initial_perturbation_conditions": 8,
+    "straight_conditions": 8,
+    "08C_status": "not_run_gate_closed_baseline_locomotion_unavailable",
+    "baseline_forward_locomotion_valid": false,
+    "biological_validation_passed": false,
+    "08D_status": "not_evaluated_no_validated_baseline_speed",
+    "08A_attempted_and_validated": true,
+    "08B_component_validation_passed": true,
+    "08B_components": "/work/a-uchida/research/NeuroModulation/fundamental/output/food08/components.json",
+    "status": "success"
+}

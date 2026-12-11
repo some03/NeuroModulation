@@ -150,7 +150,7 @@ C-05/C-06は記録の監査であり、校正・生物学的妥当性・収束�
 | ☑ | D frontend ON / M1 ON / M3 ON | 両作用経路を同時接続。累積曝露11.048、低q移動・曝露抑制は見られない | 1 seedの条件内観測。生理学的校正・完全再現ではない |
 | △ | 全条件の行動評価 | 現在体軸後退、頭部q、累積曝露、q≥0.5滞在率、体軸角、GIFを比較。すべての条件で短い後退があり刺激誘発とは言えない。回避行動は未達 | 次候補は、匂い誘導性再配向の時間系列（反転後の旋回方向・振幅選択）。M3の根拠なしgain探索はしない |
 
-比較と出力生成: `fundamental/worm/run_08_7_integrated_avoidance.py`。manifest、条件別run、代表神経・筋・身体CSV、等縮尺GIFは`results/08-7_integrated_avoidance_20261203/`。
+比較と出力生成: `experiments/worm/_historical/run_08_7_integrated_avoidance.py`。manifest、条件別run、代表神経・筋・身体CSV、等縮尺GIFは`results/08-7_integrated_avoidance_20261203/`。
 
 ### 08-8：不足機構候補の追加と行動比較（2026-12-03）
 
@@ -207,7 +207,17 @@ Fig. 6Aは刺激前5–6秒にすでに後退していたため、前進中回�
 - [ ] GPU variantでもFig. 3前進位相は後退方向（−0.10802 BL/s）、後退位相はほぼ静止（+0.00052 BL/s）。開始運動は未再現。Gentle posteriorとharsh anteriorは方向のみ部分確認、gentle anteriorは不一致。Harsh posteriorはCPU −0.03006 / GPU +0.13270 BL/sと符号が変わり、積分器/backend依存が大きい。
 - [ ] GPU neural Tsit5は公式notebookのCPU CVODE_BDFと異なる派生solver。生理機構・接続・係数の不整合修正は行っていない。強い非生理的電位値・筋活動飽和域もあり、行動妥当性は未確立。Fig. 6A、RIV旋回、ASK/AWC/AIBの公式入力条件は未確定のため未実行。
 
-GPU実行とCPU比較の証拠（10 ms時系列・実入力・初期状態・manifest情報）および日本語タイトル/10 fps GIFは[`08-12 GPU比較`](../../results/08-12_official_notebook_cook_gpu_20261204/)に保存。公式刺激表はGPU variantの結果で上書きせず、CPU結果とのsolver比較を追補した。
+GPU実行とCPU比較の証拠（10 ms時系列・実入力・初期状態・manifest情報）および日本語タイトル/10 fps GIFは[`08-12 GPU比較`](../../results/公式刺激の運動確認/)に保存。公式刺激表はGPU variantの結果で上書きせず、CPU結果とのsolver比較を追補した。
+
+### 08-13 公式刺激情報を固定したユーザー指定派生条件（2026-12-04）
+
+- [x] ALM/AVM回避、RIV反復刺激、ASK/AWC/AIB刺激を、各matched controlと同一seed 8202027・同一初期状態hashでH100/GPU経路にて実行。全6条件完走。神経ODEはCUDA Tsit5、身体ODEとPPC結合更新はCPU。CPU比較runは追加していない。
+- [x] Fig. 6A派生入力：公式gentle posterior presetへALML/R各6.8 nA、AVM 3 nAの矩形6–8 sを加算。刺激前5–6 sは対照/刺激とも+0.1284 BL/s。6–8 sは対照+0.1677、刺激−0.0200 BL/s、後退率0.035→0.610。短い停止/反転応答を確認し、その後は前進へ復帰。Preset非ゼロ終端6.75 sとの時間重複は0.75 sだが対象セル列は異なる。
+- [x] RIV派生入力：同presetへRIVL/R各2.7 nAを8–11/14–17/20–23 sに加算。各pulse中の速度は対照+0.1809/+0.2033/+0.1766に対し+0.1095/+0.0240/+0.1317 BL/s。1回目後11–14 sは短い後退−0.0405、対照+0.2065 BL/s。刺激中は平均前進を保ったが、頭部向きは対照と異なり90°旋回・一貫した腹側屈曲は未確認。
+- [x] ASK/AWC/AIB派生入力：PLM/AVB前進開始にASK/AWC/AIB両側の指定振幅stepを0–10 s追加。入力中平均速度は−0.1080から+0.2028 BL/sへ、頭部前方軸変化は−66.3°から+88.0°へ変化。移動/進路応答は確認したが、完全な旋回とは判定しない。
+- [ ] これらは公式資料から未確定の波形・位相・振幅を補う今回の派生条件であり、公式Fig. 6A/6Bや旋回の完全再現ではない。ALM/AVM条件の最大記録神経|V|は16,585 mV、筋活動はほぼ1・力はnative scale約6,000に達するため生理学的振幅の解釈は制限される。
+
+比較report・10 ms全時系列・日本語タイトル10 fps GIFは[`08-13 派生刺激比較`](../../results/仮定刺激の運動確認/)。入力profileは`module/worm/ModWorm_Official_Neural_Stimuli/`へ記録し、条件は`design/worm/README.md`の仮定条件表へ反映。
 
 ### 08-6補足：診断・候補モジュール（2026-12-03）
 

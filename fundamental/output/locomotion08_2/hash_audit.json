@@ -1,0 +1,1356 @@
+{
+  "status": "passed",
+  "all_input_hashes_match_after_run": true,
+  "runs": [
+    {
+      "manifest": "output/locomotion08_2/matched_stimulus/reference/no_input/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls",
+          "sha256_before": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "sha256_after": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls",
+          "sha256_before": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "sha256_after": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py",
+          "sha256_before": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "sha256_after": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py",
+          "sha256_before": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "sha256_after": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py",
+          "sha256_before": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "sha256_after": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py",
+          "sha256_before": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "sha256_after": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py",
+          "sha256_before": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "sha256_after": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/matched_stimulus/reference/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls",
+          "sha256_before": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "sha256_after": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls",
+          "sha256_before": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "sha256_after": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py",
+          "sha256_before": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "sha256_after": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py",
+          "sha256_before": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "sha256_after": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py",
+          "sha256_before": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "sha256_after": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py",
+          "sha256_before": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "sha256_after": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py",
+          "sha256_before": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "sha256_after": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/matched_stimulus/current/no_input/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/matched_stimulus/current/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/numerics/reference_tight/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls",
+          "sha256_before": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "sha256_after": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls",
+          "sha256_before": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "sha256_after": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py",
+          "sha256_before": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "sha256_after": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py",
+          "sha256_before": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "sha256_after": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py",
+          "sha256_before": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "sha256_after": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py",
+          "sha256_before": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "sha256_after": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py",
+          "sha256_before": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "sha256_after": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/numerics/current_dt_half/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/persistence/reference/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls",
+          "sha256_before": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "sha256_after": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls",
+          "sha256_before": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "sha256_after": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_params.py",
+          "sha256_before": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "sha256_after": "5edcaf49298b29be48e70970f8ea2c5fc9499c8714eab68e25dd4d0d1444bf2a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py",
+          "sha256_before": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "sha256_after": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py",
+          "sha256_before": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "sha256_after": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py",
+          "sha256_before": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "sha256_after": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/predefined_classes_nv.py",
+          "sha256_before": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "sha256_after": "bada227734ce8f6bf45d544afc8b58deaba2ca657a10718bb9f98fdfbad8a0a0",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/persistence/current_dynamic_threshold/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/dynamic_threshold/no_input/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/dynamic_threshold/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/reference_connection_data/no_input/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/tutorial_1_2/connectomes_and_muscle_map.npz",
+          "sha256_before": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+          "sha256_after": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/reference_connection_data/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/modWorm/modWorm/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/reference/tutorial_1_2/connectomes_and_muscle_map.npz",
+          "sha256_before": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+          "sha256_after": "c8c11c971e3efddf83ba2e78c253096b288f6c5959757982ffc2e1e28afaa71d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/chemical_voltage_operand/no_input/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/mechanism_comparisons/chemical_voltage_operand/PLM_2000pA/run_manifest.json",
+      "status": "completed",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+          "sha256_before": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "sha256_after": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+          "sha256_before": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "sha256_after": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+          "sha256_before": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "sha256_after": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_raw_selected279.csv",
+          "sha256_before": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "sha256_after": "7d153ac8a4c8f7e363121e20a72e6e87dc55dba80a9b9f4e8c69c827536cc954",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "output/locomotion08_2/readout_replay/current_readout_run_manifest.json",
+      "status": "completed_reused_08_1_replay",
+      "input_checks": [
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+          "sha256_before": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "sha256_after": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_slots_96.csv",
+          "sha256_before": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "sha256_after": "dda14b2eccd8a13c821183f4d126e42d9cb56f14e318ab2bc33ef109e698bd8d",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/nmj_effective_edges.csv",
+          "sha256_before": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "sha256_after": "88dbdf420aae8aa6d276136c0cb698759dd08edc50e846e8c0bb30f9d452e299",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/muscle_catalog_95.csv",
+          "sha256_before": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "sha256_after": "8d025e777c4fd4ee2c961497ce63b2ca3ee2d56a65744815d63cc58b6872adb0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/worm_baseline279.json",
+          "sha256_before": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "sha256_after": "ac381dbf1bd8fa1fb1cd92d8c636bf7e2101c4a759290a59e08c411cfc65fb2c",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/emask_mat_v1.npy",
+          "sha256_before": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "sha256_after": "89244cc7368811e84c984b036c1594151e8a468ede985bdadf2bc303e649d004",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/08_1D/reference_voltage_replayed_into_current_readout/run_manifest.json",
+          "sha256_before": "4a41cd30f54107535a4ad18726f6a0e5e40c2eda2aebdc028508acbd90a432cc",
+          "sha256_after": "4a41cd30f54107535a4ad18726f6a0e5e40c2eda2aebdc028508acbd90a432cc",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+          "sha256_before": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "sha256_after": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/baseline279_index_map.csv",
+          "sha256_before": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "sha256_after": "e692658351f6ea3978c915bed04e09e63067e8051494004afd45a2dea523dd85",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_registry/neuron_registry_302.csv",
+          "sha256_before": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "sha256_after": "355bfd9b27c8b47e578768147cbef9432eeb6d287ad32b2de72d387c612d7ef9",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/neurons.json",
+          "sha256_before": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "sha256_after": "980aedeae31efd1b43ad452676929a33496335c34f69bfc74cf4dd8507687887",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/08_1D/reference_voltage_replayed_into_current_readout/parameters.csv",
+          "sha256_before": "9dec76a5e9be5102f1ce5976ae7b52f5a6e68a5bfce2ebf69dc799dbefc1c036",
+          "sha256_after": "9dec76a5e9be5102f1ce5976ae7b52f5a6e68a5bfce2ebf69dc799dbefc1c036",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/locomotion08_1/08_1D/reference_voltage_replayed_into_current_readout/voltage_mV.csv",
+          "sha256_before": "c161c882885232c64896a33b7abe1ab9ea58086460016edc6bbed628890aa279",
+          "sha256_after": "c161c882885232c64896a33b7abe1ab9ea58086460016edc6bbed628890aa279",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/channel_catalog_48.csv",
+          "sha256_before": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "sha256_after": "06eaa27ad01ed5f92c65017fd78c41171d9405e15b9dc32e985e1d98d9c3b1b0",
+          "matches": true
+        },
+        {
+          "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/worm_nmj/run_manifest.json",
+          "sha256_before": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "sha256_after": "dbd55431a55df04be152fad81a789a32ff4c38417c4ee8a7e06fc6ba5b981088",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "source_hashes_after": {
+    "scripts/run_locomotion08_2_current.jl": "a55dab8f33743ceff4e9299c5021813a48b0c5e37c71bc8f3da9cdf694e948df",
+    "scripts/run_locomotion08_2_threshold_candidate.jl": "c518d61b910ba404cd5312073ffd0e4079f7f56b8dfe152969ce4e4538ae05ab",
+    "scripts/run_locomotion08_2_connection_candidate.jl": "bf721311ea7a78b42338ac2491aa881d36e902f6b186d951d2bcfe6ffd12d54e",
+    "scripts/run_locomotion08_2_chemical_operand_candidate.jl": "8ac192bcd2eff3f2d9edc4788e17e182329d393a726916dff1995d99143124bb",
+    "scripts/analyze_locomotion08_2.py": "962d56c5349b2f9b0975e259d09f096493762c914492ec8c9e8a7273d9bc487d",
+    "scripts/plot_locomotion08_2.py": "94a764aea0623572bb3bf1e6bdb9ac3264db1ebe871f82ca9a2acb252b7d0a68",
+    "scripts/plot_locomotion08_2_persistence.py": "6afe96ad277b204b01622fe95cf3031b2d37e32a64baa1f84ae7dd61cd559a37",
+    "scripts/worm_coupling.jl": "116998fddbb703fafb8e168c0985f3a977e443cb6af535340ab6fabd551207bc",
+    "scripts/run_worm_closed_loop.jl": "6f72c0d99011c7eb72f5b54852de66812cb820f8f9009f1cef43b673bc407559",
+    "output/locomotion08_1/reference/modWorm/modWorm/network_dynamics.py": "9c34f3ce9eca72661519a606df814f62149e383de8c3e97652b91da810e91f7a",
+    "output/locomotion08_1/reference/modWorm/modWorm/network_interactions.py": "3afe3191287fc00d284c9795707e9757e6099e04d06d7e35fae82cae11638bc2",
+    "output/locomotion08_1/reference/modWorm/modWorm/network_simulations.py": "8b76f3b0239fea567ddd951cd897042784aeee4b876434633e7e25762545fe65",
+    "Project.toml": "6832e18a90506f43562a1b042ca69f414ead5beccc7aa1af80de90d0234de21e",
+    "Manifest.toml": "fde4087154b6ecc4ea96231578ffa363ca77549760ee60b7706d4a8391a873eb"
+  },
+  "old_output_policy": "all new files written under output/locomotion08_2; no write path targets output/food08 or output/locomotion08_1; inherited 08-1 audit_final reports its own preservation status",
+  "dp5": "not used by any 08-2 neural solve; 08-1 OrdinaryDiffEqLowOrderRK.DP5 compatibility remains a separate body-solver dependency fix"
+}

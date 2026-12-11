@@ -1,0 +1,28 @@
+{
+  "common_experience_pre_state": {
+    "context": 0.0,
+    "dag": 0.0,
+    "pkc": 0.5,
+    "unc64": 0.5
+  },
+  "experience_schedule": [
+    {
+      "start_s": 0,
+      "stop_s": 30,
+      "nacl_mM": 25,
+      "food_present": true
+    }
+  ],
+  "transfer_wait_s": 0.0,
+  "experience_source": "acquired",
+  "experience_checkpoint": {
+    "context": -0.10536364676431664,
+    "dag": 9.728166553877011e-29,
+    "pkc": 0.6206849936122452,
+    "unc64": 0.6288375883813689,
+    "effective_experienced_mM": 34.1954529853525,
+    "experience_source": "acquired_state"
+  },
+  "test_reset_policy": "carry context/DAG/PKC-1/UNC-64 checkpoint; reset neural voltage/gates, body pose/position and muscle state to the official constructor",
+  "experience_phase_scope": "state-only calculation; no body or neural-network integration during acquisition/transfer"
+}

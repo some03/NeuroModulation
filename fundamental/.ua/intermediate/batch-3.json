@@ -1,0 +1,289 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "グラフの出力言語を設定する。",
+      "tags": [
+        "設定",
+        "可視化",
+        "言語"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "type": "file",
+      "name": "41586_2019_1352_MOESM9_ESM.xlsx",
+      "filePath": "data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "summary": "Cookらの線虫接続表を収めた原本のExcelワークブック。",
+      "tags": [
+        "入力",
+        "接続表",
+        "cook2019"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:data/neurons.json",
+      "type": "config",
+      "name": "neurons.json",
+      "filePath": "data/neurons.json",
+      "summary": "modWormの神経細胞の索引と名前を格納し、抽出行列の並びを定める入力。",
+      "tags": [
+        "入力",
+        "神経細胞",
+        "順序"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/CODEX_START.md",
+      "type": "document",
+      "name": "CODEX_START.md",
+      "filePath": "docs/CODEX_START.md",
+      "summary": "作業01の開始手順と引継ぎファイルの役割を説明する。",
+      "tags": [
+        "文書",
+        "引継ぎ",
+        "作業指示"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/initial-pathways-v0.1.md",
+      "type": "document",
+      "name": "initial-pathways-v0.1.md",
+      "filePath": "docs/initial-pathways-v0.1.md",
+      "summary": "線虫と人の初期経路、モデル設計、根拠と実験計画をまとめる。",
+      "tags": [
+        "文書",
+        "神経回路",
+        "設計"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/tasks/01-import-cook279.md",
+      "type": "document",
+      "name": "01-import-cook279.md",
+      "filePath": "docs/tasks/01-import-cook279.md",
+      "summary": "Cook接続表の入力、抽出、検査、出力と完了条件を指定する。",
+      "tags": [
+        "文書",
+        "接続表",
+        "作業指示"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/import_cook279.jl",
+      "type": "file",
+      "name": "import_cook279.jl",
+      "filePath": "scripts/import_cook279.jl",
+      "summary": "Cook接続表をmodWormの279細胞順に抽出し、検証済みCSVと監査情報を保存する。",
+      "tags": [
+        "julia",
+        "接続表",
+        "データ取込み"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:test/runtests.jl",
+      "type": "file",
+      "name": "runtests.jl",
+      "filePath": "test/runtests.jl",
+      "summary": "名前の対応付け、欠損値、重複や不正な値の拒否をテストする。",
+      "tags": [
+        "julia",
+        "テスト",
+        "検証"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:mapping",
+      "type": "function",
+      "name": "mapping",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        8,
+        21
+      ],
+      "summary": "行と列のラベルから各細胞名の一意な位置を求める。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:extract",
+      "type": "function",
+      "name": "extract",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        23,
+        38
+      ],
+      "summary": "細胞順に行列を抽出し、欠損値と不正な数値を検査する。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:labels_to_blank",
+      "type": "function",
+      "name": "labels_to_blank",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        40,
+        49
+      ],
+      "summary": "ワークシートの軸ラベルを最初の空欄まで読み取る。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:check_matrix",
+      "type": "function",
+      "name": "check_matrix",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        62,
+        73
+      ],
+      "summary": "保存したCSVを再読込みして行列の順序と値を検証する。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:run",
+      "type": "function",
+      "name": "run",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        78,
+        119
+      ],
+      "summary": "入力と行列を検証し、一時ディレクトリを経由して成果物を保存する。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/import_cook279.jl",
+      "lineRange": [
+        120,
+        130
+      ],
+      "summary": "必須のコマンドライン引数を検証して取込み処理を呼び出す。",
+      "tags": [
+        "julia",
+        "取込み",
+        "検証"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:mapping",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:extract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:labels_to_blank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:check_matrix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:run",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "function:scripts/import_cook279.jl:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "file:test/runtests.jl",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tasks/01-import-cook279.md",
+      "target": "file:scripts/import_cook279.jl",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/CODEX_START.md",
+      "target": "document:docs/tasks/01-import-cook279.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/import_cook279.jl",
+      "target": "config:data/neurons.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "experiment_id": "H_ASER_AIB",
+  "result_directory": "results/塩経験状態評価_通常",
+  "module": "module/worm/Hiroki_2022_Salt_Context_Decoding",
+  "input_origin": "H",
+  "baseline": "Cook/modWorm 1.0.42 PPC",
+  "common_seed": 8202027,
+  "test_duration_s": 20,
+  "initial_measured_NaCl_mM": 59.0118,
+  "conditioning_duration_s": 300,
+  "solver": "GPU CUDA Tsit5; PPC/body coupled path as current runner",
+  "vth_policy": "base, fixed in all conditions",
+  "sensory_gain_pA": 0,
+  "direct_controller": "off",
+  "conditions": [
+    {
+      "condition_id": "A_low_salt_history",
+      "condition_file": "condition/worm/H_ASER/conditions/A_low_salt_history.json",
+      "run_manifest": "results/塩経験状態評価_通常/raw/A_low_salt_history/run_manifest.json",
+      "module_enabled": true,
+      "history_enabled": true,
+      "seed": 8202027,
+      "solver_backend": "gpu",
+      "gpu_vth_policy": "base",
+      "wall_s": 114.52751541137695,
+      "field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 25.0,
+          "history_enabled": true,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl"
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      },
+      "salt_context": {
+        "experienced_mM": 25.0,
+        "history_enabled": true,
+        "aib_indices": [
+          79,
+          93
+        ],
+        "initial_test_mM": 50.0,
+        "baseline_mM": 50.0,
+        "range_mM": 150.0,
+        "tau_s": 30.0,
+        "release_gain": 0.25,
+        "receptor_gain_pA": 5.0,
+        "exc_inhib_ratio": 0.5,
+        "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+        "conditioned_state_initial": -0.16665911261509286,
+        "test_state_initial": -0.16665911261509286,
+        "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
+        "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
+        "threshold_policy": "include"
+      }
+    },
+    {
+      "condition_id": "B_high_salt_history",
+      "condition_file": "condition/worm/H_ASER/conditions/B_high_salt_history.json",
+      "run_manifest": "results/塩経験状態評価_通常/raw/B_high_salt_history/run_manifest.json",
+      "module_enabled": true,
+      "history_enabled": true,
+      "seed": 8202027,
+      "solver_backend": "gpu",
+      "gpu_vth_policy": "base",
+      "wall_s": 113.16448307037354,
+      "field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 100.0,
+          "history_enabled": true,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl"
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      },
+      "salt_context": {
+        "experienced_mM": 100.0,
+        "history_enabled": true,
+        "aib_indices": [
+          79,
+          93
+        ],
+        "initial_test_mM": 50.0,
+        "baseline_mM": 50.0,
+        "range_mM": 150.0,
+        "tau_s": 30.0,
+        "release_gain": 0.25,
+        "receptor_gain_pA": 5.0,
+        "exc_inhib_ratio": 0.5,
+        "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+        "conditioned_state_initial": 0.3333182252301857,
+        "test_state_initial": 0.3333182252301857,
+        "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
+        "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
+        "threshold_policy": "include"
+      }
+    },
+    {
+      "condition_id": "C_low_salt_control",
+      "condition_file": "condition/worm/H_ASER/conditions/C_low_salt_control.json",
+      "run_manifest": "results/塩経験状態評価_通常/raw/C_low_salt_control/run_manifest.json",
+      "module_enabled": true,
+      "history_enabled": false,
+      "seed": 8202027,
+      "solver_backend": "gpu",
+      "gpu_vth_policy": "base",
+      "wall_s": 112.65943026542664,
+      "field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 25.0,
+          "history_enabled": false,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl"
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      },
+      "salt_context": {
+        "experienced_mM": 25.0,
+        "history_enabled": false,
+        "aib_indices": [
+          79,
+          93
+        ],
+        "initial_test_mM": 50.0,
+        "baseline_mM": 50.0,
+        "range_mM": 150.0,
+        "tau_s": 30.0,
+        "release_gain": 0.25,
+        "receptor_gain_pA": 5.0,
+        "exc_inhib_ratio": 0.5,
+        "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+        "conditioned_state_initial": -0.16665911261509286,
+        "test_state_initial": 0.0,
+        "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
+        "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
+        "threshold_policy": "include"
+      }
+    },
+    {
+      "condition_id": "D_high_salt_control",
+      "condition_file": "condition/worm/H_ASER/conditions/D_high_salt_control.json",
+      "run_manifest": "results/塩経験状態評価_通常/raw/D_high_salt_control/run_manifest.json",
+      "module_enabled": true,
+      "history_enabled": false,
+      "seed": 8202027,
+      "solver_backend": "gpu",
+      "gpu_vth_policy": "base",
+      "wall_s": 113.58588433265686,
+      "field": {
+        "enabled": true,
+        "indices": [
+          76,
+          80
+        ],
+        "gain_pA": 0.0,
+        "tau_s": 2.0,
+        "alpha": 0.5,
+        "current_scale": 1.0,
+        "include_sensory_in_threshold": true,
+        "normal_x": -1.0,
+        "normal_y": 0.0,
+        "boundary_native": 0.0,
+        "width_native": 2.0,
+        "coordinate_units": "Cook/PPC native body coordinates",
+        "q_definition": "logistic((normal dot head_position - boundary_native)/width_native)",
+        "salt_context": {
+          "experienced_mM": 100.0,
+          "history_enabled": false,
+          "aib_indices": [
+            79,
+            93
+          ],
+          "initial_test_mM": 50.0,
+          "baseline_mM": 50.0,
+          "range_mM": 150.0,
+          "tau_s": 30.0,
+          "release_gain": 0.25,
+          "receptor_gain_pA": 5.0,
+          "exc_inhib_ratio": 0.5,
+          "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl"
+        },
+        "adapter_module_path": "/work/a-uchida/research/NeuroModulation/module/worm/Project_2026_Odor_Sensory_Adapter/src/odor_sensory_components.jl",
+        "adapter_equation": "Project odor_field/native_field + odor_sense + adaptation_step; field width converted to preserve W-N03 q"
+      },
+      "salt_context": {
+        "experienced_mM": 100.0,
+        "history_enabled": false,
+        "aib_indices": [
+          79,
+          93
+        ],
+        "initial_test_mM": 50.0,
+        "baseline_mM": 50.0,
+        "range_mM": 150.0,
+        "tau_s": 30.0,
+        "release_gain": 0.25,
+        "receptor_gain_pA": 5.0,
+        "exc_inhib_ratio": 0.5,
+        "component_path": "/work/a-uchida/research/NeuroModulation/module/worm/Hiroki_2022_Salt_Context_Decoding/src/salt_context.jl",
+        "conditioned_state_initial": 0.3333182252301857,
+        "test_state_initial": 0.0,
+        "release_model": "relative proxy; clamped basal 0.5 + 0.25*state",
+        "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
+        "threshold_policy": "include"
+      }
+    }
+  ],
+  "outputs": [
+    "report.md",
+    "data.csv",
+    "result.gif",
+    "summary.json",
+    "raw/<condition>/timeseries.npz",
+    "raw/<condition>/run_manifest.json"
+  ],
+  "limitations": [
+    "one seed",
+    "molecular-to-current mapping is assumed and uncalibrated",
+    "no biological fitness validation",
+    "20 s behavior did not distinguish preference"
+  ],
+  "sources": [
+    {
+      "citation": "Hiroki et al. 2022, Molecular encoding and synaptic decoding of context during salt chemotaxis in C. elegans",
+      "doi": "10.1038/s41467-022-30279-7",
+      "url": "https://doi.org/10.1038/s41467-022-30279-7",
+      "evidence_used": "ASER PKC-1/UNC-64 Ser65 context-dependent glutamate release; AIB context-dependent excitatory/inhibitory decoding involving GLR-1 and AVR-14"
+    },
+    {
+      "citation": "A multiscale sensorimotor model of experience-dependent behavior in a minimal organism (2024)",
+      "doi": "10.1016/j.bpj.2024.05.008",
+      "url": "https://doi.org/10.1016/j.bpj.2024.05.008",
+      "evidence_used": "Reference model for context-dependent sensorimotor dynamics; not copied as direct Cook steering"
+    }
+  ],
+  "experiment_refs": {
+    "purpose": "塩経験状態が応答へ与える作用の比較",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "A_low_salt_history",
+        "path": "condition/worm/H_ASER/conditions/A_low_salt_history.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_1x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "B_high_salt_history",
+        "path": "condition/worm/H_ASER/conditions/B_high_salt_history.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_1x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "C_low_salt_control",
+        "path": "condition/worm/H_ASER/conditions/C_low_salt_control.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_1x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "project_2026_odor_sensory_adapter"
+        ]
+      },
+      {
+        "id": "D_high_salt_control",
+        "path": "condition/worm/H_ASER/conditions/D_high_salt_control.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "nacl_context_experience_1x"
+        ],
+        "module_ids": [
+          "hiroki_2022_salt_context_decoding",
+          "project_2026_odor_sensory_adapter"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "nacl_context_experience_1x",
+        "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "hiroki_2022_salt_context_decoding",
+        "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+      },
+      {
+        "id": "project_2026_odor_sensory_adapter",
+        "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+      }
+    ]
+  }
+}

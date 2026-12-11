@@ -1,0 +1,21 @@
+{
+    "max_energy_native": 8.664823423586875e-9,
+    "max_abs_force_native": 0.023841384826356293,
+    "max_feedback_pA": 0,
+    "csv_roundtrip": true,
+    "max_segment_length_error_native": 3.552713678800501e-15,
+    "max_abs_angle_rad": 1.646740403703281e-6,
+    "inputs_unchanged": true,
+    "states_finite": true,
+    "min_bending_denominator_ratio": 0.9999987373361394,
+    "max_abs_curvature": 1.0195520594817894e-6,
+    "initial_energy_native": 0,
+    "max_abs_position_native": 3.503502999265678e-6,
+    "status": "success",
+    "final_energy_native": 2.6271234035087924e-9,
+    "gate_range": [
+        0.09090587840446306,
+        0.09275321674720853
+    ],
+    "state_count": 628
+}

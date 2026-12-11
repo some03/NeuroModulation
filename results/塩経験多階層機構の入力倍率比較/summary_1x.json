@@ -1,0 +1,226 @@
+[
+  {
+    "id": "salt_all_modules_1x_A",
+    "label": "A 25 mM / 記憶",
+    "scale": 1,
+    "experience": 25,
+    "history": true,
+    "contextMean": -0.010033829405090018,
+    "releaseMean": 0.497158431389567,
+    "aibAbsMax": 0.12655280459946489,
+    "aiyAbsMax": 0.12654219175831372,
+    "smbdAbsMax": 11.224031248585131,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の入力倍率比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "A_low_salt_history",
+          "path": "condition/worm/H_ASER/conditions/all_modules/A_low_salt_history_all_modules_1x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "salt_all_modules_1x_B",
+    "label": "B 100 mM / 記憶",
+    "scale": 1,
+    "experience": 100,
+    "history": true,
+    "contextMean": 0.48985922282320976,
+    "releaseMean": 0.6221341423166953,
+    "aibAbsMax": 0.7520030381949516,
+    "aiyAbsMax": 0.6993985355129273,
+    "smbdAbsMax": 21.703747595120806,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の入力倍率比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "B_high_salt_history",
+          "path": "condition/worm/H_ASER/conditions/all_modules/B_high_salt_history_all_modules_1x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "salt_all_modules_1x_C",
+    "label": "C 25 mM / 対照",
+    "scale": 1,
+    "experience": 25,
+    "history": false,
+    "contextMean": 0.0,
+    "releaseMean": 0.4996689591654603,
+    "aibAbsMax": 0.04278464319140085,
+    "aiyAbsMax": 1.0619943663914277e-05,
+    "smbdAbsMax": 9.836333287184015,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の入力倍率比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "C_low_salt_control",
+          "path": "condition/worm/H_ASER/conditions/all_modules/C_low_salt_control_all_modules_1x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "salt_all_modules_1x_D",
+    "label": "D 100 mM / 対照",
+    "scale": 1,
+    "experience": 100,
+    "history": false,
+    "contextMean": 0.0,
+    "releaseMean": 0.4996693767846758,
+    "aibAbsMax": 0.0383529319656023,
+    "aiyAbsMax": 1.2452407892604711e-05,
+    "smbdAbsMax": 6.034671007705266,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の入力倍率比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "D_high_salt_control",
+          "path": "condition/worm/H_ASER/conditions/all_modules/D_high_salt_control_all_modules_1x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        }
+      ]
+    }
+  }
+]

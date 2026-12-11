@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "riv_pulse_train_assumed",
+  "id": "riv_pulse_train_assumed",
+  "name": "RIV反復刺激（仮定）",
+  "kind": "direct",
+  "origin": "user_assumed_derived",
+  "targets": [
+    {
+      "cell": "RIVL",
+      "current_pA": 2700
+    },
+    {
+      "cell": "RIVR",
+      "current_pA": 2700
+    }
+  ],
+  "waveform": "rectangular_step",
+  "intervals_s": [
+    [
+      8,
+      11
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      20,
+      23
+    ]
+  ],
+  "interval_convention": "start inclusive, stop exclusive",
+  "combine_with": [
+    "gentle_posterior_touch"
+  ],
+  "composition": "対象別に加算。PLM presetとの時間重複なし。",
+  "source": "results/仮定刺激の運動確認/condition_modules.json",
+  "note": "左右割当・最初の時刻・開始入力は仮定。"
+}

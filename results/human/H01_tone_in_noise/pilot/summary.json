@@ -1,0 +1,82 @@
+[
+  {
+    "module_state": "off",
+    "snr_db": 10,
+    "n_pairs": 2,
+    "hit_rate": 1.0,
+    "miss_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 1.0,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "off",
+    "snr_db": 0,
+    "n_pairs": 2,
+    "hit_rate": 1.0,
+    "miss_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 1.0,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "off",
+    "snr_db": -10,
+    "n_pairs": 2,
+    "hit_rate": 0.0,
+    "miss_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "off",
+    "snr_db": -20,
+    "n_pairs": 2,
+    "hit_rate": 0.0,
+    "miss_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "on",
+    "snr_db": 10,
+    "n_pairs": 2,
+    "hit_rate": 1.0,
+    "miss_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 1.0,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "on",
+    "snr_db": 0,
+    "n_pairs": 2,
+    "hit_rate": 1.0,
+    "miss_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 1.0,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "on",
+    "snr_db": -10,
+    "n_pairs": 2,
+    "hit_rate": 0.5,
+    "miss_rate": 0.5,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 0.75,
+    "roc_auc": 1.0
+  },
+  {
+    "module_state": "on",
+    "snr_db": -20,
+    "n_pairs": 2,
+    "hit_rate": 0.0,
+    "miss_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 1.0
+  }
+]

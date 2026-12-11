@@ -1,0 +1,5 @@
+snr_db,n_matched_pairs,ba_delta_on_minus_off,paired_bootstrap_ci95_low,paired_bootstrap_ci95_high
+10,64,0.0,0.0,0.0
+0,64,0.0,0.0,0.0
+-10,64,0.015625,-0.015625,0.046875
+-20,64,0.0,0.0,0.0

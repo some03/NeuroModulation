@@ -1,0 +1,158 @@
+[
+  {
+    "condition": "A_low_salt_history",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.27470676947057426,
+    "mean_ASER_release_proxy": 0.5681771918681432,
+    "mean_AIB_current_pA": 0.35456243767514045,
+    "mean_axis_speed_10_20": -7.233000586205692,
+    "net_displacement": 10.436594809569103,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "A_low_salt_history",
+          "path": "condition/worm/H_ASER/conditions/A_low_salt_history.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "B_high_salt_history",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.5785736486773271,
+    "mean_ASER_release_proxy": 0.6441439116698313,
+    "mean_AIB_current_pA": 0.7354804512315668,
+    "mean_axis_speed_10_20": -7.231092228180966,
+    "net_displacement": 8.340965449877961,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "B_high_salt_history",
+          "path": "condition/worm/H_ASER/conditions/B_high_salt_history.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "C_low_salt_control",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.4995004995004995,
+    "mean_AIB_current_pA": 0.012390725642957129,
+    "mean_axis_speed_10_20": -7.270819866524599,
+    "net_displacement": 9.55144300664573,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "C_low_salt_control",
+          "path": "condition/worm/H_ASER/conditions/C_low_salt_control.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "D_high_salt_control",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.4995004995004995,
+    "mean_AIB_current_pA": 0.012390725642957129,
+    "mean_axis_speed_10_20": -7.270819866524599,
+    "net_displacement": 9.55144300664573,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "D_high_salt_control",
+          "path": "condition/worm/H_ASER/conditions/D_high_salt_control.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        }
+      ]
+    }
+  }
+]

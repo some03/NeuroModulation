@@ -1,0 +1,47 @@
+{
+  "s_range": [
+    0.0909090909090909,
+    0.0909090909090909
+  ],
+  "rate_dt": 0.0006666666666666668,
+  "input_unchanged": true,
+  "baseline_gate_residual_per_s": 0,
+  "half_step_differences": null,
+  "shape": [
+    301,
+    279
+  ],
+  "gap_edges": 1052,
+  "parameter_round_trip": true,
+  "csv_round_trip": true,
+  "baseline_current_residual_pA": 0,
+  "status": "success",
+  "chemical_edges": 3557,
+  "small_circuit_validation": {
+    "test_command": "julia --project=. test/coupling.jl",
+    "test_assertions_passed": 36,
+    "gap_analytic_max_error_mV": 2.7711166694643907e-13,
+    "gate_analytic_max_error": 7.771561172376096e-16,
+    "chemical_fixed_gate_analytic_max_error_mV": 1.1368683772161603e-13,
+    "uncoupled_reduction_max_error_mV": 6.089351245464059e-11,
+    "zero_gain_cli_run": "passed"
+  },
+  "comparison_summary": {
+    "baseline_gate_residual_per_s": 0,
+    "nontarget_max_cell": "IL2DL",
+    "half_step_differences": {},
+    "rest_max_drift_mV": 0,
+    "nontarget_max_delta_mV": 0,
+    "vstar_range_mV": [
+      -35,
+      -35
+    ],
+    "baseline_current_residual_pA": 0,
+    "rest_gate_drift": 0,
+    "gate_range": [
+      0.0909090909090909,
+      0.12346332192146403
+    ],
+    "target_max_delta_mV": 9.64326006652745
+  }
+}

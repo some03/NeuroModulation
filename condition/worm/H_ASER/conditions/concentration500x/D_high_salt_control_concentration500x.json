@@ -1,0 +1,42 @@
+{
+  "experiment_id": "H_ASER_AIB",
+  "condition_id": "D_high_salt_control_concentration500x",
+  "input_origin": "H",
+  "organism": "C. elegans",
+  "experience": {
+    "NaCl_mM": 100,
+    "food_present": true,
+    "conditioning_duration_s": 300,
+    "initial_molecular_state": "common naive zero; discrete first-order update to conditioning target"
+  },
+  "test": {
+    "initial_NaCl_mM": 59.0118,
+    "field": "smooth logistic field mapped to 0-150 mM",
+    "sensory_frontend": "ASER salt-context proxy; odor/ASH gain=0",
+    "duration_s": 20,
+    "seed": 8202027,
+    "initial_q": 0.560079,
+    "field_mapping": "NaCl_mM = 50 + (q - 0.5) * 150",
+    "sensory_gain_pA": 0,
+    "field_concentration_contrast_scale": 500,
+    "mapping": "NaCl_mM=50+(q-0.5)*150*500; diagnostic scale, intentionally not biological"
+  },
+  "history_dependent_state_enabled": false,
+  "solver": {
+    "neural": "GPU CUDA Tsit5",
+    "body": "existing PPC body path",
+    "vth": "base; fixed across conditions"
+  },
+  "modules": [
+    "hiroki_2022_salt_context_decoding"
+  ],
+  "result_run": "results/塩経験状態評価_通常/raw/D_high_salt_control",
+  "module_parameter_assumptions": {
+    "conditioning_duration_s": 300,
+    "context_tau_s": 30,
+    "release_gain": 0.25,
+    "receptor_gain_pA": 5,
+    "field_range_mM": 150,
+    "reference_mM": 50
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "result_directory": "results/公式刺激の運動確認",
+  "created_on": "2026-12-07",
+  "condition_root": "condition/worm",
+  "seed": 8202027,
+  "duration_s": null,
+  "base_model": "modWorm Cook/PPC",
+  "module_catalog": {
+    "project_2026_odor_sensory_adapter": {
+      "directory": "module/worm/Project_2026_Odor_Sensory_Adapter"
+    },
+    "zou_2018_glr1_glr5_aib_quinine": {
+      "directory": "module/worm/Zou_2018_Decoding_Sensory_Input_by_Two_Glutamate_Receptors"
+    },
+    "cuda_cook_neural_ode_solver": {
+      "directory": "module/worm/CUDA_Neural_ODE_Solver"
+    },
+    "modworm_official_neural_stimuli": {
+      "directory": "module/worm/ModWorm_Official_Neural_Stimuli"
+    },
+    "avr14_aib_rim_disinhibition_hypothesis": {
+      "directory": "module/worm/AVR14_AIB_RIM_Disinhibition"
+    },
+    "ava_twk40_leak_hypothesis": {
+      "directory": "module/worm/AVA_TWK40_Leak_Hypothesis"
+    },
+    "nmr1_ava_slow_current_hypothesis": {
+      "directory": "module/worm/NMR1_AVA_Slow_Current_Hypothesis"
+    },
+    "rim_state_dependent_locomotion_hypothesis": {
+      "directory": "module/worm/RIM_State_Dependent_Locomotion_Hypothesis"
+    }
+  },
+  "conditions": [
+    {
+      "condition_name": "no_input",
+      "condition_file_reference": null,
+      "input": {
+        "source": "zero input array",
+        "all_cells_zero": true
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "figure3_forward_backward",
+      "condition_file_reference": "condition/worm/H_PLM_AVB/conditions/figure3_paired_sequence.json",
+      "input": {
+        "module_id": "modworm_official_neural_stimuli",
+        "source": "Kim et al. (2025), arXiv:2504.18073",
+        "profile_id": "figure3_forward_backward",
+        "published_schedule_match": true,
+        "complete_source_condition_reproduction": false,
+        "official_condition_reproduction": false,
+        "reported_vs_derived": "Exact reported Fig. 3E bilateral amplitudes and phase durations; transition is zero input.",
+        "dt_s": 0.01,
+        "events": [
+          {
+            "profile_event": "figure3_forward",
+            "start_s": 0.0,
+            "stop_s": 10.0,
+            "targets": [
+              "PLML",
+              "PLMR",
+              "AVBL",
+              "AVBR"
+            ],
+            "currents_pA": {
+              "PLML": 700.0,
+              "PLMR": 700.0,
+              "AVBL": 1300.0,
+              "AVBR": 1300.0
+            },
+            "source_amplitude_nA": {
+              "PLML": 0.7,
+              "PLMR": 0.7,
+              "AVBL": 1.3,
+              "AVBR": 1.3
+            }
+          },
+          {
+            "profile_event": "figure3_backward",
+            "start_s": 15.0,
+            "stop_s": 25.0,
+            "targets": [
+              "ALML",
+              "ALMR",
+              "AVAL",
+              "AVAR",
+              "AVDL",
+              "AVDR",
+              "AVEL",
+              "AVER"
+            ],
+            "currents_pA": {
+              "ALML": 2800.0,
+              "ALMR": 2800.0,
+              "AVAL": 1000.0,
+              "AVAR": 1000.0,
+              "AVDL": 500.0,
+              "AVDR": 500.0,
+              "AVEL": 500.0,
+              "AVER": 500.0
+            },
+            "source_amplitude_nA": {
+              "ALML": 2.8,
+              "ALMR": 2.8,
+              "AVAL": 1.0,
+              "AVAR": 1.0,
+              "AVDL": 0.5,
+              "AVDR": 0.5,
+              "AVEL": 0.5,
+              "AVER": 0.5
+            }
+          }
+        ],
+        "current_units": "pA per target cell",
+        "baseline_input": "combined samplewise additive into standard Cook/PPC external input array"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver",
+        "modworm_official_neural_stimuli"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "gentle_posterior_touch",
+      "condition_file_reference": "condition/worm/O_PLM/conditions/preset_vs_no_input.json",
+      "input": {
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_post_touch.npy",
+        "sha256": "62c1d5200d494d3ccc0cdc8312517cf96694c3f1ec55028e2c9a7f454425d443",
+        "shape": [
+          1400,
+          279
+        ],
+        "interpretation": "unaltered original official preset array"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "gentle_anterior_touch",
+      "condition_file_reference": "condition/worm/O_ALM_AVM/conditions/preset_vs_no_input.json",
+      "input": {
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_gentle_ant_touch.npy",
+        "sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+        "shape": [
+          1400,
+          279
+        ],
+        "interpretation": "unaltered original official preset array"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "harsh_posterior_touch",
+      "condition_file_reference": "condition/worm/O_PVD_PDE/conditions/preset_vs_no_input.json",
+      "input": {
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_harsh_post_touch.npy",
+        "sha256": "8f5fd5f237a5de634f4a32f3d56fc30419840172d798f5c3bfd03125220203f5",
+        "shape": [
+          1400,
+          279
+        ],
+        "interpretation": "unaltered original official preset array"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "physiology_addons": []
+    },
+    {
+      "condition_name": "harsh_anterior_touch",
+      "condition_file_reference": "condition/worm/O_FLP_ADE_BDU_SDQR/conditions/preset_vs_no_input.json",
+      "input": {
+        "source": "fundamental/output/locomotion08_1/reference/modWorm/modWorm/presets_input/input_mat_harsh_ant_touch.npy",
+        "sha256": "95b502df36f0e3e28f0232b940226333aa15690ac446b0faee89d532c334a987",
+        "shape": [
+          1400,
+          279
+        ],
+        "interpretation": "unaltered original official preset array"
+      },
+      "module_names": [
+        "cuda_cook_neural_ode_solver"
+      ],
+      "physiology_addons": []
+    }
+  ],
+  "provenance_note": "元のCSV run_manifestとreport.mdから取得。Fig.3の切替波形は派生。CPU列は保存済み比較。",
+  "experiment_refs": {
+    "purpose": "公式刺激から運動が生じるかの確認",
+    "stimulation_registry": "stimulation/worm.json",
+    "conditions": [
+      {
+        "id": "no_input",
+        "path": null,
+        "reference_role": "inline_manifest",
+        "stimulation_ids": [
+          "no_input"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      },
+      {
+        "id": "figure3_forward_backward",
+        "path": "condition/worm/H_PLM_AVB/conditions/figure3_paired_sequence.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "figure3_forward_step",
+          "figure3_backward_step"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver",
+          "modworm_official_neural_stimuli"
+        ]
+      },
+      {
+        "id": "gentle_posterior_touch",
+        "path": "condition/worm/O_PLM/conditions/preset_vs_no_input.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "gentle_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      },
+      {
+        "id": "gentle_anterior_touch",
+        "path": "condition/worm/O_ALM_AVM/conditions/preset_vs_no_input.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "gentle_anterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      },
+      {
+        "id": "harsh_posterior_touch",
+        "path": "condition/worm/O_PVD_PDE/conditions/preset_vs_no_input.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "harsh_posterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      },
+      {
+        "id": "harsh_anterior_touch",
+        "path": "condition/worm/O_FLP_ADE_BDU_SDQR/conditions/preset_vs_no_input.json",
+        "reference_role": "condition",
+        "stimulation_ids": [
+          "harsh_anterior_touch"
+        ],
+        "module_ids": [
+          "cuda_cook_neural_ode_solver"
+        ]
+      }
+    ],
+    "stimulation_refs": [
+      {
+        "id": "no_input",
+        "path": "stimulation/worm/no_input/condition.json"
+      },
+      {
+        "id": "figure3_forward_step",
+        "path": "stimulation/worm/figure3_forward_step/condition.json"
+      },
+      {
+        "id": "figure3_backward_step",
+        "path": "stimulation/worm/figure3_backward_step/condition.json"
+      },
+      {
+        "id": "gentle_posterior_touch",
+        "path": "stimulation/worm/gentle_posterior_touch/condition.json"
+      },
+      {
+        "id": "gentle_anterior_touch",
+        "path": "stimulation/worm/gentle_anterior_touch/condition.json"
+      },
+      {
+        "id": "harsh_posterior_touch",
+        "path": "stimulation/worm/harsh_posterior_touch/condition.json"
+      },
+      {
+        "id": "harsh_anterior_touch",
+        "path": "stimulation/worm/harsh_anterior_touch/condition.json"
+      }
+    ],
+    "module_refs": [
+      {
+        "id": "cuda_cook_neural_ode_solver",
+        "path": "module/worm/CUDA_Neural_ODE_Solver"
+      },
+      {
+        "id": "modworm_official_neural_stimuli",
+        "path": "module/worm/ModWorm_Official_Neural_Stimuli"
+      }
+    ]
+  }
+}

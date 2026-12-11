@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "ash_environment_gain5_scale200",
+  "id": "ash_environment_gain5_scale200",
+  "name": "環境場からASH（5 pA × 200）",
+  "kind": "environment_to_sensory_current",
+  "origin": "derived_uncalibrated",
+  "targets": [
+    {
+      "cell": "ASHL"
+    },
+    {
+      "cell": "ASHR"
+    }
+  ],
+  "gain_pA": 5.0,
+  "multiplier": 200,
+  "current_per_cell_pA": "5.0 * max(q - 0.5*b, 0) * 200",
+  "theoretical_upper_bound_pA_per_cell": 1000.0,
+  "upper_bound_assumptions": "0<=q<=1, b>=0; q=1 and b=0 is an upper-bound limit, not a guaranteed observed peak.",
+  "field": {
+    "formula": "q = 1/(1+exp(x_head/2))",
+    "width_native": 2.0,
+    "boundary_native": 0.0,
+    "normal": [
+      -1,
+      0
+    ],
+    "units": "q dimensionless; x in Cook/PPC native units"
+  },
+  "adaptation": {
+    "state": "b",
+    "tau_s": 2.0,
+    "alpha": 0.5,
+    "update": "10 msごとに過去濃度を一次遅れで追従"
+  },
+  "interval_s": "各実行の全結合ステップ（実現電流が0になる時刻を含む）",
+  "waveform": "live_position_and_adaptation_dependent",
+  "combine_with": [
+    "gentle_posterior_touch"
+  ],
+  "composition": "PLM開始入力と左右ASH電流を各対象に一度ずつ加算。",
+  "note": "5 pAへの換算は未校正。倍率は感度診断であり生理的増幅を示さない。全A〜Fで同一生成規則だが閉ループのため電流波形は異なる。"
+}

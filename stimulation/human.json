@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.0",
+  "description": "Human auditory stimulus registry. Definitions and scales are stored in each stimulation directory.",
+  "amplitude_unit": "CARFAC input units; not acoustically calibrated",
+  "time_unit": "s",
+  "stimulations": [
+    {
+      "id": "pure_tone_1khz_100ms",
+      "directory": "stimulation/human/pure_tone_1khz_100ms",
+      "kind": "audio_tone",
+      "origin": "derived_condition",
+      "targets": [{"frequency_hz": 1000}],
+      "scale": 0.1,
+      "condition_file": "stimulation/human/pure_tone_1khz_100ms/condition.json"
+    },
+    {
+      "id": "white_noise_300ms",
+      "directory": "stimulation/human/white_noise_300ms",
+      "kind": "audio_noise",
+      "origin": "derived_condition",
+      "targets": [],
+      "scale": "SNR-controlled per condition",
+      "condition_file": "stimulation/human/white_noise_300ms/condition.json"
+    }
+  ]
+}

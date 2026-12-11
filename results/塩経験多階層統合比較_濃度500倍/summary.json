@@ -1,0 +1,238 @@
+[
+  {
+    "condition": "A_low_salt_history",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.28288968164130396,
+    "mean_ASER_release_proxy": 0.5702254174133229,
+    "mean_AIB_current_pA": 0.3536245895641175,
+    "mean_axis_speed_10_20": -2.054225959468336,
+    "net_displacement": 23.571627773831217,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の統合比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "A_low_salt_history",
+          "path": "condition/worm/H_ASER/conditions/all_modules/A_low_salt_history_all_modules_500x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "B_high_salt_history",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.5871671813813518,
+    "mean_ASER_release_proxy": 0.646294792348335,
+    "mean_AIB_current_pA": 0.7339714642391773,
+    "mean_axis_speed_10_20": -2.441609055337523,
+    "net_displacement": 27.934430385197906,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の統合比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "B_high_salt_history",
+          "path": "condition/worm/H_ASER/conditions/all_modules/B_high_salt_history_all_modules_500x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "C_low_salt_control",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.499502997002997,
+    "mean_AIB_current_pA": 1.2486491799337327e-05,
+    "mean_axis_speed_10_20": 2.5647729569344953,
+    "net_displacement": 28.406868012303967,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の統合比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "C_low_salt_control",
+          "path": "condition/worm/H_ASER/conditions/all_modules/C_low_salt_control_all_modules_500x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "D_high_salt_control",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.499502997002997,
+    "mean_AIB_current_pA": 1.2486491799337327e-05,
+    "mean_axis_speed_10_20": 2.5647729569344953,
+    "net_displacement": 28.406868012303967,
+    "experiment_refs": {
+      "purpose": "塩経験・多階層機構の統合比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "D_high_salt_control",
+          "path": "condition/worm/H_ASER/conditions/all_modules/D_high_salt_control_all_modules_500x.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_500x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "vidal_saez_2024_multiscale_salt",
+            "matsumoto_2024_smbd_phase_integration",
+            "hironaka_sumi_2025_aser_aiy",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_500x",
+          "path": "stimulation/worm/nacl_context_experience_500x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "vidal_saez_2024_multiscale_salt",
+          "path": "module/worm/Vidal_Saez_2024_Multiscale_Salt"
+        },
+        {
+          "id": "matsumoto_2024_smbd_phase_integration",
+          "path": "module/worm/Matsumoto_2024_SMBD_Phase_Integration"
+        },
+        {
+          "id": "hironaka_sumi_2025_aser_aiy",
+          "path": "module/worm/Hironaka_Sumi_2025_ASER_AIY"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  }
+]

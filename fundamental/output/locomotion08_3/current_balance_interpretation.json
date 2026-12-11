@@ -1,0 +1,142 @@
+{
+  "window_s": [
+    10,
+    15
+  ],
+  "profile": "R2 Cook raw 0.1nS/count; uncalibrated",
+  "downstream_cells": {
+    "AVBL": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -0.6432911003504803,
+        "chemical_excitatory_current_inward_pA": -89.9302024561895,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 90.57349355585646,
+        "total_membrane_inward_pA": -6.83525937399089e-10
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 0.6432911003504803,
+        "chemical_excitatory_current_inward_pA": 89.9302024561895,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 90.57349355585646
+      },
+      "cancellation_ratio": 3.773322141841537e-12,
+      "s_over_smax_mean": 0.544672713722666,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    },
+    "PVCL": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -1.0355367275389749,
+        "chemical_excitatory_current_inward_pA": -176.56741037958557,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 177.60294710747993,
+        "total_membrane_inward_pA": 3.5539393188436446e-10
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 1.0355367275389749,
+        "chemical_excitatory_current_inward_pA": 176.56741037958557,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 177.60294710747993
+      },
+      "cancellation_ratio": 1.0005293765470186e-12,
+      "s_over_smax_mean": 0.5449792601203196,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    },
+    "VB01": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -0.4625453358270611,
+        "chemical_excitatory_current_inward_pA": -3.1638470884049528,
+        "chemical_inhibitory_current_inward_pA": -3.231512471569775,
+        "gap_current_inward_pA": 6.857904895707199,
+        "total_membrane_inward_pA": -9.458990146504793e-11
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 0.4625453358270611,
+        "chemical_excitatory_current_inward_pA": 3.1638470884049528,
+        "chemical_inhibitory_current_inward_pA": 3.231512471569775,
+        "gap_current_inward_pA": 6.857904895707199
+      },
+      "cancellation_ratio": 6.89641391233097e-12,
+      "s_over_smax_mean": 0.545023199292718,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    },
+    "DB01": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -0.6384273977851536,
+        "chemical_excitatory_current_inward_pA": -2.0893935820633445,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 2.7278209788856973,
+        "total_membrane_inward_pA": -9.628008721996087e-10
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 0.6384273977851536,
+        "chemical_excitatory_current_inward_pA": 2.0893935820633445,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 2.7278209788856973
+      },
+      "cancellation_ratio": 1.7647801660778257e-10,
+      "s_over_smax_mean": 0.544337805191112,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    },
+    "LUAR": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -2.6204069382607327,
+        "chemical_excitatory_current_inward_pA": -59.81907247579185,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 62.439479418056884,
+        "total_membrane_inward_pA": 4.004307018430527e-09
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 2.6204069382607327,
+        "chemical_excitatory_current_inward_pA": 59.81907247579185,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 62.439479418056884
+      },
+      "cancellation_ratio": 3.206550611792033e-11,
+      "s_over_smax_mean": 0.5446310208455004,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    },
+    "PVR": {
+      "current_balance_mean_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": -2.0548155196066653,
+        "chemical_excitatory_current_inward_pA": -64.18995785787416,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 66.24477337871276,
+        "total_membrane_inward_pA": 1.231942214796633e-09
+      },
+      "component_mean_absolute_pA": {
+        "external_current_inward_pA": 0.0,
+        "leak_current_inward_pA": 2.0548155196066653,
+        "chemical_excitatory_current_inward_pA": 64.18995785787416,
+        "chemical_inhibitory_current_inward_pA": 0.0,
+        "gap_current_inward_pA": 66.24477337871276
+      },
+      "cancellation_ratio": 9.298410666795057e-12,
+      "s_over_smax_mean": 0.5426855300936196,
+      "sigma_low_fraction": 0.0,
+      "sigma_high_fraction": 0.0,
+      "saturation_fraction": 0.0
+    }
+  },
+  "interpretation": "These cells show large opposing gap, chemical and leak currents with near-zero net mean while gates remain away from global saturation. The 15s steady response is therefore a balanced fixed operating point under this input in these equations; this does not establish physiological conductances or data error."
+}

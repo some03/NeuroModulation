@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "white_noise_300ms",
+  "name": "300 ms monaural Gaussian white noise",
+  "kind": "audio_noise",
+  "origin": "derived_condition",
+  "sample_rate_hz": 48000,
+  "duration_s": 0.3,
+  "distribution": "zero-mean Gaussian; finite-segment RMS normalized to requested target-window SNR",
+  "normalization": "20 log10(target RMS / noise RMS) in 100–200 ms; mixed waveform is not renormalized",
+  "seed_policy": "same standardized noise realization within each tone-present/absent pair; independent seed partitions for template, threshold and evaluation",
+  "paired_condition_group": "condition/human/H_tone_in_noise"
+}

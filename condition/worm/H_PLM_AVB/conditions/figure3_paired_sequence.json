@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_PLM_AVB",
+  "condition_id": "figure3_paired_sequence",
+  "classification": "H",
+  "purpose": "PLM/AVB前進開始入力とFig. 3E複合系列",
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "official modWorm notebook 1.4 with Cook connectivity",
+    "snapshot_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "add_on_modules": {},
+    "solver_backend": "gpu",
+    "solver_detail": {
+      "neural": "CUDA Tsit5",
+      "body": "CPU Tsit5",
+      "PPC": "CPU"
+    },
+    "saved_solver_variants": [
+      "results/08-11: neural CVODE_BDF + body Tsit5/PPC CPU",
+      "results/08-12: neural CUDA Tsit5 + body Tsit5/PPC CPU"
+    ]
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 25,
+    "dt_s": 0.01,
+    "tolerances": {
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    }
+  },
+  "input": {
+    "kind": "assumed_waveform",
+    "targets": [
+      "PLML",
+      "PLMR",
+      "AVBL",
+      "AVBR",
+      "ALML",
+      "ALMR",
+      "AVAL",
+      "AVAR",
+      "AVDL",
+      "AVDR",
+      "AVEL",
+      "AVER"
+    ],
+    "unit": "nA per cell unless the event specifies pA",
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "events": [
+      {
+        "name": "PLM_AVB_forward",
+        "type": "constant_current",
+        "start_s": 0,
+        "stop_s": 10,
+        "currents_nA": {
+          "PLML": 0.7,
+          "PLMR": 0.7,
+          "AVBL": 1.3,
+          "AVBR": 1.3
+        },
+        "targets": [
+          "PLML",
+          "PLMR",
+          "AVBL",
+          "AVBR"
+        ]
+      },
+      {
+        "name": "ALM_AVA_AVD_AVE_backward",
+        "type": "constant_current",
+        "start_s": 15,
+        "stop_s": 25,
+        "currents_nA": {
+          "ALML": 2.8,
+          "ALMR": 2.8,
+          "AVAL": 1.0,
+          "AVAR": 1.0,
+          "AVDL": 0.5,
+          "AVDR": 0.5,
+          "AVEL": 0.5,
+          "AVER": 0.5
+        },
+        "targets": [
+          "ALML",
+          "ALMR",
+          "AVAL",
+          "AVAR",
+          "AVDL",
+          "AVDR",
+          "AVEL",
+          "AVER"
+        ]
+      }
+    ],
+    "base_input": null,
+    "composition": "direct external-current array"
+  },
+  "comparison": {
+    "control_condition_id": "no_input",
+    "same_seed_and_initialization": true,
+    "vary_only": "input condition",
+    "control_input": "same base/start input without the added stimulus"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "assumptions": [
+      "Supplementary material describes sigmoid-smoothed transitions with typical ~2 s transition, but exact slope and numerical schedule are unspecified; this stored profile uses hard edges / zero gap.",
+      "ALM value 2.8 nA follows paper figure/text; supplement reports 2.9 nA."
+    ],
+    "reported_or_documented_parts": "Published Fig. 3E amplitudes and windows; the runner implements rectangular event edges and a zero-current 10–15 s transition."
+  },
+  "runner": {
+    "script": "experiments/worm/_historical/run_official_notebook_cook.py",
+    "scenario": "official_baseline",
+    "profile_id": "figure3_forward_backward",
+    "reference": "Official-baseline condition ID figure3_forward_backward; actual event recipe is this JSON.",
+    "command": [
+      "experiments/worm/_historical/run_official_notebook_cook.py",
+      "--solver-backend",
+      "gpu",
+      "--scenario",
+      "official_baseline"
+    ]
+  },
+  "existing_results": [
+    "results/08-11_official_notebook_cook_20261204/",
+    "results/公式刺激の運動確認/",
+    "results/official_stimulus_table_20261204/"
+  ],
+  "rerun_for_reorganization": false
+}

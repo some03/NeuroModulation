@@ -1,0 +1,44 @@
+{
+  "execution_status": "completed",
+  "reference_execution_status": "completed",
+  "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "source_repository": "https://github.com/shlizee/modWorm",
+  "attempted_command": "PYTHONPATH=output/locomotion08_1/reference/modWorm python3 -c 'import os, numpy as np, matplotlib.pyplot as plt; from modWorm import body_simulations as b_sim; from modWorm import muscle_body_params as mb_params; from modWorm import predefined_classes_mb; from modWorm import utils; from modWorm import proprioception_simulation as p_sim'",
+  "exact_error": null,
+  "missing_python_modules": [],
+  "missing_original_inputs": [],
+  "present_preset_input": "modWorm/presets_input/input_mat_gentle_post_touch.npy",
+  "demo_entries": [
+    {
+      "file": "ipynb_tutorials/1. Getting started/1.2 Quick start (Biomechanics).ipynb",
+      "cells": [
+        8,
+        9,
+        13
+      ],
+      "source": "PLML/R 2000 pA, 15 s neural stimulus; then run_body_julia"
+    },
+    {
+      "file": "ipynb_tutorials/1. Getting started/1.3 Quick start (Full model).ipynb",
+      "cells": [
+        8
+      ],
+      "source": "predefined gentle posterior touch input matrix, 14 s"
+    },
+    {
+      "file": "ipynb_tutorials/1. Getting started/1.4 Custom start (Full model).ipynb",
+      "cells": [
+        11,
+        13
+      ],
+      "source": "predefined gentle posterior touch input matrix, 14 s; viscosity changed to 0.001"
+    }
+  ],
+  "reference_motion_observed": true,
+  "same_input_as_current_5pA": false,
+  "note": "Official tutorial 1.2 completed with supplied WormAtlas xls files and recorded DP5 compatibility patch. Motion is generated from external PLML/R stimulus, not autonomous baseline.",
+  "tutorial_run": "reference/tutorial_1_2/manifest.json",
+  "dp5_compatibility": "reference/dp5_compatibility.md",
+  "dp5_provider": "OrdinaryDiffEqLowOrderRK 2.2.6",
+  "dp5_solver_substitution": false
+}

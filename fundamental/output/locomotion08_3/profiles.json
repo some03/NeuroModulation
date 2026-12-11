@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "parent": "modWorm 1.2 commit 10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "common_solver": "official OrdinaryDiffEq CVODE_BDF",
+  "common_tolerances": {
+    "rtol": 1e-07,
+    "atol": 1e-06
+  },
+  "initialization": "same seed 8202026 numeric initialization per profile and input",
+  "conditions": [
+    "no_input",
+    "PLM_2000pA at 2000pA each to PLML/R"
+  ],
+  "15s_profiles": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "conditional_profiles": {
+    "S1": "not_run; R1 variation did not disappear or decrease by cell count",
+    "S2": "not_run; R1 variation did not disappear or decrease by cell count",
+    "S3": "run; Cook R2 differed from R0 and total-scale separation was useful"
+  },
+  "S3_factors": {
+    "chemical": 0.03426255436931594,
+    "gap": 0.02080778177204483
+  },
+  "time_grid_s": "0:0.001:duration, including both endpoints",
+  "bdf_jacobian": "no analytic Jacobian passed; solver numerical Jacobian",
+  "threshold_policy": "official connection-specific algebraic Vth recomputed for every profile"
+}

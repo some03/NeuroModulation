@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "figure3_forward_step",
+  "id": "figure3_forward_step",
+  "name": "前進開始（Fig.3派生step）",
+  "kind": "direct",
+  "origin": "reported_amplitude_and_window_derived_waveform",
+  "targets": [
+    {
+      "cell": "PLML",
+      "current_pA": 700
+    },
+    {
+      "cell": "PLMR",
+      "current_pA": 700
+    },
+    {
+      "cell": "AVBL",
+      "current_pA": 1300
+    },
+    {
+      "cell": "AVBR",
+      "current_pA": 1300
+    }
+  ],
+  "waveform": "rectangular_step",
+  "intervals_s": [
+    [
+      0,
+      10
+    ]
+  ],
+  "interval_convention": "start inclusive, stop exclusive",
+  "source": "Kim et al. 2025 Fig.3; results/公式刺激の運動確認/condition_modules.json",
+  "note": "振幅と区間は報告値、滑らかな切替の数値設定は確定できず矩形を採用。ASK/AWC/AIB刺激と組み合わせる実行もある。"
+}

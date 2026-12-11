@@ -1,0 +1,20 @@
+{
+  "condition_id": "F_peak10pA_gpu",
+  "seed": 8202027,
+  "duration_s": 22,
+  "sensory_current_scale": 2.7567100568663077,
+  "sensory_gain_pA": 13.783550284331538,
+  "reference_peak_pA": 3.6275124310198614,
+  "target_peak_pA": 10,
+  "mode": "live closed-loop; target approximate, no clipping",
+  "modules": [
+    "M1",
+    "avr14",
+    "twk40",
+    "nmr1",
+    "rim_state"
+  ],
+  "threshold_mode": "include",
+  "start_input": "official gentle posterior preset",
+  "classification": "input-scale diagnostic"
+}

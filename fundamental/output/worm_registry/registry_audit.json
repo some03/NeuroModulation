@@ -1,0 +1,63 @@
+{
+    "unmodeled_count": 23,
+    "baseline_sha256_after": {
+        "gap_raw_279.csv": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a",
+        "audit.json": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c",
+        "chemical_raw_279.csv": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342",
+        "neurons_modworm279.csv": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487",
+        "provenance.json": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5"
+    },
+    "index_base": 0,
+    "sheet_counts": {
+        "pharynx": 20,
+        "hermaphrodite specific": 8,
+        "sex-shared": 274
+    },
+    "checks_not_run": [
+    ],
+    "csv_json_round_trip": true,
+    "baseline_inputs_unchanged": true,
+    "chemical_nonzero": 3557,
+    "registry_count": 302,
+    "gap_max_asymmetry": 2,
+    "selection_mask_true_count": 279,
+    "gap_nonzero": 2115,
+    "duplicate_names": [
+    ],
+    "index_round_trip": true,
+    "warnings": [
+        "unmodeled does not imply inactive or absent; gap matrix remains asymmetric"
+    ],
+    "matrix_axis_order_matches": true,
+    "missing_baseline_names": [
+    ],
+    "status": "success",
+    "baseline_selection_count": 279,
+    "errors": [
+    ],
+    "unmodeled_cell_ids": [
+        "I1L",
+        "I1R",
+        "I2L",
+        "I2R",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "M1",
+        "M2L",
+        "M2R",
+        "M3L",
+        "M3R",
+        "M4",
+        "M5",
+        "MCL",
+        "MCR",
+        "MI",
+        "NSML",
+        "NSMR",
+        "CANL",
+        "CANR",
+        "VC06"
+    ]
+}

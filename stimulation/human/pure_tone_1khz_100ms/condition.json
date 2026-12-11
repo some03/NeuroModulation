@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "pure_tone_1khz_100ms",
+  "name": "1 kHz 100 ms tone with 5 ms raised-cosine ramps",
+  "kind": "audio_tone",
+  "origin": "derived_condition",
+  "sample_rate_hz": 48000,
+  "duration_s": 0.3,
+  "tone": {
+    "frequency_hz": 1000,
+    "start_s": 0.1,
+    "duration_s": 0.1,
+    "peak_amplitude_carfac_units": 0.1,
+    "raised_cosine_ramp_s": 0.005
+  },
+  "input_scale_note": "CARFAC model input units; not Pa or dB SPL",
+  "paired_condition_group": "condition/human/H_tone_in_noise"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "counts": {
+    "muscles": 95,
+    "all_available_edges": 956,
+    "selected_edges": 953,
+    "selected_amount": 5510,
+    "channels": 48,
+    "all_available_amount": 5515,
+    "slots": 96
+  },
+  "missing_cook_rows": [
+    "CANL",
+    "CANR"
+  ],
+  "inputs_unchanged": true,
+  "persisted_mapping_assertions_passed": 26604,
+  "validation_command": "julia --project=. test/muscle_data_audit.jl",
+  "mask_row_constancy": true
+}

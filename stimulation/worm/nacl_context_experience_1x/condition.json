@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "nacl_context_experience_1x",
+  "kind": "environmental_NaCl_experience_and_test",
+  "origin": "derived_uncalibrated",
+  "field": {
+    "q": "live smooth-boundary Cook/PPC field",
+    "mapping_mM": "C=50+(q-0.5)*150*1",
+    "contrast_scale": 1,
+    "units": "mM",
+    "initial_q_observed": 0.560079,
+    "initial_concentration_mM": 59.011849999999995
+  },
+  "experience_conditions": [
+    {
+      "NaCl_mM": 25,
+      "food_present": true
+    },
+    {
+      "NaCl_mM": 100,
+      "food_present": true
+    }
+  ],
+  "test_conditions": [
+    "same field and initial body state after experience at 25mM",
+    "same field and initial body state after experience at 100mM",
+    "context-fixed control for each experience concentration"
+  ],
+  "duration_s": 20,
+  "seed": 8202027,
+  "modules": [
+    "Hiroki_2022_Salt_Context_Decoding",
+    "Vidal_Saez_2024_Multiscale_Salt",
+    "Matsumoto_2024_SMBD_Phase_Integration",
+    "Hironaka_Sumi_2025_ASER_AIY"
+  ],
+  "scale_note": "1x is an uncalibrated q-to-mM mapping; 500x is a nonphysiological signal-scale diagnostic. At 500x the measured initial q maps to ~4556mM.",
+  "results": [
+    "results/塩経験多階層統合比較_通常/"
+  ]
+}

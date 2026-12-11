@@ -1,0 +1,26 @@
+{
+  "experiment_id": "H_ASH_AIB_AVA_RIM",
+  "condition_id": "F_8pA_from8s_cpu",
+  "seed": 8202027,
+  "duration_s": 22,
+  "dt_s": 0.01,
+  "targets": [
+    "ASHL",
+    "ASHR"
+  ],
+  "input": {
+    "before_8s": "previous F 500x saved waveform divided by 500",
+    "from_8s_through_22s": "constant 8 pA per cell, replaces sensory current"
+  },
+  "modules": [
+    "M1",
+    "avr14",
+    "twk40",
+    "nmr1",
+    "rim_state"
+  ],
+  "threshold_mode": "include",
+  "solver": "CPU",
+  "source": "user specified diagnostic input",
+  "input_file": "results/reversal_f_8pa_from8s_work/input.npz"
+}

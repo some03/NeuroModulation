@@ -1,0 +1,16 @@
+{
+    "completed_utc": "2026-12-02T03:28:19.496",
+    "dt_s": 2.5e-5,
+    "verification_status": "pending_analysis",
+    "initial_source_time_s": 5,
+    "duration_s": 5,
+    "start_utc": "2026-12-02T03:28:03.302",
+    "execution_status": "completed",
+    "force_rule": "body_rhs receives frozen force/6000 as activation, then multiplies by 6000 once",
+    "initial_state_includes_all_velocities": true,
+    "source_sha256": {
+        "output/food08/baseline_drive_5_feedback_0/muscle_force_native.csv": "aa4cc4aa9b341a06c8b5e517f1e75bb1f1c5cb1131029868b69b20156867432a",
+        "output/food08/baseline_drive_5_feedback_0/body_state.csv": "1a765fd0d9d4c20841a047bff94b918aaf7f2f51fb8b83a9fe25ed7117e1a2c1"
+    },
+    "force_max_abs_native": 645.5764280436786
+}

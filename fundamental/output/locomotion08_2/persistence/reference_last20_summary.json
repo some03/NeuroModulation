@@ -1,0 +1,167 @@
+{
+  "window_s": [
+    40,
+    60
+  ],
+  "n_samples": 20001,
+  "dt_s": 0.001,
+  "voltage": {
+    "cells_p2p_gt_0_002mV": 273,
+    "median_cell_p2p_mV": 0.17768934799304592,
+    "p95_cell_p2p_mV": 7.57540083411624,
+    "max_cell_p2p_mV": 132.60874899190185,
+    "max_cell": "PLMR",
+    "median_cell_std_mV": 0.061850407248871135,
+    "median_slope_mV_s": -3.8478276759916166e-05
+  },
+  "gate": {
+    "cells_p2p_gt_0_002": 87,
+    "median_cell_p2p": 0.0006688222802337385,
+    "p95_cell_p2p": 0.028113557305246978
+  },
+  "cells": {
+    "PLML": {
+      "mean_V_mV": 8282.529083183672,
+      "p2p_V_mV": 6.810987715058218,
+      "std_V_mV": 2.288122779191264,
+      "linear_slope_mV_s": 0.020137944781700078,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 64.37935657083985,
+      "p2p_V_minus_Vth_mV": 6.810987715058218,
+      "p2p_gate": 0.026103725973832495
+    },
+    "PLMR": {
+      "mean_V_mV": 6826.317498125965,
+      "p2p_V_mV": 132.60874899190185,
+      "std_V_mV": 47.37552510460891,
+      "linear_slope_mV_s": -0.31529232267332635,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 27354.515004008208,
+      "p2p_V_minus_Vth_mV": 132.60874899190185,
+      "p2p_gate": 0.14995941120275913
+    },
+    "LUAR": {
+      "mean_V_mV": 3572.682142199353,
+      "p2p_V_mV": 99.86594514037506,
+      "std_V_mV": 34.420752872479305,
+      "linear_slope_mV_s": -0.2682105404605029,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 14538.97163157197,
+      "p2p_V_minus_Vth_mV": 99.86594514037506,
+      "p2p_gate": 0.144915935120177
+    },
+    "PVR": {
+      "mean_V_mV": 2636.059347750862,
+      "p2p_V_mV": 83.36535578624489,
+      "std_V_mV": 29.541289349835186,
+      "linear_slope_mV_s": 0.05762052006523279,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 10468.186135853262,
+      "p2p_V_minus_Vth_mV": 83.36535578624489,
+      "p2p_gate": 0.14153850747843788
+    },
+    "ALML": {
+      "mean_V_mV": 1180.5994243007929,
+      "p2p_V_mV": 37.16649270806306,
+      "std_V_mV": 13.251693016330039,
+      "linear_slope_mV_s": 0.0039802630442162725,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 2102.487153767965,
+      "p2p_V_minus_Vth_mV": 37.16649270806306,
+      "p2p_gate": 0.10765276002126967
+    },
+    "AVBL": {
+      "mean_V_mV": 49.82215132137577,
+      "p2p_V_mV": 2.7122765432787546,
+      "std_V_mV": 0.9187886456494387,
+      "linear_slope_mV_s": -0.004873325955298085,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 10.194640918247527,
+      "p2p_V_minus_Vth_mV": 2.7122765432787546,
+      "p2p_gate": 0.0103651546154713
+    },
+    "AVBR": {
+      "mean_V_mV": 52.13858451889166,
+      "p2p_V_mV": 2.8536114289590913,
+      "std_V_mV": 0.9768687228207935,
+      "linear_slope_mV_s": -0.005219561338442776,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 11.54080420507649,
+      "p2p_V_minus_Vth_mV": 2.8536114289590913,
+      "p2p_gate": 0.010973495367350608
+    },
+    "PVCL": {
+      "mean_V_mV": 509.6324080958384,
+      "p2p_V_mV": 14.064613566679725,
+      "std_V_mV": 5.1139671685286405,
+      "linear_slope_mV_s": 0.03714473055850791,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 318.92668820736895,
+      "p2p_V_minus_Vth_mV": 14.064613566679725,
+      "p2p_gate": 0.05296852272729048
+    },
+    "PVCR": {
+      "mean_V_mV": 393.6492723073534,
+      "p2p_V_mV": 7.525959704557408,
+      "std_V_mV": 2.617052455526165,
+      "linear_slope_mV_s": 0.01954059052939842,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 83.49038025343133,
+      "p2p_V_minus_Vth_mV": 7.525959704557408,
+      "p2p_gate": 0.027684022753031598
+    },
+    "VB01": {
+      "mean_V_mV": 24.20806686441787,
+      "p2p_V_mV": 1.5246131964293177,
+      "std_V_mV": 0.528886243072875,
+      "linear_slope_mV_s": -0.003491314361606686,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 3.391454896344938,
+      "p2p_V_minus_Vth_mV": 1.5246131964293177,
+      "p2p_gate": 0.0060207819402208484
+    },
+    "VB02": {
+      "mean_V_mV": 34.2109233869113,
+      "p2p_V_mV": 2.104594664137302,
+      "std_V_mV": 0.7320657863751121,
+      "linear_slope_mV_s": -0.004517367765867054,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 6.500247296386213,
+      "p2p_V_minus_Vth_mV": 2.104594664137302,
+      "p2p_gate": 0.008273649706601868
+    },
+    "DB01": {
+      "mean_V_mV": 73.24766039684539,
+      "p2p_V_mV": 4.642868912061431,
+      "std_V_mV": 1.6696467662212913,
+      "linear_slope_mV_s": -0.01058625845504104,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 33.843134756862064,
+      "p2p_V_minus_Vth_mV": 4.642868912061431,
+      "p2p_gate": 0.018634039499657917
+    },
+    "DB02": {
+      "mean_V_mV": 37.329545330132596,
+      "p2p_V_mV": 3.2907960581714732,
+      "std_V_mV": 1.1210183876252084,
+      "linear_slope_mV_s": -0.007430913812458099,
+      "dominant_detrended_freq_hz": 0.5,
+      "frequency_resolution_hz": 0.05,
+      "welch_peak_power": 15.233698815373513,
+      "p2p_V_minus_Vth_mV": 3.2907960581714732,
+      "p2p_gate": 0.012745421062361983
+    }
+  }
+}

@@ -1,0 +1,936 @@
+{
+  "status": "completed",
+  "window_variation_threshold": {
+    "voltage_p2p_mV": 0.002,
+    "basis": "twice official abs tolerance 1e-3mV; p2p alone is not an oscillation test"
+  },
+  "frequency_method": {
+    "15s_windows": "linear detrend, Hann FFT, bins 0.2Hz resolution for 5s windows; 0.2–100Hz searched, report only if residual RMS >0.001mV and p2p >0.002mV",
+    "60s_subwindows": "linear detrend + Hann FFT per consecutive 10s window; bin spacing 0.1Hz; selected-cell spectral peak is descriptive, not autonomous CPG proof"
+  },
+  "official_reference_60s_last20": {
+    "window_s": [
+      40,
+      60
+    ],
+    "n_samples": 20001,
+    "dt_s": 0.001,
+    "voltage": {
+      "cells_p2p_gt_0_002mV": 273,
+      "median_cell_p2p_mV": 0.17768934799304592,
+      "p95_cell_p2p_mV": 7.57540083411624,
+      "max_cell_p2p_mV": 132.60874899190185,
+      "max_cell": "PLMR",
+      "median_cell_std_mV": 0.061850407248871135,
+      "median_slope_mV_s": -3.8478276759916166e-05
+    },
+    "gate": {
+      "cells_p2p_gt_0_002": 87,
+      "median_cell_p2p": 0.0006688222802337385,
+      "p95_cell_p2p": 0.028113557305246978
+    },
+    "cells": {
+      "PLML": {
+        "mean_V_mV": 8282.529083183672,
+        "p2p_V_mV": 6.810987715058218,
+        "std_V_mV": 2.288122779191264,
+        "linear_slope_mV_s": 0.020137944781700078,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 64.37935657083985,
+        "p2p_V_minus_Vth_mV": 6.810987715058218,
+        "p2p_gate": 0.026103725973832495
+      },
+      "PLMR": {
+        "mean_V_mV": 6826.317498125965,
+        "p2p_V_mV": 132.60874899190185,
+        "std_V_mV": 47.37552510460891,
+        "linear_slope_mV_s": -0.31529232267332635,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 27354.515004008208,
+        "p2p_V_minus_Vth_mV": 132.60874899190185,
+        "p2p_gate": 0.14995941120275913
+      },
+      "LUAR": {
+        "mean_V_mV": 3572.682142199353,
+        "p2p_V_mV": 99.86594514037506,
+        "std_V_mV": 34.420752872479305,
+        "linear_slope_mV_s": -0.2682105404605029,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 14538.97163157197,
+        "p2p_V_minus_Vth_mV": 99.86594514037506,
+        "p2p_gate": 0.144915935120177
+      },
+      "PVR": {
+        "mean_V_mV": 2636.059347750862,
+        "p2p_V_mV": 83.36535578624489,
+        "std_V_mV": 29.541289349835186,
+        "linear_slope_mV_s": 0.05762052006523279,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 10468.186135853262,
+        "p2p_V_minus_Vth_mV": 83.36535578624489,
+        "p2p_gate": 0.14153850747843788
+      },
+      "ALML": {
+        "mean_V_mV": 1180.5994243007929,
+        "p2p_V_mV": 37.16649270806306,
+        "std_V_mV": 13.251693016330039,
+        "linear_slope_mV_s": 0.0039802630442162725,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 2102.487153767965,
+        "p2p_V_minus_Vth_mV": 37.16649270806306,
+        "p2p_gate": 0.10765276002126967
+      },
+      "AVBL": {
+        "mean_V_mV": 49.82215132137577,
+        "p2p_V_mV": 2.7122765432787546,
+        "std_V_mV": 0.9187886456494387,
+        "linear_slope_mV_s": -0.004873325955298085,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 10.194640918247527,
+        "p2p_V_minus_Vth_mV": 2.7122765432787546,
+        "p2p_gate": 0.0103651546154713
+      },
+      "AVBR": {
+        "mean_V_mV": 52.13858451889166,
+        "p2p_V_mV": 2.8536114289590913,
+        "std_V_mV": 0.9768687228207935,
+        "linear_slope_mV_s": -0.005219561338442776,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 11.54080420507649,
+        "p2p_V_minus_Vth_mV": 2.8536114289590913,
+        "p2p_gate": 0.010973495367350608
+      },
+      "PVCL": {
+        "mean_V_mV": 509.6324080958384,
+        "p2p_V_mV": 14.064613566679725,
+        "std_V_mV": 5.1139671685286405,
+        "linear_slope_mV_s": 0.03714473055850791,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 318.92668820736895,
+        "p2p_V_minus_Vth_mV": 14.064613566679725,
+        "p2p_gate": 0.05296852272729048
+      },
+      "PVCR": {
+        "mean_V_mV": 393.6492723073534,
+        "p2p_V_mV": 7.525959704557408,
+        "std_V_mV": 2.617052455526165,
+        "linear_slope_mV_s": 0.01954059052939842,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 83.49038025343133,
+        "p2p_V_minus_Vth_mV": 7.525959704557408,
+        "p2p_gate": 0.027684022753031598
+      },
+      "VB01": {
+        "mean_V_mV": 24.20806686441787,
+        "p2p_V_mV": 1.5246131964293177,
+        "std_V_mV": 0.528886243072875,
+        "linear_slope_mV_s": -0.003491314361606686,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 3.391454896344938,
+        "p2p_V_minus_Vth_mV": 1.5246131964293177,
+        "p2p_gate": 0.0060207819402208484
+      },
+      "VB02": {
+        "mean_V_mV": 34.2109233869113,
+        "p2p_V_mV": 2.104594664137302,
+        "std_V_mV": 0.7320657863751121,
+        "linear_slope_mV_s": -0.004517367765867054,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 6.500247296386213,
+        "p2p_V_minus_Vth_mV": 2.104594664137302,
+        "p2p_gate": 0.008273649706601868
+      },
+      "DB01": {
+        "mean_V_mV": 73.24766039684539,
+        "p2p_V_mV": 4.642868912061431,
+        "std_V_mV": 1.6696467662212913,
+        "linear_slope_mV_s": -0.01058625845504104,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 33.843134756862064,
+        "p2p_V_minus_Vth_mV": 4.642868912061431,
+        "p2p_gate": 0.018634039499657917
+      },
+      "DB02": {
+        "mean_V_mV": 37.329545330132596,
+        "p2p_V_mV": 3.2907960581714732,
+        "std_V_mV": 1.1210183876252084,
+        "linear_slope_mV_s": -0.007430913812458099,
+        "dominant_detrended_freq_hz": 0.5,
+        "frequency_resolution_hz": 0.05,
+        "welch_peak_power": 15.233698815373513,
+        "p2p_V_minus_Vth_mV": 3.2907960581714732,
+        "p2p_gate": 0.012745421062361983
+      }
+    }
+  },
+  "current_threshold_candidate_60s_last20": {
+    "window_s": [
+      40,
+      60
+    ],
+    "sample_dt_s": 0.001,
+    "V_mV": {
+      "cells_p2p_gt_threshold": 0,
+      "median_cell_p2p": 0.0,
+      "p95_cell_p2p": 0.0,
+      "max_cell_p2p": 0.0,
+      "max_cell": "IL2DL",
+      "median_cell_std": 4.675371201301459e-12,
+      "median_linear_slope": -3.197909046839525e-16,
+      "p95_abs_linear_slope": 6.053208526340189e-15
+    },
+    "V_minus_Vth_mV": {
+      "cells_p2p_gt_threshold": 0,
+      "median_cell_p2p": 0.0,
+      "p95_cell_p2p": 0.0,
+      "max_cell_p2p": 0.0,
+      "max_cell": "IL2DL",
+      "median_cell_std": 9.800493749878569e-14,
+      "median_linear_slope": 2.1011893623926682e-19,
+      "p95_abs_linear_slope": 3.324746964824652e-16
+    },
+    "gate": {
+      "cells_p2p_gt_threshold": 0,
+      "median_cell_p2p": 0.0,
+      "p95_cell_p2p": 0.0,
+      "max_cell_p2p": 0.0,
+      "max_cell": "IL2DL",
+      "median_cell_std": 2.3689383787939278e-14,
+      "median_linear_slope": -1.1670814940512514e-18,
+      "p95_abs_linear_slope": 2.1289416526714693e-18
+    },
+    "selected_cells": {
+      "PLML": {
+        "V": {
+          "p2p": 0.0,
+          "std": 1.8189894035458565e-12,
+          "mean": 8284.33237529328
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 5.684341886080802e-14,
+          "mean": 355.4606722656436
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.16666666666659724
+        }
+      },
+      "PLMR": {
+        "V": {
+          "p2p": 0.0,
+          "std": 3.637978807091713e-12,
+          "mean": 9155.614687984344
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 1.1368683772161603e-13,
+          "mean": 712.5486253507023
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.16666666666659724
+        }
+      },
+      "LUAR": {
+        "V": {
+          "p2p": 0.0,
+          "std": 9.094947017729282e-13,
+          "mean": 2435.885493372014
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 109.03240224200772
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.1666664993090212
+        }
+      },
+      "PVR": {
+        "V": {
+          "p2p": 0.0,
+          "std": 2.2737367544323206e-13,
+          "mean": 1436.0914584606435
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 1.4210854715202004e-14,
+          "mean": 78.79524813009904
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 2.7755575615628914e-17,
+          "mean": 0.16665933663727933
+        }
+      },
+      "AVBL": {
+        "V": {
+          "p2p": 0.0,
+          "std": 1.4210854715202004e-14,
+          "mean": 90.86196116797922
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 8.881784197001252e-16,
+          "mean": -5.25187485027871
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.06393857320677898
+        }
+      },
+      "AVBR": {
+        "V": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 82.12947458003077
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": -6.431573104744302
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 6.938893903907228e-18,
+          "mean": 0.05823532372350472
+        }
+      },
+      "PVCL": {
+        "V": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 518.550674776659
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 1.7763568394002505e-15,
+          "mean": 14.057534868495393
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.14571644622134414
+        }
+      },
+      "PVCR": {
+        "V": {
+          "p2p": 0.0,
+          "std": 1.1368683772161603e-13,
+          "mean": 668.792101743371
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 3.552713678800501e-15,
+          "mean": 26.420790024963818
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 0.1617092745884743
+        }
+      },
+      "VB01": {
+        "V": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": 17.719631712097108
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 2.220446049250313e-16,
+          "mean": -1.161012643750219
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 2.7755575615628914e-17,
+          "mean": 0.08488294536470908
+        }
+      },
+      "DB01": {
+        "V": {
+          "p2p": 0.0,
+          "std": 7.105427357601002e-15,
+          "mean": 46.37528005983233
+        },
+        "VminusVth": {
+          "p2p": 0.0,
+          "std": 0.0,
+          "mean": -4.670434221303772
+        },
+        "gate": {
+          "p2p": 0.0,
+          "std": 1.3877787807814457e-17,
+          "mean": 0.06682602540848218
+        }
+      }
+    }
+  },
+  "reference_frequency_subwindows": {
+    "method": "per 10s window linear detrend + Hann periodogram; 0.1Hz bins; dominant component only. Sustained spectral peak under tonic PLM input is an input-conditioned network response, not proof of autonomous CPG.",
+    "cells": {
+      "PLML": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 3.2144427070514685,
+          "p2p_mV": 6.970607038874732
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 3.220731571184847,
+          "p2p_mV": 6.8480983216104505
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 3.215133155150041,
+          "p2p_mV": 6.822172753880295
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 3.2240855494116296,
+          "p2p_mV": 6.800903088180348
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 3.2210226328234306,
+          "p2p_mV": 6.81021727366533
+        }
+      ],
+      "PLMR": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 66.3339593783543,
+          "p2p_mV": 132.7123266515291
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 66.37594098601639,
+          "p2p_mV": 132.60790211240328
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 66.37261291014372,
+          "p2p_mV": 132.5314801937193
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 66.42317589253263,
+          "p2p_mV": 132.5315260047073
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 66.3625917290624,
+          "p2p_mV": 132.60874899190185
+        }
+      ],
+      "LUAR": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 48.39746884663557,
+          "p2p_mV": 100.27350667482187
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 48.41242687550223,
+          "p2p_mV": 100.00920713894766
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 48.3852430374082,
+          "p2p_mV": 99.8603065721777
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 48.456572741761505,
+          "p2p_mV": 99.83920920000992
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 48.39152748081335,
+          "p2p_mV": 99.8521214921102
+        }
+      ],
+      "PVR": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 41.03174768029234,
+          "p2p_mV": 83.1240470212415
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 41.09731643553639,
+          "p2p_mV": 83.21086332554842
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 41.06093870655436,
+          "p2p_mV": 83.25629521209476
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 41.053080370686125,
+          "p2p_mV": 83.36535578624489
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 41.05834077815793,
+          "p2p_mV": 83.30714708358073
+        }
+      ],
+      "AVBL": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 1.2817191106193582,
+          "p2p_mV": 2.7090743462074727
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 1.2822965527192334,
+          "p2p_mV": 2.709511900084891
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 1.2807447769700477,
+          "p2p_mV": 2.711064256355648
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 1.2805273217235862,
+          "p2p_mV": 2.7122765432787546
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 1.2813091681350222,
+          "p2p_mV": 2.7119778841308673
+        }
+      ],
+      "VB01": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 0.7395231361562216,
+          "p2p_mV": 1.5239299249848735
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 0.7394985735421752,
+          "p2p_mV": 1.5249146019931459
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 0.7385306566717182,
+          "p2p_mV": 1.5249814328794926
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 0.7386523985652709,
+          "p2p_mV": 1.5243329754332215
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 0.7390602742780313,
+          "p2p_mV": 1.5246131964293177
+        }
+      ],
+      "DB01": [
+        {
+          "window_s": [
+            10,
+            20
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 2.334972161512264,
+          "p2p_mV": 4.62829493165863
+        },
+        {
+          "window_s": [
+            20,
+            30
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 2.336760814798455,
+          "p2p_mV": 4.635839495718287
+        },
+        {
+          "window_s": [
+            30,
+            40
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 2.333908095345261,
+          "p2p_mV": 4.638454552626754
+        },
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 2.334593064083804,
+          "p2p_mV": 4.642588179640924
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.1,
+          "peak_amp_mV": 2.3347078143652773,
+          "p2p_mV": 4.642291989371216
+        }
+      ]
+    }
+  },
+  "numerical_precision": {
+    "reference_tolerance_check": {
+      "baseline_rtol": 5e-06,
+      "baseline_atol": 0.001,
+      "tight_rtol": 1e-07,
+      "tight_atol": 1e-06,
+      "V_mV": {
+        "max_abs_diff": 0.5940819748147987,
+        "rms_diff": 0.01513886218200419,
+        "p95_abs_diff": 0.0077631590472641634
+      },
+      "gate": {
+        "max_abs_diff": 0.0012395224548173711,
+        "rms_diff": 2.776847984314384e-05,
+        "p95_abs_diff": 2.37251562145142e-05
+      },
+      "Vth_mV": {
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0,
+        "p95_abs_diff": 0.0
+      }
+    },
+    "reference_selected_cells": {
+      "PLML": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 6.885948441346045,
+          "last5s_std_mV": 2.231432983442783,
+          "linear_slope_mV_s": 0.03556302124285545,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 2.8696517332635167
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 6.885148790079256,
+          "last5s_std_mV": 2.230023242207239,
+          "linear_slope_mV_s": 0.0349368311993907,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 2.8681846054591036
+        }
+      },
+      "PLMR": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 132.50446421606375,
+          "last5s_std_mV": 47.05918038806806,
+          "linear_slope_mV_s": 2.2981259156047185,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 59.40454988139422
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 132.49917093855674,
+          "last5s_std_mV": 47.04660190223047,
+          "linear_slope_mV_s": 2.3174384949009177,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 59.360896536384615
+        }
+      },
+      "LUAR": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 100.0391633227714,
+          "last5s_std_mV": 33.96282365329933,
+          "linear_slope_mV_s": 1.2035022453510402,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 43.344035599853754
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 100.01410950996933,
+          "last5s_std_mV": 33.94837881663802,
+          "linear_slope_mV_s": 1.2173168400920222,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 43.308417720083284
+        }
+      },
+      "PVR": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 83.19767869014777,
+          "last5s_std_mV": 29.654483887759124,
+          "linear_slope_mV_s": 1.9670391110298884,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 36.74127784579168
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 83.1706563135017,
+          "last5s_std_mV": 29.648647402138653,
+          "linear_slope_mV_s": 1.970680956050146,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 36.732005748790414
+        }
+      },
+      "AVBL": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 2.7095348065089837,
+          "last5s_std_mV": 0.9122854617628866,
+          "linear_slope_mV_s": -0.04427181362405545,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 1.1481173108346048
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 2.7119615785593822,
+          "last5s_std_mV": 0.9119188112438847,
+          "linear_slope_mV_s": -0.04407041456897992,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 1.1476804760494523
+        }
+      },
+      "VB01": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 1.5255980479766187,
+          "last5s_std_mV": 0.521822066253324,
+          "linear_slope_mV_s": -0.019325947243963738,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 0.6624611503926778
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 1.524735952873769,
+          "last5s_std_mV": 0.5215831616470051,
+          "linear_slope_mV_s": -0.019153418738900925,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 0.6621752603904112
+        }
+      },
+      "DB01": {
+        "official_tolerance": {
+          "last5s_p2p_mV": 4.632419427896821,
+          "last5s_std_mV": 1.650688057296164,
+          "linear_slope_mV_s": -0.06822827504490687,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 2.0915669027504387
+        },
+        "tight_tolerance": {
+          "last5s_p2p_mV": 4.639106771657069,
+          "last5s_std_mV": 1.6499345760843056,
+          "linear_slope_mV_s": -0.06775761935961294,
+          "detrended_peak_hz": 0.5998800239952009,
+          "frequency_resolution_hz": 0.2,
+          "peak_amp_mV": 2.0906459991994604
+        }
+      }
+    },
+    "current_half_step_check": {
+      "V_mV": {
+        "dt_baseline_s": 5e-05,
+        "dt_half_s": 2.5e-05,
+        "max_abs_diff": 1.014943791233236e-06,
+        "rms_diff": 1.7622162703144821e-09,
+        "p95_abs_diff": 8.981260180007666e-12
+      },
+      "gate": {
+        "dt_baseline_s": 5e-05,
+        "dt_half_s": 2.5e-05,
+        "max_abs_diff": 2.5186797092402458e-12,
+        "rms_diff": 1.4439728120470172e-14,
+        "p95_abs_diff": 3.3584246494910985e-14
+      },
+      "window_0_5s": {
+        "baseline_cells_V_p2p_gt_0_002mV": 279,
+        "half_cells_V_p2p_gt_0_002mV": 279
+      },
+      "window_5_10s": {
+        "baseline_cells_V_p2p_gt_0_002mV": 27,
+        "half_cells_V_p2p_gt_0_002mV": 27
+      },
+      "window_10_15s": {
+        "baseline_cells_V_p2p_gt_0_002mV": 0,
+        "half_cells_V_p2p_gt_0_002mV": 0
+      }
+    }
+  },
+  "persistence_interpretation": "Official model variation under constant PLM input persists through 60s; current threshold candidate reaches numerical steady state by the final 20s. The reference response is input-conditioned and does not establish autonomous oscillation or biological validity. Three isolated mechanism-group profiles were compared; none restored terminal variation."
+}

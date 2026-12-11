@@ -1,0 +1,68 @@
+[
+  {
+    "test": "runtests.jl",
+    "exit_code": 0,
+    "seconds": 3.91,
+    "last_output": "Test Summary:               | Pass  Total  Time\nname mapping and validation |    9      9  1.1s\nTest Summary:                    | Pass  Total  Time\nregistry mapping and matrix axes |    9      9  1.4s\n"
+  },
+  {
+    "test": "membrane.jl",
+    "exit_code": 0,
+    "seconds": 5.81,
+    "last_output": "constant analytic max error: 6.090772330935579e-11; pulse analytic max error: 6.091127602303459e-11; half-step max error: 5.709566153200285e-11\nTest Summary:                     | Pass  Total  Time\npassive membrane and event timing |   23     23  2.1s\nrest target maximum change: [0.0, 0.0] mV; other maximum change: 0.0 mV\npulse target maximum change: [9.643260066507793, 9.643260066507793] mV; other maximum change: 0.0 mV\nTest Summary:              | Pass  Total  Time\nsaved 279-cell experiments |   10     10  2.3s\nsaved pulse analytic max error: 6.091127602303459e-11; all-cell half-step max error: 5.709566153200285e-11\nTest Summary:                                       | Pass  Total  Time\nsaved pulse against analytic solution and half-step |    4      4  0.4s\n"
+  },
+  {
+    "test": "muscle.jl",
+    "exit_code": 0,
+    "seconds": 8.05,
+    "last_output": "Test Summary:  | Pass  Total  Time\nmuscle readout |   13     13  1.4s\nVB01 -> MVR09 maximum mapping error: 0.0\nVB01 -> MVL07 maximum mapping error: 0.0\nVB01 -> MVR07 maximum mapping error: 0.0\nVD01 -> MVL08 maximum mapping error: 0.0\nVD01 -> MVL07 maximum mapping error: 0.0\nTest Summary:              | Pass  Total  Time\nreal NMJ and probe results |   23     23  4.4s\n"
+  },
+  {
+    "test": "muscle_data_audit.jl",
+    "exit_code": 0,
+    "seconds": 6.34,
+    "last_output": "Test Summary:         |  Pass  Total  Time\nNMJ persisted mapping | 26604  26604  4.2s\n"
+  },
+  {
+    "test": "body.jl",
+    "exit_code": 0,
+    "seconds": 14.97,
+    "last_output": "Test Summary:              | Pass  Total  Time\nrod equations and geometry |    8      8  5.3s\nTest Summary:  | Pass  Total  Time\nfeedback signs |    5      5  7.1s\nmirror x=0.0 y=0.0 angles/omega=0.0\nTest Summary:          | Pass  Total  Time\nsaved body experiments |    6      6  0.2s\n"
+  },
+  {
+    "test": "body_outputs.jl",
+    "exit_code": 0,
+    "seconds": 3.12,
+    "last_output": "Test Summary:     | Pass  Total  Time\nbody output audit |  528    528  2.4s\n"
+  },
+  {
+    "test": "coupling.jl",
+    "exit_code": 0,
+    "seconds": 7.32,
+    "last_output": "Test Summary:                    | Pass  Total  Time\ncoupling conversion and currents |    8      8  1.2s\ngap analytic max error: 2.7711166694643907e-13, gate analytic max error: 7.771561172376096e-16\nTest Summary:            | Pass  Total  Time\nintegration and baseline |    3      3  1.6s\nfixed-gate chemical analytic max error: 1.1368683772161603e-13; uncoupled reduction max error: 6.089351245464059e-11\nTest Summary:                                          | Pass  Total  Time\nfixed gate chemical analytical and uncoupled reduction |    7      7  1.3s\nTest Summary:          | Pass  Total  Time\nsaved output integrity |   18     18  1.7s\n"
+  },
+  {
+    "test": "odor.jl",
+    "exit_code": 0,
+    "seconds": 4.98,
+    "last_output": "Test Summary:          | Pass  Total  Time\nodor field and sensory |    8      8  0.5s\nTest Summary:              | Pass  Total  Time\ncontroller and observation |   10     10  0.1s\nTest Summary:                          | Pass  Total  Time\ncontroller target names and amplitudes |    6      6  1.7s\nTest Summary:                                        | Pass  Total  Time\ncontroller current separation and sensory switch-off |    7      7  0.1s\n"
+  },
+  {
+    "test": "odor_outputs.jl",
+    "exit_code": 0,
+    "seconds": 8.47,
+    "last_output": "Test Summary:           |  Pass  Total  Time\nodor experiment outputs | 21354  21354  5.9s\n"
+  },
+  {
+    "test": "food.jl",
+    "exit_code": 0,
+    "seconds": 12.44,
+    "last_output": "Test Summary:                                  | Pass  Total  Time\nfood, NSM, and neuromodulator components (08B) |   43     43  9.8s\n"
+  },
+  {
+    "test": "food_outputs.jl",
+    "exit_code": 0,
+    "seconds": 2.03,
+    "last_output": "Test Summary:                          | Pass  Total  Time\n08A baseline and 08B component outputs |  105    105  1.1s\n"
+  }
+]

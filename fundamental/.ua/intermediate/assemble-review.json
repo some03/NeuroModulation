@@ -1,0 +1,12 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 1,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "マージ時に除外された tested_by 関係は、test/runtests.jl が取込みスクリプトを include して extract を検査しているため復元した。Julia のテスト命名が自動判定されなかった可能性がある。",
+    "importMap は空のため推測による imports 関係は追加していない。"
+  ]
+}

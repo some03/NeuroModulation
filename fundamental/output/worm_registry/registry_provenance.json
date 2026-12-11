@@ -1,0 +1,48 @@
+{
+    "symmetrization_applied": false,
+    "si4_path": "/work/a-uchida/research/NeuroModulation/fundamental/data/41586_2019_1352_MOESM8_ESM.xlsx",
+    "si4_filename": "41586_2019_1352_MOESM8_ESM.xlsx",
+    "registry_order": "sheet order then source row order",
+    "index_base": 0,
+    "whitespace_policy": "strip cell name and cell type for matching; preserve original cell type and category",
+    "baseline_provenance": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+    "matrix_order": "baseline source index",
+    "si4_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-019-1352-7/MediaObjects/41586_2019_1352_MOESM8_ESM.xlsx",
+    "sheets": [
+        "pharynx",
+        "sex-shared",
+        "hermaphrodite specific"
+    ],
+    "si4_sha256": "cf442a285c43f6fd95fbaa6b50b3e0696187cdf39242377d95a5446354ae2244",
+    "schema_version": "1.0",
+    "adjustments_applied": false,
+    "normalization_applied": false,
+    "baseline_inputs": {
+        "gap_raw_279.csv": {
+            "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/gap_raw_279.csv",
+            "sha256": "e45f75bc356e0649284998f9f0471cc0940c9f1ef0095525bd8003a56a7bf79a"
+        },
+        "audit.json": {
+            "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/audit.json",
+            "sha256": "aa609d6642a910ce348db36e5205ff1cae13e691095741966894d5e573e58f9c"
+        },
+        "chemical_raw_279.csv": {
+            "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/chemical_raw_279.csv",
+            "sha256": "1436ff679d1c13598576e9fc6100944676a82404dbae10d08f14e6ce7b02d342"
+        },
+        "neurons_modworm279.csv": {
+            "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/neurons_modworm279.csv",
+            "sha256": "818017baae76a54e636ca354ed838fe2c6cd0a64c036b1fd1748e5bd5c578487"
+        },
+        "provenance.json": {
+            "path": "/work/a-uchida/research/NeuroModulation/fundamental/output/cook279/provenance.json",
+            "sha256": "0dc821652f5e64ee0ad116e9bb0e299ba4fcdc2aec71781e20c5788e9a7405c5"
+        }
+    },
+    "cell_type_allowlist": [
+        "interneuron",
+        "motorneuron",
+        "neuron",
+        "sensory"
+    ]
+}

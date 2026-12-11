@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "harsh_posterior_touch",
+  "id": "harsh_posterior_touch",
+  "name": "強い後方接触（公式preset）",
+  "kind": "direct",
+  "origin": "official_preset",
+  "targets": [
+    {
+      "cell": "PDEL",
+      "index_zero_based": 220,
+      "peak_pA": 3999.9995498593516,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.76
+    },
+    {
+      "cell": "PDER",
+      "index_zero_based": 222,
+      "peak_pA": 3999.9995498593516,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.76
+    },
+    {
+      "cell": "PVDL",
+      "index_zero_based": 225,
+      "peak_pA": 3999.9995498593516,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.76
+    },
+    {
+      "cell": "PVDR",
+      "index_zero_based": 226,
+      "peak_pA": 3999.9995498593516,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 6.76
+    }
+  ],
+  "current_units": "pA per cell",
+  "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+  "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_harsh_post_touch.npy",
+  "input_array_sha256": "8f5fd5f237a5de634f4a32f3d56fc30419840172d798f5c3bfd03125220203f5",
+  "dt_s": 0.01,
+  "array_samples": 1400,
+  "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+  "condition_file": "condition/worm/O_PVD_PDE/conditions/preset_vs_no_input.json"
+}

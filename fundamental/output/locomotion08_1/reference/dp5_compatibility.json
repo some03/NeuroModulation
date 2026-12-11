@@ -1,0 +1,52 @@
+{
+  "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "julia_version": "1.13.1",
+  "julia_packages": {
+    "PyCall": "1.97.0",
+    "DifferentialEquations": "8.1.1",
+    "OrdinaryDiffEq": "7.8.1",
+    "OrdinaryDiffEqLowOrderRK": "2.2.6",
+    "Sundials": "6.8.0",
+    "LogExpFunctions": "1.0.6",
+    "Interpolations": "0.16.3",
+    "StatsBase": "0.34.14"
+  },
+  "python_packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "ipython": "9.19.1",
+    "openpyxl": "3.1.5",
+    "seaborn": "0.13.2",
+    "imageio": "2.38.2",
+    "julia": "0.6.2",
+    "python-calamine": "0.10.0"
+  },
+  "solver_resolution": {
+    "official_callsite": "Main.eval Julia source in modWorm/body_simulations.py::integrate_ode_mb, line 347",
+    "official_expression_before": "DP5()",
+    "current_public_binding": "OrdinaryDiffEq.DP5 is not defined/exported",
+    "provider": "OrdinaryDiffEqLowOrderRK.DP5",
+    "provider_verified_in_Main": true,
+    "constructed_algorithm_type": "OrdinaryDiffEqLowOrderRK.DP5()",
+    "compatibility_strategy": "Import OrdinaryDiffEqLowOrderRK in modWorm Julia namespace and qualify both actual DP5 call sites; no algorithm replacement."
+  },
+  "compatibility_patch": "dp5_compatibility.patch",
+  "patch_sha256": "5720db662253b19bdf9d4220efc6a113af34a4914e3cd7c2f94916d2355c537b",
+  "changed_checkout_files": [
+    "modWorm/__init__.py",
+    "modWorm/body_simulations.py"
+  ],
+  "call_sites_changed": 2,
+  "model_equations_changed": false,
+  "stimulus_changed": false,
+  "rtol": 2.5e-06,
+  "atol": 0.001,
+  "maxiters": 100000,
+  "saveat_s": 0.01,
+  "simulation_completed": true,
+  "tutorial_manifest": "tutorial_1_2/manifest.json",
+  "note": "Successful body trajectory from official tutorial with its external PLML/R stimulus. Does not establish autonomous locomotion."
+}

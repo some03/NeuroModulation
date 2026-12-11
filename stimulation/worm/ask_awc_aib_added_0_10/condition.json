@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "ask_awc_aib_added_0_10",
+  "id": "ask_awc_aib_added_0_10",
+  "name": "ASK・AWC・AIB追加刺激（仮定）",
+  "kind": "direct",
+  "origin": "reported_amplitudes_derived_window",
+  "targets": [
+    {
+      "cell": "ASKL",
+      "current_pA": 300
+    },
+    {
+      "cell": "ASKR",
+      "current_pA": 300
+    },
+    {
+      "cell": "AWCL",
+      "current_pA": 600
+    },
+    {
+      "cell": "AWCR",
+      "current_pA": 600
+    },
+    {
+      "cell": "AIBL",
+      "current_pA": 500
+    },
+    {
+      "cell": "AIBR",
+      "current_pA": 500
+    }
+  ],
+  "waveform": "rectangular_step",
+  "intervals_s": [
+    [
+      0,
+      10
+    ]
+  ],
+  "interval_convention": "start inclusive, stop exclusive",
+  "combine_with": [
+    "figure3_forward_step"
+  ],
+  "composition": "PLM/AVB前進入力と同時に加算。",
+  "source": "results/仮定刺激の運動確認/condition_modules.json",
+  "note": "時刻・矩形波形は仮定。"
+}

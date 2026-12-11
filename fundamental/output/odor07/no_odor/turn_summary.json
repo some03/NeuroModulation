@@ -1,0 +1,16 @@
+{
+    "selected_side_peak_gamma_change_rad": null,
+    "odor_closed_loop_effectiveness": "not_applicable",
+    "whole_body_angle_change_rad": null,
+    "head_turn_5deg_reached": false,
+    "biological_validation_passed": false,
+    "progress_direction": {
+        "reason": "insufficient displacement or evaluation window",
+        "status": "not_evaluable"
+    },
+    "turn_side": "",
+    "condition": "no_odor",
+    "path_controls_passed": true,
+    "turn_start_s": null,
+    "event_count": 0
+}

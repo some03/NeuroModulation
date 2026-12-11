@@ -1,0 +1,88 @@
+{
+  "experiment_id": "H_ASER_AIB",
+  "condition_id": "D_high_salt_control_all_modules_1x",
+  "input_origin": "H",
+  "organism": "C. elegans",
+  "experience": {
+    "NaCl_mM": 100,
+    "food_present": true,
+    "conditioning_duration_s": 300,
+    "initial_molecular_state": "common naive zero; discrete first-order update to conditioning target"
+  },
+  "test": {
+    "initial_NaCl_mM": 59.0118,
+    "field": "smooth logistic field; q mapped around 50 mM reference",
+    "sensory_frontend": "ASER salt-context proxy; odor/ASH gain=0",
+    "duration_s": 20,
+    "seed": 8202027,
+    "initial_q": 0.560079,
+    "field_mapping": "NaCl_mM = 50 + (q - 0.5) * 150 mM * concentration_contrast_scale",
+    "sensory_gain_pA": 0,
+    "field_concentration_contrast_scale": 1,
+    "all_added_modules": true
+  },
+  "history_dependent_state_enabled": false,
+  "solver": {
+    "neural": "GPU CUDA Tsit5",
+    "body": "existing PPC body path",
+    "vth": "base; fixed across conditions"
+  },
+  "modules": [
+    "hiroki_2022_salt_context_decoding",
+    "vidal_saez_2024_multiscale_salt",
+    "hironaka_sumi_2025_aser_aiy",
+    "matsumoto_2024_smbd_phase_integration"
+  ],
+  "result_run": "results/塩経験多階層統合比較_通常/raw/D_high_salt_control",
+  "module_parameter_assumptions": {
+    "conditioning_duration_s": 300,
+    "context_tau_s": 30,
+    "release_gain": 0.25,
+    "receptor_gain_pA": 5,
+    "field_range_mM": 150,
+    "reference_mM": 50,
+    "dag_derivative_scale": 5,
+    "dag_tau_s": 0.5,
+    "dag_pkc_gain": 1,
+    "pkc_tau_s": 2,
+    "pkc_width_mM": 20,
+    "unc64_tau_s": 2,
+    "unc64_gain": 0.2,
+    "aiy_gain_pA": 5,
+    "aiy_reference_release": 0.5,
+    "smbd_gain_pA": 0.05,
+    "assumption_note": "All reduced-state kinetics and current gains are integration assumptions; not fitted biological concentrations/currents."
+  },
+  "added_modules_on": [
+    "Vidal_Saez_2024_Multiscale_Salt",
+    "Matsumoto_2024_SMBD_Phase_Integration",
+    "Hironaka_Sumi_2025_ASER_AIY"
+  ],
+  "module_names": [
+    "Hiroki_2022_Salt_Context_Decoding",
+    "Vidal_Saez_2024_Multiscale_Salt",
+    "Hironaka_Sumi_2025_ASER_AIY",
+    "Matsumoto_2024_SMBD_Phase_Integration"
+  ],
+  "module_sources": [
+    {
+      "id": "Hiroki_2022_Salt_Context_Decoding",
+      "doi": "https://doi.org/10.1038/s41467-022-30279-7"
+    },
+    {
+      "id": "Vidal_Saez_2024_Multiscale_Salt",
+      "doi": "https://doi.org/10.1016/j.bpj.2024.05.008"
+    },
+    {
+      "id": "Hironaka_Sumi_2025_ASER_AIY",
+      "doi": "https://doi.org/10.7554/eLife.104456"
+    },
+    {
+      "id": "Matsumoto_2024_SMBD_Phase_Integration",
+      "doi": "https://doi.org/10.1073/pnas.2310735121"
+    }
+  ],
+  "result_reference": "results/塩経験多階層統合比較_通常/",
+  "comparison_control": "same seed, duration, field geometry, sensory gain, and modules; compare experienced concentration/history flag and concentration scale",
+  "result_status": "completed"
+}

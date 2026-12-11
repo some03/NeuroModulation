@@ -1,0 +1,195 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "output/cook279/chemical_raw_279.csv",
+    "output/cook279/gap_raw_279.csv",
+    "output/cook279/neurons_modworm279.csv"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "output/cook279/audit.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 231,
+      "nonEmptyLines": 231,
+      "sections": [
+        {
+          "heading": "gap",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "warnings",
+          "level": 1,
+          "line": 57
+        },
+        {
+          "heading": "status",
+          "level": 1,
+          "line": 60
+        },
+        {
+          "heading": "checks",
+          "level": 1,
+          "line": 61
+        },
+        {
+          "heading": "errors",
+          "level": 1,
+          "line": 74
+        },
+        {
+          "heading": "chemical",
+          "level": 1,
+          "line": 76
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "output/cook279/provenance.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 36,
+      "nonEmptyLines": 36,
+      "sections": [
+        {
+          "heading": "symmetrization_applied",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "weight_semantics",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "reference_neuron_file_sha256",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "missing_target_cells",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "available_sheet_names",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "reference_commit",
+          "level": 1,
+          "line": 16
+        },
+        {
+          "heading": "reference_repository",
+          "level": 1,
+          "line": 17
+        },
+        {
+          "heading": "source_url",
+          "level": 1,
+          "line": 18
+        },
+        {
+          "heading": "matrix_orientation",
+          "level": 1,
+          "line": 19
+        },
+        {
+          "heading": "source_filename",
+          "level": 1,
+          "line": 20
+        },
+        {
+          "heading": "blank_value_policy",
+          "level": 1,
+          "line": 21
+        },
+        {
+          "heading": "schema_version",
+          "level": 1,
+          "line": 22
+        },
+        {
+          "heading": "sex",
+          "level": 1,
+          "line": 23
+        },
+        {
+          "heading": "adjustments_applied",
+          "level": 1,
+          "line": 24
+        },
+        {
+          "heading": "normalization_applied",
+          "level": 1,
+          "line": 25
+        },
+        {
+          "heading": "sheet_names",
+          "level": 1,
+          "line": 26
+        },
+        {
+          "heading": "species",
+          "level": 1,
+          "line": 30
+        },
+        {
+          "heading": "reference_neuron_file",
+          "level": 1,
+          "line": 31
+        },
+        {
+          "heading": "dataset",
+          "level": 1,
+          "line": 32
+        },
+        {
+          "heading": "life_stage",
+          "level": 1,
+          "line": 33
+        },
+        {
+          "heading": "cell_order",
+          "level": 1,
+          "line": 34
+        },
+        {
+          "heading": "source_sha256",
+          "level": 1,
+          "line": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 22
+      }
+    }
+  ]
+}

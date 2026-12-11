@@ -1,0 +1,25 @@
+{
+  "condition_id": "F_zero_then8pA_gpu",
+  "seed": 8202027,
+  "duration_s": 22,
+  "targets": [
+    "ASHL",
+    "ASHR"
+  ],
+  "current_pA_per_cell": {
+    "0<=t<8": 0,
+    "8<=t<=22": 8
+  },
+  "start_input": "official gentle posterior preset unchanged",
+  "modules": [
+    "M1",
+    "avr14",
+    "twk40",
+    "nmr1",
+    "rim_state"
+  ],
+  "threshold_mode": "include",
+  "solver": "GPU neural / CPU body PPC",
+  "input_origin": "user specified hypothesis",
+  "input_file": "results/reversal_f_zero_then8pa_work/input.npz"
+}

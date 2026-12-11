@@ -1,0 +1,466 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "summary": "Cook 2019 から modWorm の279細胞の接続行列を抽出する目的、実行方法、入力の出典、検査結果と可視化方法を説明する。",
+      "score": 5
+    },
+    {
+      "id": "file:scripts/import_cook279.jl",
+      "name": "import_cook279.jl",
+      "summary": "Cook接続表をmodWormの279細胞順に抽出し、検証済みCSVと監査情報を保存する。",
+      "score": 2
+    },
+    {
+      "id": "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "name": "41586_2019_1352_MOESM9_ESM.xlsx",
+      "summary": "Cookらの線虫接続表を収めた原本のExcelワークブック。",
+      "score": 1
+    },
+    {
+      "id": "file:test/runtests.jl",
+      "name": "runtests.jl",
+      "summary": "名前の対応付け、欠損値、重複や不正な値の拒否をテストする。",
+      "score": 1
+    },
+    {
+      "id": "config:Manifest.toml",
+      "name": "Manifest.toml",
+      "summary": "Julia の直接依存と推移的依存の具体的なバージョンを固定し、解析環境の再現を支える。",
+      "score": 0
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:scripts/import_cook279.jl",
+      "name": "import_cook279.jl",
+      "fanIn": 4
+    },
+    {
+      "id": "file:test/runtests.jl",
+      "name": "runtests.jl",
+      "fanIn": 2
+    },
+    {
+      "id": "config:Manifest.toml",
+      "name": "Manifest.toml",
+      "fanIn": 1
+    },
+    {
+      "id": "config:output/cook279/audit.json",
+      "name": "audit.json",
+      "fanIn": 1
+    },
+    {
+      "id": "file:output/cook279/chemical_raw_279.csv",
+      "name": "chemical_raw_279.csv",
+      "fanIn": 1
+    },
+    {
+      "id": "file:output/cook279/gap_raw_279.csv",
+      "name": "gap_raw_279.csv",
+      "fanIn": 1
+    },
+    {
+      "id": "file:output/cook279/neurons_modworm279.csv",
+      "name": "neurons_modworm279.csv",
+      "fanIn": 1
+    },
+    {
+      "id": "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "name": "41586_2019_1352_MOESM9_ESM.xlsx",
+      "fanIn": 1
+    },
+    {
+      "id": "config:data/neurons.json",
+      "name": "neurons.json",
+      "fanIn": 1
+    },
+    {
+      "id": "document:docs/tasks/01-import-cook279.md",
+      "name": "01-import-cook279.md",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:mapping",
+      "name": "mapping",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:extract",
+      "name": "extract",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:labels_to_blank",
+      "name": "labels_to_blank",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:check_matrix",
+      "name": "check_matrix",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:run",
+      "name": "run",
+      "fanIn": 1
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:main",
+      "name": "main",
+      "fanIn": 1
+    },
+    {
+      "id": "config:Project.toml",
+      "name": "Project.toml",
+      "fanIn": 0
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "fanIn": 0
+    },
+    {
+      "id": "config:output/cook279/provenance.json",
+      "name": "provenance.json",
+      "fanIn": 0
+    },
+    {
+      "id": "config:.ua/config.json",
+      "name": "config.json",
+      "fanIn": 0
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:scripts/import_cook279.jl",
+      "name": "import_cook279.jl",
+      "fanOut": 9
+    },
+    {
+      "id": "config:output/cook279/audit.json",
+      "name": "audit.json",
+      "fanOut": 3
+    },
+    {
+      "id": "config:Project.toml",
+      "name": "Project.toml",
+      "fanOut": 2
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "fanOut": 2
+    },
+    {
+      "id": "config:Manifest.toml",
+      "name": "Manifest.toml",
+      "fanOut": 1
+    },
+    {
+      "id": "config:output/cook279/provenance.json",
+      "name": "provenance.json",
+      "fanOut": 1
+    },
+    {
+      "id": "document:docs/CODEX_START.md",
+      "name": "CODEX_START.md",
+      "fanOut": 1
+    },
+    {
+      "id": "document:docs/tasks/01-import-cook279.md",
+      "name": "01-import-cook279.md",
+      "fanOut": 1
+    },
+    {
+      "id": "file:output/cook279/chemical_raw_279.csv",
+      "name": "chemical_raw_279.csv",
+      "fanOut": 0
+    },
+    {
+      "id": "file:output/cook279/gap_raw_279.csv",
+      "name": "gap_raw_279.csv",
+      "fanOut": 0
+    },
+    {
+      "id": "file:output/cook279/neurons_modworm279.csv",
+      "name": "neurons_modworm279.csv",
+      "fanOut": 0
+    },
+    {
+      "id": "config:.ua/config.json",
+      "name": "config.json",
+      "fanOut": 0
+    },
+    {
+      "id": "file:data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "name": "41586_2019_1352_MOESM9_ESM.xlsx",
+      "fanOut": 0
+    },
+    {
+      "id": "config:data/neurons.json",
+      "name": "neurons.json",
+      "fanOut": 0
+    },
+    {
+      "id": "document:docs/initial-pathways-v0.1.md",
+      "name": "initial-pathways-v0.1.md",
+      "fanOut": 0
+    },
+    {
+      "id": "file:test/runtests.jl",
+      "name": "runtests.jl",
+      "fanOut": 0
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:mapping",
+      "name": "mapping",
+      "fanOut": 0
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:extract",
+      "name": "extract",
+      "fanOut": 0
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:labels_to_blank",
+      "name": "labels_to_blank",
+      "fanOut": 0
+    },
+    {
+      "id": "function:scripts/import_cook279.jl:check_matrix",
+      "name": "check_matrix",
+      "fanOut": 0
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:scripts/import_cook279.jl",
+    "order": [
+      "file:scripts/import_cook279.jl"
+    ],
+    "depthMap": {
+      "file:scripts/import_cook279.jl": 0
+    },
+    "byDepth": {
+      "0": [
+        "file:scripts/import_cook279.jl"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Cook 2019 から modWorm の279細胞の接続行列を抽出する目的、実行方法、入力の出典、検査結果と可視化方法を説明する。"
+      },
+      {
+        "id": "document:docs/CODEX_START.md",
+        "name": "CODEX_START.md",
+        "type": "document",
+        "summary": "作業01の開始手順と引継ぎファイルの役割を説明する。"
+      },
+      {
+        "id": "document:docs/initial-pathways-v0.1.md",
+        "name": "initial-pathways-v0.1.md",
+        "type": "document",
+        "summary": "線虫と人の初期経路、モデル設計、根拠と実験計画をまとめる。"
+      },
+      {
+        "id": "document:docs/tasks/01-import-cook279.md",
+        "name": "01-import-cook279.md",
+        "type": "document",
+        "summary": "Cook接続表の入力、抽出、検査、出力と完了条件を指定する。"
+      }
+    ],
+    "infrastructure": [],
+    "data": [],
+    "config": [
+      {
+        "id": "config:Manifest.toml",
+        "name": "Manifest.toml",
+        "type": "config",
+        "summary": "Julia の直接依存と推移的依存の具体的なバージョンを固定し、解析環境の再現を支える。"
+      },
+      {
+        "id": "config:Project.toml",
+        "name": "Project.toml",
+        "type": "config",
+        "summary": "CSV、JSON3、XLSX を Julia プロジェクトの直接依存として定義する。"
+      },
+      {
+        "id": "config:output/cook279/audit.json",
+        "name": "audit.json",
+        "type": "config",
+        "summary": "抽出した化学・ギャップ接合行列の検査結果、警告、統計を記録する。"
+      },
+      {
+        "id": "config:output/cook279/provenance.json",
+        "name": "provenance.json",
+        "type": "config",
+        "summary": "入力資料のハッシュや参照コミット、行列の向き、変換方針などの由来情報を記録する。"
+      },
+      {
+        "id": "config:.ua/config.json",
+        "name": "config.json",
+        "type": "config",
+        "summary": "グラフの出力言語を設定する。"
+      },
+      {
+        "id": "config:data/neurons.json",
+        "name": "neurons.json",
+        "type": "config",
+        "summary": "modWormの神経細胞の索引と名前を格納し、抽出行列の並びを定める入力。"
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 5,
+    "list": [
+      {
+        "id": "layer:processing",
+        "name": "抽出と検証",
+        "description": "Cook接続表の抽出処理と、その入力検査を確かめるテスト。"
+      },
+      {
+        "id": "layer:inputs",
+        "name": "入力データ",
+        "description": "Cook原本とmodWormの神経細胞一覧を保持する。"
+      },
+      {
+        "id": "layer:outputs",
+        "name": "抽出結果",
+        "description": "279細胞の接続行列と細胞一覧、監査情報および由来を保持する。"
+      },
+      {
+        "id": "layer:documentation",
+        "name": "仕様と手順",
+        "description": "実行手順、作業要件、モデルの初期経路と根拠を記述する。"
+      },
+      {
+        "id": "layer:configuration",
+        "name": "実行環境",
+        "description": "Julia依存のバージョンと可視化の言語設定を保持する。"
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "config:Manifest.toml": {
+      "name": "Manifest.toml",
+      "type": "config",
+      "summary": "Julia の直接依存と推移的依存の具体的なバージョンを固定し、解析環境の再現を支える。"
+    },
+    "config:Project.toml": {
+      "name": "Project.toml",
+      "type": "config",
+      "summary": "CSV、JSON3、XLSX を Julia プロジェクトの直接依存として定義する。"
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Cook 2019 から modWorm の279細胞の接続行列を抽出する目的、実行方法、入力の出典、検査結果と可視化方法を説明する。"
+    },
+    "config:output/cook279/audit.json": {
+      "name": "audit.json",
+      "type": "config",
+      "summary": "抽出した化学・ギャップ接合行列の検査結果、警告、統計を記録する。"
+    },
+    "file:output/cook279/chemical_raw_279.csv": {
+      "name": "chemical_raw_279.csv",
+      "type": "file",
+      "summary": "modWorm の細胞順に並べた279細胞間の化学シナプス重み行列。"
+    },
+    "file:output/cook279/gap_raw_279.csv": {
+      "name": "gap_raw_279.csv",
+      "type": "file",
+      "summary": "modWorm の細胞順に並べた279細胞間のギャップ接合重み行列。"
+    },
+    "file:output/cook279/neurons_modworm279.csv": {
+      "name": "neurons_modworm279.csv",
+      "type": "file",
+      "summary": "行列の行と列に対応する細胞IDと元のインデックスの一覧。"
+    },
+    "config:output/cook279/provenance.json": {
+      "name": "provenance.json",
+      "type": "config",
+      "summary": "入力資料のハッシュや参照コミット、行列の向き、変換方針などの由来情報を記録する。"
+    },
+    "config:.ua/config.json": {
+      "name": "config.json",
+      "type": "config",
+      "summary": "グラフの出力言語を設定する。"
+    },
+    "file:data/41586_2019_1352_MOESM9_ESM.xlsx": {
+      "name": "41586_2019_1352_MOESM9_ESM.xlsx",
+      "type": "file",
+      "summary": "Cookらの線虫接続表を収めた原本のExcelワークブック。"
+    },
+    "config:data/neurons.json": {
+      "name": "neurons.json",
+      "type": "config",
+      "summary": "modWormの神経細胞の索引と名前を格納し、抽出行列の並びを定める入力。"
+    },
+    "document:docs/CODEX_START.md": {
+      "name": "CODEX_START.md",
+      "type": "document",
+      "summary": "作業01の開始手順と引継ぎファイルの役割を説明する。"
+    },
+    "document:docs/initial-pathways-v0.1.md": {
+      "name": "initial-pathways-v0.1.md",
+      "type": "document",
+      "summary": "線虫と人の初期経路、モデル設計、根拠と実験計画をまとめる。"
+    },
+    "document:docs/tasks/01-import-cook279.md": {
+      "name": "01-import-cook279.md",
+      "type": "document",
+      "summary": "Cook接続表の入力、抽出、検査、出力と完了条件を指定する。"
+    },
+    "file:scripts/import_cook279.jl": {
+      "name": "import_cook279.jl",
+      "type": "file",
+      "summary": "Cook接続表をmodWormの279細胞順に抽出し、検証済みCSVと監査情報を保存する。"
+    },
+    "file:test/runtests.jl": {
+      "name": "runtests.jl",
+      "type": "file",
+      "summary": "名前の対応付け、欠損値、重複や不正な値の拒否をテストする。"
+    },
+    "function:scripts/import_cook279.jl:mapping": {
+      "name": "mapping",
+      "type": "function",
+      "summary": "行と列のラベルから各細胞名の一意な位置を求める。"
+    },
+    "function:scripts/import_cook279.jl:extract": {
+      "name": "extract",
+      "type": "function",
+      "summary": "細胞順に行列を抽出し、欠損値と不正な数値を検査する。"
+    },
+    "function:scripts/import_cook279.jl:labels_to_blank": {
+      "name": "labels_to_blank",
+      "type": "function",
+      "summary": "ワークシートの軸ラベルを最初の空欄まで読み取る。"
+    },
+    "function:scripts/import_cook279.jl:check_matrix": {
+      "name": "check_matrix",
+      "type": "function",
+      "summary": "保存したCSVを再読込みして行列の順序と値を検証する。"
+    },
+    "function:scripts/import_cook279.jl:run": {
+      "name": "run",
+      "type": "function",
+      "summary": "入力と行列を検証し、一時ディレクトリを経由して成果物を保存する。"
+    },
+    "function:scripts/import_cook279.jl:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "必須のコマンドライン引数を検証して取込み処理を呼び出す。"
+    }
+  },
+  "totalNodes": 22,
+  "totalEdges": 20
+}

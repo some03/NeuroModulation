@@ -1,0 +1,448 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [
+    "data/41586_2019_1352_MOESM9_ESM.xlsx",
+    "scripts/import_cook279.jl",
+    "test/runtests.jl"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "data/neurons.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1399,
+      "nonEmptyLines": 1399,
+      "sections": [
+        {
+          "heading": "neurons",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/CODEX_START.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 39,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "Codexへの引継ぎ：作業01",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "置き方",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Codexへ送る開始指示",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "各ファイルの役割",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "完了後",
+          "level": 2,
+          "line": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/initial-pathways-v0.1.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 761,
+      "nonEmptyLines": 548,
+      "sections": [
+        {
+          "heading": "人・線虫の初期経路仕様 v0.1",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. 今回の決定",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "1.1 証拠と設計の記号",
+          "level": 3,
+          "line": 19
+        },
+        {
+          "heading": "2. 原著・コード調査で分かった制約",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "2.1 基盤候補の比較と選定",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "2.2 コード取得・確認の記録",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "2.3 Cook資料の取り違えを防ぐ",
+          "level": 3,
+          "line": 56
+        },
+        {
+          "heading": "3. 線虫：入力から身体まで",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "3.1 経路図",
+          "level": 3,
+          "line": 83
+        },
+        {
+          "heading": "3.2 取り込む範囲と詳細化する範囲",
+          "level": 3,
+          "line": 104
+        },
+        {
+          "heading": "3.3 最初の匂い条件",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "3.4 使用する神経・状態・入出力",
+          "level": 3,
+          "line": 142
+        },
+        {
+          "heading": "3.5 神経の計算式と接続",
+          "level": 3,
+          "line": 164
+        },
+        {
+          "heading": "3.6 筋と身体の変換",
+          "level": 3,
+          "line": 211
+        },
+        {
+          "heading": "3.7 運動系列の仮置き",
+          "level": 3,
+          "line": 233
+        },
+        {
+          "heading": "3.8 フィードバックの扱い",
+          "level": 3,
+          "line": 265
+        },
+        {
+          "heading": "4. 線虫：探索↔滞留と調節経路",
+          "level": 2,
+          "line": 271
+        },
+        {
+          "heading": "4.1 刺激と最小回路",
+          "level": 3,
+          "line": 273
+        },
+        {
+          "heading": "4.2 v0.1の具体的な有効モデル",
+          "level": 3,
+          "line": 299
+        },
+        {
+          "heading": "4.3 チラミンの追加位置",
+          "level": 3,
+          "line": 339
+        },
+        {
+          "heading": "5. 人：音から回答まで",
+          "level": 2,
+          "line": 351
+        },
+        {
+          "heading": "5.1 課題の決定と公開データとの対応",
+          "level": 3,
+          "line": 353
+        },
+        {
+          "heading": "5.2 経路図",
+          "level": 3,
+          "line": 370
+        },
+        {
+          "heading": "5.3 末梢から神経入力への変換",
+          "level": 3,
+          "line": 400
+        },
+        {
+          "heading": "5.4 ノード・状態・入出力",
+          "level": 3,
+          "line": 414
+        },
+        {
+          "heading": "5.5 AIM型回路の式とパラメーター",
+          "level": 3,
+          "line": 433
+        },
+        {
+          "heading": "5.6 外から与える注意と回復",
+          "level": 3,
+          "line": 458
+        },
+        {
+          "heading": "5.7 持続時間の読み出しと判断",
+          "level": 3,
+          "line": 477
+        },
+        {
+          "heading": "6. 神経活動と観測を対応させる",
+          "level": 2,
+          "line": 520
+        },
+        {
+          "heading": "6.1 線虫のカルシウム観測",
+          "level": 3,
+          "line": 522
+        },
+        {
+          "heading": "6.2 人のEEG観測",
+          "level": 3,
+          "line": 537
+        },
+        {
+          "heading": "7. 根拠と仮置きの対応",
+          "level": 2,
+          "line": 553
+        },
+        {
+          "heading": "8. LC–NE、ACh、分子機構を追加する場所",
+          "level": 2,
+          "line": 571
+        },
+        {
+          "heading": "9. 最小実験と完了条件",
+          "level": 2,
+          "line": 587
+        },
+        {
+          "heading": "9.1 線虫の実装順序",
+          "level": 3,
+          "line": 591
+        },
+        {
+          "heading": "9.2 人の実装順序",
+          "level": 3,
+          "line": 606
+        },
+        {
+          "heading": "9.3 データと分割",
+          "level": 3,
+          "line": 619
+        },
+        {
+          "heading": "9.4 指標・基準モデル・数値検査",
+          "level": 3,
+          "line": 632
+        },
+        {
+          "heading": "10. 各段階で保存する変数と時間同期",
+          "level": 2,
+          "line": 644
+        },
+        {
+          "heading": "10.1 保存項目",
+          "level": 3,
+          "line": 646
+        },
+        {
+          "heading": "10.2 時間同期の契約",
+          "level": 3,
+          "line": 662
+        },
+        {
+          "heading": "11. 既存コードを使う部分・新規に作る部分",
+          "level": 2,
+          "line": 677
+        },
+        {
+          "heading": "11.1 追加・置換の境界",
+          "level": 3,
+          "line": 690
+        },
+        {
+          "heading": "12. 今回確認したことと、まだ実行していないこと",
+          "level": 2,
+          "line": 707
+        },
+        {
+          "heading": "13. 親スレッドへの引継ぎ",
+          "level": 2,
+          "line": 719
+        },
+        {
+          "heading": "14. 一次資料・公式コード",
+          "level": 2,
+          "line": 733
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 46
+      }
+    },
+    {
+      "path": "docs/tasks/01-import-cook279.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 213,
+      "nonEmptyLines": 156,
+      "sections": [
+        {
+          "heading": "Codex作業指示01：Cook接続表の取込みと検査",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. 今回の目的",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "2. 最初に確認すること",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "3. 固定する入力",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "3.1 Cookの元データ",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "3.2 modWormの細胞一覧",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "4. 実装する処理",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "A. 入力確認",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "B. 行列抽出",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "C. 静的検査",
+          "level": 3,
+          "line": 89
+        },
+        {
+          "heading": "5. 出力形式",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "6. 実行方法",
+          "level": 2,
+          "line": 151
+        },
+        {
+          "heading": "7. 検証するケース",
+          "level": 2,
+          "line": 164
+        },
+        {
+          "heading": "8. 今回行わない変換",
+          "level": 2,
+          "line": 173
+        },
+        {
+          "heading": "9. 問題が出た場合",
+          "level": 2,
+          "line": 183
+        },
+        {
+          "heading": "10. 完了条件と報告",
+          "level": 2,
+          "line": 190
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 16
+      }
+    }
+  ]
+}

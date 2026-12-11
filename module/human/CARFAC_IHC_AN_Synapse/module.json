@@ -1,0 +1,22 @@
+{
+  "id": "CARFAC_IHC_AN_Synapse",
+  "name": "CARFAC inner-hair-cell to auditory-nerve synapse",
+  "version": "0.1.0",
+  "category": "additional_mechanism",
+  "evidence_class": "source_based_mechanism",
+  "source": [
+    "https://github.com/google/carfac/blob/80765d9732ba2752bdc1774bd4fe996523a47ad0/python/src/carfac/np/carfac.py",
+    "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/labs/carney-lab/documents/articles/ZhangCarney-JASA-2005.pdf"
+  ],
+  "implementation": "Official CARFAC NumPy IhcSynParams path (two_cap_with_syn); no local rewrite",
+  "target": "IHC-to-auditory-nerve synapse proxy, parameterized in the CARFAC source model",
+  "action": "Optional synaptic adaptation after IHC receptor potential and before NAP output",
+  "assumptions": [
+    "CARFAC synapse is used as a model component, not a subject-specific human parameterization",
+    "The fixed 0.1 peak input scale has no Pa or dB SPL calibration",
+    "The detector is an analysis observer, not a human decision circuit"
+  ],
+  "status": "Connected through official CARFAC two_cap_with_syn path; matched OFF/ON evaluation complete. Effect on held-out task output is small and uncertain.",
+  "module_id": "CARFAC_IHC_AN_Synapse",
+  "implementation_scope": "Optional upstream CARFAC NumPy IHC-synapse path; OFF uses the same CARFAC implementation with two_cap; human parameter calibration is not claimed."
+}

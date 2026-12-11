@@ -1,0 +1,121 @@
+{
+  "raw_gap_max_asymmetry": 2,
+  "raw_gap_nonzero": 2115,
+  "modes": {
+    "none": {
+      "baseline_gate_residual_per_s": 0,
+      "nontarget_max_cell": "IL2DL",
+      "half_step_differences": {},
+      "rest_max_drift_mV": 0,
+      "nontarget_max_delta_mV": 0,
+      "vstar_range_mV": [
+        -35,
+        -35
+      ],
+      "baseline_current_residual_pA": 0,
+      "rest_gate_drift": 0,
+      "gate_range": [
+        0.0909090909090909,
+        0.12346332192146403
+      ],
+      "target_max_delta_mV": 9.64326006652745
+    },
+    "gap_only": {
+      "baseline_gate_residual_per_s": 0,
+      "nontarget_max_cell": "BDUR",
+      "half_step_differences": {
+        "rest": {
+          "gate_max": 0,
+          "voltage_max_mV": 0
+        },
+        "pulse": {
+          "gate_max": 1.0186296250935811e-14,
+          "voltage_max_mV": 1.7247714367840672e-10
+        }
+      },
+      "rest_max_drift_mV": 0,
+      "nontarget_max_delta_mV": 0.5470105235556133,
+      "vstar_range_mV": [
+        -35.000000000000014,
+        -34.999999999999936
+      ],
+      "baseline_current_residual_pA": 1.1778903485408648e-14,
+      "rest_gate_drift": 0,
+      "gate_range": [
+        0.0909090909090909,
+        0.09362863410004055
+      ],
+      "target_max_delta_mV": 0.6483094877082749
+    },
+    "both": {
+      "baseline_gate_residual_per_s": 0,
+      "nontarget_max_cell": "BDUR",
+      "half_step_differences": {
+        "rest": {
+          "gate_max": 0,
+          "voltage_max_mV": 0
+        },
+        "pulse": {
+          "gate_max": 9.367506770274758e-15,
+          "voltage_max_mV": 1.5946444165138018e-10
+        }
+      },
+      "rest_max_drift_mV": 0,
+      "nontarget_max_delta_mV": 0.26739389562881044,
+      "vstar_range_mV": [
+        -21.726684349036198,
+        -3.4684684684684672
+      ],
+      "baseline_current_residual_pA": 3.1086244689504387e-15,
+      "rest_gate_drift": 0,
+      "gate_range": [
+        0.09090587840446306,
+        0.09275321674720853
+      ],
+      "target_max_delta_mV": 0.43107659330867865
+    },
+    "chemical_only": {
+      "baseline_gate_residual_per_s": 0,
+      "nontarget_max_cell": "VA09",
+      "half_step_differences": {
+        "rest": {
+          "gate_max": 0,
+          "voltage_max_mV": 0
+        },
+        "pulse": {
+          "gate_max": 1.2212453270876722e-15,
+          "voltage_max_mV": 2.1316282072803006e-13
+        }
+      },
+      "rest_max_drift_mV": 0,
+      "nontarget_max_delta_mV": 0.6613562217388189,
+      "vstar_range_mV": [
+        -46.711711711711715,
+        -3.468468468468469
+      ],
+      "baseline_current_residual_pA": 5.828670879282072e-16,
+      "rest_gate_drift": 0,
+      "gate_range": [
+        0.09090431909913642,
+        0.12346332192146403
+      ],
+      "target_max_delta_mV": 9.64326006652745
+    }
+  },
+  "raw_chemical_nonzero": 3557,
+  "gap_edges": 1052,
+  "raw_gap_diagonal_nonzero": 12,
+  "status": "success",
+  "inputs_unchanged": true,
+  "raw_chemical_diagonal_nonzero": 37,
+  "chemical_edges": 3557,
+  "small_circuit_validation": {
+    "test_command": "julia --project=. test/coupling.jl",
+    "test_assertions_passed": 36,
+    "gap_analytic_max_error_mV": 2.7711166694643907e-13,
+    "gate_analytic_max_error": 7.771561172376096e-16,
+    "chemical_fixed_gate_analytic_max_error_mV": 1.1368683772161603e-13,
+    "uncoupled_reduction_max_error_mV": 6.089351245464059e-11,
+    "zero_gain_cli_run": "passed"
+  }
+}

@@ -1,0 +1,12 @@
+[
+    {
+        "started_utc": "2026-12-02T02:25:24.187",
+        "mode": "reproduce",
+        "command": "julia --project=. scripts/run_locomotion08_1.jl --mode reproduce"
+    },
+    {
+        "started_utc": "2026-12-02T03:17:50.989",
+        "mode": "body-wave",
+        "command": "julia --project=. scripts/run_locomotion08_1.jl --mode body-wave"
+    }
+]

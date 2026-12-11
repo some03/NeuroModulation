@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "gentle_anterior_touch",
+  "id": "gentle_anterior_touch",
+  "name": "弱い前方接触（公式preset）",
+  "kind": "direct",
+  "origin": "official_preset",
+  "targets": [
+    {
+      "cell": "AVM",
+      "index_zero_based": 192,
+      "peak_pA": 2998.9939496086004,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 11.53
+    },
+    {
+      "cell": "ALML",
+      "index_zero_based": 196,
+      "peak_pA": 6797.719619112828,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 11.53
+    },
+    {
+      "cell": "ALMR",
+      "index_zero_based": 197,
+      "peak_pA": 6797.719619112828,
+      "nonzero_first_sample_s": 0.0,
+      "nonzero_last_sample_s": 11.53
+    }
+  ],
+  "current_units": "pA per cell",
+  "waveform": "公式の元配列をそのまま使用。ピーク値の矩形パルスではない。",
+  "input_array": "fundamental/worm/vendor/modWorm/presets_input/input_mat_gentle_ant_touch.npy",
+  "input_array_sha256": "b5f0648e797da0568c10c389b31f68466ba1c2f734dc93066effc25e2deef958",
+  "dt_s": 0.01,
+  "array_samples": 1400,
+  "recorded_nonzero_time_note": "最初・最後の厳密な非ゼロサンプル。途中の値は配列を参照。",
+  "condition_file": "condition/worm/O_ALM_AVM/conditions/preset_vs_no_input.json"
+}

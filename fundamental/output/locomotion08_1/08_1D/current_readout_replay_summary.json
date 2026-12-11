@@ -1,0 +1,13 @@
+{
+  "time_window_s": [
+    9.99,
+    14.99
+  ],
+  "input_voltage_source": "official reference 279-neuron voltage history, reordered by neuron name",
+  "current_readout": "Cook SI5 selected-279 NMJ, Vstar baseline, rectified channel sum, instantaneous saturation",
+  "saturation_fraction": 0.2845972222222222,
+  "max_activity": 0.9985149026598384,
+  "mean_channel_p2p": 0.00157864750844693,
+  "max_channel_p2p": 0.012005388333861444,
+  "interpretation": "This isolates the current readout mapping under a common voltage history. It is a diagnostic replay, not a matched biological replication: the reference V includes PLM 2000pA drive, while current Vstar normalization and assumed Cook NMJ masks remain current-specific."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "stimulus_id": "figure3_backward_step",
+  "id": "figure3_backward_step",
+  "name": "後退開始（Fig.3派生step）",
+  "kind": "direct",
+  "origin": "reported_amplitude_and_window_derived_waveform",
+  "targets": [
+    {
+      "cell": "ALML",
+      "current_pA": 2800
+    },
+    {
+      "cell": "ALMR",
+      "current_pA": 2800
+    },
+    {
+      "cell": "AVAL",
+      "current_pA": 1000
+    },
+    {
+      "cell": "AVAR",
+      "current_pA": 1000
+    },
+    {
+      "cell": "AVDL",
+      "current_pA": 500
+    },
+    {
+      "cell": "AVDR",
+      "current_pA": 500
+    },
+    {
+      "cell": "AVEL",
+      "current_pA": 500
+    },
+    {
+      "cell": "AVER",
+      "current_pA": 500
+    }
+  ],
+  "waveform": "rectangular_step",
+  "intervals_s": [
+    [
+      15,
+      25
+    ]
+  ],
+  "interval_convention": "start inclusive, stop exclusive",
+  "source": "Kim et al. 2025 Fig.3; results/公式刺激の運動確認/condition_modules.json",
+  "note": "10–15秒は無入力。波形切替は仮定。ALMは本文・図注の2.8 nAを採用。"
+}

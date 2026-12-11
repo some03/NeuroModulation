@@ -1,1 +1,7 @@
 NeuromodulationSNN/.venv/
+.venv/
+results/感覚入力後退機構比較_100倍/data.csv
+results/感覚入力後退機構比較_200倍/data.csv
+results/感覚入力後退機構比較_500倍/data.csv
+results/gui_created/new_20261211_122337_d4bf7b/condition_01/timeseries.npz
+results/gui_created/new_20261211_125717_4a231a/

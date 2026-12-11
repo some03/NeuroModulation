@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-28T07:39:58.390893+00:00",
+  "files": {
+    "scripts/import_cook279.jl": {
+      "overview": "Cook 2019の接続表を読み、modWormの279細胞の順序に合わせた行列と監査情報を出力します。ツアーでは引数の受付から抽出、検証、保存までの中心処理として扱います。",
+      "sections": [
+        {
+          "title": "入力の定義",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "必要なライブラリ、期待する入力ハッシュ、シート名、原本URLを定義します。SHA-256は入力が指定された原本と一致するかの検査に使います。",
+          "tourOrder": 2
+        },
+        {
+          "title": "細胞名の対応付け",
+          "lineRange": [
+            8,
+            21
+          ],
+          "explanation": "ラベルの位置を辞書に集め、指定された各細胞名がちょうど一度現れることを確認します。戻り値は指定細胞順の位置であり、欠落や重複はエラーになります。",
+          "tourOrder": 2
+        },
+        {
+          "title": "値の抽出と検査",
+          "lineRange": [
+            23,
+            38
+          ],
+          "explanation": "行と列をそれぞれ細胞名で対応付け、指定順の正方行列を構築します。空欄はゼロにし、負数、非有限値、真偽値、数値以外は位置付きエラーにします。",
+          "tourOrder": 2
+        },
+        {
+          "title": "シートの読込み",
+          "lineRange": [
+            40,
+            57
+          ],
+          "explanation": "ラベル領域を最初の空欄まで読み、表の数値領域を切り出します。Excel上の行・列ラベルは3行目と3列目にあり、数値領域は4行目と4列目から始まります。",
+          "tourOrder": 2
+        },
+        {
+          "title": "CSVと統計",
+          "lineRange": [
+            58,
+            77
+          ],
+          "explanation": "行列を書き出した後、列順、行順、各値を再読込みで検証します。統計関数は非ゼロ要素、転置との差、非ゼロ対角成分を記録します。",
+          "tourOrder": 2
+        },
+        {
+          "title": "入力と行列の検証",
+          "lineRange": [
+            78,
+            100
+          ],
+          "explanation": "出力先の存在、原本ハッシュ、シート、279細胞の索引と名前を確認してから行列を抽出します。期待する統計との差やギャップ行列の非対称性は警告に記録し、由来情報には行列の向きと変換方針を残します。",
+          "tourOrder": 2
+        },
+        {
+          "title": "成果物の確定",
+          "lineRange": [
+            101,
+            119
+          ],
+          "explanation": "一時ディレクトリにCSVとJSONを生成し、CSVの再読込みを確認してから出力先へ移動します。finally節は途中で失敗した場合にも残った一時ディレクトリを片付けます。",
+          "tourOrder": 2
+        },
+        {
+          "title": "コマンドライン入口",
+          "lineRange": [
+            120,
+            133
+          ],
+          "explanation": "三つの必須オプションを名前と値の組で受け取り、未知または重複したオプションを拒否します。直接実行された場合だけmainを呼ぶため、テストからincludeしても処理は自動実行されません。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "test/runtests.jl": {
+      "overview": "小さな行列を使って、細胞名による並べ替えと入力値の検証を確認します。ツアーのテストと実行環境の段階で、主要な失敗条件を理解できます。",
+      "sections": [
+        {
+          "title": "テスト対象の読込み",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Testを読み込み、取込みスクリプトをincludeします。テストセット内で名前対応と検証の振る舞いをまとめています。",
+          "tourOrder": 6
+        },
+        {
+          "title": "並べ替えと不正ラベル",
+          "lineRange": [
+            4,
+            8
+          ],
+          "explanation": "行と列の順序が異なる小さな行列で、期待する順序と空欄のゼロ化を確認します。対象名が欠落または重複するとエラーになることも検証します。",
+          "tourOrder": 6
+        },
+        {
+          "title": "不正値の検出",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "負数、文字列、無限大を順に入力し、それぞれがエラーになることを確かめます。メッセージに対象の行名と列名が含まれることも検査します。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Manifest.toml": {
+      "overview": "Julia の直接依存と推移的依存の具体的なバージョンを固定し、解析環境の再現を支える。",
+      "sections": []
+    },
+    "Project.toml": {
+      "overview": "CSV、JSON3、XLSX を Julia プロジェクトの直接依存として定義する。",
+      "sections": []
+    },
+    "README.md": {
+      "overview": "Cook 2019 から modWorm の279細胞の接続行列を抽出する目的、実行方法、入力の出典、検査結果と可視化方法を説明する。",
+      "sections": []
+    },
+    "output/cook279/audit.json": {
+      "overview": "抽出した化学・ギャップ接合行列の検査結果、警告、統計を記録する。",
+      "sections": []
+    },
+    "output/cook279/chemical_raw_279.csv": {
+      "overview": "modWorm の細胞順に並べた279細胞間の化学シナプス重み行列。",
+      "sections": []
+    },
+    "output/cook279/gap_raw_279.csv": {
+      "overview": "modWorm の細胞順に並べた279細胞間のギャップ接合重み行列。",
+      "sections": []
+    },
+    "output/cook279/neurons_modworm279.csv": {
+      "overview": "行列の行と列に対応する細胞IDと元のインデックスの一覧。",
+      "sections": []
+    },
+    "output/cook279/provenance.json": {
+      "overview": "入力資料のハッシュや参照コミット、行列の向き、変換方針などの由来情報を記録する。",
+      "sections": []
+    },
+    ".ua/config.json": {
+      "overview": "グラフの出力言語を設定する。",
+      "sections": []
+    },
+    "data/41586_2019_1352_MOESM9_ESM.xlsx": {
+      "overview": "Cookらの線虫接続表を収めた原本のExcelワークブック。",
+      "sections": []
+    },
+    "data/neurons.json": {
+      "overview": "modWormの神経細胞の索引と名前を格納し、抽出行列の並びを定める入力。",
+      "sections": []
+    },
+    "docs/CODEX_START.md": {
+      "overview": "作業01の開始手順と引継ぎファイルの役割を説明する。",
+      "sections": []
+    },
+    "docs/initial-pathways-v0.1.md": {
+      "overview": "線虫と人の初期経路、モデル設計、根拠と実験計画をまとめる。",
+      "sections": []
+    },
+    "docs/tasks/01-import-cook279.md": {
+      "overview": "Cook接続表の入力、抽出、検査、出力と完了条件を指定する。",
+      "sections": []
+    }
+  }
+}

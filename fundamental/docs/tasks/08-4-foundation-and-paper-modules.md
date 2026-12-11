@@ -120,7 +120,7 @@ R1の持続性の結論に使う場合は、同じBDFでrtol=1e−8／atol=1e−
 
 公式の再現入口、データadapter、必要なvendorコード、検査済みの保存・経路解決をfundamentalへ置く。上流ライセンス・著作権・出典・互換patchを保持する。入れ子のGit／submoduleは既存運用に合わせ、上流の履歴を破壊しない。
 
-未確認・失敗中の独自経路をfundamentalの既定入口へ残さない。検証に必要な旧独自神経・NMJ・身体の比較実装は`Project_2026_Legacy_Cook279_Dynamics/`等へ移し、既存コード由来と変更内容を記録する。旧データ台帳や検査のうち新基盤にも適用できるものは再利用するが、旧profileのテスト成功を新基盤の成功へ転記しない。
+未確認・失敗中の独自経路をfundamentalの既定入口へ残さない。検証に必要な旧独自神経・NMJ・身体の比較実装は`module/worm/Project_2026_Legacy_Cook279_Dynamics/`等へ移し、既存コード由来と変更内容を記録する。旧データ台帳や検査のうち新基盤にも適用できるものは再利用するが、旧profileのテスト成功を新基盤の成功へ転記しない。
 
 公式Cookの統合が未達なら、確認できたimport／データ監査／神経等の範囲だけを利用可能にし、診断入口を追加モジュール側へ分離する。失敗のある統合をdefaultにして「確実に動く基盤」とはしない。移動基盤の完成は未達と記録する。
 
@@ -128,7 +128,7 @@ R1の持続性の結論に使う場合は、同じBDFでrtol=1e−8／atol=1e−
 
 現行07と08Bを棚卸しし、最小の機構単位で論文別ディレクトリへ移す。例として、摂食→NSM入力、NSM・適応と5-HT/PDF有効作用、匂い感覚変換、仮置き旋回制御を分ける。
 
-`Rhoades_2019_ASICs_Mediate_Food_Responses/`、`Ji_2021_Flexible_Control_Persistent_Behavioral_States/`等の名前は、実際の出典対応を確かめて使う。独自式・代理量・仮置き制御器は明示し、単一論文に帰属できない部分は`Project_2026_Odor_Avoidance_Prototype/`等とする。機構を追加した論文で既存基盤の全体まで再現したように表示しない。
+`Rhoades_2019_ASICs_Mediate_Food_Responses/`、`Ji_2021_Flexible_Control_Persistent_Behavioral_States/`等の名前は、実際の出典対応を確かめて使う。独自式・代理量・仮置き制御器は明示し、単一論文に帰属できない部分は`module/worm/Project_2026_Odor_Avoidance_Prototype/`等とする。機構を追加した論文で既存基盤の全体まで再現したように表示しない。
 
 今回のモジュール化は、出典と機能の整理・基盤への接続契約・既存部品の回帰まで。08C/Dの身体付き採餌実験や、人の09〜12を全て完成させることは必須にしない。新基盤との統合が未検査なら、部品verified／integration not_runを明記する。
 

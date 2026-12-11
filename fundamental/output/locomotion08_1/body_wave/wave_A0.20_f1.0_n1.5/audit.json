@@ -1,0 +1,14 @@
+{
+    "max_energy_native": 423.0136824367305,
+    "max_abs_force_native": 1199.9814945868739,
+    "csv_roundtrip": true,
+    "states_finite": true,
+    "final_energy_native": 419.14805402985223,
+    "max_segment_length_error_native": 7.105427357601002e-15,
+    "max_abs_angle_rad": 0.5039660517768932,
+    "min_bending_denominator_ratio": 0.9429380407807497,
+    "max_abs_curvature": 0.1332945295523379,
+    "initial_energy_native": 0,
+    "max_abs_position_native": 43.48427519422418,
+    "status": "success"
+}

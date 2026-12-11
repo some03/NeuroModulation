@@ -1,0 +1,24 @@
+{
+    "feedback_model": "curvature_to_B_effective_v0",
+    "force_physically_calibrated": false,
+    "julia_version": "1.13.1",
+    "body_backend": "modworm_uniform_rod_research_v0",
+    "details": {
+        "external_muscle_test_input": true,
+        "record_dt_s": 0.01,
+        "duration_s": 3,
+        "case": "relaxation",
+        "dt_s": 0.0001
+    },
+    "feedback_enabled": false,
+    "input_sha256": {
+    },
+    "unmodeled_vc06_channels": [
+        "V17",
+        "V20"
+    ],
+    "reference_reproduction": false,
+    "mode": "body_test",
+    "time_s": "simulation time",
+    "body_length_mm_assumed": 1
+}

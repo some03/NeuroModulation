@@ -1,0 +1,52 @@
+{
+  "status": "completed_reused_diagnostic",
+  "source_run": "output/locomotion08_1/08_1D/current_readout_on_reference_voltage",
+  "source_neural_history": "official tutorial 1.2 voltage and Vth; sampled every 10ms",
+  "current_readout_code": "scripts/worm_muscle.jl readout",
+  "independent_from_neural_stimulus_comparison": true,
+  "metrics": {
+    "reference": {
+      "time_count": 1500,
+      "dt_s": 0.01,
+      "channels": 48,
+      "saturation_threshold_activity_ge_0_99": 0.3884722222222222,
+      "activity_mean": 0.4959308595297409,
+      "activity_channel_p2p_median_all15s": 0.9999999998222318,
+      "activity_channel_p2p_p95_all15s": 0.9999999999575349,
+      "activity_max_channel_p2p_all15s": 0.9999999999680586,
+      "activity_channel_p2p_median_last5s": 0.9999662455995448,
+      "activity_channel_p2p_p95_last5s": 0.9999957615900099,
+      "force_scale_native": 6000.0,
+      "force_channel_p2p_p95_last5s": 5999.97456954006,
+      "dorsal_mean_activity": 0.49749056284082105,
+      "ventral_mean_activity": 0.4943711562186607
+    },
+    "current_replay": {
+      "time_count": 1500,
+      "dt_s": 0.01,
+      "channels": 48,
+      "saturation_threshold_activity_ge_0_99": 0.2845972222222222,
+      "activity_mean": 0.9390041349056766,
+      "activity_channel_p2p_median_all15s": 0.6136336226591584,
+      "activity_channel_p2p_p95_all15s": 0.8520178378773536,
+      "activity_max_channel_p2p_all15s": 0.9898489196803071,
+      "activity_channel_p2p_median_last5s": 0.0005430074857628586,
+      "activity_channel_p2p_p95_last5s": 0.006567061944346636,
+      "force_scale_native": 6000.0,
+      "force_channel_p2p_p95_last5s": 39.40237166607963,
+      "dorsal_mean_activity": 0.9459853284744992,
+      "ventral_mean_activity": 0.9320229413368535
+    },
+    "source": "Same saved reference PLM 2000 pA voltage and Vth, previously 10ms saved tutorial neural history; current replay uses its own unforced fixed Vstar baseline. This is independent of 08-2 matched neural simulation.",
+    "structural_limits": {
+      "reference_map": "96 fixed-point rows -> positive bilateral sums into 48 D/V segment channels; calcium is algebraic output (no Ca ODE/delay) and activity=(15Ca)^2/(1+(15Ca)^2)",
+      "current_map": "95 Cook SI5 NMJ muscles assigned to 96 slots (one placeholder slot), V−Vstar divided by10mV, positive rectification and L/R sum to 48 channels; activity=q^2/(1+q^2), no receptor/muscle/calcium state",
+      "aggregation": "both expose 48 D01..D24 and V01..V24 channels, but edges, baseline, gains and per-muscle mapping are not identical; report aligned channel indices descriptively, not as one-to-one muscle identity",
+      "saturation_definition": "fraction of all saved channel-time samples with activity >= 0.99; denominator is 1500*48 = 72000 per readout"
+    }
+  },
+  "same_voltages_replayed": true,
+  "current_model_V_star": "08-1 rest profile fixed unforced reference",
+  "reference_Ca_dynamic_state": false,
+  "activity_to_force": "6000 × activity in both; no additional force calibration claimed"
+}

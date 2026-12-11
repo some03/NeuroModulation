@@ -1,0 +1,15 @@
+{
+  "source_and_matrix_audit": "passed",
+  "runtime_python_julia_microcircuit": "passed",
+  "solver_bridge": "passed; common reference/current CVODE_BDF runs completed",
+  "R0_R1_R2_R3_both_15s_conditions": "completed",
+  "S3_both_15s_conditions": "completed",
+  "tight_R0_R1_PLM_15s": "completed_rtol_atol_1e-8",
+  "R0_PLM_60s": "completed",
+  "current_C0_RK4_vs_BDF_15s_both_inputs": "completed; no-input agrees to rounding",
+  "C0_common_tolerance_floor": "2/279 cells crossed 0.002mV in 10-15s; tight solve returned 0/279, indicating near-floor solver sensitivity",
+  "gate_range": "native Gaussian initial perturbation retained; post-5s theoretical range checked in run manifests",
+  "readout_replay": "not_run; no Cook R2/R3/S3 sustained candidate exceeded 0.002mV",
+  "functional_locomotion": "not_assessed; no body run",
+  "biological_validity": "not_assessed"
+}

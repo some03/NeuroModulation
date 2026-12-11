@@ -52,8 +52,8 @@
 
 - `Rhoades_2019_ASICs_Mediate_Food_Responses/`
 - `Ji_2021_Flexible_Control_Persistent_Behavioral_States/`
-- `Project_2026_Odor_Avoidance_Prototype/`
-- `Project_2026_Legacy_Cook279_Dynamics/`
+- `module/worm/Project_2026_Odor_Avoidance_Prototype/`
+- `module/worm/Project_2026_Legacy_Cook279_Dynamics/`
 
 一つの追加機能が複数論文に基づく場合は、機構ごとに分け、統合条件は設定として残す。現行のNSM式・係数が論文の式そのものではない場合は「論文に着想を得た有効モデル」とする。仮置き旋回制御器を、論文で実証された回路として論文名へ押し込めない。
 

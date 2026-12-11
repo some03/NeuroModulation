@@ -1,0 +1,99 @@
+{
+  "nodes": [
+    {
+      "id": "config:output/cook279/audit.json",
+      "type": "config",
+      "name": "audit.json",
+      "filePath": "output/cook279/audit.json",
+      "summary": "抽出した化学・ギャップ接合行列の検査結果、警告、統計を記録する。",
+      "tags": [
+        "監査",
+        "検証",
+        "行列"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:output/cook279/chemical_raw_279.csv",
+      "type": "file",
+      "name": "chemical_raw_279.csv",
+      "filePath": "output/cook279/chemical_raw_279.csv",
+      "summary": "modWorm の細胞順に並べた279細胞間の化学シナプス重み行列。",
+      "tags": [
+        "データ",
+        "化学シナプス",
+        "行列"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:output/cook279/gap_raw_279.csv",
+      "type": "file",
+      "name": "gap_raw_279.csv",
+      "filePath": "output/cook279/gap_raw_279.csv",
+      "summary": "modWorm の細胞順に並べた279細胞間のギャップ接合重み行列。",
+      "tags": [
+        "データ",
+        "ギャップ接合",
+        "行列"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:output/cook279/neurons_modworm279.csv",
+      "type": "file",
+      "name": "neurons_modworm279.csv",
+      "filePath": "output/cook279/neurons_modworm279.csv",
+      "summary": "行列の行と列に対応する細胞IDと元のインデックスの一覧。",
+      "tags": [
+        "データ",
+        "細胞",
+        "順序"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:output/cook279/provenance.json",
+      "type": "config",
+      "name": "provenance.json",
+      "filePath": "output/cook279/provenance.json",
+      "summary": "入力資料のハッシュや参照コミット、行列の向き、変換方針などの由来情報を記録する。",
+      "tags": [
+        "来歴",
+        "入力資料",
+        "再現性"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:output/cook279/audit.json",
+      "target": "file:output/cook279/chemical_raw_279.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:output/cook279/audit.json",
+      "target": "file:output/cook279/gap_raw_279.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:output/cook279/audit.json",
+      "target": "file:output/cook279/neurons_modworm279.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:output/cook279/provenance.json",
+      "target": "config:output/cook279/audit.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

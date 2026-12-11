@@ -1,0 +1,53 @@
+{
+  "execution_status": "completed",
+  "tutorial": "1.2 Quick start (Biomechanics)",
+  "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "started_unix": 1796184873.1928766,
+  "completed_unix": 1796184899.1925619,
+  "duration_s": 15,
+  "dt_s": 0.01,
+  "input_source": "external constant neural stimulus",
+  "stimulated_neurons": [
+    "PLML",
+    "PLMR"
+  ],
+  "current_pA": 2000,
+  "neuron_count": 279,
+  "muscle_map_shape": [
+    96,
+    279
+  ],
+  "connectome_gap_shape": [
+    279,
+    279
+  ],
+  "connectome_syn_shape": [
+    279,
+    279
+  ],
+  "neural_output_keys": [
+    "v_solution",
+    "s_solution",
+    "v_threshold"
+  ],
+  "body_output_keys": [
+    "raw_x_solution",
+    "raw_y_solution",
+    "raw_phi_solution",
+    "x_solution",
+    "y_solution"
+  ],
+  "body_trajectory_shape": [
+    1500,
+    192
+  ],
+  "body_solver": "DP5 from OrdinaryDiffEqLowOrderRK",
+  "body_rtol": 2.5e-06,
+  "body_atol": 0.001,
+  "body_maxiters": 100000.0,
+  "data_sha256": {
+    "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronConnect.xls": "120c2c6332050a2d1494c19c687f447ed65620ad0db5f8b732189aa10e5162f1",
+    "/work/a-uchida/research/NeuroModulation/fundamental/data/NeuronFixedPoints.xls": "7769758242d6ecfb41da0860c50dea1acf042a060d12fbb1ac2f1c4888ea9703"
+  },
+  "warning": "This tutorial applies an external touch-like PLM stimulus; movement is not evidence of autonomous neural oscillation."
+}

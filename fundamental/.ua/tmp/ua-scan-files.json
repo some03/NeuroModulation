@@ -1,0 +1,123 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "a314c9b64c4882f572c244b7c80be837c18ef7feb5012ee16d2c80e59b33e656",
+  "files": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "Manifest.toml",
+      "language": "toml",
+      "sizeLines": 344,
+      "fileCategory": "config"
+    },
+    {
+      "path": "Project.toml",
+      "language": "toml",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data/41586_2019_1352_MOESM9_ESM.xlsx",
+      "language": "xlsx",
+      "sizeLines": 16002,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data/neurons.json",
+      "language": "json",
+      "sizeLines": 1398,
+      "fileCategory": "config"
+    },
+    {
+      "path": "docs/CODEX_START.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/initial-pathways-v0.1.md",
+      "language": "markdown",
+      "sizeLines": 761,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/tasks/01-import-cook279.md",
+      "language": "markdown",
+      "sizeLines": 213,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/cook279/audit.json",
+      "language": "json",
+      "sizeLines": 231,
+      "fileCategory": "config"
+    },
+    {
+      "path": "output/cook279/chemical_raw_279.csv",
+      "language": "csv",
+      "sizeLines": 280,
+      "fileCategory": "data"
+    },
+    {
+      "path": "output/cook279/gap_raw_279.csv",
+      "language": "csv",
+      "sizeLines": 280,
+      "fileCategory": "data"
+    },
+    {
+      "path": "output/cook279/neurons_modworm279.csv",
+      "language": "csv",
+      "sizeLines": 280,
+      "fileCategory": "data"
+    },
+    {
+      "path": "output/cook279/provenance.json",
+      "language": "json",
+      "sizeLines": 36,
+      "fileCategory": "config"
+    },
+    {
+      "path": "scripts/import_cook279.jl",
+      "language": "jl",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/runtests.jl",
+      "language": "jl",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 16,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "small",
+  "failures": [],
+  "stats": {
+    "filesScanned": 16,
+    "byCategory": {
+      "config": 6,
+      "docs": 4,
+      "code": 3,
+      "data": 3
+    },
+    "byLanguage": {
+      "json": 4,
+      "toml": 2,
+      "markdown": 4,
+      "xlsx": 1,
+      "csv": 3,
+      "jl": 2
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+    "comparisons": {
+        "drive5_feedback_on": {
+            "legacy_details_feedback_enabled": null,
+            "nonzero_observed": true,
+            "max_abs_difference_all_files": 0,
+            "legacy_details_Imax_pA": 0.1,
+            "reproduced": true,
+            "tolerance": 1.0e-10,
+            "configured_enabled": true,
+            "Imax_pA": 0.1,
+            "files": {
+                "external_current_pA.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "body_state.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 52,
+                    "rows": 1001
+                },
+                "curvature_diagnostic_1ms.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 3,
+                    "rows": 20001
+                },
+                "muscle_force_native.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 48,
+                    "rows": 1001
+                },
+                "body_curvature.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 46,
+                    "rows": 1001
+                },
+                "voltage_mV.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "feedback_current_pA.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "synaptic_activity.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                }
+            },
+            "legacy_top_level_feedback_enabled": false,
+            "current_max_abs_pA": 0.03118077423086182
+        },
+        "drive5_feedback_off": {
+            "legacy_details_feedback_enabled": null,
+            "nonzero_observed": false,
+            "max_abs_difference_all_files": 0,
+            "legacy_details_Imax_pA": 0,
+            "reproduced": true,
+            "tolerance": 1.0e-10,
+            "configured_enabled": false,
+            "Imax_pA": 0,
+            "files": {
+                "external_current_pA.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "body_state.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 52,
+                    "rows": 1001
+                },
+                "curvature_diagnostic_1ms.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 3,
+                    "rows": 20001
+                },
+                "muscle_force_native.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 48,
+                    "rows": 1001
+                },
+                "body_curvature.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 46,
+                    "rows": 1001
+                },
+                "voltage_mV.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "feedback_current_pA.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                },
+                "synaptic_activity.csv": {
+                    "max_abs_difference": 0,
+                    "columns": 279,
+                    "rows": 1001
+                }
+            },
+            "legacy_top_level_feedback_enabled": false,
+            "current_max_abs_pA": 0
+        }
+    },
+    "legacy_outputs_modified": false,
+    "completed_utc": "2026-12-02T02:32:03.131",
+    "comparison_postprocessor_sha256": "efa1f4b0af8014941743aebf9ec6046d0aa7863a5ad25536f07d78737b298e07",
+    "duration_s": 20,
+    "status": "passed",
+    "drive_cells": [
+        "AVBL",
+        "AVBR",
+        "PVCL",
+        "PVCR"
+    ],
+    "drive_each_pA": 5,
+    "dt_s": 5.0e-5
+}

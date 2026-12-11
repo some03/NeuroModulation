@@ -1,0 +1,31 @@
+{
+    "feedback_model": "curvature_to_B_effective_v0",
+    "force_physically_calibrated": false,
+    "julia_version": "1.13.1",
+    "body_backend": "modworm_uniform_rod_research_v0",
+    "details": {
+        "dt_s": 5.0e-5,
+        "record_dt_s": 0.02,
+        "body_rhs_relative_time_origin_s": 5,
+        "initial_source_time_s": 5,
+        "neural_simulated": false,
+        "feedback_simulated": false,
+        "duration_s": 5,
+        "fixed_force_from_source_at_5s": true,
+        "curvature_dt_s": 0.001,
+        "initial_full_continuous_state_including_velocity": true
+    },
+    "feedback_enabled": false,
+    "input_sha256": {
+        "output/food08/baseline_drive_5_feedback_0/muscle_force_native.csv": "aa4cc4aa9b341a06c8b5e517f1e75bb1f1c5cb1131029868b69b20156867432a",
+        "output/food08/baseline_drive_5_feedback_0/body_state.csv": "1a765fd0d9d4c20841a047bff94b918aaf7f2f51fb8b83a9fe25ed7117e1a2c1"
+    },
+    "unmodeled_vc06_channels": [
+        "V17",
+        "V20"
+    ],
+    "reference_reproduction": false,
+    "mode": "08-1_fixed_force_body_only",
+    "time_s": "simulation time",
+    "body_length_mm_assumed": 1
+}

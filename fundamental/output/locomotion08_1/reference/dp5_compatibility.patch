@@ -1,0 +1,35 @@
+diff --git a/modWorm/__init__.py b/modWorm/__init__.py
+index d39f2ee..5d44c8f 100644
+--- a/modWorm/__init__.py
++++ b/modWorm/__init__.py
+@@ -10,7 +10,7 @@ from julia import Main
+ 
+ Main.eval("""
+ 
+-    using DifferentialEquations, OrdinaryDiffEq, Sundials, LinearAlgebra, LogExpFunctions, Interpolations, StatsBase, Statistics
++    using DifferentialEquations, OrdinaryDiffEq, OrdinaryDiffEqLowOrderRK, Sundials, LinearAlgebra, LogExpFunctions, Interpolations, StatsBase, Statistics
+ 
+     """)
+ 
+diff --git a/modWorm/body_simulations.py b/modWorm/body_simulations.py
+index 0386161..1f8891f 100644
+--- a/modWorm/body_simulations.py
++++ b/modWorm/body_simulations.py
+@@ -315,7 +315,7 @@ Main.eval("""
+ 
+         else
+ 
+-            sol_ens = solve(integrator_ens, DP5(), EnsembleThreads(), trajectories = size(NN_mb_ens)[1], batch_size = batch_size,
++            sol_ens = solve(integrator_ens, OrdinaryDiffEqLowOrderRK.DP5(), EnsembleThreads(), trajectories = size(NN_mb_ens)[1], batch_size = batch_size,
+                             saveat = NN_mb_ens[1].timescale, reltol = rtol, abstol = atol, save_everystep = false, maxiters = NN_mb_ens[1].maxiters)
+ 
+         end
+@@ -344,7 +344,7 @@ Main.eval("""
+ 
+         else
+ 
+-            sol = solve(integrator, DP5(), saveat = NN_mb.timescale, reltol = rtol, abstol = atol, save_everystep = false, maxiters = NN_mb.maxiters)
++            sol = solve(integrator, OrdinaryDiffEqLowOrderRK.DP5(), saveat = NN_mb.timescale, reltol = rtol, abstol = atol, save_everystep = false, maxiters = NN_mb.maxiters)
+ 
+         end
+ 

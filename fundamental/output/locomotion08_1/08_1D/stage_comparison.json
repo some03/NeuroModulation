@@ -1,0 +1,441 @@
+{
+  "comparison_scope": "08-1D descriptive stage and trajectory comparison; stimuli and model mappings differ, so not a matched-condition effect estimate",
+  "reference": {
+    "tutorial": "official modWorm 1.2",
+    "commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+    "stimulus": "PLML/R 2000pA constant, 15s",
+    "timescale_s": 0.01,
+    "actual_saved_end_s": 14.99,
+    "body_length_native": 20.4,
+    "body": {
+      "windows": {
+        "0-5s": {
+          "com_path_native": 5.008613445527363,
+          "com_net_native": 1.836567414256431,
+          "axial_speed_mean_native_s": -0.36280435422181373,
+          "axial_speed_median_native_s": -0.3511354572645328,
+          "axis_valid_fraction": 1.0
+        },
+        "5-10s": {
+          "com_path_native": 5.722988229983813,
+          "com_net_native": 5.379227631340939,
+          "axial_speed_mean_native_s": -1.0752518862685128,
+          "axial_speed_median_native_s": -1.0769615435119448,
+          "axis_valid_fraction": 1.0
+        },
+        "10-14.99s": {
+          "com_path_native": 5.998457005014937,
+          "com_net_native": 5.796722161302336,
+          "axial_speed_mean_native_s": -1.1610197682949277,
+          "axial_speed_median_native_s": -1.1141441757100563,
+          "axis_valid_fraction": 1.0
+        }
+      },
+      "curvature": {
+        "head_mean": {
+          "0-14.99s": {
+            "frequency_hz": 0.5333333333333447,
+            "amplitude_peak": 0.21794836745559673,
+            "peak_to_peak": 0.801505170356552
+          },
+          "9.99-14.99s": {
+            "frequency_hz": 0.5988023952095936,
+            "amplitude_peak": 0.20632768909591334,
+            "peak_to_peak": 0.6545652684047194
+          }
+        },
+        "mid_mean": {
+          "0-14.99s": {
+            "frequency_hz": 1.5333333333333659,
+            "amplitude_peak": 0.05685675605474876,
+            "peak_to_peak": 0.6388944426093107
+          },
+          "9.99-14.99s": {
+            "frequency_hz": 1.5968063872255829,
+            "amplitude_peak": 0.056649477749294824,
+            "peak_to_peak": 0.511938506511997
+          }
+        },
+        "tail_mean": {
+          "0-14.99s": {
+            "frequency_hz": 0.5333333333333447,
+            "amplitude_peak": 4.1402907143476115,
+            "peak_to_peak": 8.616390618371462
+          },
+          "9.99-14.99s": {
+            "frequency_hz": 0.5988023952095936,
+            "amplitude_peak": 3.9048217049356824,
+            "peak_to_peak": 8.224691128923162
+          }
+        }
+      },
+      "phase": {
+        "0-14.99s": {
+          "frequency_hz": 1.5333333333333659,
+          "phase_change_head_to_tail_rad": 13.975971611818357,
+          "phase_slope_rad_per_bend": 0.6088238985748228,
+          "phase_progression_direction": "tail_to_head",
+          "mean_phase_fit_r2": 0.7655831377421889
+        },
+        "9.99-14.99s": {
+          "frequency_hz": 1.5968063872255829,
+          "phase_change_head_to_tail_rad": 7.0577158237422495,
+          "phase_slope_rad_per_bend": 0.27707678099597405,
+          "phase_progression_direction": "tail_to_head",
+          "mean_phase_fit_r2": 0.6123775763691917
+        }
+      },
+      "mean_K_max_p2p": 9.01511826005019,
+      "K_peak_abs": 4.589800789845658
+    }
+  },
+  "current_model": {
+    "feedback_off": {
+      "stimulus": "AVBL/R+PVCL/R 5pA each, 20s",
+      "body_length_native": 24.0,
+      "body": {
+        "windows": {
+          "0-5s": {
+            "com_path_native": 0.0017693205607465505,
+            "com_net_native": 0.0011348474570516563,
+            "axial_speed_mean_native_s": 0.00020534369856837234,
+            "axial_speed_median_native_s": 0.00020596373067900957,
+            "axis_valid_fraction": 1.0
+          },
+          "5-10s": {
+            "com_path_native": 0.0007813691387260436,
+            "com_net_native": 0.0007682980092016493,
+            "axial_speed_mean_native_s": 0.0001251687628974058,
+            "axial_speed_median_native_s": 0.00012052082643451238,
+            "axis_valid_fraction": 1.0
+          },
+          "10-15s": {
+            "com_path_native": 0.0004880013581888287,
+            "com_net_native": 0.0004866479555862304,
+            "axial_speed_mean_native_s": 8.490701383213947e-05,
+            "axial_speed_median_native_s": 8.404994014175234e-05,
+            "axis_valid_fraction": 1.0
+          },
+          "15-20s": {
+            "com_path_native": 0.00033567726636086657,
+            "com_net_native": 0.00033501417488858784,
+            "axial_speed_mean_native_s": 6.133076318280373e-05,
+            "axial_speed_median_native_s": 6.115815387661792e-05,
+            "axis_valid_fraction": 1.0
+          }
+        },
+        "curvature": {
+          "head_mean": {
+            "0-20s": {
+              "frequency_hz": 4.995004995005101,
+              "amplitude_peak": 0.00013188382274711402,
+              "peak_to_peak": 0.013734762609230986
+            },
+            "15-20s": {
+              "frequency_hz": 4.980079681275006,
+              "amplitude_peak": 6.136946174454016e-05,
+              "peak_to_peak": 0.001318734076445712
+            }
+          },
+          "mid_mean": {
+            "0-20s": {
+              "frequency_hz": 2.9970029970030607,
+              "amplitude_peak": 0.00019476401534375371,
+              "peak_to_peak": 0.01193470126404653
+            },
+            "15-20s": {
+              "frequency_hz": 2.9880478087650038,
+              "amplitude_peak": 8.75083454522217e-05,
+              "peak_to_peak": 0.0011009034353231606
+            }
+          },
+          "tail_mean": {
+            "0-20s": {
+              "frequency_hz": 4.995004995005101,
+              "amplitude_peak": 0.00013199318409803416,
+              "peak_to_peak": 0.02234953613739853
+            },
+            "15-20s": {
+              "frequency_hz": 4.980079681275006,
+              "amplitude_peak": 6.135390957088201e-05,
+              "peak_to_peak": 0.0013350875634244273
+            }
+          }
+        },
+        "phase": {
+          "0-15s": {
+            "frequency_hz": 2.996005326231722,
+            "phase_change_head_to_tail_rad": -1.2012559991803966,
+            "phase_slope_rad_per_bend": -0.020058187469712302,
+            "phase_progression_direction": "head_to_tail",
+            "mean_phase_fit_r2": 0.007912117991727556
+          },
+          "15-20s": {
+            "frequency_hz": 2.9880478087650038,
+            "phase_change_head_to_tail_rad": 6.213642980065924,
+            "phase_slope_rad_per_bend": 0.3664214001705148,
+            "phase_progression_direction": "tail_to_head",
+            "mean_phase_fit_r2": 0.9112389560266174
+          }
+        },
+        "mean_K_max_p2p": 0.03204497956906402,
+        "K_peak_abs": 0.03204497956906402
+      }
+    },
+    "feedback_on": {
+      "stimulus": "AVBL/R+PVCL/R 5pA each, 20s",
+      "body_length_native": 24.0,
+      "body": {
+        "windows": {
+          "0-5s": {
+            "com_path_native": 0.0016295721849722057,
+            "com_net_native": 0.0009943261879662567,
+            "axial_speed_mean_native_s": 0.00017579079219095655,
+            "axial_speed_median_native_s": 0.000169275915413976,
+            "axis_valid_fraction": 1.0
+          },
+          "5-10s": {
+            "com_path_native": 0.00062880326554723,
+            "com_net_native": 0.0006252585646101281,
+            "axial_speed_mean_native_s": 0.00011282395203751856,
+            "axial_speed_median_native_s": 0.00011113790477301515,
+            "axis_valid_fraction": 1.0
+          },
+          "10-15s": {
+            "com_path_native": 0.00044827907219025263,
+            "com_net_native": 0.00044781016402450116,
+            "axial_speed_mean_native_s": 8.404923834978226e-05,
+            "axial_speed_median_native_s": 8.36658690185954e-05,
+            "axis_valid_fraction": 1.0
+          },
+          "15-20s": {
+            "com_path_native": 0.0003433075581543208,
+            "com_net_native": 0.0003431494237586405,
+            "axial_speed_mean_native_s": 6.709132966659842e-05,
+            "axial_speed_median_native_s": 6.683904488344944e-05,
+            "axis_valid_fraction": 1.0
+          }
+        },
+        "curvature": {
+          "head_mean": {
+            "0-20s": {
+              "frequency_hz": 1.4485514485514794,
+              "amplitude_peak": 2.324707793569959e-05,
+              "peak_to_peak": 0.013603962907845907
+            },
+            "15-20s": {
+              "frequency_hz": 0.3984063745020005,
+              "amplitude_peak": 8.604307694480178e-06,
+              "peak_to_peak": 0.0005866066138877826
+            }
+          },
+          "mid_mean": {
+            "0-20s": {
+              "frequency_hz": 0.5494505494505612,
+              "amplitude_peak": 0.00015239412863769891,
+              "peak_to_peak": 0.01108584766867821
+            },
+            "15-20s": {
+              "frequency_hz": 0.5976095617530007,
+              "amplitude_peak": 7.50146007061266e-05,
+              "peak_to_peak": 0.000467497449029102
+            }
+          },
+          "tail_mean": {
+            "0-20s": {
+              "frequency_hz": 1.4485514485514794,
+              "amplitude_peak": 3.20654002965079e-05,
+              "peak_to_peak": 0.02212115653411142
+            },
+            "15-20s": {
+              "frequency_hz": 0.3984063745020005,
+              "amplitude_peak": 1.2208886689809286e-05,
+              "peak_to_peak": 0.0005228240037115119
+            }
+          }
+        },
+        "phase": {
+          "0-15s": {
+            "frequency_hz": 0.5326231691078617,
+            "phase_change_head_to_tail_rad": 3.510704996822597,
+            "phase_slope_rad_per_bend": 0.06494129477341697,
+            "phase_progression_direction": "tail_to_head",
+            "mean_phase_fit_r2": 0.4904717673258571
+          },
+          "15-20s": {
+            "frequency_hz": 0.5976095617530007,
+            "phase_change_head_to_tail_rad": 1.1426055762760947,
+            "phase_slope_rad_per_bend": 0.007995987340013645,
+            "phase_progression_direction": "tail_to_head",
+            "mean_phase_fit_r2": 0.024277288472794315
+          }
+        },
+        "mean_K_max_p2p": 0.031885761192273154,
+        "K_peak_abs": 0.031885761192273154
+      }
+    }
+  },
+  "timevarying_stage_metrics": {
+    "reference_external_input_2000pA_PLMLR": {
+      "time_s": [
+        0.0,
+        15.0
+      ],
+      "range_pA": 2000.0,
+      "input_varies_over_time": false
+    },
+    "reference_neural_voltage": {
+      "mean": 132.9293078295263,
+      "std": 727.6501785382477,
+      "p2p": 9083.827084711234,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 9048.827084711234
+    },
+    "reference_V_minus_Vth": {
+      "mean": 0.6978834884864615,
+      "std": 27.138420079692118,
+      "p2p": 10336.223894108705,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 8284.239915349144
+    },
+    "reference_muscle_map_input_96": {
+      "mean": 13.282481587614585,
+      "std": 185.63632565175539,
+      "p2p": 8036.358617009153,
+      "max_channel_p2p": 7445.1597732649025,
+      "max_abs": 5897.958407164957
+    },
+    "reference_rectified_calcium_48": {
+      "mean": 32.00846794571859,
+      "std": 365.2549155070483,
+      "p2p": 11795.916814329914,
+      "max_channel_p2p": 11795.916814329914,
+      "max_abs": 11795.916814329914
+    },
+    "reference_muscle_activity_48": {
+      "mean": 0.4959308595297409,
+      "std": 0.48668872402841773,
+      "p2p": 0.9999999999680586,
+      "max_channel_p2p": 0.9999999999680586,
+      "max_abs": 0.9999999999680586
+    },
+    "reference_force_48_native": {
+      "mean": 2975.585157178445,
+      "std": 2920.1323441705063,
+      "p2p": 5999.999999808351,
+      "max_channel_p2p": 5999.999999808351,
+      "max_abs": 5999.999999808351
+    },
+    "current_feedback_off_AVB_PVC_external_5pA": {
+      "input_range_pA": 5.0,
+      "driven_cells": [
+        "AVBL",
+        "AVBR",
+        "PVCL",
+        "PVCR"
+      ],
+      "input_varies_over_time": false
+    },
+    "current_feedback_off_neural_voltage": {
+      "mean": -4.334288359546176,
+      "std": 2.3627417846465253,
+      "p2p": 30.147600305883238,
+      "max_channel_p2p": 14.544824748414047,
+      "max_abs": 21.726684349036198
+    },
+    "current_feedback_off_synaptic_gate": {
+      "mean": 0.09512019753610694,
+      "std": 0.007211788638727527,
+      "p2p": 0.056214411259611796,
+      "max_channel_p2p": 0.05587841839598047,
+      "max_abs": 0.14678750930507137
+    },
+    "current_feedback_off_muscle_activity_from_force": {
+      "mean": 0.029509649204510196,
+      "std": 0.029191504475561618,
+      "p2p": 0.10759607173866936,
+      "max_channel_p2p": 0.10759607173866936,
+      "max_abs": 0.10759607173866936
+    },
+    "current_feedback_off_force": {
+      "mean": 177.05789522706115,
+      "std": 175.1490268533697,
+      "p2p": 645.5764304320162,
+      "max_channel_p2p": 645.5764304320162,
+      "max_abs": 645.5764304320162
+    },
+    "current_feedback_on_AVB_PVC_external_5pA": {
+      "input_range_pA": 5.0,
+      "driven_cells": [
+        "AVBL",
+        "AVBR",
+        "PVCL",
+        "PVCR"
+      ],
+      "input_varies_over_time": false
+    },
+    "current_feedback_on_neural_voltage": {
+      "mean": -4.335120148769598,
+      "std": 2.36408746293684,
+      "p2p": 30.147278075116724,
+      "max_channel_p2p": 14.544502517647533,
+      "max_abs": 21.726684349036198
+    },
+    "current_feedback_on_synaptic_gate": {
+      "mean": 0.09511602144922685,
+      "std": 0.0072107528327736885,
+      "p2p": 0.05621456889578266,
+      "max_channel_p2p": 0.05587861395863812,
+      "max_abs": 0.14678770486772902
+    },
+    "current_feedback_on_muscle_activity_from_force": {
+      "mean": 0.029500071152156623,
+      "std": 0.02930102649239051,
+      "p2p": 0.11038492441233419,
+      "max_channel_p2p": 0.11038492441233419,
+      "max_abs": 0.11038492441233419
+    },
+    "current_feedback_on_force": {
+      "mean": 177.0004269129397,
+      "std": 175.80615895434306,
+      "p2p": 662.3095464740052,
+      "max_channel_p2p": 662.3095464740052,
+      "max_abs": 662.3095464740052
+    }
+  },
+  "reference_neuron_stage_metrics": {
+    "PLML_voltage": {
+      "mean": 7552.820187272616,
+      "std": 758.8929668612384,
+      "p2p": 9048.827207990355,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 9048.827084711234
+    },
+    "PLMLR_voltage_minus_threshold": {
+      "mean": -2.666913776328223,
+      "std": 220.28042966986024,
+      "p2p": 9881.219770130956,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 8284.239915349144
+    },
+    "all_voltage": {
+      "mean": 132.9293078295263,
+      "std": 727.6501785382477,
+      "p2p": 9083.827084711234,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 9048.827084711234
+    },
+    "all_normalized_voltage": {
+      "mean": 0.6978834884864615,
+      "std": 27.138420079692118,
+      "p2p": 10336.223894108705,
+      "max_channel_p2p": 9048.827207990355,
+      "max_abs": 8284.239915349144
+    }
+  },
+  "warnings": [
+    "reference uses Varshney/WormAtlas and calcium/activity readout; current uses Cook selected-cell NMJ and activation proxy",
+    "PLML/R 2000pA and AVBL/R+PVCL/R 5pA are distinct interventions",
+    "reference tutorial exposes no proprioceptive loop; sensory feedback is not driving the tutorial 1.2 output"
+  ]
+}

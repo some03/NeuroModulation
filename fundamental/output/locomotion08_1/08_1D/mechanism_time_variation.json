@@ -1,0 +1,244 @@
+{
+  "reference_terminal_window_s": [
+    9.99,
+    14.99
+  ],
+  "reference_stage_variation": {
+    "voltage": {
+      "mean": 132.1749795962317,
+      "std": 726.6851542952992,
+      "max_per_channel_p2p": 132.52708081799392,
+      "mean_channel_p2p": 2.384081719806797,
+      "max_abs": 8285.662098695468
+    },
+    "V_minus_Vth": {
+      "mean": -0.05644474480813408,
+      "std": 4.229433053190482,
+      "max_per_channel_p2p": 132.52708081799392,
+      "mean_channel_p2p": 2.384081719806797,
+      "max_abs": 69.27982705019076
+    },
+    "muscle_map_input": {
+      "mean": -0.3634607379331962,
+      "std": 6.014643739206839,
+      "max_per_channel_p2p": 48.43127958901316,
+      "mean_channel_p2p": 13.495926939301723,
+      "max_abs": 24.356611686274334
+    },
+    "Ca": {
+      "mean": 3.727360076275817,
+      "std": 7.114400623934295,
+      "max_per_channel_p2p": 48.149335805477655,
+      "mean_channel_p2p": 13.58691782253082,
+      "max_abs": 48.149335805477655
+    },
+    "activity": {
+      "mean": 0.46874605440792666,
+      "std": 0.48520427830123974,
+      "max_per_channel_p2p": 0.9999980829384885,
+      "mean_channel_p2p": 0.9937266995515679,
+      "max_abs": 0.9999980829384885
+    },
+    "force": {
+      "mean": 2812.4763264475596,
+      "std": 2911.225669807439,
+      "max_per_channel_p2p": 5999.98849763093,
+      "mean_channel_p2p": 5962.360197309407,
+      "max_abs": 5999.98849763093
+    },
+    "body_K": {
+      "mean": -0.009407052993641954,
+      "std": 1.2265964040688677,
+      "max_per_channel_p2p": 8.600807375187108,
+      "mean_channel_p2p": 2.0809830945973706,
+      "max_abs": 4.391313985817245
+    }
+  },
+  "reference_cells": {
+    "PLML": {
+      "index0": 278,
+      "V_terminal": {
+        "mean": 8282.628516719542,
+        "std": 2.2327033485000563,
+        "max_per_channel_p2p": 6.8671151717881,
+        "mean_channel_p2p": 6.8671151717881,
+        "max_abs": 8285.662098695468
+      },
+      "VminusVth_terminal": {
+        "mean": -1.6112753504830744,
+        "std": 2.2327033485000563,
+        "max_per_channel_p2p": 6.8671151717881,
+        "mean_channel_p2p": 6.8671151717881,
+        "max_abs": 5.444808546344575
+      }
+    },
+    "PLMR": {
+      "index0": 276,
+      "V_terminal": {
+        "mean": 6818.747458293804,
+        "std": 46.99713239333203,
+        "max_per_channel_p2p": 132.52708081799392,
+        "mean_channel_p2p": 132.52708081799392,
+        "max_abs": 6889.981663795667
+      },
+      "VminusVth_terminal": {
+        "mean": -7.98695173405994,
+        "std": 46.99713239333203,
+        "max_per_channel_p2p": 132.52708081799392,
+        "mean_channel_p2p": 132.52708081799392,
+        "max_abs": 69.27982705019076
+      }
+    },
+    "AVBL": {
+      "index0": 96,
+      "V_terminal": {
+        "mean": 49.72897836938953,
+        "std": 0.9137690548758085,
+        "max_per_channel_p2p": 2.7117929611610663,
+        "mean_channel_p2p": 2.7117929611610663,
+        "max_abs": 51.210071556716215
+      },
+      "VminusVth_terminal": {
+        "mean": -0.16407087340256665,
+        "std": 0.9137690548758084,
+        "max_per_channel_p2p": 2.7117929611610663,
+        "mean_channel_p2p": 2.7117929611610663,
+        "max_abs": 1.394770647236946
+      }
+    },
+    "AVBR": {
+      "index0": 105,
+      "V_terminal": {
+        "mean": 52.042150198796584,
+        "std": 0.9713028618376585,
+        "max_per_channel_p2p": 2.8524832387069807,
+        "mean_channel_p2p": 2.8524832387069807,
+        "max_abs": 53.60359980592396
+      },
+      "VminusVth_terminal": {
+        "mean": -0.1664495874293137,
+        "std": 0.9713028618376585,
+        "max_per_channel_p2p": 2.8524832387069807,
+        "mean_channel_p2p": 2.8524832387069807,
+        "max_abs": 1.457483219008921
+      }
+    },
+    "PVCL": {
+      "index0": 261,
+      "V_terminal": {
+        "mean": 510.42825410778516,
+        "std": 5.072302105743664,
+        "max_per_channel_p2p": 14.066417731079468,
+        "mean_channel_p2p": 14.066417731079468,
+        "max_abs": 516.9500584786205
+      },
+      "VminusVth_terminal": {
+        "mean": 0.6150735698755415,
+        "std": 5.072302105743664,
+        "max_per_channel_p2p": 14.066417731079468,
+        "mean_channel_p2p": 14.066417731079468,
+        "max_abs": 7.136877940710917
+      }
+    },
+    "PVCR": {
+      "index0": 267,
+      "V_terminal": {
+        "mean": 394.13091136991676,
+        "std": 2.5758850174426233,
+        "max_per_channel_p2p": 7.536932736039944,
+        "mean_channel_p2p": 7.536932736039944,
+        "max_abs": 397.5509017207333
+      },
+      "VminusVth_terminal": {
+        "mean": 0.6487559416813578,
+        "std": 2.5758850174426233,
+        "max_per_channel_p2p": 7.536932736039944,
+        "mean_channel_p2p": 7.536932736039944,
+        "max_abs": 4.068746292497906
+      }
+    }
+  },
+  "reference_terminal_spatial_phase": {
+    "body_K": {
+      "phase_change_rad": 7.0577158237422495,
+      "phase_slope_rad_per_segment": 0.27707678099597405,
+      "direction": "tail_to_head",
+      "r_squared": 0.6123775763691917
+    },
+    "muscle_force_D_minus_V": {
+      "phase_change_rad": -5.4735582340499525,
+      "phase_slope_rad_per_segment": -0.4165631766538397,
+      "direction": "head_to_tail",
+      "r_squared": 0.6373611000065491
+    },
+    "dominant_mid_K_Hz": 1.5968063872255829
+  },
+  "feedback_off_terminal_window_s": [
+    15.0,
+    20.0
+  ],
+  "feedback_off_terminal_stage_variation": {
+    "voltage": {
+      "mean": -4.330815538456681,
+      "std": 2.362511465955897,
+      "max_per_channel_p2p": 0.0,
+      "mean_channel_p2p": 0.0,
+      "max_abs": 21.070875332347857
+    },
+    "synaptic_gate": {
+      "mean": 0.09519452464061837,
+      "std": 0.007276530868884975,
+      "max_per_channel_p2p": 0.0,
+      "mean_channel_p2p": 0.0,
+      "max_abs": 0.14678750930402681
+    },
+    "activation": {
+      "mean": 0.02963043781559293,
+      "std": 0.029216434836105195,
+      "max_per_channel_p2p": 0.0,
+      "mean_channel_p2p": 0.0,
+      "max_abs": 0.10759607173866936
+    },
+    "force": {
+      "mean": 177.78262689355756,
+      "std": 175.29860901663116,
+      "max_per_channel_p2p": 0.0,
+      "mean_channel_p2p": 0.0,
+      "max_abs": 645.5764304320162
+    }
+  },
+  "feedback_on_terminal_window_s": [
+    15.0,
+    20.0
+  ],
+  "feedback_on_terminal_stage_variation": {
+    "voltage": {
+      "mean": -4.331643510859692,
+      "std": 2.36384219408393,
+      "max_per_channel_p2p": 0.003017923227901065,
+      "mean_channel_p2p": 0.0001364758616284083,
+      "max_abs": 21.071595346177304
+    },
+    "synaptic_gate": {
+      "mean": 0.09519031599313975,
+      "std": 0.007275528912193112,
+      "max_per_channel_p2p": 1.0294727450468888e-05,
+      "mean_channel_p2p": 4.470425114298549e-07,
+      "max_abs": 0.146787590150066
+    },
+    "activation": {
+      "mean": 0.029621439095616955,
+      "std": 0.02932587002301191,
+      "max_per_channel_p2p": 6.322710487613459e-05,
+      "mean_channel_p2p": 1.677559694191108e-05,
+      "max_abs": 0.10887121117140988
+    },
+    "force": {
+      "mean": 177.72863457370173,
+      "std": 175.95522013807147,
+      "max_per_channel_p2p": 0.37936262925683195,
+      "mean_channel_p2p": 0.1006535816514698,
+      "max_abs": 653.2272670284593
+    }
+  }
+}

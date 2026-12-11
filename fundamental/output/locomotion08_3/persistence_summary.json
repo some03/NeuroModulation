@@ -1,0 +1,173 @@
+{
+  "status": "completed",
+  "r0_15s": {
+    "window_s": [
+      10,
+      15
+    ],
+    "cells_p2p_gt_0_002mV": 273,
+    "median_p2p_mV": 0.17733622753709133,
+    "p95_p2p_mV": 7.577396728222084,
+    "max_p2p_mV": 132.49917093855674,
+    "max_cell": "PLMR"
+  },
+  "r0_60s": {
+    "40-50s": {
+      "cells_p2p_gt_0_002mV": 273,
+      "median_p2p_mV": 0.17726419667956073,
+      "p95_p2p_mV": 7.564224286505086,
+      "max_p2p_mV": 132.46130893504778,
+      "median_slope_mV_s": -0.00017180273217389433
+    },
+    "50-60s": {
+      "cells_p2p_gt_0_002mV": 273,
+      "median_p2p_mV": 0.17726087613400132,
+      "p95_p2p_mV": 7.564096993090206,
+      "max_p2p_mV": 132.45950542127684,
+      "median_slope_mV_s": -0.0002426374184607042
+    },
+    "40-60s": {
+      "cells_p2p_gt_0_002mV": 273,
+      "median_p2p_mV": 0.17726419667956073,
+      "p95_p2p_mV": 7.564320102228012,
+      "max_p2p_mV": 132.4626143490832,
+      "median_slope_mV_s": -4.655828146280152e-05
+    },
+    "selected_frequency_10s_windows": {
+      "PLMR": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 132.46130893504778
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 132.45950542127684
+        }
+      ],
+      "LUAR": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 99.74628341150537
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 99.74299681145112
+        }
+      ],
+      "PVR": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 83.21475634803073
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 83.2150253580403
+        }
+      ],
+      "AVBL": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 2.710863175591115
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 2.7108577571484247
+        }
+      ],
+      "VB01": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 1.5246488183953701
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 1.5246499623394172
+        }
+      ],
+      "DB01": [
+        {
+          "window_s": [
+            40,
+            50
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 4.640515134108227
+        },
+        {
+          "window_s": [
+            50,
+            60
+          ],
+          "peak_hz": 0.4999500049995001,
+          "resolution_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 4.640578104915804
+        }
+      ]
+    }
+  },
+  "cook_candidate_60s": "not_run_no_Cook profile exceeded the 0.002mV persistence floor in 15s",
+  "response_type": "input-conditioned PLM response; not autonomous oscillation"
+}

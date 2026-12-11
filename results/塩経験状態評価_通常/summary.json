@@ -1,0 +1,178 @@
+[
+  {
+    "condition": "A_low_salt_history",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.020179826216072023,
+    "mean_ASER_release_proxy": 0.5045454560545176,
+    "mean_AIB_current_pA": 0.025224578196446867,
+    "mean_axis_speed_10_20": -7.285208310378234,
+    "net_displacement": 14.640968584115097,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "A_low_salt_history",
+          "path": "condition/worm/H_ASER/conditions/A_low_salt_history.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "B_high_salt_history",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.5199090439930162,
+    "mean_ASER_release_proxy": 0.6294777604987535,
+    "mean_AIB_current_pA": 0.6498861857173692,
+    "mean_axis_speed_10_20": -7.277298470906623,
+    "net_displacement": 13.545709181460056,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "B_high_salt_history",
+          "path": "condition/worm/H_ASER/conditions/B_high_salt_history.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "C_low_salt_control",
+    "experienced_mM": 25.0,
+    "conditioned_state": -0.16665911261509286,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.4995004995004995,
+    "mean_AIB_current_pA": -2.2534207016766937e-07,
+    "mean_axis_speed_10_20": -7.278246690145938,
+    "net_displacement": 13.601471666179583,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "C_low_salt_control",
+          "path": "condition/worm/H_ASER/conditions/C_low_salt_control.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  },
+  {
+    "condition": "D_high_salt_control",
+    "experienced_mM": 100.0,
+    "conditioned_state": 0.3333182252301857,
+    "mean_context_test": 0.0,
+    "mean_ASER_release_proxy": 0.4995004995004995,
+    "mean_AIB_current_pA": -2.2534207016766937e-07,
+    "mean_axis_speed_10_20": -7.278246690145938,
+    "net_displacement": 13.601471666179583,
+    "experiment_refs": {
+      "purpose": "塩経験状態が応答へ与える作用の比較",
+      "stimulation_registry": "stimulation/worm.json",
+      "conditions": [
+        {
+          "id": "D_high_salt_control",
+          "path": "condition/worm/H_ASER/conditions/D_high_salt_control.json",
+          "reference_role": "condition",
+          "stimulation_ids": [
+            "nacl_context_experience_1x"
+          ],
+          "module_ids": [
+            "hiroki_2022_salt_context_decoding",
+            "project_2026_odor_sensory_adapter"
+          ]
+        }
+      ],
+      "stimulation_refs": [
+        {
+          "id": "nacl_context_experience_1x",
+          "path": "stimulation/worm/nacl_context_experience_1x/condition.json"
+        }
+      ],
+      "module_refs": [
+        {
+          "id": "hiroki_2022_salt_context_decoding",
+          "path": "module/worm/Hiroki_2022_Salt_Context_Decoding"
+        },
+        {
+          "id": "project_2026_odor_sensory_adapter",
+          "path": "module/worm/Project_2026_Odor_Sensory_Adapter"
+        }
+      ]
+    }
+  }
+]

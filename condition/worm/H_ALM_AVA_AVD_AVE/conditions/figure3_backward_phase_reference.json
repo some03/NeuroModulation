@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "H_ALM_AVA_AVD_AVE",
+  "condition_id": "figure3_backward_phase_reference",
+  "classification": "H",
+  "purpose": "Fig. 3Eの後退開始側入力を含む複合系列",
+  "runner_profile_reference": "../../H_PLM_AVB/conditions/figure3_paired_sequence.json",
+  "target_phase": "15–25 s ALML/R + AVAL/R + AVDL/R + AVEL/R",
+  "reported_amplitudes_nA_per_cell": {
+    "ALML/R": 2.8,
+    "AVAL/R": 1.0,
+    "AVDL/R": 0.5,
+    "AVEL/R": 0.5
+  },
+  "assumptions": [
+    "Executed event waveform is rectangular; smooth transition parameters are not specified.",
+    "Source conflict: ALM 2.8 nA in main text/figure, 2.9 nA in supplement."
+  ],
+  "control_condition_id": "no_input",
+  "rerun_for_reorganization": false,
+  "existing_results": [
+    "results/08-11_official_notebook_cook_20261204/",
+    "results/公式刺激の運動確認/",
+    "results/official_stimulus_table_20261204/"
+  ],
+  "model": {
+    "profile_id": "worm_modworm_1_0_42_ppc_v1",
+    "reference": "See shared paired recipe at runner_profile_reference",
+    "add_on_modules": {},
+    "solver_variants_in_saved_results": [
+      "08-11 neural CVODE_BDF + CPU Tsit5 body/PPC",
+      "08-12 neural CUDA Tsit5 + CPU Tsit5 body/PPC"
+    ]
+  },
+  "run": {
+    "seed": 8202027,
+    "duration_s": 25,
+    "dt_s": 0.01,
+    "solver_settings": "See linked result reports/manifests"
+  },
+  "input": {
+    "kind": "paired Fig. 3E backward-start phase",
+    "targets": [
+      "ALML",
+      "ALMR",
+      "AVAL",
+      "AVAR",
+      "AVDL",
+      "AVDR",
+      "AVEL",
+      "AVER"
+    ],
+    "reported_amplitudes_nA_per_cell": {
+      "ALML/R": 2.8,
+      "AVAL/R": 1.0,
+      "AVDL/R": 0.5,
+      "AVEL/R": 0.5
+    },
+    "start_s": 15,
+    "stop_s": 25,
+    "source_url": "https://arxiv.org/abs/2504.18073",
+    "combination": "part of shared paired PLM/AVB forward and ALM/AVA/AVD/AVE backward recipe"
+  },
+  "comparison": {
+    "control_condition_id": "no_input",
+    "same_seed_and_initialization": true,
+    "vary_only": "stimulus sequence"
+  },
+  "classification_basis": {
+    "official_input_condition": false,
+    "reported_or_documented_parts": "Reported amplitude/time windows; actual hard edges and zero gap are assumptions.",
+    "assumptions": [
+      "Smooth transition exact numerical profile is unspecified.",
+      "ALM 2.8 nA main text/figure vs 2.9 nA supplement discrepancy."
+    ]
+  },
+  "runner": {
+    "script": "experiments/worm/_historical/run_official_notebook_cook.py",
+    "profile_id": null,
+    "runner_profile_reference": "../../H_PLM_AVB/conditions/figure3_paired_sequence.json",
+    "reference": "Reuse the unique shared profile via runner_profile_reference; this file intentionally defines no second profile."
+  }
+}

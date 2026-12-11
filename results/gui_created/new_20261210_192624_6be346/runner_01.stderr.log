@@ -1,0 +1,27 @@
+WARNING: Imported binding MainInclude.eval was undeclared at import time during import to Main.
+WARNING: import of MainInclude.eval into Main conflicts with an existing identifier; ignored.
+WARNING: Imported binding MainInclude.include was undeclared at import time during import to Main.
+WARNING: import of MainInclude.include into Main conflicts with an existing identifier; ignored.
+/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py:606: Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+  sheets = pd.ExcelFile(workbook).sheet_names
+/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py:619: Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+  return original_read_excel(*pargs, **kwargs)
+/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py:619: Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+  return original_read_excel(*pargs, **kwargs)
+Traceback (most recent call last):
+  File "/work/a-uchida/research/NeuroModulation/.venv/lib/python3.12/site-packages/julia/pseudo_python_cli.py", line 308, in main
+    python(**vars(ns))
+  File "/work/a-uchida/research/NeuroModulation/.venv/lib/python3.12/site-packages/julia/pseudo_python_cli.py", line 59, in python
+    scope = runpy.run_path(script, run_name="__main__")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py", line 1214, in <module>
+    main()
+  File "/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py", line 657, in main
+    if resolved.get("salt_experience_schedule") and not args.salt_experience_schedule_json:
+       ^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+srun: error: cc25gpu00: task 0: Exited with exit code 1
+srun: Terminating StepId=493922.0

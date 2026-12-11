@@ -1,0 +1,51 @@
+{
+  "dt_0.00005": {
+    "t0to1": {
+      "peak_to_peak": 0.0993198796413297,
+      "dominant_8to20_Hz": 14.0,
+      "dominant_amplitude": 0.01406483584806649,
+      "amplitude_at_14Hz": 0.01406483584806649
+    },
+    "t4to5": {
+      "peak_to_peak": 0.053949611168637675,
+      "dominant_8to20_Hz": 14.0,
+      "dominant_amplitude": 0.008537290651864742,
+      "amplitude_at_14Hz": 0.008537290651864742
+    },
+    "t0to5": {
+      "peak_to_peak": 0.0993198796413297,
+      "dominant_8to20_Hz": 14.2,
+      "dominant_amplitude": 0.010762499504010658,
+      "amplitude_at_14Hz": 0.006827445062640194
+    },
+    "state_finite": true,
+    "K_finite": true,
+    "late_to_early_14Hz_amplitude_ratio": 0.6069953993127033
+  },
+  "dt_0.000025": {
+    "t0to1": {
+      "peak_to_peak": 0.09931987949658803,
+      "dominant_8to20_Hz": 14.0,
+      "dominant_amplitude": 0.01406483584800547,
+      "amplitude_at_14Hz": 0.01406483584800547
+    },
+    "t4to5": {
+      "peak_to_peak": 0.0539496138845831,
+      "dominant_8to20_Hz": 14.0,
+      "dominant_amplitude": 0.008537290650715986,
+      "amplitude_at_14Hz": 0.008537290650715986
+    },
+    "t0to5": {
+      "peak_to_peak": 0.09931987949658803,
+      "dominant_8to20_Hz": 14.2,
+      "dominant_amplitude": 0.010762499504282002,
+      "amplitude_at_14Hz": 0.006827445061061428
+    },
+    "state_finite": true,
+    "K_finite": true,
+    "late_to_early_14Hz_amplitude_ratio": 0.606995399233661
+  },
+  "max_abs_K_difference": 4.022684073345939e-08,
+  "max_abs_full_state_difference": 6.228380085016028e-07,
+  "interpretation": "constant force excites transient 8-20Hz body response; frequency and damping agreement across dt, but dt alone does not establish biological origin"
+}

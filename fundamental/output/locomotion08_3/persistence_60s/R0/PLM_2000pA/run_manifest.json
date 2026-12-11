@@ -1,0 +1,199 @@
+{
+  "profile_id": "R0",
+  "description": "Varshney/Haspel; official reference transforms",
+  "parent": "fixed official modWorm neural model",
+  "condition": "PLM_2000pA",
+  "amplitude_pA": 2000.0,
+  "stimulated_cells": [
+    "PLML",
+    "PLMR"
+  ],
+  "duration_s": 60.0,
+  "saved_dt_s": 0.001,
+  "solver": "official OrdinaryDiffEq CVODE_BDF",
+  "rtol": 1e-07,
+  "atol": 1e-06,
+  "initialization": "same numeric reference init; NumPy seed 8202026 reset per run",
+  "n_saved": 60001,
+  "cell_count": 279,
+  "wall_s": 181.88932156562805,
+  "status": "completed",
+  "conductance_sha256": "adb9bf0a6263da3b0b03e16d43e94bbc03e80361ae2c79a32948cd4c46227a82",
+  "matrix_orientation": "post_rows_pre_columns",
+  "chemical_voltage_operand": "V_post",
+  "threshold_recomputed_for_profile": true,
+  "input_interpolation": "linear at 1ms constant grid",
+  "saved_time_includes_both_endpoints": true,
+  "gate_range_all_including_noisy_initial_state": [
+    -0.00022686245306877177,
+    0.16107529925920716
+  ],
+  "gate_range_after_initial_sample": [
+    -0.00022610750025893006,
+    0.16107529925920716
+  ],
+  "theoretical_gate_interval_smax_min_max": [
+    0.16666666666666666,
+    0.16666666666666666
+  ],
+  "gate_range_5s_to_end": [
+    0.010153749664826042,
+    0.1604086670031465
+  ],
+  "gate_out_of_theoretical_range_samples_0_5s": 574,
+  "max_abs_Vth_voltage_rhs_residual_mV_s": 28.45503794533973,
+  "initial_gate_noise_preserved_without_clipping": true,
+  "metrics": {
+    "windows": [
+      {
+        "window_s": [
+          0,
+          5
+        ],
+        "cells_p2p_gt_0_002mV": 279,
+        "median_p2p_mV": 75.454855883169,
+        "p95_p2p_mV": 714.4866219429148,
+        "max_p2p_mV": 9056.949312503692,
+        "max_cell": "PLML"
+      },
+      {
+        "window_s": [
+          5,
+          10
+        ],
+        "cells_p2p_gt_0_002mV": 274,
+        "median_p2p_mV": 0.17742927833066346,
+        "p95_p2p_mV": 7.5887009874402915,
+        "max_p2p_mV": 132.52307968454352,
+        "max_cell": "PLMR"
+      },
+      {
+        "window_s": [
+          10,
+          15
+        ],
+        "cells_p2p_gt_0_002mV": 273,
+        "median_p2p_mV": 0.17733386244827276,
+        "p95_p2p_mV": 7.577437765310444,
+        "max_p2p_mV": 132.5010822266231,
+        "max_cell": "PLMR"
+      },
+      {
+        "window_s": [
+          40,
+          50
+        ],
+        "cells_p2p_gt_0_002mV": 273,
+        "median_p2p_mV": 0.17726419667956073,
+        "p95_p2p_mV": 7.564224286505086,
+        "max_p2p_mV": 132.46130893504778,
+        "max_cell": "PLMR"
+      },
+      {
+        "window_s": [
+          50,
+          60
+        ],
+        "cells_p2p_gt_0_002mV": 273,
+        "median_p2p_mV": 0.17726087613400132,
+        "p95_p2p_mV": 7.564096993090206,
+        "max_p2p_mV": 132.45950542127684,
+        "max_cell": "PLMR"
+      }
+    ],
+    "terminal_5s": {
+      "PLML": {
+        "p2p_mV": 6.885019108545748,
+        "mean_mV": 8282.648018717991,
+        "slope_mV_s": 0.034899500415396315,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.02640667918643788
+      },
+      "PLMR": {
+        "p2p_mV": 132.5010822266231,
+        "mean_mV": 6818.948678594234,
+        "slope_mV_s": 2.317275815581119,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.15004647057288273
+      },
+      "AVBL": {
+        "p2p_mV": 2.711996003475022,
+        "mean_mV": 49.72479758607755,
+        "slope_mV_s": -0.04407484790280864,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.010366222784637391
+      },
+      "AVBR": {
+        "p2p_mV": 2.8521672066379935,
+        "mean_mV": 52.037531851992824,
+        "slope_mV_s": -0.04712626750004206,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.010969803640907994
+      },
+      "PVCL": {
+        "p2p_mV": 14.064293099667793,
+        "mean_mV": 510.41537191604306,
+        "slope_mV_s": -0.21977061543464,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.052956136085596184
+      },
+      "PVCR": {
+        "p2p_mV": 7.528526310747679,
+        "mean_mV": 394.12248336263247,
+        "slope_mV_s": -0.09436346930718739,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.02764378618452472
+      },
+      "VB01": {
+        "p2p_mV": 1.524752199040087,
+        "mean_mV": 24.13761884005817,
+        "slope_mV_s": -0.01915443792193611,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.006015132582186999
+      },
+      "DB01": {
+        "p2p_mV": 4.639145161701492,
+        "mean_mV": 73.03890028746669,
+        "slope_mV_s": -0.06777850018088423,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.01862816657184968
+      },
+      "LUAR": {
+        "p2p_mV": 100.01559422729315,
+        "mean_mV": 3566.341543456741,
+        "slope_mV_s": 1.2174177375612576,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.14505328853074276
+      },
+      "PVR": {
+        "p2p_mV": 83.17156036109418,
+        "mean_mV": 2636.5384195132315,
+        "slope_mV_s": 1.9709168062905675,
+        "detrended_peak_hz": 0.5998800239952009,
+        "frequency_resolution_hz": 0.1999600079984003,
+        "p2p_gate": 0.1414553948002564
+      }
+    },
+    "gate_p2p_gt_1e-6_cells_terminal5s": 275,
+    "gate_range": [
+      -0.00022686245306877177,
+      0.16107529925920716
+    ],
+    "last20s": {
+      "cells_p2p_gt_0_002mV": 273,
+      "median_p2p_mV": 0.17726419667956073,
+      "p95_p2p_mV": 7.564320102228012,
+      "max_p2p_mV": 132.4626143490832,
+      "median_slope_mV_s": -4.655828146280152e-05
+    }
+  }
+}

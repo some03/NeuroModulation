@@ -1,0 +1,13 @@
+{
+  "captured_utc": "2026-12-02T03:34:04.296484+00:00",
+  "old_08_outputs_unchanged_since_initial": true,
+  "model_inputs_unchanged_since_initial": true,
+  "source_changed_after_initial_snapshot": [
+    "/work/a-uchida/research/NeuroModulation/fundamental/scripts/run_locomotion08_1.jl",
+    "/work/a-uchida/research/NeuroModulation/fundamental/scripts/run_worm_food08a.jl"
+  ],
+  "source_change_explanation": "run_locomotion08_1.jl reporting/resume fixes after exact reproduction; run_worm_food08a.jl manifest writer fix after body-wave and fixed-force computations; no neural/body RHS or input data changed",
+  "body_wave_run_phase_hashes_unchanged": true,
+  "old_08_outputs_unchanged_after_regressions": true,
+  "model_inputs_unchanged_after_regressions": true
+}

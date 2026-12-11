@@ -1,0 +1,47 @@
+{
+  "reference_repository": "https://github.com/shlizee/modWorm",
+  "reference_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "reference_files": {
+    "body_dynamics.py": {
+      "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/modworm_reference/body_dynamics.py",
+      "sha256": "dab460981c90461309972c7bee27541a16db3a3c58148770c40bede4c911b744"
+    },
+    "muscle_body_params.py": {
+      "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/modworm_reference/muscle_body_params.py",
+      "sha256": "2b6c68841c1d096c046bbfb5c81a2841e900b132835c15434b28c262ec244a88"
+    },
+    "predefined_classes_mb.py": {
+      "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/modworm_reference/predefined_classes_mb.py",
+      "sha256": "a2d5f138e4fb1acd4b01138c5a440d6ef4fb98f68e05c23289abc675439d4802"
+    },
+    "body_simulations.py": {
+      "path": "/work/a-uchida/research/NeuroModulation/fundamental/data/modworm_reference/body_simulations.py",
+      "sha256": "5f1622eff7d49157945fb56c06f0bcbd8fb706dffe9f4fc87f662b6bbc1b4a97"
+    }
+  },
+  "git_head": "3fde2dcf12ed2efe7a41771062f3934c72023480",
+  "code_sha256_at_final_validation": {
+    "scripts/worm_body.jl": "49a95396e7926dca7fc5b6a98e3e9c463dcf7f5dbca69170af7717ee8af24db9",
+    "scripts/run_worm_body.jl": "12781d462542268adf46dac19984f341d0387c18009059824a5c72f0724e8378",
+    "scripts/run_worm_closed_loop.jl": "6f72c0d99011c7eb72f5b54852de66812cb820f8f9009f1cef43b673bc407559",
+    "scripts/body_summary06.jl": "882285f67ec9ab0d6fdf99c21f31f3daabbe06ea1c73e103ef5fe601128ec949",
+    "scripts/verify_body06.jl": "8decf4682232b4aa81fb69d83a5bf8c5463834bc814cae27ef09199aba6b3ed9"
+  },
+  "code_status": "uncommitted; CLI options changed during testing, so exact entrypoint hashes were not recorded for every earlier run",
+  "body_equations_note": "uniform 24 segments, adjacent channel averages; not reference reproduction",
+  "tests": {
+    "existing_and_new": "test/runtests.jl, test/membrane.jl, test/coupling.jl, test/muscle.jl, test/muscle_data_audit.jl, test/body.jl, test/body_outputs.jl",
+    "result": "passed"
+  },
+  "adopted_dt_s": {
+    "initial_bend": 5e-05,
+    "other_standard_cases": 0.0001
+  },
+  "initial_bend_0.1ms_vs_0.05ms_angle_difference_rad": 2.3105048604643574e-06,
+  "all_node_half_step_max_errors_native": {
+    "dorsal": 3.8864633214365923e-08,
+    "replay_pulse": 8.383895466736668e-12,
+    "initial_bend_off_0.05_vs_0.025ms": 7.713805860731782e-08,
+    "initial_bend_on_0.05_vs_0.025ms": 7.776987312468897e-08
+  }
+}

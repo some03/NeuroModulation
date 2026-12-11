@@ -1,0 +1,765 @@
+{
+  "status": "completed",
+  "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
+  "profile_class": "official_components_composed_profile",
+  "source_commit": "10912b4e09c72ba3430573f0b93a48c6e86b5614",
+  "condition": "no_input",
+  "input_preset": null,
+  "protocol": "none",
+  "input_preset_truncated": false,
+  "input_last_exact_nonzero_s": 24.990000000000002,
+  "input_last_material_nonzero_gt_1e-9_pA_s": 24.990000000000002,
+  "sensory_adapter": "native",
+  "sensory_threshold_mode": "include",
+  "direct_behavior_controller": "disabled; no reversal/turn sequence is applied",
+  "official_condition_modified": true,
+  "condition_derivation": {
+    "preset_prefix_only": false,
+    "sensory_current_excluded_from_Vth": false,
+    "sensory_current_scale_diagnostic_only": 1.0,
+    "live_sensory_scale_diagnostic": false,
+    "tanimoto_awb_current_scale_diagnostic_only": null,
+    "pathway_current_recording": false,
+    "derived_temporal_odor_module": false,
+    "derived_cheng_awb_intensity_module": false,
+    "derived_m1_glr_adapter": false,
+    "derived_mellem_ash_ava_adapter": false,
+    "derived_reversal_modules": [],
+    "saved_sensory_current_offline_replay": false,
+    "direct_stimulus_profile": null,
+    "official_full_condition_reproduction": false
+  },
+  "runner_source_sha256": "680e5a44cd829de041f9edba3648fad9d326897feab6d75be56d55121b236063",
+  "julia_runtime": {
+    "executable": "/work/a-uchida/.juliaup/bin/julialauncher",
+    "version": "julia version 1.13.1",
+    "project": "/work/a-uchida/research/NeuroModulation/fundamental/worm/vendor/julia",
+    "resolution": "JULIA_EXECUTABLE > PATH > ~/.juliaup/bin/julia"
+  },
+  "ppc_source_sha256": "a0c311efde2721327cedc5cec5d24b87948d590a1fc21d83065893172dc87247",
+  "network_interactions_source_sha256": "95e427033ffc71f5e571359c40e085c00f9e7f2db8890df59a3f96498abb91b3",
+  "predefined_classes_nv_source_sha256": "23f98c3a2bc523273eef9099b2ac9b1c692a826758dca09160dd544dbebc5ad5",
+  "odor_sensory_component_sha256": null,
+  "tanimoto_temporal_odor_adapter": {
+    "enabled": false,
+    "component_source_sha256": "772628608a23fa8ed51f035adadb82119d32ae9ffef2194b26e47af72de92996",
+    "source": "Tanimoto et al. 2017, eLife 6:e21629, doi:10.7554/eLife.21629",
+    "targets": [],
+    "target_indices_zero_based": [],
+    "tau_s": null,
+    "gain_pA_per_cell": null,
+    "diagnostic_current_scale": null,
+    "q_span": null,
+    "action": "bounded leaky integral of negative live q derivative becomes bilateral AWB external current; existing Cook edges determine downstream effects; no behavioral command",
+    "assumptions": [],
+    "invalid_when": [
+      "q is not an aversive-odor proxy",
+      "source odor identity is assumed without evidence",
+      "a calibrated receptor/current conversion is required"
+    ]
+  },
+  "cheng_awb_intensity_adapter": {
+    "enabled": false,
+    "source": "Cheng et al. 2021, Frontiers in Molecular Neuroscience 14:748214, doi:10.3389/fnmol.2021.748214",
+    "component_source_sha256": "efa5f0f300d7ff44454b5da0df21c9e686dad2dcb600a0dc81aa56c43fd39fa9",
+    "targets": [],
+    "target_indices_zero_based": [],
+    "input": "live unsmoothed head q from the W-N01/W-N02 field front end",
+    "outputs": "opposing low-q inward and high-q outward current proxies summed into Cook external current at AWBL/AWBR",
+    "gain_pA_per_cell": null,
+    "q_midpoint": null,
+    "slope_per_q": null,
+    "action": "per-step AWB external current; downstream Cook connectome and body determine movement; no directional controller",
+    "assumptions": [],
+    "invalid_when": [
+      "q is not a monotonic concentration proxy",
+      "W-N03 material is assumed identical to IAA without evidence",
+      "calibrated concentration-to-pA mapping is required"
+    ]
+  },
+  "protocol_window": null,
+  "direct_stimulus_profile": {
+    "id": "nacl_context_experience_1x",
+    "name": null,
+    "kind": "direct",
+    "events": [
+      {
+        "id": "PLM_AVB_forward",
+        "targets": [
+          "AVBL",
+          "AVBR",
+          "PLML",
+          "PLMR"
+        ],
+        "currents_pA": {
+          "PLML": 700.0,
+          "PLMR": 700.0,
+          "AVBL": 1300.0,
+          "AVBR": 1300.0
+        },
+        "intervals_s": [
+          [
+            0.0,
+            10.0
+          ]
+        ],
+        "source": "condition event"
+      },
+      {
+        "id": "ALM_AVA_AVD_AVE_backward",
+        "targets": [
+          "ALML",
+          "ALMR",
+          "AVAL",
+          "AVAR",
+          "AVDL",
+          "AVDR",
+          "AVEL",
+          "AVER"
+        ],
+        "currents_pA": {
+          "ALML": 2800.0,
+          "ALMR": 2800.0,
+          "AVAL": 1000.0,
+          "AVAR": 1000.0,
+          "AVDL": 500.0,
+          "AVDR": 500.0,
+          "AVEL": 500.0,
+          "AVER": 500.0
+        },
+        "intervals_s": [
+          [
+            15.0,
+            25.0
+          ]
+        ],
+        "source": "condition event"
+      }
+    ],
+    "application": "sample-aligned rectangular currents injected into Cook external-input matrix",
+    "final_external_input_sha256": "2361de2309271d1a6ad2fe357c6c249d92f455090bb461a683ff815a5aa0a8ba",
+    "base_input_source": "no_input"
+  },
+  "mellem_ash_ava_adapter": {
+    "enabled": false,
+    "source": "Mellem et al. 2002 / Piggott et al. 2011, ASH-AVA glutamatergic transmission and GLR-1/GLR-2-dependent AVA currents",
+    "targets": [],
+    "edge_current_column_order": [],
+    "action": "replace each existing ASH->AVA Cook edge once with a first-order fast receptor-open state that follows the ASH gate linearly; retained Cook conductance; 0 mV reversal",
+    "assumptions": [
+      "ASH gate is a glutamate-release proxy",
+      "linear receptor occupancy and 0.15 s receptor-state tau are not specified by the cited experiments",
+      "GLR-1/2 receptor state is represented by one normalized proxy",
+      "not calibrated to W-N03 material"
+    ],
+    "source_scope": "nose touch / optogenetic ASH activation, not the current W-N03 material"
+  },
+  "m1_glr_adapter": {
+    "enabled": false,
+    "component_source_sha256": "0ce2e8b9ec25fe6b28358e0bddaea0feff5076eddb30e2d70eff8da5da9d410b",
+    "source_targets": [],
+    "edge_current_column_order": [],
+    "mechanism": "ASH synaptic gate proxy drives low-threshold/fast GLR-1 and high-threshold/slow GLR-5 states; present ASH->AIB chemical edge is replaced, not added twice",
+    "glr1_tau_s": 0.15,
+    "glr5_tau_s": 1.5,
+    "glr1_weight": 0.7,
+    "glr5_weight": 0.3,
+    "reversal_mV": 0.0,
+    "derived_assumptions": [
+      "normalized activation curves",
+      "time constants",
+      "channel mixture weights"
+    ],
+    "source_scope": "Zou et al. 2018 quinine input in ASH and GLR-1/GLR-5 in AIB; not calibrated to W-N03 odor"
+  },
+  "receptor_edge_models": [],
+  "reversal_module_adapter": null,
+  "m3_saa_smd_adapter": {
+    "enabled": false,
+    "component_source_sha256": "223fd806ac4c70b74fdf39f785254872481e8463ac895ee5ccec785a588ae70d",
+    "input_cells": [
+      "SAADL",
+      "SAADR",
+      "SAAVL",
+      "SAAVR"
+    ],
+    "target_cells": [
+      "SMDDL",
+      "SMDDR",
+      "SMDVL",
+      "SMDVR"
+    ],
+    "gain_pA": 5.0,
+    "action": "instantaneous dorsal-minus-ventral SAA activity biases bilateral SMD external currents; added direct hypothesis, not a reported monosynaptic input or timed sequence controller",
+    "source_scope": "Kramer et al. 2026 report SAA sensory/turn-angle-related activity and SMD turn execution/kinematics; gain and local mapping are derived assumptions"
+  },
+  "florman_escape_adapter": {
+    "enabled": false,
+    "component_source_sha256": "d8f7ed9708c1c63f5a34cde993eb1ec498d31ac345c429b9097887846706c123",
+    "release_sources": [
+      "RIML",
+      "RIMR",
+      "AVAL",
+      "AVAR"
+    ],
+    "tyramine_targets": [
+      "AVBL",
+      "AVBR"
+    ],
+    "flp18_targets": "body muscle-force output",
+    "mechanism": "RIM gate drives tyramine state and an AVB hyperpolarizing current proxy; RIM/AVA gates drive FLP-18 state and scale bilateral muscle force",
+    "tyramine_tau_s": 0.5,
+    "flp18_tau_s": 2.0,
+    "avb_current_gain_pA": 5.0,
+    "muscle_force_gain": 0.2,
+    "units": {
+      "current": "pA per AVB cell",
+      "force_gain": "dimensionless multiplier"
+    },
+    "assumptions": [
+      "RIM/AVA synaptic gates are normalized release proxies",
+      "state kinetics and magnitudes",
+      "AVB current substitutes for LGC-55 conductance",
+      "FLP-18 scales all muscle force, without tissue-specific NPR-5 kinetics"
+    ],
+    "source_scope": "Florman & Alkema 2022: escape-associated tyramine and FLP-18, LGC-55 targets, NPR-5 muscle action; mechanosensory escape only, not odor avoidance"
+  },
+  "sensory_replay": null,
+  "sensory_pathway_current_diagnostic": null,
+  "effective_input_sha256": "2361de2309271d1a6ad2fe357c6c249d92f455090bb461a683ff815a5aa0a8ba",
+  "initial_state_sha256": "97cf40dc3ac3c58a91411d6ec3e651072b86e18bf64d1ce22fded7febfbd64df",
+  "environment_field": {
+    "enabled": true,
+    "indices": [
+      76,
+      80
+    ],
+    "gain_pA": 5.0,
+    "tau_s": 2.0,
+    "alpha": 0.5,
+    "current_scale": 1.0,
+    "include_sensory_in_threshold": true,
+    "normal_x": -1.0,
+    "normal_y": 0.0,
+    "boundary_native": 0.0,
+    "width_native": 2.0,
+    "coordinate_units": "Cook/PPC native body coordinates",
+    "q_definition": "maximum of logistic fields across configured parallel-or-oriented boundaries",
+    "boundaries_native": [
+      [
+        -1.0,
+        0.0,
+        -0.38,
+        2.0
+      ]
+    ],
+    "boundary_schedules": [
+      [
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    "q_schedule_definition": "each boundary has an independent concentration contrast scale; each schedule is linearly interpolated and holds its last value"
+  },
+  "salt_context": null,
+  "environment_sampling_position": "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step",
+  "input_preset_sha256": null,
+  "input_original_duration_s": null,
+  "duration_s": 25.0,
+  "zero_padded_after_preset": true,
+  "dt_s": 0.01,
+  "seed": 8202027,
+  "condition_id": "H_PLM_AVB/conditions/figure3_paired_sequence",
+  "condition_path": "/work/a-uchida/research/NeuroModulation/condition/worm/H_PLM_AVB/conditions/figure3_paired_sequence.json",
+  "condition_sha256": "ea7ca613958b29fd8bc22627b9b0cefa47243db62d122ef79fdd01cb8424b8c6",
+  "effective_config": {
+    "solver_backend": "gpu",
+    "vth_policy": "frozen",
+    "input": "no_input",
+    "solver_body_path": "existing PPC body path",
+    "duration_s": 25,
+    "dt_s": 0.01,
+    "tolerances": {
+      "rtol_nv": 5e-06,
+      "atol_nv": 0.001,
+      "rtol_body": 2.5e-06,
+      "atol_body": 0.001,
+      "neural": {
+        "rtol": 5e-06,
+        "atol": 0.001
+      },
+      "body": {
+        "rtol": 2.5e-06,
+        "atol": 0.001
+      }
+    },
+    "protocol": "none",
+    "protocol_start_s": 4.0,
+    "sensory_gain_pA": 5.0,
+    "sensory_current_scale": 1.0,
+    "sensory_threshold_mode": "include",
+    "field_mode": "smooth_boundary",
+    "field_width_native": 2.0,
+    "field_boundary_native": 0.0,
+    "field_normal_x": -1.0,
+    "field_normal_y": 0.0,
+    "module_ids": [],
+    "field_boundaries": [
+      [
+        -1.0,
+        0.0,
+        -0.38,
+        2.0
+      ]
+    ],
+    "field_anchors": [
+      {
+        "x": 0.38,
+        "y": -28.29,
+        "normal": [
+          -1,
+          0
+        ],
+        "schedule": [
+          {
+            "time": 0,
+            "scale": 1
+          }
+        ]
+      }
+    ],
+    "field_schedule": [],
+    "field_schedules": [
+      [
+        {
+          "time": 0,
+          "scale": 1
+        }
+      ]
+    ],
+    "direct_stimulus_events": [
+      {
+        "id": "PLM_AVB_forward",
+        "targets": [
+          {
+            "cell": "PLML",
+            "current_pA": 700.0
+          },
+          {
+            "cell": "PLMR",
+            "current_pA": 700.0
+          },
+          {
+            "cell": "AVBL",
+            "current_pA": 1300.0
+          },
+          {
+            "cell": "AVBR",
+            "current_pA": 1300.0
+          }
+        ],
+        "intervals_s": [
+          [
+            0,
+            10
+          ]
+        ],
+        "source": "condition event"
+      },
+      {
+        "id": "ALM_AVA_AVD_AVE_backward",
+        "targets": [
+          {
+            "cell": "ALML",
+            "current_pA": 2800.0
+          },
+          {
+            "cell": "ALMR",
+            "current_pA": 2800.0
+          },
+          {
+            "cell": "AVAL",
+            "current_pA": 1000.0
+          },
+          {
+            "cell": "AVAR",
+            "current_pA": 1000.0
+          },
+          {
+            "cell": "AVDL",
+            "current_pA": 500.0
+          },
+          {
+            "cell": "AVDR",
+            "current_pA": 500.0
+          },
+          {
+            "cell": "AVEL",
+            "current_pA": 500.0
+          },
+          {
+            "cell": "AVER",
+            "current_pA": 500.0
+          }
+        ],
+        "intervals_s": [
+          [
+            15,
+            25
+          ]
+        ],
+        "source": "condition event"
+      }
+    ],
+    "stimulus_id": "nacl_context_experience_1x",
+    "initial_state": null,
+    "experience": {},
+    "variant_id": null,
+    "stimulation_ids": [
+      "nacl_context_experience_1x"
+    ],
+    "stimulation_definition": {
+      "stimulation_id": "nacl_context_experience_1x",
+      "stimulation_ids": [
+        "nacl_context_experience_1x"
+      ],
+      "preset_input": null,
+      "direct_stimulus_events": [],
+      "environment": [
+        {
+          "stimulus_id": "nacl_context_experience_1x",
+          "kind": "environmental_NaCl_experience_and_test",
+          "gain_pA": null,
+          "multiplier": 1.0,
+          "field": {
+            "q": "live smooth-boundary Cook/PPC field",
+            "mapping_mM": "C=50+(q-0.5)*150*1",
+            "contrast_scale": 1,
+            "units": "mM",
+            "initial_q_observed": 0.560079,
+            "initial_concentration_mM": 59.011849999999995
+          },
+          "adaptation": null,
+          "targets": null,
+          "path": "/work/a-uchida/research/NeuroModulation/stimulation/worm/nacl_context_experience_1x/condition.json",
+          "sha256": "b10dc3918a9f02d389f7c393805e074848e9a0a0d60c49139464af98ca90bdcb"
+        }
+      ],
+      "definitions": [
+        {
+          "index": {
+            "id": "nacl_context_experience_1x",
+            "directory": "stimulation/worm/nacl_context_experience_1x",
+            "kind": "environmental_NaCl_experience_and_test",
+            "origin": "derived_uncalibrated",
+            "targets": [
+              "ASER",
+              "AIB",
+              "AIYR",
+              "SMBD"
+            ],
+            "scale": 1,
+            "condition_file": "stimulation/worm/nacl_context_experience_1x/condition.json"
+          },
+          "definition": {
+            "schema_version": "1.0",
+            "stimulus_id": "nacl_context_experience_1x",
+            "kind": "environmental_NaCl_experience_and_test",
+            "origin": "derived_uncalibrated",
+            "field": {
+              "q": "live smooth-boundary Cook/PPC field",
+              "mapping_mM": "C=50+(q-0.5)*150*1",
+              "contrast_scale": 1,
+              "units": "mM",
+              "initial_q_observed": 0.560079,
+              "initial_concentration_mM": 59.011849999999995
+            },
+            "experience_conditions": [
+              {
+                "NaCl_mM": 25,
+                "food_present": true
+              },
+              {
+                "NaCl_mM": 100,
+                "food_present": true
+              }
+            ],
+            "test_conditions": [
+              "same field and initial body state after experience at 25mM",
+              "same field and initial body state after experience at 100mM",
+              "context-fixed control for each experience concentration"
+            ],
+            "duration_s": 20,
+            "seed": 8202027,
+            "modules": [
+              "Hiroki_2022_Salt_Context_Decoding",
+              "Vidal_Saez_2024_Multiscale_Salt",
+              "Matsumoto_2024_SMBD_Phase_Integration",
+              "Hironaka_Sumi_2025_ASER_AIY"
+            ],
+            "scale_note": "1x is an uncalibrated q-to-mM mapping; 500x is a nonphysiological signal-scale diagnostic. At 500x the measured initial q maps to ~4556mM.",
+            "results": [
+              "results/塩経験多階層統合比較_通常/"
+            ]
+          },
+          "path": "/work/a-uchida/research/NeuroModulation/stimulation/worm/nacl_context_experience_1x/condition.json",
+          "sha256": "b10dc3918a9f02d389f7c393805e074848e9a0a0d60c49139464af98ca90bdcb"
+        }
+      ],
+      "index_sha256": "a8f590ce6cafaefd27968609027ef86f942637ed1bba847e43e60689abbd3624"
+    },
+    "module_parameters": {},
+    "environment_ash_enabled": true,
+    "allow_truncated_preset": false,
+    "sensory_adapter": "native",
+    "sensory_replay_npz": null,
+    "allow_live_sensory_scale_diagnostic": false,
+    "tanimoto_awb_current_scale": 1.0,
+    "record_sensory_pathway_currents": false,
+    "direct_stimulus_profile": null,
+    "riv_side": "bilateral",
+    "salt_experience_mM": null,
+    "salt_concentration_contrast_scale": 1,
+    "salt_history_off": false,
+    "salt_experience_independent": false,
+    "salt_experience_schedule": [],
+    "salt_transfer_wait_s": 0.0,
+    "salt_transfer_waits_s": [],
+    "salt_reverse_experience": false,
+    "salt_experience_source": "acquired",
+    "salt_initial_head_mM": 50.0,
+    "salt_initial_q": 0.5,
+    "seed": 8202027,
+    "seeds": [
+      8202027
+    ],
+    "condition_id": "condition/worm/H_PLM_AVB/conditions/figure3_paired_sequence.json",
+    "compare_conditions": [],
+    "condition_path": "/work/a-uchida/research/NeuroModulation/condition/worm/H_PLM_AVB/conditions/figure3_paired_sequence.json",
+    "condition_sha256": "ea7ca613958b29fd8bc22627b9b0cefa47243db62d122ef79fdd01cb8424b8c6",
+    "sources": {
+      "solver_backend": "condition:model.solver_backend",
+      "vth_policy": "common_default",
+      "input": "condition:input.events provides the complete explicit current schedule",
+      "solver_body_path": "common_default",
+      "duration_s": "condition:run.duration_s",
+      "dt_s": "condition:run.dt_s",
+      "tolerances": "condition:run.tolerances",
+      "protocol": "common_default",
+      "protocol_start_s": "common_default",
+      "sensory_gain_pA": "common_default",
+      "sensory_current_scale": "stimulation_definition",
+      "sensory_threshold_mode": "common_default",
+      "field_mode": "stimulation_definition",
+      "field_width_native": "stimulation_definition",
+      "field_boundary_native": "stimulation_definition",
+      "field_normal_x": "stimulation_definition",
+      "field_normal_y": "stimulation_definition",
+      "module_ids": "condition:model.add_on_modules",
+      "field_boundaries": "explicit_field_placement",
+      "field_anchors": "explicit_override",
+      "field_schedule": "common_default",
+      "field_schedules": "explicit_field_placement",
+      "direct_stimulus_events": "condition:input.events",
+      "stimulus_id": "explicit_override",
+      "initial_state": "common_default",
+      "experience": "common_default",
+      "variant_id": "common_default",
+      "stimulation_ids": "explicit_override",
+      "stimulation_definition": "common_default",
+      "module_parameters": "common_default",
+      "environment_ash_enabled": "common_default",
+      "allow_truncated_preset": "common_default",
+      "sensory_adapter": "common_default",
+      "sensory_replay_npz": "common_default",
+      "allow_live_sensory_scale_diagnostic": "common_default",
+      "tanimoto_awb_current_scale": "common_default",
+      "record_sensory_pathway_currents": "common_default",
+      "direct_stimulus_profile": "common_default",
+      "riv_side": "common_default",
+      "salt_experience_mM": "common_default",
+      "salt_concentration_contrast_scale": "stimulation_definition",
+      "salt_history_off": "common_default",
+      "salt_experience_independent": "common_default",
+      "salt_experience_schedule": "common_default",
+      "salt_transfer_wait_s": "common_default",
+      "salt_transfer_waits_s": "common_default",
+      "salt_reverse_experience": "common_default",
+      "salt_experience_source": "common_default",
+      "salt_initial_head_mM": "common_default",
+      "salt_initial_q": "common_default",
+      "seed": "condition:run.seed"
+    },
+    "overrides": {
+      "stimulus_id": {
+        "from": "common_default",
+        "before": null,
+        "after": "nacl_context_experience_1x",
+        "specified_by": "CLI/GUI"
+      },
+      "field_anchors": {
+        "from": "common_default",
+        "before": [],
+        "after": [
+          {
+            "x": 0.38,
+            "y": -28.29,
+            "normal": [
+              -1,
+              0
+            ],
+            "schedule": [
+              {
+                "time": 0,
+                "scale": 1
+              }
+            ]
+          }
+        ],
+        "specified_by": "CLI/GUI"
+      }
+    },
+    "effective_config_sha256": "719775955e21fdb9e4d3715402276ed9df2b77e21f17caf60f51237d77816a61",
+    "resolver_version": "1.0",
+    "resolver_sha256": "70aa15e6b5e12bbca946e7b24a29057419bbd74c2e5bc9007382f0baec678a63",
+    "gui_condition_id": "H_PLM_AVB/conditions/figure3_paired_sequence",
+    "experience_variant_label": "fixed"
+  },
+  "effective_config_sha256": "7195d9938a52c22e556ada30f7bb0df1cfd6893a9a4cd14512e5d386c8eb6c56",
+  "config_resolver_version": "1.0",
+  "config_resolver_sha256": "70aa15e6b5e12bbca946e7b24a29057419bbd74c2e5bc9007382f0baec678a63",
+  "solver": "GPU CUDA Tsit5 neural + CPU Tsit5 body with PPC loop",
+  "solver_backend_requested": "gpu",
+  "gpu_vth_policy": "frozen",
+  "solver_backend_scope": "neural ODE on CUDA; body ODE and 10 ms PPC coupling remain CPU",
+  "solver_metadata": {
+    "device": "CuDevice(0)",
+    "backend": "CUDA.jl GPU neural Tsit5 + CPU body Tsit5",
+    "cuda_jl_version": "6.5.1"
+  },
+  "rtol_nv": 5e-06,
+  "atol_nv": 0.001,
+  "rtol_body": 2.5e-06,
+  "atol_body": 0.001,
+  "official_notebook_settings": {
+    "Cook_adjustments": true,
+    "chemical_and_gap_nS_per_weight": 0.1,
+    "official_polarity_map": true,
+    "recomputed_Vth": true,
+    "all_neurons_active": true,
+    "sensory_current_in_input_dependent_Vth": true,
+    "proprioceptive_feedback": true,
+    "fluid_viscosity": 0.001,
+    "initial_body": "official sine-wave constructor; zero offset; zero degrees"
+  },
+  "sheet_adapter": [
+    {
+      "requested": "hermaphrodite gap jn symmetric",
+      "resolved": "herm gap jn symmetric"
+    }
+  ],
+  "body_length_native": 20.4,
+  "body_segment_count": 24,
+  "body_segment_lengths_native": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "shapes": {
+    "voltage": [
+      2501,
+      279
+    ],
+    "muscle_input": [
+      2501,
+      96
+    ],
+    "calcium_proxy": [
+      2501,
+      48
+    ],
+    "activity": [
+      2501,
+      48
+    ],
+    "force": [
+      2501,
+      48
+    ],
+    "curvature": [
+      2501,
+      23
+    ],
+    "body_xy": [
+      2501,
+      24
+    ]
+  },
+  "muscle_force_replay_max_abs_error": 3.9324277167906985e-10,
+  "muscle_force_final_saved_row": "zero by upstream loop; not applied after final body step",
+  "windows_after_5s": [
+    {
+      "window_s": [
+        5,
+        10.0
+      ],
+      "path_length_over_L": 0.6072317949644298,
+      "net_displacement_over_L": 0.6049855372754108,
+      "forward_axis_mean_velocity_over_L_s": -0.10798939958259778,
+      "com_path_length_native": 12.387528617274366,
+      "com_net_displacement_native": 11.802707641011978
+    },
+    {
+      "window_s": [
+        10,
+        25.0
+      ],
+      "path_length_over_L": 1.9613176768039922,
+      "net_displacement_over_L": 1.0103743220735426,
+      "forward_axis_mean_velocity_over_L_s": 0.04757931407025244,
+      "com_path_length_native": 40.010880606801436,
+      "com_net_displacement_native": 19.939569199997628
+    }
+  ],
+  "motion_projection": "signed COM velocity projected onto the instantaneous head-to-tail body axis at each 10 ms interval; x/y are unsmoothed live body coordinates",
+  "voltage_range_mV": [
+    -141.1168518218956,
+    6375.781494878322
+  ],
+  "muscle_force_range_native": [
+    0.0,
+    5999.999999798586
+  ],
+  "curvature_range_native_inverse_length": [
+    -9.041746498505972,
+    9.180469941776085
+  ],
+  "cwd_restored": true,
+  "wall_s": 155.74682426452637,
+  "timeseries_sha256": "fd377db41173d30f99da1001fb371a79295ffe6092f74a9a2bd360e2fd029129",
+  "comparison_seed": 8202027,
+  "compare_with": []
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/work/a-uchida/research/NeuroModulation/.venv/lib/python3.12/site-packages/julia/pseudo_python_cli.py", line 308, in main
+    python(**vars(ns))
+  File "/work/a-uchida/research/NeuroModulation/.venv/lib/python3.12/site-packages/julia/pseudo_python_cli.py", line 59, in python
+    scope = runpy.run_path(script, run_name="__main__")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py", line 1214, in <module>
+    main()
+  File "/work/a-uchida/research/NeuroModulation/fundamental/worm/run_baseline.py", line 213, in main
+    overrides[config_key] = json.loads(raw_value) if raw_value else []
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+srun: error: cc25gpu01: task 0: Exited with exit code 1
+srun: Terminating StepId=498581.1

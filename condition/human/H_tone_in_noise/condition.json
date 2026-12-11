@@ -1,0 +1,35 @@
+{
+  "purpose": "Fixed-observer monaural yes/no detection of a 1 kHz tone in Gaussian white noise",
+  "stimulus_ids": [
+    "pure_tone_1khz_100ms",
+    "white_noise_300ms"
+  ],
+  "condition_type": "H",
+  "fs_hz": 48000,
+  "duration_s": 0.3,
+  "target_window_s": [
+    0.1,
+    0.2
+  ],
+  "baseline_window_s": [
+    0.05,
+    0.1
+  ],
+  "snr_db": [
+    10,
+    0,
+    -10,
+    -20
+  ],
+  "tone_only": true,
+  "noise_only_at_each_target_noise_level": true,
+  "no_input": true,
+  "split_pairs": {
+    "template_0dB": 32,
+    "threshold_0dB": 32,
+    "evaluation_per_snr": 64
+  },
+  "observer": "fixed linear template from 0 dB training features; threshold chosen once on independent 0 dB calibration features",
+  "state_reset": "new CARFAC design and carfac_init for every trial",
+  "condition_group_id": "H_tone_in_noise"
+}

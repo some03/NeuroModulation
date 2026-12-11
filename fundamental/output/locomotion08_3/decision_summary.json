@@ -1,0 +1,16 @@
+{
+  "diagnostic_status": "completed",
+  "cause_supported": true,
+  "root_cause_identified": false,
+  "locomotion_goal_achieved": false,
+  "biological_validity_established": false,
+  "reference_persistence_under_PLMLR_2000pA": true,
+  "current_transform_on_reference_persistence": true,
+  "Cook_uncalibrated_R2_persistence": false,
+  "Cook_current_transform_R3_persistence": false,
+  "Cook_total_scale_S3_persistence": false,
+  "Cook_candidate_readout_replay": "not_run_no_candidate",
+  "cause_scope": "Cook table/weight units/gap transformation under reference equations associate with settled responses, but the 0.1nS-per-EM-section hypothesis is uncalibrated and table swaps also change relative edges/gap data; no Cook-data error or unique root cause is established.",
+  "current_transform_scope": "R1 retains reference-like V threshold crossings, so current normalization alone is insufficient to explain C0 steady-state behavior.",
+  "C0_solver_scope": "No-input BDF matches RK4; PLM BDF at common tolerance has two near-floor cells, removed by the 1e-8 BDF check."
+}

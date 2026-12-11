@@ -1,0 +1,623 @@
+{
+  "method": "linear detrend; Hann periodogram/FFT; no frequency asserted if voltage p2p <=0.002mV or detrended RMS <=0.001mV",
+  "profiles": {
+    "R0": {
+      "5-15s": {
+        "PLMR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 132.8660683811022,
+          "detrended_rms_mV": 46.76160640882463
+        },
+        "LUAR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 100.72277964530758,
+          "detrended_rms_mV": 33.90852501348301
+        },
+        "PVR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 83.1706563135017,
+          "detrended_rms_mV": 29.621160566725088
+        },
+        "AVBL": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 2.7208849764530356,
+          "detrended_rms_mV": 0.9206215644642374
+        },
+        "VB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 1.525096133874758,
+          "detrended_rms_mV": 0.5279566037541871
+        },
+        "DB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": true,
+          "p2p_mV": 4.6462499387486815,
+          "detrended_rms_mV": 1.6681161127760693
+        }
+      },
+      "40-50s": {
+        "PLMR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 132.46130893504778,
+          "detrended_rms_mV": 46.63226129007532
+        },
+        "LUAR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 99.74628341150537,
+          "detrended_rms_mV": 33.86680309649143
+        },
+        "PVR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 83.21475634803073,
+          "detrended_rms_mV": 29.66947864136596
+        },
+        "AVBL": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 2.710863175591115,
+          "detrended_rms_mV": 0.9258219077391503
+        },
+        "VB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 1.5246488183953701,
+          "detrended_rms_mV": 0.5316147646408286
+        },
+        "DB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": "40-50",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 4.640515134108227,
+          "detrended_rms_mV": 1.6789016032466513
+        }
+      },
+      "50-60s": {
+        "PLMR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 132.45950542127684,
+          "detrended_rms_mV": 47.6850757891662
+        },
+        "LUAR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 99.74299681145112,
+          "detrended_rms_mV": 34.53690719850625
+        },
+        "PVR": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 83.2150253580403,
+          "detrended_rms_mV": 29.24541840910007
+        },
+        "AVBL": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 2.7108577571484247,
+          "detrended_rms_mV": 0.9017605257849141
+        },
+        "VB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 1.5246499623394172,
+          "detrended_rms_mV": 0.5189979835262573
+        },
+        "DB01": {
+          "profile_id": "R0",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": "50-60",
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.4999500049995001,
+          "valid": "true",
+          "p2p_mV": 4.640578104915804,
+          "detrended_rms_mV": 1.639008276172584
+        }
+      }
+    },
+    "R1": {
+      "5-15s": {
+        "PLMR": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 1457.8679387187494,
+          "detrended_rms_mV": 558.7032364092368
+        },
+        "LUAR": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 500.0693746451293,
+          "detrended_rms_mV": 182.83517285811124
+        },
+        "PVR": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 314.71960938922166,
+          "detrended_rms_mV": 99.80073652144581
+        },
+        "AVBL": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 7.147116305754807,
+          "detrended_rms_mV": 2.466515259890692
+        },
+        "VB01": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 3.948149340374968,
+          "detrended_rms_mV": 1.2767607772401226
+        },
+        "DB01": {
+          "profile_id": "R1",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.3999600039996001,
+          "valid": true,
+          "p2p_mV": 6.574318652945067,
+          "detrended_rms_mV": 2.06204419089614
+        }
+      }
+    },
+    "R2": {
+      "5-15s": {
+        "PLMR": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.00017669713406576193,
+          "detrended_rms_mV": 2.1741648252348174e-05
+        },
+        "LUAR": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 4.0788723566720364e-05,
+          "detrended_rms_mV": 5.013697022199027e-06
+        },
+        "PVR": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 1.2266321220977261e-05,
+          "detrended_rms_mV": 1.5073738127052043e-06
+        },
+        "AVBL": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 6.466475216626577e-06,
+          "detrended_rms_mV": 7.971937328646792e-07
+        },
+        "VB01": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 1.1569593887372775e-06,
+          "detrended_rms_mV": 1.4230519542313284e-07
+        },
+        "DB01": {
+          "profile_id": "R2",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 9.628950959239546e-06,
+          "detrended_rms_mV": 1.1842877948003225e-06
+        }
+      }
+    },
+    "R3": {
+      "5-15s": {
+        "PLMR": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 0.029689197061088635,
+          "detrended_rms_mV": 0.004060621803944107
+        },
+        "LUAR": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 0.07637570219594636,
+          "detrended_rms_mV": 0.01037173122607331
+        },
+        "PVR": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": 0.09999000099990002,
+          "valid": true,
+          "p2p_mV": 0.0242412283835165,
+          "detrended_rms_mV": 0.0033982493254383216
+        },
+        "AVBL": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.006667164238763235,
+          "detrended_rms_mV": 0.0009188390825844278
+        },
+        "VB01": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.0018783874139138845,
+          "detrended_rms_mV": 0.000255430532518774
+        },
+        "DB01": {
+          "profile_id": "R3",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.007148190976913327,
+          "detrended_rms_mV": 0.0009902631804792894
+        }
+      }
+    },
+    "S3": {
+      "5-15s": {
+        "PLMR": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "PLMR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.0012755607340295683,
+          "detrended_rms_mV": 0.0001431124990466384
+        },
+        "LUAR": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "LUAR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.0004475315082572706,
+          "detrended_rms_mV": 5.709016156052147e-05
+        },
+        "PVR": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "PVR",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 5.376598096518137e-06,
+          "detrended_rms_mV": 9.760224734531746e-07
+        },
+        "AVBL": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "AVBL",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.00019754109933955988,
+          "detrended_rms_mV": 2.371823508787241e-05
+        },
+        "VB01": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "VB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 4.4807406649027826e-05,
+          "detrended_rms_mV": 5.706093015815698e-06
+        },
+        "DB01": {
+          "profile_id": "S3",
+          "condition": "PLM_2000pA",
+          "cell_id": "DB01",
+          "window_s": [
+            5,
+            15
+          ],
+          "method": "linear detrend + Hann FFT",
+          "frequency_resolution_hz": 0.09999000099990002,
+          "dominant_frequency_hz": null,
+          "valid": false,
+          "p2p_mV": 0.00010989741446110202,
+          "detrended_rms_mV": 1.3444644493947528e-05
+        }
+      }
+    }
+  }
+}

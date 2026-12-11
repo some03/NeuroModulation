@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "id": "config:Manifest.toml",
+      "type": "config",
+      "name": "Manifest.toml",
+      "filePath": "Manifest.toml",
+      "summary": "Julia の直接依存と推移的依存の具体的なバージョンを固定し、解析環境の再現を支える。",
+      "tags": [
+        "julia",
+        "依存関係",
+        "再現性"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:Project.toml",
+      "type": "config",
+      "name": "Project.toml",
+      "filePath": "Project.toml",
+      "summary": "CSV、JSON3、XLSX を Julia プロジェクトの直接依存として定義する。",
+      "tags": [
+        "julia",
+        "設定",
+        "依存関係"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Cook 2019 から modWorm の279細胞の接続行列を抽出する目的、実行方法、入力の出典、検査結果と可視化方法を説明する。",
+      "tags": [
+        "説明書",
+        "実行方法",
+        "接続行列"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:Manifest.toml",
+      "target": "file:scripts/import_cook279.jl",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Project.toml",
+      "target": "file:scripts/import_cook279.jl",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/import_cook279.jl",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:test/runtests.jl",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:Project.toml",
+      "target": "config:Manifest.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}
