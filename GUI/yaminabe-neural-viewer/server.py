@@ -139,6 +139,9 @@ def resolve_gui_configs(payload, module_catalog, condition_catalog, stim_catalog
         if not points:
             raise ValueError("環境刺激には刺激境界を1つ以上配置してください")
         overrides["field_anchors"] = points
+        # Narrow the logistic transition for newly placed fields. The resolved
+        # width is saved with the run and used by both simulation and replay.
+        overrides["field_width_native"] = 0.5
         if "sensoryGainPA" in salt:
             overrides["sensory_gain_pA"] = float(salt["sensoryGainPA"])
         resolved = resolve_run_configs(ids, overrides, project_root=ROOT)
@@ -488,7 +491,7 @@ def execute(payload):
         comparison_baselines[run_id] = f"{experience_label}::{baseline_condition or 'default'}"
         run_label = f"{experience_label} · {Path(condition_id).name if condition_id else stimulus_id}"
         run_items.append((run_id, run_label,
-                          output / "timeseries.npz", output / "run_manifest.json", condition))
+                          output / "timeseries.npz", output / "run_manifest.json", config))
     metadata = {"stimulusId": stimulus_id, "stimulationIds": resolved_stimulus_ids, "conditionIds": condition_ids,
                 "moduleIds": module_ids, "boundaries": boundaries, "slurmJobId": slurm_job_id,
                 "comparisonSet": result_id,
