@@ -139,9 +139,8 @@ def resolve_gui_configs(payload, module_catalog, condition_catalog, stim_catalog
         if not points:
             raise ValueError("環境刺激には刺激境界を1つ以上配置してください")
         overrides["field_anchors"] = points
-        # Narrow the logistic transition for newly placed fields. The resolved
-        # width is saved with the run and used by both simulation and replay.
-        overrides["field_width_native"] = 0.5
+        # Keep the selected stimulation definition's spatial width. This makes
+        # GUI-placed boundaries use the same field profile as saved experiments.
         if "sensoryGainPA" in salt:
             overrides["sensory_gain_pA"] = float(salt["sensoryGainPA"])
         resolved = resolve_run_configs(ids, overrides, project_root=ROOT)
@@ -179,6 +178,9 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
             times = series["time_s"].astype(float).tolist()
             voltage = np.round(series["voltage_mV"], 5).tolist()
             inputs = np.round(series["input_current_pA"], 5).tolist()
+            static_input_max = json_numeric(np.max(np.abs(series["input_current_pA"]), axis=1))
+            sensory = np.asarray(series["sensory_current_pA"], dtype=float)
+            sensory_input_max = json_numeric(np.max(np.abs(sensory), axis=1) if sensory.ndim == 2 else np.abs(sensory))
             muscles_array = series["muscle_activity_native"]
             muscles = np.round(muscles_array[:, :48], 5).tolist()
             x, y = series["x_body_native"], series["y_body_native"]
@@ -232,7 +234,7 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
             selected_folders = {Path(module_catalog[module_id]["path"]).name for module_id in selected_modules}
             salt_context["moduleEffects"] = {key: value for key, value in all_module_effects.items() if key in selected_folders}
         run = {"id": run_id, "label": label, "times": times, "voltage": voltage,
-               "inputs": inputs, "response": response, "muscles": muscles, "body": body, "controller": {"state": "unused"},
+               "inputs": inputs, "staticInputMaxPA": static_input_max, "sensoryInputMaxPA": sensory_input_max, "response": response, "muscles": muscles, "body": body, "controller": {"state": "unused"},
                "cellSignals": cell_signals, "saltContext": salt_context,
                "axisSpeed": axis_speed, "muscleActivityMean": muscle_activity_mean, "muscleForceMean": muscle_force_mean,
                "comparisonSet": metadata.get("comparisonSet"),
@@ -258,7 +260,7 @@ def make_recording(run_items, paper, neurons, stimulus_id, stimulus, selected_mo
         runs.append(run)
     anatomy = dict(paper["anatomy"], nuclei=[{**row, "bodyFraction": body_fraction(row["position"], paper["anatomy"]["centerline"])}
                                                for row in paper["anatomy"]["nuclei"] if row["id"] in cell_ids])
-    modules = [{"id": "external-input", "label": "外部刺激", "targets": [],
+    modules = [{"id": "external-input", "label": "静的入力（環境感覚電流は別系列）", "targets": [],
                 "quantity": "入力電流", "unit": "pA", "provenance": "選択した刺激・条件・モジュール"}]
     modules.extend({"id": module_id, "label": module_catalog[module_id]["label"], "targets": [],
                     "quantity": "モデル機構", "unit": "状態", "provenance": module_catalog[module_id].get("path", "")}
@@ -380,7 +382,9 @@ def execute(payload):
                                     experience_variant_label=experience_label)
         args = [srun, f"--jobid={slurm_job_id}", "--overlap", "--gres=gpu:1",
                 "--ntasks=1", "--export=ALL", "--kill-on-bad-exit=1",
-                "bash", str(RUN_SCRIPT), *runner_arguments(effective_run_config), "--out", str(result_dir / f"condition_{index + 1:02d}")]
+                "bash", str(RUN_SCRIPT), "--overrides-json", json.dumps({
+                    key: effective_run_config[key] for key in ("module_ids", "environment_ash_enabled", "salt_experience_schedule")
+                }), *runner_arguments(effective_run_config), "--out", str(result_dir / f"condition_{index + 1:02d}")]
         if duration: args.append("--allow-truncated-preset")
         if is_field:
             folders = {Path(module_catalog[module_id]["path"]).name for module_id in run_modules}
@@ -481,8 +485,25 @@ def execute(payload):
         manifest["condition_id"] = condition_id or None
         manifest["condition_path"] = config.get("condition_path")
         manifest["condition_sha256"] = config.get("condition_sha256")
-        manifest["effective_config"] = {key: value for key, value in effective_run_config.items() if key != "runs"}
-        manifest["effective_config_sha256"] = effective_config_fingerprint(effective_run_config, seed)
+        actual = manifest.get("effective_config", {})
+        compared = ("input", "duration_s", "sensory_gain_pA", "field_mode", "module_ids", "seed")
+        differences = {key: {"expected": effective_run_config.get(key), "actual": actual.get(key)}
+                       for key in compared if actual.get(key) != effective_run_config.get(key)}
+        for key, expected, observed in (
+                ("recorded_start_input", effective_run_config["input"], manifest.get("condition")),
+                ("recorded_duration_s", effective_run_config["duration_s"], manifest.get("duration_s")),
+                ("recorded_seed", seed, manifest.get("seed"))):
+            if expected != observed:
+                differences[key] = {"expected": expected, "actual": observed}
+        field_record = manifest.get("environment_field") or {}
+        if effective_run_config["field_mode"] == "smooth_boundary":
+            if field_record.get("gain_pA") != effective_run_config["sensory_gain_pA"]:
+                differences["recorded_environment_gain"] = {"expected": effective_run_config["sensory_gain_pA"], "actual": field_record.get("gain_pA")}
+        audit = {"gui_request": payload, "resolved_config": effective_run_config,
+                 "runner_arguments": args, "differences": differences, "passed": not differences}
+        (output / "condition_consistency.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if differences:
+            raise RuntimeError("実行manifestと要求条件が一致しません: " + json.dumps(differences, ensure_ascii=False))
         manifest["config_resolver_version"] = resolved_set.get("resolver_version")
         manifest["config_resolver_sha256"] = config.get("resolver_sha256")
         manifest["comparison_seed"] = seed

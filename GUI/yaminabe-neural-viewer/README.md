@@ -78,3 +78,21 @@ python scripts/import-cook2019.py SI4.xlsx SI5.xlsx Interactive-Diagram.pdf dist
 ```
 
 SI4、SI5、Interactive-Diagram.pdfは上記の著者サイトから取得してください。ブラウザーでの表示にはPythonの依存ライブラリーは不要です。
+
+### GUIの開始入力と環境入力（2026-12-11）
+
+刺激を明示した場合、共有resolverがその定義の開始presetを採用します。環境刺激だけなら開始入力は `no_input` です。開始入力欄で後方触刺激などを明示すると併用できます。CLIで刺激を指定しない従来の既定値は維持しています。`no_input` 刺激は環境場と感覚ゲインも無効にする無入力対照です。
+
+NaCl場の選択だけでは塩経験プロトコルは実行されません。刺激定義の `modules`、`experience_conditions`、`duration_s`、`seed` は説明情報です。モジュール・経験schedule・実行時間・seedは条件JSONと明示上書きで指定します。経験scheduleにはHiroki基盤モジュールが必要で、拡張モジュールには基盤モジュールが必要です。OFF指定から自動有効化しません。
+
+ASH入力は独立した操作欄で指定します。条件選択時は未編集なら条件の値を採用し、編集すればfalseも明示上書きします。時間欄が空なら条件に従い、値があれば閉じて開き直してもその値を送ります。モジュールも条件選択時の未編集状態と明示変更を区別します。
+
+`input_current_pA` と `input_last_exact_nonzero_s` は静的刺激の記録です。`sensory_current_pA` はオンライン環境感覚電流です。表示トレースにもそれぞれの最大絶対電流を別系列で保存します。実行時間を延長してもpreset波形は伸長せず、終了後をゼロ埋めします。
+
+GUI実行後は `condition_consistency.json` に要求、解決済み設定、runner引数、実manifestとの差を保存します。不一致はエラーになり、実manifestのeffective_configをGUI期待値で置換しません。
+
+回帰確認: Python 15件、Node 17件。CPU/baseの0.02秒実行4条件の電流集計は `results/gui_config_regression/cpu_smoke_summary.json`。無入力は両電流0、NaCl場のみは静的0・感覚最大2.80039 pA、ASH OFFは両電流0、明示的触刺激併用は静的最大2999.37911 pA・感覚最大2.80039 pA。GPU/frozenと塩モジュール個別ONの実行結果は後述の追検証を参照してください。ブラウザの実操作は未検証です。Nodeでは実payload関数と初期化済みフォームの再オープン関数を実行しています。
+
+過去runは書き換えません。環境刺激またはno_inputを選んだのに触刺激が残ったrun、および表示時間・選択条件が送信されなかったrunは再実行が必要です。対象 `new_20261211_195341_4f3738` は静的電流最大2999.37911 pA・感覚最大5 pAであり、修正後のNaCl場のみの対照として再利用できません。
+
+GPU追検証（ジョブ499355、H100 NVL）: GPU/frozen・0.05秒で入力4条件、塩拡張全8組合せ、明示経験scheduleのacquired経路1条件の計13条件が完走しました。入力4条件の保存電流、全8組合せの個別有効フラグ、要求とrunner実効設定の一致を検査済みです。集計は `results/gui_created/gpu_regression_job499355/verified_summary.json`、GUI再生結果は `results/gui_created/gpu_regression_job499355_01_*`〜`13_*` に1条件ずつ配置しています。短時間での配線・記録検証であり、100秒の行動再現性や塩選好の確認ではありません。ブラウザの実操作確認は引き続き未実施です。

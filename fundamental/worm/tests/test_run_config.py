@@ -89,7 +89,7 @@ class RunConfigTests(unittest.TestCase):
 
     def test_experience_schedule_is_canonical_and_validated(self):
         config = resolve_run_config(explicit_overrides={
-            "seed": 11,
+            "seed": 11, "module_ids": ["Hiroki_2022_Salt_Context_Decoding"],
             "salt_experience_schedule": [{"start_s": 0, "stop_s": 5, "nacl_mM": 50, "food_present": True}],
             "salt_transfer_waits_s": [0, 5], "salt_reverse_experience": False,
             "salt_experience_independent": False,
@@ -99,6 +99,42 @@ class RunConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, "経験区間"):
             resolve_run_config(explicit_overrides={"seed": 11, "salt_experience_schedule": [
                 {"start_s": 1, "stop_s": 5, "nacl_mM": 50, "food_present": True}]})
+
+    def test_environment_has_no_implicit_start_preset(self):
+        for ash in (True, False):
+            c = resolve_run_config(explicit_overrides={"seed": 100, "stimulus_id": "nacl_context_experience_1x", "module_ids": [], "environment_ash_enabled": ash, "duration_s": 100})
+            self.assertEqual(c["input"], "no_input")
+            self.assertEqual(c["module_ids"], [])
+            self.assertEqual(c["duration_s"], 100)
+            self.assertEqual(c["sensory_gain_pA"], 5 if ash else 0)
+            self.assertEqual(c["field_mode"], "smooth_boundary")
+            c = resolve_run_config(explicit_overrides={"seed": 100, "stimulus_id": "nacl_context_experience_1x", "input": "gentle_posterior_touch"})
+            self.assertEqual(c["input"], "gentle_posterior_touch")
+
+    def test_no_input_is_external_input_control(self):
+        c = resolve_run_config(explicit_overrides={"seed": 1, "stimulus_id": "no_input", "sensory_gain_pA": 5})
+        self.assertEqual(c["input"], "no_input")
+        self.assertEqual(c["sensory_gain_pA"], 0)
+        self.assertEqual(c["field_mode"], "none")
+        self.assertEqual(c["direct_stimulus_events"], [])
+
+    def test_schedule_requires_selected_base(self):
+        with self.assertRaisesRegex(ConfigError, "基盤"):
+            resolve_run_config(explicit_overrides={"seed": 1, "module_ids": [], "salt_experience_schedule": [{"start_s": 0, "stop_s": 5, "nacl_mM": 50, "food_present": True}]})
+
+    def test_salt_extensions_are_individually_selected(self):
+        from itertools import product
+        from fundamental.worm.run_config import runner_arguments
+        pairs = [("Vidal_Saez_2024_Multiscale_Salt", "--salt-vidal-module"),
+                 ("Hironaka_Sumi_2025_ASER_AIY", "--salt-hironaka-module"),
+                 ("Matsumoto_2024_SMBD_Phase_Integration", "--salt-matsumoto-module")]
+        for bits in product((False, True), repeat=3):
+            modules = ["Hiroki_2022_Salt_Context_Decoding"] + [name for (name, _), enabled in zip(pairs, bits) if enabled]
+            c = resolve_run_config(explicit_overrides={"seed": 100, "stimulus_id": "nacl_context_experience_1x", "module_ids": modules, "salt_experience_mM": 25})
+            args = runner_arguments(c)
+            self.assertEqual(c["module_ids"], modules)
+            for (_, flag), enabled in zip(pairs, bits):
+                self.assertEqual(flag in args, enabled)
 
     def test_cpu_frozen_is_not_silently_replaced(self):
         with self.assertRaisesRegex(ConfigError, "未対応"):

@@ -634,9 +634,17 @@ def resolve_run_config(condition_id: str | None = None, explicit_overrides: dict
         config["stimulation_ids"] = stimulation["stimulation_ids"]
         config["stimulation_definition"] = stimulation
         config["sources"]["stimulation_ids"] = sources.get("stimulus_id", "condition_stimulation")
-        if stimulation["preset_input"] and (sources.get("stimulus_id") == "explicit_override" or sources.get("input", "common_default") == "common_default"):
-            config["input"] = stimulation["preset_input"]
+        if sources.get("input", "common_default") == "common_default":
+            config["input"] = stimulation["preset_input"] or "no_input"
             config["sources"]["input"] = "stimulation_definition"
+        if config["stimulus_id"] == "no_input":
+            config.update(field_mode="none", field_boundaries=[], field_anchors=[],
+                          field_schedule=[], field_schedules=[], sensory_gain_pA=0.0,
+                          environment_ash_enabled=False, direct_stimulus_events=[])
+        config["stimulation_definition"]["execution_policy"] = {
+            "adopted": ["preset_input", "direct_stimulus_events", "environment"],
+            "descriptive_only": ["modules", "experience_conditions", "duration_s", "seed"],
+            "note": "NaCl場の選択は経験プロトコルを有効化しません。経験は条件JSONまたは明示scheduleで指定します。"}
         condition_events = config.get("direct_stimulus_events", [])
         config["direct_stimulus_events"] = condition_events + stimulation["direct_stimulus_events"]
         if stimulation["environment"]:
@@ -678,7 +686,7 @@ def resolve_run_config(condition_id: str | None = None, explicit_overrides: dict
         if config.get("direct_stimulus_events") and config.get("duration_s") is None:
             config["duration_s"] = max(stop for event in config["direct_stimulus_events"] for _, stop in event["intervals_s"])
             config["sources"]["duration_s"] = "derived_from_direct_stimulus_interval"
-    if config.get("stimulus_id") and config.get("stimulation_definition", {}).get("environment") and not config.get("environment_ash_enabled"):
+    if not config.get("environment_ash_enabled"):
         old_gain = config.get("sensory_gain_pA")
         config["sensory_gain_pA"] = 0.0
         config["sources"]["sensory_gain_pA"] = sources.get("environment_ash_enabled", "explicit_override")
@@ -733,6 +741,8 @@ def resolve_run_config(condition_id: str | None = None, explicit_overrides: dict
                        "Matsumoto_2024_SMBD_Phase_Integration"}
     if modules & salt_extensions and not salt_base:
         raise ConfigError("塩の拡張モジュールにはHiroki塩基盤モジュールが必要です")
+    if config.get("salt_experience_schedule") and not salt_base:
+        raise ConfigError("経験scheduleにはHiroki塩基盤モジュールが必要です")
     if salt_base and config.get("salt_experience_mM") is None and not config.get("salt_experience_schedule"):
         raise ConfigError("Hiroki塩モジュールにはsalt_experience_mMまたは経験scheduleが必要です")
     if ((modules & {"Tanimoto_2017_Temporal_Odor_Avoidance", "Cheng_2021_AWB_Intensity_Transduction"})

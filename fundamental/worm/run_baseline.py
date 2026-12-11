@@ -237,7 +237,12 @@ def main() -> None:
         reverse_map = {"avr14": "AVR14_AIB_RIM_Disinhibition", "twk40": "AVA_TWK40_Leak_Hypothesis",
                        "nmr1": "NMR1_AVA_Slow_Current_Hypothesis", "rim_state": "RIM_State_Dependent_Locomotion_Hypothesis"}
         explicit_module_ids.extend(reverse_map.get(value, value) for value in raw if value)
-    if explicit_module_ids: overrides["module_ids"] = explicit_module_ids
+    if explicit_module_ids:
+        if "module_ids" in overrides:
+            if not set(explicit_module_ids).issubset(overrides["module_ids"]):
+                raise ValueError("module_idsと実行フラグが一致しません")
+        else:
+            overrides["module_ids"] = explicit_module_ids
     if "--salt-extended-modules" in argv:
         overrides["module_ids"] = list(dict.fromkeys((overrides.get("module_ids") or []) + [
             "Vidal_Saez_2024_Multiscale_Salt", "Hironaka_Sumi_2025_ASER_AIY", "Matsumoto_2024_SMBD_Phase_Integration"]))

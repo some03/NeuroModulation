@@ -15,6 +15,7 @@ let reversalConfigs = {}, moduleRecords = new Map(), conditionRecords = new Map(
 let createPoints = [];
 let experienceSegments = [];
 let createTouched = {};
+let createFormInitialized = false;
 let trajectorySignature = '';
 let traceLegendSignature = '';
 let svgMode = false;
@@ -803,6 +804,7 @@ function drawTraces() {
   if (run.saltContext) {
     const runs = compareRunsFor(run);
     const rows = [
+      ['静的入力 最大|pA|', r => r.staticInputMaxPA], ['環境入力 最大|pA|', r => r.sensoryInputMaxPA],
       ['NaCl mM', r => r.saltContext?.nacl_mM], ['経験状態', r => r.saltContext?.context],
       ['DAG', r => r.saltContext?.dag], ['PKC-1', r => r.saltContext?.pkc], ['UNC-64', r => r.saltContext?.unc64],
       ['ASER放出', r => r.saltContext?.release], ['AIB pA', r => r.saltContext?.aibCurrent_pA],
@@ -970,9 +972,20 @@ function syncCreatePanelSurface() {
   document.querySelector('#create-config .create-card').style.backgroundColor = sidePanelColor;
 }
 function setupCreateForm() {
-  createTouched = {};
   syncCreatePanelSurface();
-  $('create-condition-options').closest('.multi-select-row').style.display = 'none';
+  if (createFormInitialized) {
+    updateCreateStimulusFields();
+    updateCreateSaltFields();
+    renderExperienceSegments();
+    renderFieldSchedules();
+    drawPlacement();
+    return;
+  }
+  createFormInitialized = true;
+  createTouched = {};
+  $('create-condition-options').closest('.multi-select-row').style.display = '';
+  $('create-condition-options').innerHTML = $('condition-options').innerHTML;
+  setCheckedValues('create-condition-options', checkedValues('condition-options'));
   const items = source => [...source].map(([id, value]) => [id, value]);
   const fillChecks = (containerId, source, currentId) => {
     const container = $(containerId);
@@ -1027,6 +1040,7 @@ function updateCreateStimulusFields() {
   const kind = stimulus.kind || '';
   const environmental = kind === 'environment_to_sensory_current' || kind.startsWith('environmental_');
   $('create-normal-label').hidden = $('placement-row').hidden = $('placement-canvas').hidden = $('placement-coordinates').hidden = $('field-schedule-panel').hidden = !environmental;
+  $('environment-ash-option').hidden = !environmental;
   if (environmental) {
     const field = stimulus.field || {};
     let note = '×1＝q差の基準（qは無次元、0〜1）';
@@ -1087,22 +1101,24 @@ function buildNewRunPayload() {
     const row = { startS: experienceAt, stopS: Number(segment.stopS), naclM: Number(segment.naclM), foodPresent: Boolean(segment.foodPresent) };
     experienceAt = row.stopS; return row;
   });
-  const payload = { conditionIds: [],
+  const payload = { conditionIds: checkedValues('create-condition-options'),
     slurmJobId: $('create-slurm-job').value.trim(),
     stimulusPoints: createPoints.map(point => ({ ...point, schedule: [...point.schedule].sort((a, b) => a.time - b.time) })),
     overrides: {} };
   const selectedStimulus = $('create-stimulus').value;
   if (selectedStimulus && (createTouched.stimulus || payload.conditionIds.length === 0)) payload.stimulusId = selectedStimulus;
-  payload.moduleIds = checkedValues('create-module-options');
-  const saltModuleSelected = payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding');
-  if (createTouched.duration && $('create-duration').value) payload.overrides.duration_s = Number($('create-duration').value);
+  if ($('create-start-input').value) payload.overrides.input = $('create-start-input').value;
+  if (!payload.conditionIds.length || createTouched.ash) payload.overrides.environment_ash_enabled = $('environment-ash-input').checked;
+  if (createTouched.modules || !payload.conditionIds.length) payload.moduleIds = checkedValues('create-module-options');
+  const saltModuleSelected = (payload.moduleIds || []).some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding');
+  if ($('create-duration').value.trim()) payload.overrides.duration_s = Number($('create-duration').value);
   if ($('create-backend').value) payload.overrides.solver_backend = $('create-backend').value;
   const seeds = $('create-seeds').value.trim();
   if (seeds) payload.seedList = seeds.split(/[,、\s]+/).filter(Boolean).map(Number);
   const variantId = $('create-variant').value.trim();
   if (variantId) payload.overrides.variant_id = variantId;
   if (createTouched.salt || saltModuleSelected) payload.saltOptions = { initialHeadM: $('salt-initial-head-mM').value || null,
-      includeAshInput: $('salt-ash-input').checked, experienceIndependent: $('salt-experience-independent').checked,
+      includeAshInput: $('environment-ash-input').checked, experienceIndependent: $('salt-experience-independent').checked,
       contextOnlyOff: $('salt-context-off').checked,
       experienceSchedule,
       transferWaitsS: $('salt-transfer-wait').value.split(/[,、]/).map(value => value.trim()).filter(Boolean).map(Number),
@@ -1111,7 +1127,7 @@ function buildNewRunPayload() {
 }
 async function previewNewSimulation() {
   const payload = buildNewRunPayload();
-  if (payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
+  if ((payload.moduleIds || []).some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
       && !payload.saltOptions?.experienceSchedule?.length) {
     throw new Error('塩モジュールには経験scheduleを1区間以上追加してください');
   }
@@ -1124,7 +1140,7 @@ async function previewNewSimulation() {
 }
 async function runNewSimulation() {
   const payload = buildNewRunPayload();
-  if (payload.moduleIds.some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
+  if ((payload.moduleIds || []).some(id => moduleRecords.get(id)?.path?.split('/').at(-1) === 'Hiroki_2022_Salt_Context_Decoding')
       && !payload.saltOptions?.experienceSchedule?.length) {
     text('run-progress', '塩モジュールには経験scheduleを1区間以上追加してください'); return;
   }
@@ -1197,6 +1213,7 @@ function bind() {
   $('new-run').onclick = () => { setupCreateForm(); $('create-config').hidden = false; requestAnimationFrame(drawPlacement); };
   $('create-stimulus').onchange = updateCreateStimulusFields;
   $('create-stimulus').addEventListener('change', () => { createTouched.stimulus = true; });
+  $('environment-ash-input').addEventListener('change', () => { createTouched.ash = true; });
   $('create-duration').addEventListener('input', () => { createTouched.duration = true; });
   $('create-seeds').addEventListener('input', () => { createTouched.seeds = true; });
   $('create-variant').addEventListener('input', () => { createTouched.variant = true; });
