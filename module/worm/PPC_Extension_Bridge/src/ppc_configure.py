@@ -131,6 +131,7 @@ def configure_ppc_extensions(vars_NN_nv, NN_nv, sensory_field, nsteps, Main):
             vars_NN_nv["salt_context_enabled"] = True
             vars_NN_nv["salt_experienced_mM"] = float(salt.get("effective_experienced_mM", salt["experienced_mM"]))
             vars_NN_nv["salt_baseline_mM"] = float(salt.get("baseline_mM", 50.0))
+            vars_NN_nv["salt_initial_test_mM"] = float(salt.get("initial_test_mM", 50.0))
             vars_NN_nv["salt_range_mM"] = float(salt.get("range_mM", 150.0))
             vars_NN_nv["salt_concentration_contrast_scale"] = float(salt.get("concentration_contrast_scale", 1.0))
             vars_NN_nv["salt_tau_s"] = float(salt.get("tau_s", 30.0))
@@ -168,6 +169,15 @@ def configure_ppc_extensions(vars_NN_nv, NN_nv, sensory_field, nsteps, Main):
                     vars_NN_nv["salt_aiy_index"] = int(salt["aiy_index"]) + 1
                 if vars_NN_nv["salt_matsumoto_enabled"]:
                     vars_NN_nv["salt_smbd_indices"] = np.asarray(salt["smbd_indices"], dtype=int) + 1
+                    vars_NN_nv["salt_matsumoto_mode"] = str(salt.get("matsumoto_mode", "relative_neck_v1"))
+                    if vars_NN_nv["salt_matsumoto_mode"] not in ("relative_neck_v1", "legacy_world_angle"):
+                        raise ValueError("unsupported Matsumoto mode: " + vars_NN_nv["salt_matsumoto_mode"])
+                    vars_NN_nv["salt_matsumoto_lag_s"] = float(salt.get("matsumoto_lag_s", 0.25))
+                    vars_NN_nv["salt_matsumoto_base_activity"] = np.asarray([0.0])
+                    vars_NN_nv["salt_matsumoto_activity"] = np.asarray([0.0])
+                    vars_NN_nv["salt_matsumoto_previous_angle"] = np.asarray([0.0])
+                    vars_NN_nv["salt_matsumoto_previous_base_derivative"] = np.asarray([-1e-12])
+                    vars_NN_nv["salt_matsumoto_last_rise_s"] = np.asarray([-np.inf])
                 for key, default in (("extension_derivative_scale", 5.0), ("dag_tau_s", 0.5),
                                      ("dag_pkc_gain", 1.0), ("pkc_tau_s", 2.0), ("pkc_width_mM", 20.0),
                                      ("unc64_tau_s", 2.0), ("unc64_gain", 0.2),

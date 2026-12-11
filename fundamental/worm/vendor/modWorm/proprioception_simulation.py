@@ -420,6 +420,13 @@ Main.eval("""
                 salt_unc64_state = zeros(NN_nv.nsteps),
                 salt_aiy_current_pA = zeros(NN_nv.nsteps),
                 salt_smbd_current_pA = zeros(NN_nv.nsteps),
+                salt_matsumoto_neck_angle_rad = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_neck_velocity_rad_s = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_phase_gate = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_nacl_response = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_activity = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_base_activity = fill(NaN, NN_nv.nsteps),
+                salt_matsumoto_activity_excess = fill(NaN, NN_nv.nsteps),
                 environment_head_position_native = fill(NaN, NN_nv.nsteps, 2),
                 sensory_path_cell_chemical_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
                 sensory_path_cell_gap_current_pA = zeros(NN_nv.nsteps, hasproperty(NN_nv, :env_pathway_cell_indices) ? length(NN_nv.env_pathway_cell_indices) : 0),
@@ -677,6 +684,13 @@ Main.eval("""
                      ("salt_unc64_state", integration_prep.salt_unc64_state)
                      ("salt_aiy_current_pA", integration_prep.salt_aiy_current_pA)
                      ("salt_smbd_current_pA", integration_prep.salt_smbd_current_pA)
+                     ("salt_matsumoto_neck_angle_rad", integration_prep.salt_matsumoto_neck_angle_rad)
+                     ("salt_matsumoto_neck_velocity_rad_s", integration_prep.salt_matsumoto_neck_velocity_rad_s)
+                     ("salt_matsumoto_phase_gate", integration_prep.salt_matsumoto_phase_gate)
+                     ("salt_matsumoto_nacl_response", integration_prep.salt_matsumoto_nacl_response)
+                     ("salt_matsumoto_activity", integration_prep.salt_matsumoto_activity)
+                     ("salt_matsumoto_base_activity", integration_prep.salt_matsumoto_base_activity)
+                     ("salt_matsumoto_activity_excess", integration_prep.salt_matsumoto_activity_excess)
                      ("environment_head_position_native", integration_prep.environment_head_position_native)
                      ("sensory_path_cell_chemical_current_pA", integration_prep.sensory_path_cell_chemical_current_pA)
                      ("sensory_path_cell_gap_current_pA", integration_prep.sensory_path_cell_gap_current_pA)

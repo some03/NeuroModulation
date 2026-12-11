@@ -118,13 +118,48 @@ function odor_ppc_sensory_step!(NN_nv, NN_mb, integration_prep, k, i_ext_step)
                 integration_prep.salt_aiy_current_pA[k] = i_aiy
             end
             if hasproperty(NN_nv, :salt_matsumoto_enabled) && NN_nv.salt_matsumoto_enabled
-                # Matsumoto: down-step response gated by the ventral-bend phase; phase proxy and current scale are assumptions.
-                bend = integration_prep.b_solution[k, 3]
-                phase = max(sin(bend), 0.0)
-                i_smbd = NN_nv.salt_smbd_gain_pA * max(-dc, 0.0) * phase
-                i_ext_step[NN_nv.salt_smbd_indices[1]] += i_smbd
-                i_ext_step[NN_nv.salt_smbd_indices[2]] += i_smbd
-                integration_prep.salt_smbd_current_pA[k] = i_smbd
+                if NN_nv.salt_matsumoto_mode == "legacy_world_angle"
+                    # Retained only to reproduce the pre-revision proxy exactly.
+                    bend_world = integration_prep.b_solution[k, 3]
+                    phase = max(sin(bend_world), 0.0)
+                    i_smbd = NN_nv.salt_smbd_gain_pA * max(-dc, 0.0) * phase
+                    integration_prep.salt_matsumoto_neck_angle_rad[k] = bend_world
+                    integration_prep.salt_matsumoto_phase_gate[k] = phase
+                    integration_prep.salt_matsumoto_nacl_response[k] = max(-dc, 0.0)
+                    integration_prep.salt_matsumoto_activity[k] = NaN
+                    integration_prep.salt_matsumoto_base_activity[k] = NaN
+                    integration_prep.salt_matsumoto_activity_excess[k] = NaN
+                    integration_prep.salt_matsumoto_neck_velocity_rad_s[k] = NaN
+                    integration_prep.salt_smbd_current_pA[k] = i_smbd
+                else
+                    body = integration_prep.b_solution[k, :]
+                    body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+                    lag_steps = round(Int, NN_nv.salt_matsumoto_lag_s / NN_nv.timescale)
+                    lag_index = k - lag_steps
+                    lagged_c = lag_index >= 1 ? integration_prep.salt_nacl_mM[lag_index] : NN_nv.salt_initial_test_mM
+                    t_s = (k - 1) * NN_nv.timescale
+                    mstate = MatsumotoSMBD.update(body_x, body_y, q_to_mM, lagged_c,
+                        t_s, NN_nv.timescale, NN_nv.salt_matsumoto_previous_angle[1],
+                        NN_nv.salt_matsumoto_previous_base_derivative[1],
+                        NN_nv.salt_matsumoto_base_activity[1], NN_nv.salt_matsumoto_activity[1],
+                        NN_nv.salt_matsumoto_last_rise_s[1]; gain_pA=NN_nv.salt_smbd_gain_pA)
+                    NN_nv.salt_matsumoto_previous_angle[1] = mstate.angle
+                    NN_nv.salt_matsumoto_previous_base_derivative[1] = mstate.base_derivative
+                    NN_nv.salt_matsumoto_base_activity[1] = mstate.base_activity
+                    NN_nv.salt_matsumoto_activity[1] = mstate.activity
+                    NN_nv.salt_matsumoto_last_rise_s[1] = mstate.last_rise_s
+                    integration_prep.salt_matsumoto_neck_angle_rad[k] = mstate.angle
+                    integration_prep.salt_matsumoto_neck_velocity_rad_s[k] = mstate.velocity
+                    integration_prep.salt_matsumoto_phase_gate[k] = mstate.phase
+                    integration_prep.salt_matsumoto_nacl_response[k] = mstate.nacl_response
+                    integration_prep.salt_matsumoto_activity[k] = mstate.activity
+                    integration_prep.salt_matsumoto_base_activity[k] = mstate.base_activity
+                    integration_prep.salt_matsumoto_activity_excess[k] = mstate.excess
+                    i_smbd = mstate.current_pA
+                    i_ext_step[NN_nv.salt_smbd_indices[1]] += i_smbd
+                    i_ext_step[NN_nv.salt_smbd_indices[2]] += i_smbd
+                    integration_prep.salt_smbd_current_pA[k] = i_smbd
+                end
             end
             # The context and molecular proxies set ASER release before its AIB decoding.
             iaib = SaltContext.receptor_current(rel + 0.25 * clamp(-delta_c / NN_nv.salt_range_mM, -1.0, 1.0), 0.5;
@@ -249,6 +284,17 @@ function odor_ppc_finalize!(NN_nv, NN_mb, integration_prep)
             integration_prep.salt_aib_current_pA[end] = NaN
             integration_prep.salt_aiy_current_pA[end] = NaN
             integration_prep.salt_smbd_current_pA[end] = NaN
+            if hasproperty(NN_nv, :salt_matsumoto_enabled) && NN_nv.salt_matsumoto_enabled && NN_nv.salt_matsumoto_mode == "relative_neck_v1"
+                body = integration_prep.b_solution[end, :]
+                body_x, body_y = solve_xy_single(NN_mb, body[1], body[2], body[3:end])
+                integration_prep.salt_matsumoto_neck_angle_rad[end] = MatsumotoSMBD.relative_neck_angle(body_x, body_y)
+                integration_prep.salt_matsumoto_neck_velocity_rad_s[end] = NaN
+                integration_prep.salt_matsumoto_phase_gate[end] = isfinite(NN_nv.salt_matsumoto_last_rise_s[1]) ? exp(-0.2 * ((NN_nv.tf-NN_nv.salt_matsumoto_last_rise_s[1])-0.385)^2) : 0.0
+                integration_prep.salt_matsumoto_nacl_response[end] = NaN
+                integration_prep.salt_matsumoto_activity[end] = NN_nv.salt_matsumoto_activity[1]
+                integration_prep.salt_matsumoto_base_activity[end] = NN_nv.salt_matsumoto_base_activity[1]
+                integration_prep.salt_matsumoto_activity_excess[end] = max(NN_nv.salt_matsumoto_activity[1]-NN_nv.salt_matsumoto_base_activity[1], 0.0)
+            end
         end
     end
 
