@@ -1,0 +1,80 @@
+{
+  "experiment_id": "Matsumoto_SMBD_phase_revision_seed100",
+  "condition_id": "A_low_salt_history_matsumoto_off",
+  "input_origin": "H",
+  "organism": "C. elegans",
+  "start_input": "official gentle posterior preset unchanged, used as forward-start input",
+  "run": {
+    "seed": 100,
+    "duration_s": 120,
+    "solver_backend": "gpu",
+    "vth_policy": "frozen",
+    "dt_s": 0.01,
+    "tolerances": {
+      "rtol_nv": 5e-06,
+      "atol_nv": 0.001,
+      "rtol_body": 2.5e-06,
+      "atol_body": 0.001
+    }
+  },
+  "field_mode": "smooth_boundary",
+  "field_width_native": 2.0,
+  "field_boundary_native": -1.33,
+  "field_normal_x": -1.0,
+  "field_normal_y": 0.0,
+  "field_boundaries": [
+    [
+      -1.0,
+      0.0,
+      -1.33,
+      2.0
+    ]
+  ],
+  "field_schedules": [
+    [
+      {
+        "time": 0.0,
+        "scale": 0.3
+      }
+    ]
+  ],
+  "experience": {
+    "NaCl_mM": 25,
+    "food_present": true,
+    "conditioning_duration_s": 60,
+    "schedule": [
+      {
+        "start_s": 0,
+        "stop_s": 60,
+        "nacl_mM": 25,
+        "food_present": true
+      }
+    ]
+  },
+  "test": {
+    "duration_s": 120,
+    "seed": 100,
+    "initial_head_mM": 59.55258293010238,
+    "initial_q": 0.5636838862006825,
+    "field_concentration_contrast_scale": 1.0,
+    "sensory_gain_pA": 0.0
+  },
+  "sensory_frontend": {
+    "current_scale": 1.0,
+    "threshold_includes_sensory": true
+  },
+  "module_ids": [
+    "Hiroki_2022_Salt_Context_Decoding",
+    "Vidal_Saez_2024_Multiscale_Salt",
+    "Hironaka_Sumi_2025_ASER_AIY"
+  ],
+  "module_parameters": {},
+  "comparison_group": "A_low_salt_history / off",
+  "assumptions": {
+    "fixed_field_anchor_x_native": 1.33,
+    "fixed_field_signed_boundary_native": -1.33,
+    "modules_except_matsumoto": "ON",
+    "matsumoto_mode": "off",
+    "direct_behavior_controller": "OFF"
+  }
+}

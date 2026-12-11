@@ -777,10 +777,16 @@ def main() -> None:
                 "unc64_tau_s": "unc64_tau_s", "unc64_gain": "unc64_gain",
                 "aiy_gain_pA": "aiy_gain_pA", "aiy_reference_release": "aiy_reference",
                 "smbd_gain_pA": "smbd_gain_pA",
+                "smbd_phase_lag_s": "matsumoto_lag_s",
             }
             for source_key, target_key in parameter_map.items():
                 if source_key in module_parameters:
                     sensory_field["salt_context"][target_key] = float(module_parameters[source_key])
+            if "smbd_phase_mode" in module_parameters:
+                mode = module_parameters["smbd_phase_mode"]
+                if mode not in ("relative_neck_v1", "legacy_world_angle"):
+                    raise ValueError("smbd_phase_mode must be relative_neck_v1 or legacy_world_angle")
+                sensory_field["salt_context"]["matsumoto_mode"] = mode
             if "assumption_note" in module_parameters:
                 sensory_field["salt_context"]["module_parameter_assumption_note"] = module_parameters["assumption_note"]
             if args.salt_experience_schedule_json:
@@ -992,6 +998,13 @@ def main() -> None:
         salt_unc64_state=np.asarray(sol["salt_unc64_state"]),
         salt_aiy_current_pA=np.asarray(sol["salt_aiy_current_pA"]),
         salt_smbd_current_pA=np.asarray(sol["salt_smbd_current_pA"]),
+        salt_matsumoto_neck_angle_rad=np.asarray(sol["salt_matsumoto_neck_angle_rad"]),
+        salt_matsumoto_neck_velocity_rad_s=np.asarray(sol["salt_matsumoto_neck_velocity_rad_s"]),
+        salt_matsumoto_phase_gate=np.asarray(sol["salt_matsumoto_phase_gate"]),
+        salt_matsumoto_nacl_response=np.asarray(sol["salt_matsumoto_nacl_response"]),
+        salt_matsumoto_activity=np.asarray(sol["salt_matsumoto_activity"]),
+        salt_matsumoto_base_activity=np.asarray(sol["salt_matsumoto_base_activity"]),
+        salt_matsumoto_activity_excess=np.asarray(sol["salt_matsumoto_activity_excess"]),
         **salt_experience_npz)
     manifest = {
         "status": "completed", "baseline_id": "worm_modworm_cook_1_0_42_ppc_v1",
@@ -1154,7 +1167,8 @@ def main() -> None:
             "receptor_model": "derived GLR-1 excitation minus AVR-14 inhibition proxy; 5 pA scale; Cook mapping assumed",
             "threshold_policy": args.sensory_threshold_mode,
             "extended_modules_enabled": args.salt_extended_modules or args.salt_vidal_module or args.salt_hironaka_module or args.salt_matsumoto_module,
-            "extended_module_assumptions": ("Independently selected Vidal DAG/PKC/UNC64, Hironaka ASER-AIYR, and Matsumoto NaCl-downstep x sin(head angle) SMBD proxies" if (args.salt_extended_modules or args.salt_vidal_module or args.salt_hironaka_module or args.salt_matsumoto_module) else None),
+            "extended_module_assumptions": ({"Matsumoto": "relative-neck causal Eq.2/3/11 reduced proxy; Cook segment-centre resampling and state-to-pA map are assumptions", "other_modules": "Vidal DAG/PKC/UNC64 and Hironaka ASER-AIY proxies"} if (args.salt_extended_modules or args.salt_vidal_module or args.salt_hironaka_module or args.salt_matsumoto_module) else None),
+            "matsumoto_phase_mode": sensory_field["salt_context"].get("matsumoto_mode", "relative_neck_v1") if sensory_field and "salt_context" in sensory_field else None,
         }),
         "environment_sampling_position": (("fixed saved q/current replay; no online body-to-field feedback" if sensory_replay is not None else "head position solved from live unsmoothed PPC body coordinates at every coupling time; the final t=tf field/current sample is recorded for observation but is not fed to a subsequent neural step") if dynamic_sensory else None),
         "input_preset_sha256": sha256(preset_path) if args.input != "no_input" else None,

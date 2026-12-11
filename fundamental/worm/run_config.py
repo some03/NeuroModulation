@@ -599,11 +599,17 @@ def resolve_run_config(condition_id: str | None = None, explicit_overrides: dict
     _validate(config)
     if not isinstance(config.get("module_parameters"), dict): raise ConfigError("module_parametersはobjectで指定してください")
     for key, value in config["module_parameters"].items():
-        if key != "assumption_note" and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
+        if key == "assumption_note":
+            if not isinstance(value, str): raise ConfigError("module_parameters.assumption_noteは文字列で指定してください")
+        elif key == "smbd_phase_mode":
+            if value not in ("relative_neck_v1", "legacy_world_angle"):
+                raise ConfigError("module_parameters.smbd_phase_modeはrelative_neck_v1またはlegacy_world_angle")
+        elif isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ConfigError(f"module_parameters.{key}は有限の数値で指定してください")
     supported_salt_parameters = {"conditioning_duration_s", "context_tau_s", "release_gain", "receptor_gain_pA",
         "field_range_mM", "reference_mM", "dag_derivative_scale", "dag_tau_s", "dag_pkc_gain", "pkc_tau_s",
-        "pkc_width_mM", "unc64_tau_s", "unc64_gain", "aiy_gain_pA", "aiy_reference_release", "smbd_gain_pA", "assumption_note"}
+        "pkc_width_mM", "unc64_tau_s", "unc64_gain", "aiy_gain_pA", "aiy_reference_release", "smbd_gain_pA",
+        "smbd_phase_lag_s", "smbd_phase_mode", "assumption_note"}
     unsupported_parameters = set(config["module_parameters"]) - supported_salt_parameters
     if unsupported_parameters:
         raise ConfigError("この実行経路に未対応のmodule parameter: " + ", ".join(sorted(unsupported_parameters)))
